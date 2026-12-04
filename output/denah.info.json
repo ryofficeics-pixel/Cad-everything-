@@ -1,0 +1,224 @@
+{
+  "blockEditor": null,
+  "blocks": [
+    "_ARCHTICK",
+    "_CLOSEDBLANK",
+    "_CLOSEDFILLED",
+    "_OBLIQUE"
+  ],
+  "counts": {
+    "Arc": 2,
+    "Circle": 22,
+    "Dimension": 16,
+    "Hatch": 32,
+    "Line": 166,
+    "Polyline": 79,
+    "Text": 112
+  },
+  "currentLayer": "0",
+  "dimStyles": [
+    "Standard",
+    "EZDXF",
+    "EZ_M_100_H25_CM",
+    "EZ_M_50_H25_CM",
+    "EZ_M_25_H25_CM",
+    "EZ_M_20_H25_CM",
+    "EZ_M_10_H25_CM",
+    "EZ_M_5_H25_CM",
+    "EZ_M_1_H25_CM",
+    "EZ_RADIUS",
+    "EZ_RADIUS_INSIDE",
+    "EZ_CURVED",
+    "PKS100"
+  ],
+  "dirty": false,
+  "entityCount": 429,
+  "extents": [
+    [
+      -5500.0,
+      -6000.0
+    ],
+    [
+      86500.0,
+      23700.0
+    ]
+  ],
+  "layers": [
+    {
+      "color": "White",
+      "frozen": false,
+      "linetype": "Continuous",
+      "locked": false,
+      "name": "0",
+      "on": true
+    },
+    {
+      "color": "White",
+      "frozen": false,
+      "linetype": "Continuous",
+      "locked": false,
+      "name": "Defpoints",
+      "on": true
+    },
+    {
+      "color": "Red",
+      "frozen": false,
+      "linetype": "CENTER",
+      "locked": false,
+      "name": "A-GRID",
+      "on": true
+    },
+    {
+      "color": "White",
+      "frozen": false,
+      "linetype": "CONTINUOUS",
+      "locked": false,
+      "name": "S-COLS",
+      "on": true
+    },
+    {
+      "color": "White",
+      "frozen": false,
+      "linetype": "CONTINUOUS",
+      "locked": false,
+      "name": "A-WALL",
+      "on": true
+    },
+    {
+      "color": "Cyan",
+      "frozen": false,
+      "linetype": "CONTINUOUS",
+      "locked": false,
+      "name": "A-WIND",
+      "on": true
+    },
+    {
+      "color": "Green",
+      "frozen": false,
+      "linetype": "CONTINUOUS",
+      "locked": false,
+      "name": "A-DOOR",
+      "on": true
+    },
+    {
+      "color": "Magenta",
+      "frozen": false,
+      "linetype": "CONTINUOUS",
+      "locked": false,
+      "name": "A-STAIR",
+      "on": true
+    },
+    {
+      "color": "Yellow",
+      "frozen": false,
+      "linetype": "CONTINUOUS",
+      "locked": false,
+      "name": "A-PARK",
+      "on": true
+    },
+    {
+      "color": "Color 8",
+      "frozen": false,
+      "linetype": "DASHED",
+      "locked": false,
+      "name": "A-ROOF",
+      "on": true
+    },
+    {
+      "color": "Blue",
+      "frozen": false,
+      "linetype": "CONTINUOUS",
+      "locked": false,
+      "name": "A-DIMS",
+      "on": true
+    },
+    {
+      "color": "White",
+      "frozen": false,
+      "linetype": "CONTINUOUS",
+      "locked": false,
+      "name": "A-TEXT",
+      "on": true
+    },
+    {
+      "color": "White",
+      "frozen": false,
+      "linetype": "CONTINUOUS",
+      "locked": false,
+      "name": "A-FRAME",
+      "on": true
+    }
+  ],
+  "layouts": [
+    "Layout1"
+  ],
+  "linetypes": [
+    "ByBlock",
+    "ByLayer",
+    "Continuous",
+    "CENTER",
+    "CENTERX2",
+    "CENTER2",
+    "DASHED",
+    "DASHEDX2",
+    "DASHED2",
+    "PHANTOM",
+    "PHANTOMX2",
+    "PHANTOM2",
+    "DASHDOT",
+    "DASHDOTX2",
+    "DASHDOT2",
+    "DOT",
+    "DOTX2",
+    "DOT2",
+    "DIVIDE",
+    "DIVIDEX2",
+    "DIVIDE2"
+  ],
+  "path": "output/denah.dxf",
+  "readNotes": [],
+  "selection": [],
+  "skipped": {
+    "count": 0,
+    "sections": {}
+  },
+  "space": "Model",
+  "textStyles": [
+    "Standard",
+    "OpenSans-Light",
+    "OpenSans-Light-Italic",
+    "OpenSans",
+    "OpenSans-Italic",
+    "OpenSans-SemiBold",
+    "OpenSans-SemiBoldItalic",
+    "OpenSans-Bold",
+    "OpenSans-BoldItalic",
+    "OpenSans-ExtraBold",
+    "OpenSans-ExtraBoldItalic",
+    "OpenSansCondensed-Bold",
+    "OpenSansCondensed-Light",
+    "OpenSansCondensed-Italic",
+    "LiberationSans",
+    "LiberationSans-Bold",
+    "LiberationSans-BoldItalic",
+    "LiberationSans-Italic",
+    "LiberationSerif",
+    "LiberationSerif-Bold",
+    "LiberationSerif-BoldItalic",
+    "LiberationSerif-Italic",
+    "LiberationMono",
+    "LiberationMono-Bold",
+    "LiberationMono-BoldItalic",
+    "LiberationMono-Italic",
+    "PKS"
+  ],
+  "title": "denah.dxf",
+  "undo": [],
+  "view": {
+    "center": [
+      0.0,
+      0.0
+    ],
+    "height": 1000.0
+  }
+}

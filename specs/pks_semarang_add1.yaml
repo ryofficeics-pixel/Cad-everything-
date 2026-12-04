@@ -1,0 +1,51 @@
+# Perluasan Kantor PKS Semarang (Add 1) — sumber: RAB Q-STK-020X26 rev 6, bagian E
+# Satuan: mm. Sumbu x = Barat->Timur, sumbu y = Selatan->Utara. Titik (0,0) = as 1/A (SW).
+project:
+  name: "PERLUASAN KANTOR PKS SEMARANG (ADD 1)"
+  owner: "PT Perintis Karya Sentosa (KIC)"
+  ref: "RAB Q-STK-020X26 rev 6"
+  date: "04-12-2026"
+  status: "DRAFT - UNTUK APPROVAL"
+
+grid:
+  x: {labels: ["1", "2", "3", "4"], pos: [0, 5000, 10000, 15000]}       # 15 m, B-T
+  y: {labels: ["A", "B", "C", "D"], pos: [0, 6000, 12000, 18000]}       # 18 m, S-U
+
+levels:
+  lt1: 0          # ±0.00 parkir
+  lt2: 4200       # lantai 2
+  plafon: 8000
+  ring: 8200
+
+columns:
+  lt1: {b: 350, h: 350, label: "K1 35x35"}      # RAB E.15
+  lt2: {b: 150, h: 200, label: "K2 15x20"}      # RAB E.22
+
+parking:
+  stall_w: 2500
+  stall_l: 5000
+  setback: 500          # jarak ujung SRP dari as luar
+  entry_side: west
+
+walls_lt2: {thk: 150, label: "Hebel 10 cm + plester/aci"}   # RAB E.28-E.29
+
+windows_lt2:            # RAB E.30: 9 pcs 60x150
+  width: 600
+  items:
+    - {side: west, at: [3000, 9000, 15000]}
+    - {side: north, at: [2500, 7500, 12500]}
+    - {side: south, at: [2500, 7500, 12500]}
+
+stairs:                  # RAB E.59: 2 tangga darurat baja + bordes, di luar bangunan sisi timur
+  width: 1200
+  gap: 200
+  tread: 280
+  risers_per_flight: 12  # 24 x 175 = 4200
+  landing: 1200
+  door_w: 900            # RAB E.39 pintu emergency
+
+roof:
+  type: pelana
+  ridge_dir: east-west   # air jatuh ke Utara & Selatan
+  overhang: 1000         # ASUMSI
+  slope_deg: 15          # ASUMSI

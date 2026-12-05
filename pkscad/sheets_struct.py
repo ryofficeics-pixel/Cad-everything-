@@ -29,9 +29,6 @@ def col(v: View, x, y, b, h, pattern="SOLID"):
     v.cut_rect(x - b / 2, y - h / 2, x + b / 2, y + h / 2, pattern)
 
 
-STAIR_POSTS = ([(-900, y) for y in (5650, 6650, 9950, 15279)]
-               + [(18360, y) for y in (9429, 10429, 13729, 15283)])
-
 
 # ---------------------------------------------------------------- plans
 def foundation_plan(s: Sheet):
@@ -50,10 +47,6 @@ def foundation_plan(s: Sheet):
         v.rect(x - 500, y - 500, x + 500, y + 500, "S-FOUND")
         col(v, x, y, *M.K1)
         tag(v, "FP1", x + 750, y - 750, h=150)
-    for x, y in STAIR_POSTS:
-        v.rect(x - 300, y - 300, x + 300, y + 300, "V-HIDDEN")
-        v.cut_rect(x - 75, y - 75, x + 75, y + 75, "SOLID")
-        tag(v, "PS", x + (600 if x > 0 else -600), y, h=140)
     for y in (2500, 12500):
         tag(v, "S1 15x40", -450, y, rot=90)
         tag(v, "S1 15x40", 17650, y, rot=90)
@@ -67,9 +60,9 @@ def foundation_plan(s: Sheet):
            align=TA.MIDDLE_LEFT)
     v.text("S1 = sloof 15x40 keliling (E.13);  S2 = sloof tarik 15x20 as dalam (E.14); atas sloof -0.20",
            12000, -1800, h=170, align=TA.MIDDLE_LEFT)
-    v.text("PS = pondasi setempat kolom tangga baja 60x60x30 - ASUMSI (tidak ada di RAB)", 12000, -2300, h=170,
+    v.text("Tangga baja tanpa pondasi (base plate di lantai Lt1, lihat S-504).", 12000, -2300, h=180,
            align=TA.MIDDLE_LEFT)
-    v.text("Lantai kerja 5 cm (E.10), pemadatan dasar (E.11). Detail: S-502", 12000, -2800, h=170,
+    v.text("Lantai kerja 5 cm (E.10), pemadatan dasar (E.11). Detail: S-502", 12000, -2800, h=180,
            align=TA.MIDDLE_LEFT)
 
 
@@ -119,11 +112,11 @@ def beam_plan(s: Sheet):
     notes = [
         "Top plat +4.15 (FFL +4.20 setelah keramik).  PL = plat t=12 cm, D10-250 bawah, Ø8-250 atas, dua arah (E.20)",
         "B1 20x45 semua as (E.18);  B2 15x25 tengah bentang dua arah (E.19)",
-        "B3 = balok kantilever 20x45, B4 = balok tepi 15x30 annex - ASUMSI, kantilever 2.85-3.85 m PERLU HITUNGAN",
+        "B3 = balok annex 20x45 dari B1 ke B4; B4 = balok tepi 15x30 menempel bangunan lama (angkur kimia, S-504) - ASUMSI",
         "Garis putus = balok di bawah plat. Detail: S-501 / S-502",
     ]
     for i, t in enumerate(notes):
-        v.text(t, 10900, -1200 - i * 500, h=160, align=TA.MIDDLE_LEFT)
+        v.text(t, 10300, -1200 - i * 500, h=180, align=TA.MIDDLE_LEFT)
 
 
 def kp_positions():
@@ -179,7 +172,7 @@ def ring_truss_plan(s: Sheet):
         "Sopi-sopi Barat & Timur: KP + ring miring 4D10 (E.25).  Top RB +8.20",
     ]
     for i, t in enumerate(notes):
-        v.text(t, 10900, -1200 - i * 500, h=160, align=TA.MIDDLE_LEFT)
+        v.text(t, 10300, -1200 - i * 500, h=180, align=TA.MIDDLE_LEFT)
 
 
 # ---------------------------------------------------------------- sections (1:20)
@@ -234,12 +227,12 @@ def rebar_details(s: Sheet):
                ["4 D10 (E.24/E.25)"], cover=25)
     rc_section(s, 27500, r1, "B4 15x30 ASUMSI", 150, 300, [(3, 13, "top"), (3, 13, "bot")], "Ø8-150",
                ["3D13 atas / 3D13 bawah"])
-    r2 = 9500
+    r2 = 10300
     rc_section(s, 3500, r2, "B1 TUMPUAN", 200, 450, [(4, 16, "top"), (3, 16, "bot"), (2, 10, "mid")], "Ø10-150",
                ["4D16 atas, 3D16 bawah", "2D10 tengah (E.18)"])
     rc_section(s, 8700, r2, "B1 LAPANGAN", 200, 450, [(3, 16, "top"), (4, 16, "bot"), (2, 10, "mid")],
                "Ø10-150", ["3D16 atas, 4D16 bawah", "2D10 tengah (E.18)"])
-    rc_section(s, 13900, r2, "B3 KANTILEVER", 200, 450, [(4, 16, "top"), (3, 16, "bot"), (2, 10, "mid")],
+    rc_section(s, 13900, r2, "B3 BALOK ANNEX", 200, 450, [(4, 16, "top"), (3, 16, "bot"), (2, 10, "mid")],
                "Ø10-100", ["= B1 tumpuan, ASUMSI", "PERLU HITUNGAN"])
     rc_section(s, 18900, r2, "B2 15x25", 150, 250, [(3, 13, "top"), (3, 13, "bot")], "Ø8-150",
                ["3D13 atas / 3D13 bawah (E.19)"])
@@ -248,7 +241,7 @@ def rebar_details(s: Sheet):
     rc_section(s, 28600, r2, "S2 15x20", 150, 200, [(2, 13, "top"), (2, 13, "bot")], "Ø8-150",
                ["2D13 / 2D13 (E.14)"], cover=40)
     # memanjang B1 (1:50)
-    v = View(s, 4000, 1600, 2)
+    v = View(s, 4000, 3700, 2)
     L = 5800
     v.rect(-175, -300, 175, 650, "V-SEEN")
     v.rect(L - 175, -300, L + 175, 650, "V-SEEN")
@@ -267,11 +260,11 @@ def rebar_details(s: Sheet):
     v.text("TUMPUAN L/4", L / 8, 800, h=150)
     v.text("LAPANGAN", L / 2, 800, h=150)
     v.text("TUMPUAN L/4", 7 * L / 8, 800, h=150)
-    s.text("DETAIL MEMANJANG B1 (bentang 5800) - SKALA 1:50", 19000, 2700, h=220, align=TA.MIDDLE_LEFT)
-    s.text("Sambungan lewatan tulangan 40d di daerah lapangan (atas) / tumpuan (bawah).", 19000, 2200, h=170,
+    view_title(s, 9800, 1900, "DETAIL MEMANJANG B1 (BENTANG 5800)", "1:50", w=8000)
+    s.text("Sambungan lewatan 40d: atas di lapangan, bawah di tumpuan.", 18500, 4600, h=200,
            align=TA.MIDDLE_LEFT)
-    s.text("Kait sengkang 135°, panjang 6d (min. 75 mm).", 19000, 1800, h=170, align=TA.MIDDLE_LEFT)
-    s.text("PENAMPANG - SKALA 1:10", 16000, 27800, h=300)
+    s.text("Kait sengkang 135°, panjang 6d (min. 75 mm).", 18500, 4100, h=200, align=TA.MIDDLE_LEFT)
+    view_title(s, 15000, 27900, "PENAMPANG KOLOM & BALOK", "1:10", w=8000)
 
 
 def footing_slab_details(s: Sheet):
@@ -350,8 +343,8 @@ def footing_slab_details(s: Sheet):
     v.text("DETAIL KP - DINDING HEBEL (denah)", 0, -400, h=220)
     v.text("Angkur Ø8 L=40 cm tiap 3 lapis hebel", 0, -470, h=170)
     v.text("Hebel 10 cm + plester/aci 2x25 mm", 0, -530, h=170)
-    s.text("CATATAN STRUKTUR", 21000, 27300, h=240, align=TA.MIDDLE_LEFT)
+    s.text("CATATAN STRUKTUR", 21000, 26900, h=240, align=TA.MIDDLE_LEFT)
     for i, t in enumerate([f"Beton: K300 (fc' 25 MPa); kolom praktis K250", f"Besi: {M.SPEC['besi']}", f"Selimut: {M.SPEC['selimut']}",
                            "Bekisting dibongkar setelah beton cukup umur;", "obat beton percepatan (E.26) sesuai pabrik.",
                            "Galian 1.5 m, uji/cek daya dukung tanah", "sebelum pengecoran footplat (ASUMSI)."]):
-        s.text(t, 21000, 26800 - i * 420, h=165, align=TA.MIDDLE_LEFT)
+        s.text(t, 21000, 26400 - i * 420, h=165, align=TA.MIDDLE_LEFT)

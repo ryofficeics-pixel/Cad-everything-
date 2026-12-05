@@ -45,7 +45,7 @@ sheets:
     frame: [-7900, -8300]
     north_at: [23700, 17000]
     labels:
-      - {at: [8650, 8300], h: 300, lines: ["PARKIRAN GEDUNG 2", "±0.00", "258 m²  -  12 SRP"]}
+      - {at: [8650, 8300], h: 250, lines: ["PARKIRAN GEDUNG 2", "±0.00", "258 m²  -  12 SRP"]}
     notes:
       - "6. Area luar sisi Timur (5000 x 5800"
       - "   + 2000 x 3125) sesuai DWG owner;"
@@ -57,9 +57,9 @@ sheets:
     frame: [-7900, -8300]
     north_at: [23700, 17000]
     labels:
-      - {at: [8600, 8300], h: 350, lines: ["HALL", "+4.20", "258 m²   plafon +8.00"]}
-      - {at: [2250, -1000], h: 220, lines: ["RUANG 1", "+4.20", "13,5 m²"]}
-      - {at: [8600, -1500], h: 180, lines: ["RUANG 2", "+4.20", "11,2 m²"]}
+      - {at: [8600, 8300], h: 350, lines: ["HALL", "+4.20", "258 m²   plafon FFL+3.80"]}
+      - {at: [2250, -1000], h: 200, lines: ["RUANG 1", "+4.20", "13,5 m²"]}
+      - {at: [8600, -1500], h: 200, lines: ["RUANG 2", "+4.20", "11,2 m²"]}
     notes:
       - "6. Lt2 tanpa kolom tengah (kolom"
       - "   hanya di keliling, sesuai DWG)."

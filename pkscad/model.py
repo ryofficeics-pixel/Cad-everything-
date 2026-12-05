@@ -29,7 +29,8 @@ FFL2 = 4200             # lantai 2 (keramik 60x60, E.38)
 SILL = FFL2 + 900       # ambang jendela                     ASUMSI
 WIN_H = 1500            # jendela 60x150 (E.30)
 DOOR_H = 2300           # tinggi pintu (konfirmasi owner)
-PLAFON = 8000           # plafon akustik (E.37)
+PLAFON = FFL2 + 3800    # plafon akustik hall FFL+3.80 (E.37)
+PLAFON_R = FFL2 + 3200  # plafon ruang 1 & 2 FFL+3.20
 RING_BOT, RING_TOP = 8000, 8200   # ring balok 15x20 (E.24)   ASUMSI ukuran 15x20
 
 # ------------------------------------------------------------------ roof (owner roof plan + E.34/E.35)
@@ -77,12 +78,14 @@ SHAFT = dict(x=(5850, 7400), y=(-2846, 0))
 R2 = dict(x=(7250, 10200), y=(-3846, 229))
 NOTCH = (4675, 5850)      # bukaan 1300 sisi Timur (fungsi TBD)
 
-# openings: (wall, start, end, kind)  kind: J1 jendela 60x150, P1 pintu darurat, P2/P3 pintu ruang, J2
+# openings: (wall, start, end, kind)  W01 jendela 60x150 x 9 (RAB E.30), D01 pintu darurat,
+# D02 / D03 pintu ruang 1 / ruang 2; tinggi pintu 2300. Usulan tambahan (tidak ada di DWG owner):
+NEW_OPENINGS = [("W", 2600, 3200), ("W", 8300, 8900), ("N", 3000, 3600)]
 OPENINGS = [
-    ("S", -600, 0, "J1"), ("S", 4400, 5000, "J1"), ("S", 10450, 11470, "P1"), ("S", 14400, 15000, "J1"),
-    ("W", 16600, 17200, "J1"),
-    ("N", 450, 1050, "J1"), ("N", 13980, 15000, "P1"),
-    ("R1", 1493, 2700, "P2"), ("R1N", -2147, -929, "J2"), ("R2", 8643, 9543, "P3"),
+    ("S", -600, 0, "W01"), ("S", 4400, 5000, "W01"), ("S", 10450, 11470, "D01"), ("S", 14400, 15000, "W01"),
+    ("W", 2600, 3200, "W01"), ("W", 8300, 8900, "W01"), ("W", 16600, 17200, "W01"),
+    ("N", 450, 1050, "W01"), ("N", 3000, 3600, "W01"), ("N", 13980, 15000, "D01"),
+    ("R1", 1493, 2700, "D02"), ("R1N", -1838, -1238, "W01"), ("R2", 8643, 9543, "D03"),
 ]
 
 # ------------------------------------------------------------------ stairs (owner DWG): x range, flights along y
@@ -114,7 +117,7 @@ def truss_nodes():
 
 
 def opening_z(kind: str) -> tuple[float, float]:
-    if kind.startswith("J"):
+    if kind.startswith("W"):
         return SILL, SILL + WIN_H
     return FFL2, FFL2 + DOOR_H
 

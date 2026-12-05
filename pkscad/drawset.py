@@ -28,28 +28,33 @@ def sheet_list(spec=None, root=None):
     from pkscad import rework as RW
     from pkscad import sheets_detail as SD
     from pkscad import sheets_me as SM
+    from pkscad import sheets_axo as AX
+    from pkscad import sheets_steel as ST
     from pkscad import sheets_struct as SS
     return [
         ("G-001", "SAMPUL & DAFTAR GAMBAR", (0, 0), SD.cover, []),
-        ("A-101", "DENAH LANTAI 1 - PARKIR", PLAN_FRAME, RW.owner_plan(spec, root, 0),
+        ("A-101", "DENAH LANTAI 1 - PARKIR", PLAN_FRAME, RW.owner_plan(spec, root, 0, RW.lt1_extra),
          ["7. Area luar sisi Timur = ruang lain,", "   bukan lingkup pekerjaan."]),
-        ("A-102", "DENAH LANTAI 2", PLAN_FRAME, RW.owner_plan(spec, root, 1),
+        ("A-102", "DENAH LANTAI 2", PLAN_FRAME, RW.owner_plan(spec, root, 1, RW.lt2_extra),
          ["7. Lt2 tanpa kolom tengah; kolom", "   hanya keliling (kuda-kuda 17.2 m).",
-          "8. Bukaan 1300 = void, atap", "   transparan di atasnya."]),
+          "8. Bukaan 1300 = void, atap", "   transparan di atasnya.",
+          "9. W01 9 bh (RAB E.30): 6 posisi DWG", "   owner + 3 usulan (W & U)."]),
         ("A-103", "DENAH RENCANA ATAP", PLAN_FRAME, SA.roof_plan,
          ["7. Kemiringan Selatan 15°, Utara 20°", "   (DWG owner). Nok ±+11.14.",
           "8. Talang galvalum, RWP PVC 3\"."]),
         ("A-104", "RENCANA LANTAI LT.2", PLAN_FRAME, SM.floor_plan, ["7. Keramik 60x60 ex Platinum (E.38)."]),
         ("A-105", "RENCANA PLAFON LT.2", PLAN_FRAME, SM.ceiling_plan,
          ["7. Plafon akustik 60x120 (E.37):", "   hall FFL+3.80, ruang 1&2 FFL+3.20."]),
-        ("A-201", "TAMPAK BARAT & TIMUR", (0, 0), lambda s: (SA.elev_west(s, 17700), SA.elev_east(s, 3200)), []),
-        ("A-202", "TAMPAK UTARA & SELATAN", (0, 0), lambda s: (SA.elev_north(s, 17700), SA.elev_south(s, 3200)),
-         []),
+        ("A-201", "TAMPAK BARAT", (0, 0), lambda s: SA.elev_west(s, 9000), []),
+        ("A-202", "TAMPAK TIMUR", (0, 0), lambda s: SA.elev_east(s, 9000), []),
+        ("A-203", "TAMPAK UTARA", (0, 0), lambda s: SA.elev_north(s, 9000), []),
+        ("A-204", "TAMPAK SELATAN", (0, 0), lambda s: SA.elev_south(s, 9000), []),
         ("A-301", "POTONGAN A-A", (0, 0), SA.sec_AA, []),
         ("A-302", "POTONGAN B-B", (0, 0), SA.sec_BB, []),
         ("A-401", "DAFTAR PINTU & JENDELA", (0, 0), SD.door_window_schedule, []),
         ("A-501", "DETAIL TANGGA BAJA", (0, 0), SD.stair_detail, []),
         ("A-502", "DETAIL POTONGAN DINDING", (0, 0), SD.wall_detail, []),
+        ("A-601", "AKSONOMETRI", (0, 0), AX.axonometric, []),
         ("S-101", "DENAH PONDASI & SLOOF", PLAN_FRAME, SS.foundation_plan, []),
         ("S-102", "DENAH BALOK & PLAT LT.2", PLAN_FRAME, SS.beam_plan, []),
         ("S-103", "DENAH RING & KUDA-KUDA", PLAN_FRAME, SS.ring_truss_plan, []),
@@ -57,8 +62,11 @@ def sheet_list(spec=None, root=None):
          ["7. Tulangan sesuai RAB; jarak bersih", "   < SNI 2847 di beberapa elemen:",
           "   WAJIB verifikasi ahli struktur."]),
         ("S-502", "DETAIL FOOTPLAT & PLAT", (0, 0), SS.footing_slab_details, []),
+        ("S-503", "DETAIL KUDA-KUDA BAJA", (0, 0), ST.truss_details, []),
+        ("S-504", "DETAIL TANGGA BAJA & ANNEX", (0, 0), ST.stair_annex_details, []),
         ("ME-101", "RENCANA ME LT.2", PLAN_FRAME, SM.me_lt2, []),
         ("ME-102", "RENCANA ME LT.1", PLAN_FRAME, SM.me_lt1, []),
+        ("ME-501", "DETAIL ODU & TALANG", (0, 0), ST.odu_rwp_details, []),
     ]
 
 
@@ -99,6 +107,7 @@ def build(spec: dict, root: Path, only=None):
         s.sheet_rows = [(doc_no(spec, n), t) for n, t, *_ in sheets]
         fn(s)
         s.make_viewports()
+        paper.fit_sheet(s)
         disc = DISC.get(no.split("-")[0], "")
         draw_frame(s, spec["project"], title, name, NOTES_BASE + notes, i + 1, total, disc)
         names.append(name)

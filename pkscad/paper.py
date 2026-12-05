@@ -48,6 +48,17 @@ LAYER_MAP = {
 }
 
 
+_FONTS: dict = {}
+
+
+def text_width(s: str, h: float) -> float:
+    from ezdxf.fonts import fonts
+    f = _FONTS.get(h)
+    if f is None:
+        f = _FONTS[h] = fonts.make_font(FONT, h)
+    return f.text_width(s)
+
+
 def ensure_fonts():
     """Arial is the office font; on Linux the metric-compatible Liberation Sans stands in for it."""
     from ezdxf.fonts import fonts
@@ -207,7 +218,7 @@ class Sheet:
         t = self.msp.add_text(s, height=hh, rotation=rot, dxfattribs={"layer": layer, "style": "ISO"})
         t.set_placement(self.p(x, y), align=align)
         if self.cur:                        # grow view extents by the text box
-            w = len(s) * h * 0.7
+            w = text_width(s, h) * 1.03
             hx = {TA.MIDDLE_LEFT: (0, w), TA.TOP_LEFT: (0, w), TA.BOTTOM_LEFT: (0, w), TA.LEFT: (0, w),
                   TA.MIDDLE_RIGHT: (-w, 0), TA.BOTTOM_RIGHT: (-w, 0), TA.TOP_RIGHT: (-w, 0)}.get(align, (-w / 2, w / 2))
             for dx in hx:
@@ -351,7 +362,7 @@ def draw_frame(s: Sheet, p: dict, title: str, sheet_no: str, notes, n: int, tota
         # sheet no / total
         hline(yb + 1300)
         cap("NO. GAMBAR", L, yb + 1150)
-        s.text(sheet_no, L, yb + 300, h=500, layer="G-TITLE", align=TA.BOTTOM_LEFT)
+        s.text(sheet_no, L, yb + 200, h=450, layer="G-TITLE", align=TA.BOTTOM_LEFT)
         s.line((t1 - 2200, yb), (t1 - 2200, yb + 1300), "G-TITLE")
         cap("LEMBAR", t1 - 2000, yb + 1150)
         s.text(f"{n} / {total}", t1 - 1100, yb + 350, h=300, layer="G-TITLE", align=TA.BOTTOM_CENTER)
@@ -389,7 +400,7 @@ def draw_frame(s: Sheet, p: dict, title: str, sheet_no: str, notes, n: int, tota
         # title
         hline(y2 + 1500)
         cap("JUDUL GAMBAR", L, y2 + 1350)
-        val(title, L, y2 + 950, 350)
+        val(title, L, y2 + 950, 350 if len(title) <= 22 else 280)
         y2 += 1500
         hline(y2 + 900)
         cap("DISIPLIN", L, y2 + 750)
@@ -399,3 +410,45 @@ def draw_frame(s: Sheet, p: dict, title: str, sheet_no: str, notes, n: int, tota
         s.notes_bottom = yy                       # for QC: notes must stay above the lower block
         s.lower_top = y2 + 1500
         return bx0, by0, t0, by1                 # drawing area
+
+
+def fit_sheet(s: Sheet, warn=print):
+    """Shift every paper-space entity (viewports included) so the composition stays inside the drawing
+    area (border minus title strip, 1.5 mm clearance). Reports compositions larger than the area."""
+    from ezdxf import bbox as _bb
+    from ezdxf.math import Vec3
+    ax0, ay0 = 20 + 1.5, 10 + 1.5
+    ax1, ay1 = 410 - TB_W / 100 - 1.5, 287 - 1.5
+    ents = list(s.ps)
+    vps = [e for e in ents if e.dxftype() == "VIEWPORT" and e.dxf.status != 1]
+    others = [e for e in ents if e.dxftype() != "VIEWPORT"]
+    xs, ys = [], []
+    for vp in vps:
+        c, w, h = vp.dxf.center, vp.dxf.width, vp.dxf.height
+        xs += [c.x - w / 2, c.x + w / 2]
+        ys += [c.y - h / 2, c.y + h / 2]
+    if others:
+        b = _bb.extents(others, fast=True)
+        if b.has_data:
+            xs += [b.extmin.x, b.extmax.x]
+            ys += [b.extmin.y, b.extmax.y]
+    if not xs:
+        return
+
+    def shift(lo, hi, a0, a1, axis):
+        if hi - lo > a1 - a0:
+            warn(f"{getattr(s, 'no', '?')}: composition {hi - lo:.0f} mm > area {a1 - a0:.0f} mm ({axis})")
+            return (a0 + a1) / 2 - (lo + hi) / 2
+        if lo < a0:
+            return a0 - lo
+        if hi > a1:
+            return a1 - hi
+        return 0.0
+    dx = shift(min(xs), max(xs), ax0, ax1, "x")
+    dy = shift(min(ys), max(ys), ay0, ay1, "y")
+    if not (dx or dy):
+        return
+    for vp in vps:
+        vp.dxf.center = Vec3(vp.dxf.center) + (dx, dy, 0)
+    for e in others:
+        e.translate(dx, dy, 0)

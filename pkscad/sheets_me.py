@@ -46,11 +46,14 @@ def grid_dims(v: View):
     v.dim_chain([(17400, y) for y in M.GY], 2600, vertical=True)
 
 
-def room_labels(v: View, z="+4.20"):
+def room_labels(v: View, z="+4.20", zr=None):
     v.text("HALL", 8600, 8600, h=350)
     v.text(z, 8600, 8000, h=250)
-    v.text("RUANG 1", 2400, -1000, h=200)
-    v.text("RUANG 2", 8700, -1600, h=180)
+    v.text("RUANG 1", 2400, -900, h=250)
+    v.text("RUANG 2", 8700, -1400, h=250)
+    if zr:
+        v.text(zr, 2400, -1350, h=180)
+        v.text(zr, 8700, -1850, h=180)
     v.text("SHAFT", 6600, -1300, h=150, rot=90)
 
 
@@ -136,9 +139,9 @@ def floor_plan(s: Sheet):
         pattern(v, box, 600, 600)
     room_labels(v)
     grid_dims(v)
-    v.label("Keramik 60x60 ex Platinum (E.38)", (15500, 12500), (20400, 13500), h=170)
-    v.label("Plint keramik h=10 cm (ASUMSI)", (17240, 3000), (20400, 2000), h=170)
-    v.label("Stop kontak lantai: lihat ME-101", (16000, 7500), (20400, 8000), h=170)
+    v.label("Keramik 60x60 ex Platinum (E.38)", (15500, 12500), (20000, 13500), h=170)
+    v.label("Plint keramik h=10 cm (ASUMSI)", (17240, 3000), (20000, 2000), h=170)
+    v.label("Stop kontak lantai: lihat ME-101", (16000, 7500), (20000, 8000), h=170)
 
 
 def ceiling_plan(s: Sheet):
@@ -153,12 +156,12 @@ def ceiling_plan(s: Sheet):
     for x, y in ((3000, 13000), (14300, 2000)):
         v.rect(x - 300, y - 300, x + 300, y + 300, "V-SEEN")
         v.line((x - 300, y - 300), (x + 300, y + 300), "V-SEEN")
-    room_labels(v, "plafon +8.00")
+    room_labels(v, "plafon FFL+3.80 (+8.00)", "FFL+3.20 (+7.40)")
     grid_dims(v)
-    v.label("Plafon akustik 60x120 (E.37)", (15500, 12500), (20400, 13500), h=170)
-    v.label("Manhole 60x60 (ASUMSI)", (14300, 2000), (20400, 1500), h=170)
+    v.label("Plafon akustik 60x120 (E.37)", (15500, 12500), (20000, 13500), h=170)
+    v.label("Manhole 60x60 (ASUMSI)", (14300, 2000), (20000, 1500), h=170)
     lx, ly = max(LAMPS[:-1], key=lambda p: (round(p[0], -2), -abs(p[1] - 9000)))
-    v.label("Lampu & smoke det.: ME-101", (lx + 600, ly), (20400, 9000), h=170)
+    v.label("Lampu & smoke det.: ME-101", (lx + 600, ly), (20000, 9000), h=170)
 
 
 def me_lt2(s: Sheet):

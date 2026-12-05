@@ -26,3 +26,22 @@ cadcraft-cli convert output/denah_gudang2.dxf output/denah_gudang2.dwg
 - Geometri owner disalin apa adanya; label ruang/elevasi, grid as, catatan, kop & logo (`assets/logo/stk.png`) dari spec.
 - Dimensi yang hilang geometrinya setelah konversi DWG→DXF di-render ulang (dimscale 25 untuk 1:100).
 - Output: `output/denah_gudang2.{dxf,dwg,pdf}` (A-101 Lt1, A-102 Lt2). `output/denah.*` = konsep awal (superseded).
+
+## Set gambar lengkap Gudang 2 PKS (standar ICS-ENG-CAD-STD-001 Rev00 + A1)
+
+```sh
+pip install ezdxf pymupdf pypdf shapely pyyaml
+python -m pkscad.drawset specs/gudang2_pks.yaml output        # DXF + PDF (+ DWG via cadcraft-cli)
+python -m pkscad.qc output/PKS2-SET-REV00.dxf                 # output/QC_REPORT.md
+python -c "from pathlib import Path; from pkscad import model3d as D; o=Path('output'); D.write_obj(o/'PKS2-3D-REV00.obj'); D.write_dae(o/'PKS2-3D-REV00.dae'); D.write_dxf3d(o/'PKS2-3D-REV00.dxf')"
+```
+
+- Model space 1:1 (semua view ukuran nyata); tiap lembar = layout A3 di paper space dengan viewport berskala
+  (`pkscad/paper.py`), kop sesuai §3.4 (logo, proyek, lokasi, klien, disiplin, skala/"AS SHOWN", tanggal, revisi,
+  digambar/diperiksa/disetujui, status, no. lembar / total).
+- Layer ISO 13567 (`A-WALL-CUT`, `S-COL`, `E-POWER`, `G-TITLE`, …), warna → lineweight sesuai CTB kantor (§5.4),
+  font Arial (Liberation Sans di Linux), teks cetak ≥ 1.8 mm, dimstyle tunggal `ICS` (§8.2).
+- PDF dirender per layout dengan backend PyMuPDF (`pkscad/render_layouts.py`), monokrom.
+- 3D: `PKS2-3D-REV00.dae` (Collada, import langsung ke SketchUp → Save As .skp), `.obj`, `.dxf` (3DFACE).
+- Isi: G-001, A-101…A-105, A-201…A-204, A-301/302, A-401, A-501/502, A-601, S-101…103, S-501…504,
+  ME-101/102, ME-501.

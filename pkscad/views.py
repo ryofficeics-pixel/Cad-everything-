@@ -146,6 +146,8 @@ class View:
 
 def view_title(s: Sheet, x, y, title, scale, w=7000):
     """View title 3.5 mm, underline, scale 2.5 mm (drawn in paper space)."""
+    from pkscad.paper import text_width
+    w = max(w, text_width(title, 350) + 400)
     with s.paper_at():
         s.text(title, x, y, h=350)
         s.line((x - w / 2, y - 300), (x + w / 2, y - 300), "A-TEXT")

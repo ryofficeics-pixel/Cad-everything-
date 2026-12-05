@@ -39,7 +39,7 @@ def opening(v: View, a, b, kind, tag=True):
     z0, z1 = M.opening_z(kind)
     v.rect(a, z0, b, z1, "V-SEEN")
     v.rect(a + 50, z0 + 50, b - 50, z1 - 50, "V-THIN")
-    if kind.startswith("J"):
+    if kind.startswith("W"):
         v.line((a + 50, z0 + 50), ((a + b) / 2, z1 - 50), "V-GLASS")
         v.line((b - 50, z0 + 50), ((a + b) / 2, z1 - 50), "V-GLASS")
         v.line((a - 60, z0), (b + 60, z0), "V-SEEN")           # ambang
@@ -47,7 +47,7 @@ def opening(v: View, a, b, kind, tag=True):
         v.rect(a + 150, z0 + 150, b - 150, z1 - 600, "V-THIN")
         v.line((b - 170, z0 + 1000), (b - 170, z0 + 1150), "V-SEEN")
     if tag:
-        v.text(kind, (a + b) / 2, z0 - 260 if kind.startswith("J") else z1 + 230, h=150)
+        v.text(kind, (a + b) / 2, z0 - 260 if kind.startswith("W") else z1 + 230, h=150)
 
 
 def wall_face(v: View, a, b, openings=(), z0=M.SLAB_TOP, z1=M.RING_TOP):
@@ -122,9 +122,9 @@ def stair_side(v: View, key):
         for i in range(n + 1):
             y = ya + i * (yb - ya) / n
             v.line((y, z), (y, z + M.RAIL_H), "V-THIN")
-    for y, ztop in ((st["land"][0], M.LANDING_Z - 150), (st["land"][1], M.LANDING_Z - 150),
-                    (st["bordes"][0], M.FFL2 - 150), (st["bordes"][1], M.FFL2 - 150)):
-        v.rect(y - 50, 0, y + 50, ztop, "V-SEEN")                     # kolom baja penyangga
+    # no posts: base plate on Lt1 floor, bordes +2.10 on bracket to K1, top on Lt2 edge beam
+    y0 = st["f1"][0]
+    v.rect(y0 - 100, 0, y0 + 250, 12, "V-CUT")                         # base plate
 
 
 def stair_end(v: View, key):
@@ -178,11 +178,10 @@ def elev_west(s: Sheet, gy):
     v.label("Lisplang + talang galvalum (E.36)", (14000, M.roof_top(14000) - 100), (15700, 9600))
     v.label("Sopi-sopi hebel + kolom praktis/ring (E.25)", (9000, 9200), (11500, 10700))
     v.label("Dinding hebel 10, plester-aci, cat eks. Mowilex Weathercoat", (8000, 6500), (11500, 7300))
-    v.label("J1 jendela alum. 4\" kaca 5 mm", (16900, 6000), (15000, 4800))
     v.label("Kolom K1 35x35 skimcoat + cat", (5800, 2000), (8500, 2600))
     v.label("Tangga darurat baja (E.59)", (-450, 3000), (-2000, 2600))
     v.text("PARKIR", 8650, 1600, h=260)
-    view_title(s, TITLE_X, gy + 6000, "TAMPAK BARAT", "1 : 100", w=5800)
+    view_title(s, CX, gy - 4200, "TAMPAK BARAT", "1 : 100", w=8000)
 
 
 def elev_east(s: Sheet, gy):
@@ -190,7 +189,7 @@ def elev_east(s: Sheet, gy):
     ground(v, -2600, 20000)
     lt1_frame(v, M.GX, (-175, 17375))
     for a, b in (M.R1["x"], M.SHAFT["x"], M.R2["x"]):
-        v.rect(a, M.B1_BOT, b, M.SLAB_TOP)                      # tepi kantilever annex
+        v.rect(a, M.B1_BOT, b, M.SLAB_TOP)                      # tepi plat annex
         wall_face(v, a, b)
     wall_face(v, 10200, 17400)
     v.rect(M.NOTCH[0], M.SLAB_TOP, M.NOTCH[1], M.RING_TOP, "V-HIDDEN")
@@ -203,10 +202,10 @@ def elev_east(s: Sheet, gy):
     grid_x(v)
     v.label("Ruang 1", (2300, 6500), (1200, 9800))
     v.label("Shaft / skylight", (6600, 6500), (6000, 10600))
-    v.label("Ruang 2 (kantilever)", (8700, 6000), (12500, 9800))
-    v.label("Annex kantilever - lihat S-102", (3000, 3900), (3500, 2400))
+    v.label("Ruang 2 (annex)", (8700, 6000), (12500, 9800))
+    v.label("Annex tumpu bangunan lama - S-102", (3000, 3900), (3500, 2400))
     v.text("PARKIR", 13000, 1600, h=260)
-    view_title(s, TITLE_X, gy + 6000, "TAMPAK TIMUR", "1 : 100", w=5800)
+    view_title(s, CX, gy - 4200, "TAMPAK TIMUR", "1 : 100", w=8000)
 
 
 def elev_north(s: Sheet, gy):
@@ -223,7 +222,7 @@ def elev_north(s: Sheet, gy):
     v.label("Tangga darurat baja + bordes, railing h=1000", (11500, 3800), (8000, 2200))
     v.label("Atap uPVC 2 layer i=20°", (12000, 9500), (16400, 7000))
     v.label("Dinding Ruang 2", (-3000, 7000), (-4300, 6500))
-    view_title(s, TITLE_X, gy + 6000, "TAMPAK UTARA", "1 : 100", w=5800)
+    view_title(s, CX, gy - 4200, "TAMPAK UTARA", "1 : 100", w=8000)
 
 
 def elev_south(s: Sheet, gy):
@@ -236,11 +235,11 @@ def elev_south(s: Sheet, gy):
     stair_side(v, "S")
     levels(v, -5300, LV_ELEV)
     grid_y(v)
-    v.label("Ruang 1 kantilever", (-1400, 6500), (-3000, 9800))
+    v.label("Ruang 1 (annex)", (-1400, 6500), (-3000, 9800))
     v.label("Tangga darurat baja + bordes 1000", (7500, 2800), (11000, 2300))
-    v.label("P1 pintu darurat", (10960, 5500), (13000, 6400))
+    v.label("D01 pintu darurat", (10960, 5500), (13000, 6400))
     v.label("Atap uPVC 2 layer i=15°", (6000, 10000), (9000, 11800))
-    view_title(s, TITLE_X, gy + 6000, "TAMPAK SELATAN", "1 : 100", w=5800)
+    view_title(s, CX, gy - 4200, "TAMPAK SELATAN", "1 : 100", w=8000)
 
 
 # ===================================================================== potongan
@@ -344,7 +343,7 @@ def sec_AA(s: Sheet):
     L("Gording CNP @±1000", (4300, M.roof_top(4300) + 100), (5000, 11900))
     L("Kuda-kuda rangka CNP200 (E.34)  ASUMSI profil", (7000, 9300), (11500, 11800))
     L("Ring balok 15x20, 4D10 Ø8-200", (17325, 8100), (13500, 7550))
-    L("Plafon akustik 60x120 +8.00 (E.37)", (12000, M.PLAFON), (13000, 7250))
+    L("Plafon akustik 60x120 FFL+3.80 (E.37)", (12000, M.PLAFON), (13000, 7250))
     L("Dinding hebel 10 + plester-aci (E.28/29)", (125, 6500), (2500, 7000))
     L("Keramik 60x60 (E.38)", (3000, M.FFL2), (3500, 5200))
     L("Plat t=12 cm D10-250 / Ø8-250 (E.20)", (6500, 4090), (4500, 2900))
@@ -374,12 +373,12 @@ def sec_BB(s: Sheet):
         v.cut_rect(c - 75, M.S1_BOT, c + 75, M.S1_TOP)
     for c in (5000, 10000):
         v.cut_rect(c - 75, M.S2_BOT, c + 75, M.S2_TOP)
-    v.cut_rect(-3846, M.SLAB_BOT, 15175, M.SLAB_TOP)              # plat (hall + Ruang 2 kantilever)
+    v.cut_rect(-3846, M.SLAB_BOT, 15175, M.SLAB_TOP)              # plat (hall + Ruang 2 annex)
     v.cut_rect(0, M.B2_BOT, 15000, M.SLAB_BOT)                    # anak balok B2 sebidang
     for c in M.GY:
         v.cut_rect(c - 100, M.B1_BOT, c + 100, M.SLAB_BOT)
     v.cut_rect(-3846, 3850, -3696, M.SLAB_BOT)                    # balok tepi B4
-    v.line((-3846, M.B1_BOT), (0, M.B1_BOT), "V-SEEN")           # kantilever B3 di belakang
+    v.line((-3846, M.B1_BOT), (0, M.B1_BOT), "V-SEEN")           # balok annex B3 di belakang
     v.line((-3846, M.FFL2), (15154, M.FFL2), "V-SEEN")
     hb = M.rafter_bot(8650)
     for a, b in (M.WALL_W, (-3846, -3696)):
@@ -391,7 +390,10 @@ def sec_BB(s: Sheet):
     wall_face(v, 304, 15154, ops("N"), z0=M.FFL2, z1=M.PLAFON)
     v.rect(-3771, M.SLAB_TOP, 229, M.RIDGE_TOP, "V-THIN")
     v.line((304, M.PLAFON), (15154, M.PLAFON), "V-SEEN")
-    v.line((-3696, M.PLAFON), (228, M.PLAFON), "V-SEEN")
+    v.line((-3696, M.PLAFON_R), (228, M.PLAFON_R), "V-SEEN")
+    v.rect(-6000, 0, -3846, M.RING_TOP, "V-HIDDEN")               # bangunan lama (eksisting)
+    v.text("BANGUNAN", -4900, 2600, h=180)
+    v.text("EKSISTING", -4900, 2250, h=180)
     rt = M.roof_top(8650)
     v.poly([(-4000, rt + M.ROOFING), (M.ROOF_Y_W, rt + M.ROOFING)], "V-CUT")
     v.line((-4000, hb), (M.ROOF_Y_W, hb), "V-THIN")
@@ -413,9 +415,10 @@ def sec_BB(s: Sheet):
     v.text("PARKIR  ±0.00", 7500, 1700, h=260)
     v.text("HALL  +4.20", 7500, 6000, h=300)
     v.text("RUANG 2", -1800, 6000, h=220)
-    v.text("plafon +8.00", 7500, M.PLAFON - 300, h=170)
+    v.text("plafon FFL+3.80", 7500, M.PLAFON - 300, h=180)
+    v.text("plafon FFL+3.20", -1800, M.PLAFON_R - 300, h=180)
     L = v.label
-    L("Ruang 2 kantilever 3.85 m - PERLU KONFIRMASI STRUKTUR", (-2000, 4090), (-3000, 2600))
+    L("Ruang 2 annex: balok tumpu bangunan lama (angkur kimia)", (-2000, 4090), (-3000, 2600))
     L("Balok tepi B4 15x30  ASUMSI", (-3770, 3900), (-4600, 3300))
     L("Partisi semi permanen (E.31)", (253, 7200), (2500, 7600))
     L("Sopi-sopi + ring miring", (15229, 9500), (12500, 10200))

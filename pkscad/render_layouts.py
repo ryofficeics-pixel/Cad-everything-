@@ -1,0 +1,44 @@
+"""Render paper-space layouts (A3) to PDF / PNG with the ezdxf PyMuPDF backend (monochrome plot)."""
+from __future__ import annotations
+
+import os
+from contextlib import contextmanager
+from pathlib import Path
+
+from ezdxf.addons.drawing import Frontend, RenderContext, layout
+from ezdxf.addons.drawing.config import ColorPolicy, Configuration, LineweightPolicy
+from ezdxf.addons.drawing.pymupdf import PyMuPdfBackend
+
+CFG = Configuration(color_policy=ColorPolicy.BLACK, lineweight_policy=LineweightPolicy.ABSOLUTE)
+
+
+@contextmanager
+def cwd(path):
+    old = os.getcwd()
+    os.chdir(path)
+    try:
+        yield
+    finally:
+        os.chdir(old)
+
+
+def _backend(doc, ps):
+    be = PyMuPdfBackend()
+    Frontend(RenderContext(doc), be, config=CFG).draw_layout(ps, finalize=True)
+    return be, layout.Page.from_dxf_layout(ps)
+
+
+def render_pdf(doc, names, pdf_path, img_dir):
+    import pymupdf
+    out = pymupdf.open()
+    with cwd(img_dir):
+        for n in names:
+            be, page = _backend(doc, doc.layouts.get(n))
+            out.insert_pdf(pymupdf.open("pdf", be.get_pdf_bytes(page)))
+    out.save(str(pdf_path))
+
+
+def render_png(doc, name, png_path, img_dir, dpi=100):
+    with cwd(img_dir):
+        be, page = _backend(doc, doc.layouts.get(name))
+        Path(png_path).write_bytes(be.get_pixmap_bytes(page, fmt="png", dpi=dpi))

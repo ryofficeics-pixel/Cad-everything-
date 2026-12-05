@@ -6,7 +6,7 @@ from ezdxf.enums import TextEntityAlignment as TA
 from ezdxf.math import Matrix44
 
 from pkscad import model as M
-from pkscad.plans import Sheet
+from pkscad.paper import Sheet
 from pkscad.rework import grid_bubbles, load_source, pick
 from pkscad.views import View
 
@@ -17,7 +17,10 @@ R2_IN = (7400, -3696, 10050, 228)
 
 
 def make_base_blocks(doc, spec, root):
-    src = load_source(root / spec["source"])
+    from pkscad import rework
+    if "doc" not in rework._SRC:
+        rework._SRC["doc"] = load_source(root / spec["source"])
+    src = rework._SRC["doc"]
     for sh, name in zip(spec["sheets"], ("BASE_LT1", "BASE_LT2")):
         ents = [e for e in pick(src, sh["region"], set(spec["skip_layers"]), spec["skip_texts"] + ["DN"])
                 if e.dxftype() not in ("DIMENSION", "MTEXT", "TEXT")]
@@ -34,7 +37,7 @@ def make_base_blocks(doc, spec, root):
 
 
 def base(s: Sheet, name):
-    s.msp.add_blockref(name, s.p(0, 0), dxfattribs={"layer": "BASE", "color": 8})
+    s.insert(name, 0, 0, color=8)
     grid_bubbles(s, GRID)
 
 

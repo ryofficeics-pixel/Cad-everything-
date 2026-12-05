@@ -1,51 +1,61 @@
-"""Build the full drawing set (tampak, potongan, atap, struktur, detail, ME) for Gudang 2 PKS.
+"""Build the complete drawing set for Gudang 2 PKS (ICS-ENG-CAD-STD-001 + A1).
 
-Usage: python -m pkscad.drawset specs/gudang2_pks.yaml output/
-Writes <out>/set_gudang2.dxf and set_gudang2.pdf; merges with denah_gudang2.pdf (A-101/A-102)
-into <out>/SET_GAMBAR_GUDANG2.pdf when present.
+Model space holds every view at 1:1; each sheet is an A3 paper-space layout with scaled viewports.
+Usage: python -m pkscad.drawset specs/gudang2_pks.yaml output/ [SHEET,SHEET...]
+Writes <out>/PKS2-SET-REV00.dxf / .pdf (+ .dwg when cadcraft-cli is on PATH).
 """
 from __future__ import annotations
 
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 import ezdxf
 import yaml
 
+from pkscad import paper
 from pkscad import sheets_arch as SA
-from pkscad.plans import A3, Sheet, draw_frame, setup
-from pkscad.views import add_layers
+from pkscad.paper import Sheet, draw_frame
 
-SHEET_DX = 50000
-PLAN_FRAME = (-7900, -8300)      # frame origin for sheets drawn in plan coordinates (as A-101)
+PLAN_FRAME = (-7900, -8300)      # frame origin for sheets drawn in plan coordinates
+DISC = {"G": "UMUM", "A": "ARSITEKTUR", "S": "STRUKTUR", "M": "MEKANIKAL", "E": "ELEKTRIKAL",
+        "ME": "MEKANIKAL & ELEKTRIKAL"}
 
 
-def sheet_list():
-    """(no, title, frame_origin, draw_fn, notes). draw_fn(sheet) draws in sheet-local units."""
+def sheet_list(spec=None, root=None):
+    """(no, title, frame_origin, draw_fn, notes). draw_fn(sheet) draws in sheet units."""
+    from pkscad import rework as RW
     from pkscad import sheets_detail as SD
     from pkscad import sheets_me as SM
     from pkscad import sheets_struct as SS
     return [
         ("G-001", "SAMPUL & DAFTAR GAMBAR", (0, 0), SD.cover, []),
+        ("A-101", "DENAH LANTAI 1 - PARKIR", PLAN_FRAME, RW.owner_plan(spec, root, 0),
+         ["7. Area luar sisi Timur = ruang lain,", "   bukan lingkup pekerjaan."]),
+        ("A-102", "DENAH LANTAI 2", PLAN_FRAME, RW.owner_plan(spec, root, 1),
+         ["7. Lt2 tanpa kolom tengah; kolom", "   hanya keliling (kuda-kuda 17.2 m).",
+          "8. Bukaan 1300 = void, atap", "   transparan di atasnya."]),
         ("A-103", "DENAH RENCANA ATAP", PLAN_FRAME, SA.roof_plan,
          ["7. Kemiringan Selatan 15°, Utara 20°", "   (DWG owner). Nok ±+11.14.",
-          "8. Tata letak KK & RWP = ASUMSI."]),
+          "8. Talang galvalum, RWP PVC 3\"."]),
         ("A-104", "RENCANA LANTAI LT.2", PLAN_FRAME, SM.floor_plan, ["7. Keramik 60x60 ex Platinum (E.38)."]),
         ("A-105", "RENCANA PLAFON LT.2", PLAN_FRAME, SM.ceiling_plan,
-         ["7. Plafon akustik 60x120 (E.37)", "   +8.00 hall & ruang."]),
+         ["7. Plafon akustik 60x120 (E.37):", "   hall FFL+3.80, ruang 1&2 FFL+3.20."]),
         ("A-201", "TAMPAK BARAT & TIMUR", (0, 0), lambda s: (SA.elev_west(s, 17700), SA.elev_east(s, 3200)), []),
         ("A-202", "TAMPAK UTARA & SELATAN", (0, 0), lambda s: (SA.elev_north(s, 17700), SA.elev_south(s, 3200)),
          []),
         ("A-301", "POTONGAN A-A", (0, 0), SA.sec_AA, []),
         ("A-302", "POTONGAN B-B", (0, 0), SA.sec_BB, []),
-        ("A-501", "DETAIL TANGGA DARURAT", (0, 0), SD.stair_detail, []),
-        ("A-502", "DAFTAR PINTU & JENDELA", (0, 0), SD.door_window_schedule, []),
-        ("A-503", "DETAIL POTONGAN DINDING", (0, 0), SD.wall_detail, []),
+        ("A-401", "DAFTAR PINTU & JENDELA", (0, 0), SD.door_window_schedule, []),
+        ("A-501", "DETAIL TANGGA BAJA", (0, 0), SD.stair_detail, []),
+        ("A-502", "DETAIL POTONGAN DINDING", (0, 0), SD.wall_detail, []),
         ("S-101", "DENAH PONDASI & SLOOF", PLAN_FRAME, SS.foundation_plan, []),
-        ("S-102", "DENAH BALOK & PLAT", PLAN_FRAME, SS.beam_plan, []),
+        ("S-102", "DENAH BALOK & PLAT LT.2", PLAN_FRAME, SS.beam_plan, []),
         ("S-103", "DENAH RING & KUDA-KUDA", PLAN_FRAME, SS.ring_truss_plan, []),
-        ("S-501", "DETAIL PENULANGAN", (0, 0), SS.rebar_details, []),
+        ("S-501", "DETAIL PENULANGAN", (0, 0), SS.rebar_details,
+         ["7. Tulangan sesuai RAB; jarak bersih", "   < SNI 2847 di beberapa elemen:",
+          "   WAJIB verifikasi ahli struktur."]),
         ("S-502", "DETAIL FOOTPLAT & PLAT", (0, 0), SS.footing_slab_details, []),
         ("ME-101", "RENCANA ME LT.2", PLAN_FRAME, SM.me_lt2, []),
         ("ME-102", "RENCANA ME LT.1", PLAN_FRAME, SM.me_lt1, []),
@@ -54,8 +64,8 @@ def sheet_list():
 
 NOTES_BASE = [
     "1. Satuan mm; elevasi dalam m.",
-    "2. Lt1 ±0.00, Lt2 +4.20, plafon +8.00,",
-    "   ring balok +8.20 (sesuai chat).",
+    "2. Lt1 ±0.00, FFL Lt2 +4.20, ring +8.20.",
+    "   Plafon relatif FFL Lt2.",
     "3. Spesifikasi dari RAB Q-STK-020X26",
     "   rev 6 (kode E.xx).",
     "4. ASUMSI = usulan, perlu konfirmasi.",
@@ -65,23 +75,37 @@ NOTES_BASE = [
 ]
 
 
+def doc_no(spec, no):
+    return f"{spec['project'].get('code', 'PKS2')}-{no}"
+
+
 def build(spec: dict, root: Path, only=None):
+    paper.ensure_fonts()
     doc = ezdxf.new("R2018", setup=True)
-    setup(doc)
-    add_layers(doc)
+    paper.setup(doc)
     from pkscad import sheets_me as SM
     SM.make_base_blocks(doc, spec, root)
-    msp = doc.modelspace()
-    frames, titles = [], []
-    for i, (no, title, (fx, fy), fn, notes) in enumerate(sheet_list()):
+    sheets = sheet_list(spec, root)
+    total = len(sheets)
+    names = []
+    for i, (no, title, (fx, fy), fn, notes) in enumerate(sheets):
         if only and no not in only:
             continue
-        s = Sheet(msp, i * SHEET_DX)
+        name = doc_no(spec, no)
+        ps = doc.layouts.new(name)
+        ps.page_setup(size=(420, 297), margins=(0, 0, 0, 0), units="mm")
+        s = Sheet(doc, ps, i, fx, fy, plan=(fx, fy) == PLAN_FRAME)
+        s.no, s.title = no, title
+        s.sheet_rows = [(doc_no(spec, n), t) for n, t, *_ in sheets]
         fn(s)
-        draw_frame(s, spec["project"], title, no, NOTES_BASE + notes, fx, fy)
-        frames.append((fx + i * SHEET_DX, fy, fx + i * SHEET_DX + A3[0], fy + A3[1]))
-        titles.append((no, title))
-    return doc, frames
+        s.make_viewports()
+        disc = DISC.get(no.split("-")[0], "")
+        draw_frame(s, spec["project"], title, name, NOTES_BASE + notes, i + 1, total, disc)
+        names.append(name)
+    paper.finalize_layers(doc)
+    for n in [ly.name for ly in doc.layouts if ly.name not in names and ly.name != "Model"]:
+        doc.layouts.delete(n)
+    return doc, names
 
 
 def main(argv):
@@ -93,25 +117,17 @@ def main(argv):
     logo = spec["project"].get("logo")
     if logo:
         shutil.copy(root / logo, out / Path(logo).name)
-    doc, frames = build(spec, root, only)
-    dxf = out / "set_gudang2.dxf"
+    doc, names = build(spec, root, only)
+    stem = f"{spec['project'].get('code', 'PKS2')}-SET-REV{spec['project'].get('rev', '00')}"
+    if only:
+        stem += "-partial"
+    dxf = out / f"{stem}.dxf"
     doc.saveas(dxf)
-    from pkscad.render_pdf import render
-    pdf = out / "set_gudang2.pdf"
-    render(str(dxf), str(pdf), frames)
-    denah = out / "denah_gudang2.pdf"
-    if denah.exists() and not only:
-        from pypdf import PdfReader, PdfWriter
-        w = PdfWriter()
-        rs, rd = PdfReader(str(pdf)), PdfReader(str(denah))
-        w.add_page(rs.pages[0])                       # G-001
-        for p in rd.pages:                            # A-101, A-102
-            w.add_page(p)
-        for p in rs.pages[1:]:
-            w.add_page(p)
-        with open(out / "SET_GAMBAR_GUDANG2.pdf", "wb") as f:
-            w.write(f)
-        print(out / "SET_GAMBAR_GUDANG2.pdf")
+    from pkscad.render_layouts import render_pdf
+    render_pdf(doc, names, out / f"{stem}.pdf", out)
+    print(out / f"{stem}.pdf")
+    if shutil.which("cadcraft-cli") and not only:
+        subprocess.run(["cadcraft-cli", "convert", str(dxf), str(out / f"{stem}.dwg")], check=False)
 
 
 if __name__ == "__main__":

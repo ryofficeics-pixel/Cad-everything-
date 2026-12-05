@@ -4,7 +4,7 @@ from __future__ import annotations
 from ezdxf.enums import TextEntityAlignment as TA
 
 from pkscad import model as M
-from pkscad.plans import Sheet
+from pkscad.paper import Sheet
 from pkscad.sheets_me import GRID, grid_dims
 from pkscad.rework import grid_bubbles
 from pkscad.views import View, view_title

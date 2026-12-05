@@ -8,7 +8,23 @@ from __future__ import annotations
 
 from ezdxf.enums import TextEntityAlignment as TA
 
-from pkscad.plans import Sheet
+import functools
+
+from pkscad.paper import Sheet
+
+
+def _inview(fn):
+    """Run a View method with the sheet's model transform of this view active."""
+    @functools.wraps(fn)
+    def w(self, *a, **kw):
+        s = self.s
+        saved = s.xf
+        s.xf = s.xf_for(self.ox, self.oy, self.k)
+        try:
+            return fn(self, *a, **kw)
+        finally:
+            s.xf = saved
+    return w
 
 HATCH_SCALE = {"ANSI31": 40, "ANSI32": 40, "ANSI37": 40, "AR-CONC": 2.5, "EARTH": 35, "AR-SAND": 2.5,
                "STEEL": 25, "BRICK": 25, "AR-B816": 1.5, "NET": 40, "GRAVEL": 15}
@@ -40,22 +56,22 @@ class View:
         return (self.ox + self.k * self.mx * u, self.oy + self.k * v)
 
     # -- geometry
+    @_inview
     def line(self, a, b, layer="V-SEEN"):
         self.s.line(self.P(*a), self.P(*b), layer)
 
+    @_inview
     def poly(self, pts, layer="V-SEEN", closed=False):
         self.s.poly([self.P(*p) for p in pts], layer, closed=closed)
 
+    @_inview
     def rect(self, u0, v0, u1, v1, layer="V-SEEN"):
         self.poly([(u0, v0), (u1, v0), (u1, v1), (u0, v1)], layer, closed=True)
 
-    def hatch(self, pts, pattern="ANSI31", layer="V-HATCH", angle=0.0, scale=None):
-        h = self.s.msp.add_hatch(color=256, dxfattribs={"layer": layer})
-        if pattern == "SOLID":
-            h.set_solid_fill(color=256)
-        else:
-            h.set_pattern_fill(pattern, scale=scale or HATCH_SCALE.get(pattern, 30), angle=angle)
-        h.paths.add_polyline_path([self.s.p(*self.P(*p)) for p in pts], is_closed=True)
+    @_inview
+    def hatch(self, pts, pattern="ANSI31", layer="V-HATCH", angle=0.0, scale=None, holes=()):
+        self.s.hatch([self.P(*p) for p in pts], pattern, layer, angle, scale or HATCH_SCALE.get(pattern, 30),
+                     holes=[[self.P(*p) for p in hole] for hole in holes])
 
     def cut_rect(self, u0, v0, u1, v1, pattern="ANSI31", outline="V-CUT"):
         pts = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
@@ -66,19 +82,18 @@ class View:
         self.hatch(pts, pattern)
         self.poly(pts, outline, closed=True)
 
+    @_inview
     def circle(self, u, v, r, layer="V-SEEN", fill=False):
         c = self.P(u, v)
-        self.s.circle(c[0], c[1], r * self.k, layer)
-        if fill:
-            h = self.s.msp.add_hatch(color=256, dxfattribs={"layer": layer})
-            h.set_solid_fill(color=256)
-            h.paths.add_edge_path().add_arc(self.s.p(*c), r * self.k, 0, 360)
+        self.s.circle(c[0], c[1], r * self.k, layer, fill=fill)
 
     # -- annotation (h in sheet units)
+    @_inview
     def text(self, txt, u, v, h=220, align=TA.MIDDLE_CENTER, rot=0, layer="A-TEXT"):
         x, y = self.P(u, v)
         self.s.text(txt, x, y, h=h, align=align, rot=rot, layer=layer)
 
+    @_inview
     def dim(self, a, b, offset, vertical=False):
         """Dimension between real points a, b; offset in real mm from the measured points."""
         pa, pb = self.P(*a), self.P(*b)
@@ -88,17 +103,15 @@ class View:
         else:
             base = (pa[0], pa[1] + offset * self.k)
             ang = 0
-        d = self.s.msp.add_linear_dim(base=self.s.p(*base), p1=self.s.p(*pa), p2=self.s.p(*pb), angle=ang,
-                                      dimstyle="PKS100", override={"dimlfac": 1 / self.k},
-                                      dxfattribs={"layer": "A-DIMS"})
-        d.render()
+        self.s.dim(pa, pb, base, ang)
 
     def dim_chain(self, pts, offset, vertical=False, total=True):
         for a, b in zip(pts, pts[1:]):
             self.dim(a, b, offset, vertical)
         if total and len(pts) > 2:
-            self.dim(pts[0], pts[-1], offset + (800 if offset >= 0 else -800) / self.k, vertical)
+            self.dim(pts[0], pts[-1], offset + (700 if offset >= 0 else -700) / self.k, vertical)
 
+    @_inview
     def level(self, u, v, label, side=1, layer="A-TEXT"):
         """Level mark: triangle on the line at (u, v), label to the side (+1 right / -1 left on sheet)."""
         x, y = self.P(u, v)
@@ -108,6 +121,7 @@ class View:
         self.s.text(label, x + side * 350, y + 320, h=200, align=TA.MIDDLE_LEFT if side > 0 else TA.MIDDLE_RIGHT,
                     layer=layer)
 
+    @_inview
     def label(self, txt, at, to, h=180):
         """Leader note: arrow at real point `at`, text at real point `to`."""
         a, b = self.P(*at), self.P(*to)
@@ -119,6 +133,7 @@ class View:
         self.s.text(txt, tail[0] + (80 if right else -80), b[1], h=h,
                     align=TA.MIDDLE_LEFT if right else TA.MIDDLE_RIGHT)
 
+    @_inview
     def bubble(self, lab, u, v, r=400):
         x, y = self.P(u, v)
         self.s.circle(x, y, r, "A-GRID")
@@ -130,6 +145,9 @@ class View:
 
 
 def view_title(s: Sheet, x, y, title, scale, w=7000):
-    s.text(title, x, y, h=380)
-    s.line((x - w / 2, y - 300), (x + w / 2, y - 300), "A-TEXT")
-    s.text(f"SKALA {scale}", x, y - 600, h=200)
+    """View title 3.5 mm, underline, scale 2.5 mm (drawn in paper space)."""
+    with s.paper_at():
+        s.text(title, x, y, h=350)
+        s.line((x - w / 2, y - 300), (x + w / 2, y - 300), "A-TEXT")
+        sc = scale.replace(" ", "").replace(":", " : ")
+        s.text(f"SKALA {sc}", x, y - 600, h=250)

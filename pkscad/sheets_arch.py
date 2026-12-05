@@ -4,7 +4,7 @@ from __future__ import annotations
 from ezdxf.enums import TextEntityAlignment as TA
 
 from pkscad import model as M
-from pkscad.plans import Sheet
+from pkscad.paper import Sheet
 from pkscad.views import View, view_title
 
 CX = 14500          # horizontal centre of the drawing area on a sheet (local units)
@@ -246,12 +246,7 @@ def elev_south(s: Sheet, gy):
 # ===================================================================== potongan
 def earth(v: View, u0, u1, holes):
     """Earth hatch between z=-1800 and -400 with foundation holes (list of polygons)."""
-    h = v.s.msp.add_hatch(color=256, dxfattribs={"layer": "V-HATCH"})
-    h.set_pattern_fill("EARTH", scale=35)
-    outer = [(u0, -1800), (u1, -1800), (u1, -400), (u0, -400)]
-    h.paths.add_polyline_path([v.s.p(*v.P(*p)) for p in outer], is_closed=True)
-    for poly in holes:
-        h.paths.add_polyline_path([v.s.p(*v.P(*p)) for p in poly], is_closed=True)
+    v.hatch([(u0, -1800), (u1, -1800), (u1, -400), (u0, -400)], "EARTH", holes=holes)
 
 
 def footing_T(c):

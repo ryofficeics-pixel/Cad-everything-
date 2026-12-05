@@ -20,7 +20,9 @@ from ezdxf.addons import Importer
 from ezdxf.enums import TextEntityAlignment as TA
 from ezdxf.math import Matrix44
 
-from pkscad.plans import A3, SCALE, Sheet, draw_frame, setup
+from pkscad.paper import A3W, A3H, Sheet
+
+A3 = (A3W, A3H)
 
 SHEET_DX = 60000
 
@@ -93,60 +95,42 @@ def north_arrow(s: Sheet, x, y, angle_deg):
     s.text("U", tx, ty, h=350)
 
 
-def build(spec: dict, root: Path) -> tuple[ezdxf.document.Drawing, list]:
-    src = load_source(root / spec["source"])
-    doc = ezdxf.new("R2018", setup=True)
-    setup(doc)
-    msp = doc.modelspace()
-    imp = Importer(src, doc)
-    frames = []
-    p = spec["project"]
-    for i, sh in enumerate(spec["sheets"]):
-        ox = i * SHEET_DX
-        gx, gy = sh["origin"]                       # owner coords of grid intersection (0,0)
-        ents = pick(src, sh["region"], set(spec["skip_layers"]), spec["skip_texts"])
+def owner_plan(spec: dict, root: Path, idx: int, extra=None):
+    """Sheet function: owner's DWG plan (region of sheet idx) at 1:1 in model space + grid, labels, title."""
+    sh = spec["sheets"][idx]
+
+    def draw(s: Sheet):
+        if "doc" not in _SRC:
+            _SRC["doc"] = load_source(root / spec["source"])
+        src = _SRC["doc"]
+        msp = s.model
         before = set(e.dxf.handle for e in msp)
-        imp.import_entities(ents, msp)
+        imp = Importer(src, s.doc)
+        imp.import_entities(pick(src, sh["region"], set(spec["skip_layers"]), spec["skip_texts"]), msp)
         imp.finalize()
-        imp = Importer(src, doc)
-        m = Matrix44.translate(ox - gx, -gy, 0)
-        for e in msp:
-            if e.dxf.handle not in before:
-                e.transform(m)
-                if e.dxftype() == "DIMENSION":
-                    rerender_dim(e, spec.get("dimscale", 25))
-        s = Sheet(msp, ox)
+        gx, gy = sh["origin"]
+        bx, by = s.p(0, 0)
+        m = Matrix44.translate(bx - gx, by - gy, 0)
+        new = [e for e in msp if e.dxf.handle not in before]
+        for e in new:
+            e.transform(m)
+            if e.dxftype() == "DIMENSION":
+                rerender_dim(e, spec.get("dimscale", 25))
+        b = bbox.extents(new)
+        s.cur.grow(b.extmin.x, b.extmin.y)
+        s.cur.grow(b.extmax.x, b.extmax.y)
         grid_bubbles(s, spec["grid"])
         for lab in sh.get("labels", []):
             for k, line in enumerate(lab["lines"]):
                 s.text(line, lab["at"][0], lab["at"][1] - k * lab.get("h", 300) * 1.6,
                        h=lab.get("h", 300) * (1.25 if k == 0 else 1.0))
-        fx0, fy0 = sh["frame"]
-        tx = fx0 + (A3[0] - 9000) / 2
-        s.text(sh["title"], tx, fy0 + 2000, h=500)
-        s.line((tx - 4000, fy0 + 1600), (tx + 4000, fy0 + 1600), "A-TEXT")
-        s.text("SKALA 1 : 100", tx, fy0 + 1100, h=250)
         north_arrow(s, *sh["north_at"], spec["north_angle"])
-        draw_frame(s, p, sh["title"], sh["sheet_no"], spec["notes"] + sh.get("notes", []), fx0, fy0)
-        frames.append((fx0 + ox, fy0, fx0 + ox + A3[0], fy0 + A3[1]))
-    return doc, frames
+        if extra:
+            extra(s)
+        fx0, fy0 = sh["frame"]
+        from pkscad.views import view_title
+        view_title(s, fx0 + (A3[0] - 9000) / 2, fy0 + 2300, sh["title"], "1 : 100", w=8000)
+    return draw
 
 
-def main(argv):
-    spec_path = Path(argv[1])
-    out = Path(argv[2])
-    out.mkdir(parents=True, exist_ok=True)
-    spec = yaml.safe_load(spec_path.read_text())
-    doc, frames = build(spec, spec_path.parent.parent)
-    stem = spec.get("output", "denah")
-    logo = spec["project"].get("logo")
-    if logo:
-        import shutil
-        shutil.copy(spec_path.parent.parent / logo, out / Path(logo).name)
-    doc.saveas(out / f"{stem}.dxf")
-    from pkscad.render_pdf import render
-    render(str(out / f"{stem}.dxf"), str(out / f"{stem}.pdf"), frames)
-
-
-if __name__ == "__main__":
-    main(sys.argv)
+_SRC: dict = {}

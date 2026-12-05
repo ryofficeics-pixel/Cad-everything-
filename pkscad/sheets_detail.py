@@ -5,7 +5,7 @@ from ezdxf.enums import TextEntityAlignment as TA
 
 from pkscad import model as M
 from pkscad import sheets_arch as SA
-from pkscad.plans import Sheet
+from pkscad.paper import Sheet
 from pkscad.views import View, view_title
 
 L = TA.MIDDLE_LEFT
@@ -35,17 +35,15 @@ def table(s: Sheet, x, y, cols, rows, rh=520, h=170):
 
 # ===================================================================== G-001
 def cover(s: Sheet):
-    from pkscad.drawset import sheet_list
-    s.text("GAMBAR KERJA (DED) - DRAFT", 17500, 27000, h=450)
-    s.text("GUDANG 2 PKS - PERLUASAN (ADD 1)", 17500, 25900, h=700)
-    s.text("Lt.1 Parkir  |  Lt.2 Hall / Ruang Meeting", 17500, 24900, h=300)
-    s.line((4000, 24300), (31000, 24300), "V-CUT")
-    s.text("DAFTAR GAMBAR", 3000, 23400, h=320, align=L)
-    rows = [("G-001", "SAMPUL & DAFTAR GAMBAR"), ("A-101", "DENAH LANTAI 1 (PARKIR)"),
-            ("A-102", "DENAH LANTAI 2 (HALL)")] + [(no, t) for no, t, *_ in sheet_list()[1:]]
-    table(s, 3000, 22900, [("NO.", 1600), ("JUDUL", 9400)], rows, rh=470, h=165)
-    x2 = 16500
-    s.text("SPESIFIKASI UMUM (RAB Q-STK-020X26 rev 6)", x2, 23400, h=320, align=L)
+    s.text("GAMBAR KERJA (DED) - IFA (ISSUED FOR APPROVAL)", 15500, 27200, h=350)
+    s.text("GUDANG 2 PKS - PERLUASAN (ADD 1)", 15500, 26100, h=500)
+    s.text("Lt.1 Parkir  |  Lt.2 Hall & Ruang Meeting", 15500, 25200, h=300)
+    s.line((3000, 24600), (28500, 24600), "V-CUT")
+    s.text("DAFTAR GAMBAR", 2600, 23900, h=350, align=L)
+    rows = [(no, t, "A3") for no, t in s.sheet_rows]
+    table(s, 2600, 23400, [("NO. GAMBAR", 2900), ("JUDUL", 7000), ("KERTAS", 1300)], rows, rh=440, h=200)
+    x2 = 15200
+    s.text("SPESIFIKASI UMUM (RAB Q-STK-020X26 rev 6)", x2, 23900, h=350, align=L)
     spec = [
         "STRUKTUR",
         "- Beton K300 (fc' 25 MPa): kolom, balok, plat, sloof,",
@@ -54,36 +52,37 @@ def cover(s: Sheet):
         "- K1 35x35 (12D13), K2 15x20 (6D13), KP 15x15 (4D10)",
         "- B1 20x45, B2 15x25, plat t=12 cm, RB 15x20",
         "- Footplat 100x100x20 D13-150, galian -1.50",
-        "- Sloof S1 15x40, S2 15x20",
+        "- Kuda-kuda baja ringan CNP200 bentang 17.2 m (RAB)",
         "ARSITEKTUR",
         "- Dinding hebel 10 cm, plester + aci, cat (E.27-E.29)",
-        "- Jendela aluminium 60x150 kaca 5 mm (E.30)",
-        "- Lantai Lt2 keramik 60x60 (E.38); Lt1 aspal (E.60)",
-        "- Plafon akustik 60x120, rangka hollow (E.37) +8.00",
-        "- Atap uPVC 2 lapis, rangka CNP/kanal C (E.34-E.35)",
-        "- Tangga darurat baja 2 unit (Barat Daya & Barat Laut)",
+        "- Jendela aluminium W01 60x150, 9 bh (E.30)",
+        "- Pintu tinggi 2300; lantai Lt2 keramik 60x60 (E.38)",
+        "- Plafon akustik 60x120 (E.37): hall FFL+3.80,",
+        "  ruang 1 & 2 FFL+3.20 (relatif FFL Lt2 +4.20)",
+        "- Atap uPVC 2 lapis; void 1300 atap transparan",
+        "- Tangga baja lebar 1000, 2 unit, tanpa tiang",
         "MEKANIKAL / ELEKTRIKAL",
         "- Lampu LED panel, saklar, stop kontak (E.4x)",
-        "- AC split 2 PK & 1 PK, smoke detector, MCFA",
-        "- Panel SDP Lt1 - lihat ME-101 / ME-102",
+        "- AC split dibagi rata; ODU di parkiran Lt1 (bracket)",
+        "- Smoke detector, MCFA, panel SDP Lt1",
     ]
     for i, t in enumerate(spec):
         bold = not t.startswith(("-", " "))
-        s.text(t, x2, 22700 - i * 440, h=210 if bold else 180, align=L)
-    s.text("LEGENDA SINGKATAN", x2, 13700, h=260, align=L)
-    lines(s, x2, 13200, ["ASUMSI = usulan perencana, perlu konfirmasi owner/struktur",
-                         "E.xx = kode item RAB;  FFL = finish floor level",
-                         "KK = kuda-kuda;  RB = ring balok;  KP = kolom praktis",
-                         "MCFA = master control fire alarm;  SDP = sub distribution panel",
-                         "RWP = rain water pipe"], h=175, gap=400)
-    s.text("PERHATIAN", x2, 10600, h=260, align=L)
-    lines(s, x2, 10100, ["1. Gambar ini DRAFT untuk approval, bukan untuk pelaksanaan.",
-                         "2. Ukuran dicek di lapangan sebelum fabrikasi/pengecoran.",
-                         "3. Struktur (terutama kantilever annex & kuda-kuda) wajib",
-                         "   dihitung ulang oleh ahli struktur bersertifikat.",
-                         "4. Elevasi mengikuti kesepakatan: Lt2 +4.20, plafon +8.00,",
-                         "   ring balok +8.20 (DWG owner FFL +4.00 diabaikan).",
-                         "5. Pertanyaan terbuka: lihat daftar Q pada transmittal."], h=175, gap=400)
+        s.text(t, x2, 23200 - i * 400, h=250 if bold else 200, align=L)
+    y = 23200 - len(spec) * 400 - 300
+    s.text("SINGKATAN", x2, y, h=300, align=L)
+    lines(s, x2, y - 450, ["ASUMSI = usulan perencana, perlu konfirmasi",
+                           "E.xx = kode item RAB;  FFL = finish floor level",
+                           "KK = kuda-kuda;  RB = ring balok;  KP = kolom praktis",
+                           "D = besi ulir;  Ø = besi polos;  RWP = pipa air hujan",
+                           "MCFA = master control fire alarm;  ODU = outdoor unit"], h=200, gap=380)
+    y -= 450 + 5 * 380 + 300
+    s.text("PERHATIAN", x2, y, h=300, align=L)
+    lines(s, x2, y - 450, ["1. Status IFA: untuk persetujuan, bukan untuk pelaksanaan.",
+                           "2. Ukuran wajib dicek di lapangan sebelum fabrikasi.",
+                           "3. Struktur wajib diverifikasi ahli struktur bersertifikat.",
+                           "4. Lokasi proyek: TBD (field title block dapat diedit)."],
+          h=200, gap=380)
 
 
 # ===================================================================== A-501

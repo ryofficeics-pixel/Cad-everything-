@@ -127,6 +127,13 @@ def normalize_owner_layers(doc):
     for e in doc.modelspace():
         if e.dxf.layer == "0":
             e.dxf.layer = "X-BASE"
+    # STD A3: annotation plots at 0.00 mm -> drop per-entity lineweight overrides carried in from the owner DWG
+    anno = ("A-DIMS", "A-TEXT", "A-ANNO")
+    for sp in spaces:
+        for e in sp:
+            if (e.dxftype() in ("DIMENSION", "LEADER", "MULTILEADER") or e.dxf.layer in anno) \
+                    and e.dxf.hasattr("lineweight") and e.dxf.lineweight not in (-1, 0):
+                e.dxf.lineweight = -1
 
 
 @dataclass

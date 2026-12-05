@@ -1,24 +1,11 @@
 {
- "build_id": "B-20261205T172646Z-2cb213",
- "created_utc": "2026-12-05T17:26:46+00:00",
+ "build_id": "B-20261205T173131Z-cfca68",
+ "created_utc": "2026-12-05T17:31:31+00:00",
  "git": {
-  "commit": "dac743568d33d5c7bea01176462437317f8ce4f9",
+  "commit": "219a80d998317adb71c552435b4da2b97eacd99b",
   "branch": "ccr-4e6ea193-bsn1p4",
-  "source_dirty": true,
-  "dirty_files": [
-   "M icsqa/CAD_DELIVERY_GATE.py",
-   " M icsqa/CAD_RULES.yaml",
-   " M icsqa/CAD_VISUAL_QA.py",
-   " M icsqa/core.py",
-   " M icsqa/tests/make_fixtures.py",
-   " M icsqa/tests/test_engine.py",
-   " M pkscad/cleanup.py",
-   " M pkscad/drawset.py",
-   " M pkscad/render_layouts.py",
-   " M pkscad/sheets_detail.py",
-   " M pkscad/sheets_me.py",
-   " M pkscad/sheets_struct.py"
-  ]
+  "source_dirty": false,
+  "dirty_files": []
  },
  "tools": {
   "python": "3.13.18",
@@ -57,12 +44,12 @@
   "pkscad/views.py": "dbeabd0b5955b01bb82220384e01f0fed0510215235898c106310ee10fd8abc4"
  },
  "outputs_sha256": {
-  "output/PKS2-SET-REV00.dxf": "bdce88233f65c32ab436ce24a878e3e4c5756982b431bf6fb76fc42d97a1b315",
-  "output/PKS2-SET-REV00.pdf": "338d2c7fb222c9ff52e2c4dd8f88499b9ac0684fb54f6cf462cc81bc3004b03f",
-  "output/PKS2-SET-REV00.dwg": "535bfb4e1b5d729bec502e75df792963771bdae7b8215131d3d872cd854f9dd3",
+  "output/PKS2-SET-REV00.dxf": "c76711acd65eccde22241b7ed48ea8fdcd7ab0ef971456cc4cf958c18dc4e41e",
+  "output/PKS2-SET-REV00.pdf": "8442662a80a14aa1c439c61f633bbd6d223907baa5dd13a7b8cd5ac6bae9ea39",
+  "output/PKS2-SET-REV00.dwg": "80b940a44835127595688678dc44ef9b47bc3ec2ce11358f2ae96701c2409535",
   "output/PKS2-3D-REV00.obj": "f7cb932b03d9c1f14089ef79395d1af5b9ff8fd95dcd9eba65deab35d8c9d12d",
   "output/PKS2-3D-REV00.dae": "1075da1c1a06eb0d7ca8573d61d356a4e8c47a218229ab088127732666afce01",
-  "output/PKS2-3D-REV00.dxf": "ebcea095160d289f6f3adca5918b55c6d8b37fbf491a3cdf59a6b50bef21ce18"
+  "output/PKS2-3D-REV00.dxf": "2d198175cfa7aa4c55c6b517b5a146bb10ebe722ba8a19c5d23d117f9f502d34"
  },
  "sheets": [
   "PKS2-G-001",
@@ -1550,5 +1537,5 @@
  "cleanup": true,
  "only": null,
  "dwg": "cadcraft-cli exit 0",
- "seconds": 169.7
+ "seconds": 165.3
 }

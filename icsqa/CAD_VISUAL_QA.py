@@ -175,7 +175,7 @@ def run(d: Drawing, R: Rules, pdf: Path | None, dpi: int = 50) -> list[Check]:
 
 def _canon(s: str) -> str:
     s = "".join(ch for ch in s.upper() if ch.isalnum())
-    return s.translate(str.maketrans("OIL", "011"))
+    return s.translate(str.maketrans("OILSZB", "011528"))      # OCR homoglyphs (O/0, I/1, S/5, Z/2, B/8)
 
 
 def _ocr_numbers(d: Drawing, R: Rules, doc, names, ph) -> list[Finding] | None:

@@ -12,15 +12,15 @@ Date 2026-12-05 · target status **IFA** · engine icsqa (ICS-ENG-CAD-STD-001 Re
 
 | CRITICAL | HIGH | MEDIUM | LOW | INFO |
 |---:|---:|---:|---:|---:|
-| 0 | 0 | 25 | 338 | 1 |
+| 0 | 0 | 8 | 338 | 1 |
 
-Run **QA-20261205T172646-3f23ec** · build **B-20261205T172646Z-2cb213** (PASS (files under test are the build's outputs)) · commit `dac743568d33` (+uncommitted source changes) · started 2026-12-05T17:26:46+00:00
+Run **QA-20261205T173132-3f36b6** · build **B-20261205T173131Z-cfca68** (PASS (files under test are the build's outputs)) · commit `219a80d99831` · started 2026-12-05T17:31:32+00:00
 
-Findings: **364** · checks executed 55/62 (88.7%) · sheets auto-inspected 26/26 · sheets human-signed-off 0/26 · previews 26 · finding crops 25
+Findings: **347** · checks executed 55/62 (88.7%) · sheets auto-inspected 26/26 · sheets human-signed-off 0/26 · previews 26 · finding crops 8
 
 > Score = quality index (all findings counted, capped per rule; CRITICAL caps it at 49, HIGH at 69, MEDIUM at 89). It is not an approval and never overrides the counts above.
 
-Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 30.2 s.
+Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 25.8 s.
 
 ## Coverage (automated vs manual)
 
@@ -36,21 +36,21 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | Sheet | CRIT | HIGH | MED | LOW | INFO | Auto | Human |
 |---|---:|---:|---:|---:|---:|---|---|
 | PKS2-G-001 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-101 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-A-102 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-A-103 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-A-104 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-A-105 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-A-201 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-A-202 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-A-203 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-A-204 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-A-301 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-A-302 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-A-401 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
+| PKS2-A-101 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-102 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-103 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-104 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-105 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-201 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-202 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-203 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-204 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-301 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-302 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-401 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
 | PKS2-A-501 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-A-502 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-A-601 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
+| PKS2-A-502 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-601 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
 | PKS2-S-101 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
 | PKS2-S-102 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
 | PKS2-S-103 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
@@ -58,9 +58,9 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | PKS2-S-502 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
 | PKS2-S-503 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
 | PKS2-S-504 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-ME-101 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-ME-102 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-ME-501 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
+| PKS2-ME-101 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-ME-102 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-ME-501 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
 | (model space / not mapped to a sheet) | 0 | 0 | 0 | 338 | 1 | - | - |
 
 ## Checks
@@ -119,7 +119,7 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | VIS-001 | PASS | 0 | PDF page count and page size match layouts | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
 | VIS-002 | PASS | 0 | No ink in margin band / page edge (clipping) | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
 | VIS-003 | PASS | 0 | No solid-black blobs from dense hatch | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
-| VIS-004 | FAIL | 25 | PDF pages carry the drawing numbers of the source layouts, in order (OCR of the title-block number) | tesseract OCR of the title-block drawing number on 26 pages |
+| VIS-004 | FAIL | 8 | PDF pages carry the drawing numbers of the source layouts, in order (OCR of the title-block number) | tesseract OCR of the title-block drawing number on 26 pages |
 | VIS-005 | PASS | 0 | Every printed DXF text (incl. dimension text) has ink at its place in the PDF | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
 | VIS-006 | PASS | 0 | Plotted stroke widths >= min_plot_lw_mm and >= 3 lineweight classes per sheet (PDF vectors) | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
 | AI-001 | NOT_CHECKED | 0 | Construction detail completeness review | no AI review supplied (see CAD_REVIEWER.md); not executed |
@@ -132,35 +132,18 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 
 ## Drafting findings
 
-### MEDIUM (25)
+### MEDIUM (8)
 
 | # | Rule | Location | Finding | Evidence | Action |
 |---:|---|---|---|---|---|
-| 1 | VIS-004 | PKS2-A-101 paper(332.0, 12.0) | page 2: OCR reads 'PAOSZ-A-LOL', expected 'PKS2-A-101' (match 0.71) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-101.png #1] [crop 001_VIS-004_PKS2-A-101.png] |  |
-| 2 | VIS-004 | PKS2-A-102 paper(332.0, 12.0) | page 3: OCR reads 'PAOZ-A-LO2', expected 'PKS2-A-102' (match 0.62) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-102.png #1] [crop 002_VIS-004_PKS2-A-102.png] |  |
-| 3 | VIS-004 | PKS2-A-103 paper(332.0, 12.0) | page 4: OCR reads 'PAOZ-A-L0S', expected 'PKS2-A-103' (match 0.50) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-103.png #1] [crop 003_VIS-004_PKS2-A-103.png] |  |
-| 4 | VIS-004 | PKS2-A-104 paper(332.0, 12.0) | page 5: OCR reads 'PAS2Z-A-LO4', expected 'PKS2-A-104' (match 0.82) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-104.png #1] [crop 004_VIS-004_PKS2-A-104.png] |  |
-| 5 | VIS-004 | PKS2-A-105 paper(332.0, 12.0) | page 6: OCR reads 'PAO2Z-A-LOS', expected 'PKS2-A-105' (match 0.59) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-105.png #1] [crop 005_VIS-004_PKS2-A-105.png] |  |
-| 6 | VIS-004 | PKS2-A-201 paper(332.0, 12.0) | page 7: OCR reads 'PASZ-A-201L', expected 'PKS2-A-201' (match 0.71) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-201.png #1] [crop 006_VIS-004_PKS2-A-201.png] |  |
-| 7 | VIS-004 | PKS2-A-202 paper(332.0, 12.0) | page 8: OCR reads 'PAO2Z-A-202', expected 'PKS2-A-202' (match 0.71) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-202.png #1] [crop 007_VIS-004_PKS2-A-202.png] |  |
-| 8 | VIS-004 | PKS2-A-203 paper(332.0, 12.0) | page 9: OCR reads 'PAOZ-A-2009', expected 'PKS2-A-203' (match 0.47) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-203.png #1] [crop 008_VIS-004_PKS2-A-203.png] |  |
-| 9 | VIS-004 | PKS2-A-204 paper(332.0, 12.0) | page 10: OCR reads 'PAS2Z-A-204', expected 'PKS2-A-204' (match 0.82) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-204.png #1] [crop 009_VIS-004_PKS2-A-204.png] |  |
-| 10 | VIS-004 | PKS2-A-301 paper(332.0, 12.0) | page 11: OCR reads 'PAOZ-A-3U0L', expected 'PKS2-A-301' (match 0.59) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-301.png #1] [crop 010_VIS-004_PKS2-A-301.png] |  |
-| 11 | VIS-004 | PKS2-A-302 paper(332.0, 12.0) | page 12: OCR reads 'PAO2Z-A-302', expected 'PKS2-A-302' (match 0.71) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-302.png #1] [crop 011_VIS-004_PKS2-A-302.png] |  |
-| 12 | VIS-004 | PKS2-A-401 paper(332.0, 12.0) | page 13: OCR reads 'PAOZ-A-401', expected 'PKS2-A-401' (match 0.62) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-401.png #1] [crop 012_VIS-004_PKS2-A-401.png] |  |
-| 13 | VIS-004 | PKS2-A-501 paper(332.0, 12.0) | page 14: OCR reads 'PAOZ-A-JU0L', expected 'PKS2-A-501' (match 0.47) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-501.png #1] [crop 013_VIS-004_PKS2-A-501.png] |  |
-| 14 | VIS-004 | PKS2-A-502 paper(332.0, 12.0) | page 15: OCR reads 'PAOZ-A-J02', expected 'PKS2-A-502' (match 0.50) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-502.png #1] [crop 014_VIS-004_PKS2-A-502.png] |  |
-| 15 | VIS-004 | PKS2-A-601 paper(332.0, 12.0) | page 16: OCR reads 'PAOZ-A-0U0L', expected 'PKS2-A-601' (match 0.47) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-601.png #1] [crop 015_VIS-004_PKS2-A-601.png] |  |
-| 16 | VIS-004 | PKS2-S-101 paper(332.0, 12.0) | page 17: OCR reads 'PAOZ-9-LOL', expected 'PKS2-S-101' (match 0.50) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-101.png #1] [crop 016_VIS-004_PKS2-S-101.png] |  |
-| 17 | VIS-004 | PKS2-S-102 paper(332.0, 12.0) | page 18: OCR reads 'PRAO2Z-9-L02', expected 'PKS2-S-102' (match 0.56) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-102.png #1] [crop 017_VIS-004_PKS2-S-102.png] |  |
-| 18 | VIS-004 | PKS2-S-103 paper(332.0, 12.0) | page 19: OCR reads 'PAS2Z-9-L05', expected 'PKS2-S-103' (match 0.59) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-103.png #1] [crop 018_VIS-004_PKS2-S-103.png] |  |
-| 19 | VIS-004 | PKS2-S-501 paper(332.0, 12.0) | page 20: OCR reads 'PAS2Z-9-0U0L', expected 'PKS2-S-501' (match 0.56) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-501.png #1] [crop 019_VIS-004_PKS2-S-501.png] |  |
-| 20 | VIS-004 | PKS2-S-502 paper(332.0, 12.0) | page 21: OCR reads 'PAS2Z-9-0U02', expected 'PKS2-S-502' (match 0.56) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-502.png #1] [crop 020_VIS-004_PKS2-S-502.png] |  |
-| 21 | VIS-004 | PKS2-S-503 paper(332.0, 12.0) | page 22: OCR reads 'PAS2Z-9-9U095', expected 'PKS2-S-503' (match 0.42) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-503.png #1] [crop 021_VIS-004_PKS2-S-503.png] |  |
-| 22 | VIS-004 | PKS2-S-504 paper(332.0, 12.0) | page 23: OCR reads 'PAS2Z-9-004', expected 'PKS2-S-504' (match 0.59) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-504.png #1] [crop 022_VIS-004_PKS2-S-504.png] |  |
-| 23 | VIS-004 | PKS2-ME-101 paper(332.0, 12.0) | page 24: OCR reads 'PAOZ-ME-LOL', expected 'PKS2-ME-101' (match 0.67) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 373.8, 16.5) [img PKS2-ME-101.png #1] [crop 023_VIS-004_PKS2-ME-101.png] |  |
-| 24 | VIS-004 | PKS2-ME-102 paper(332.0, 12.0) | page 25: OCR reads 'PAOZ-ME-LOZ', expected 'PKS2-ME-102' (match 0.56) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 373.8, 16.5) [img PKS2-ME-102.png #1] [crop 024_VIS-004_PKS2-ME-102.png] |  |
-| 25 | VIS-004 | PKS2-ME-501 paper(332.0, 12.0) | page 26: OCR reads 'PAO2Z-ME-30L', expected 'PKS2-ME-501' (match 0.63) | tesseract psm7 @400 dpi of paper box (332.0, 12.0, 373.8, 16.5) [img PKS2-ME-501.png #1] [crop 025_VIS-004_PKS2-ME-501.png] |  |
+| 1 | VIS-004 | PKS2-A-501 paper(332.0, 12.0) | page 14: OCR reads 'PKS2-A-S01', expected 'PKS2-A-501' (match 0.88) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-501.png #1] [crop 001_VIS-004_PKS2-A-501.png] |  |
+| 2 | VIS-004 | PKS2-S-101 paper(332.0, 12.0) | page 17: OCR reads 'PKS2-5-101', expected 'PKS2-S-101' (match 0.88) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-101.png #1] [crop 002_VIS-004_PKS2-S-101.png] |  |
+| 3 | VIS-004 | PKS2-S-102 paper(332.0, 12.0) | page 18: OCR reads 'PKS2-35-102', expected 'PKS2-S-102' (match 0.82) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-102.png #1] [crop 003_VIS-004_PKS2-S-102.png] |  |
+| 4 | VIS-004 | PKS2-S-103 paper(332.0, 12.0) | page 19: OCR reads 'PKS2-5-103', expected 'PKS2-S-103' (match 0.88) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-103.png #1] [crop 004_VIS-004_PKS2-S-103.png] |  |
+| 5 | VIS-004 | PKS2-S-501 paper(332.0, 12.0) | page 20: OCR reads 'PKS2-5-S01', expected 'PKS2-S-501' (match 0.88) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-501.png #1] [crop 005_VIS-004_PKS2-S-501.png] |  |
+| 6 | VIS-004 | PKS2-S-502 paper(332.0, 12.0) | page 21: OCR reads 'PKS2-5-502', expected 'PKS2-S-502' (match 0.88) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-502.png #1] [crop 006_VIS-004_PKS2-S-502.png] |  |
+| 7 | VIS-004 | PKS2-S-503 paper(332.0, 12.0) | page 22: OCR reads 'PKS2-5-503', expected 'PKS2-S-503' (match 0.88) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-503.png #1] [crop 007_VIS-004_PKS2-S-503.png] |  |
+| 8 | VIS-004 | PKS2-S-504 paper(332.0, 12.0) | page 23: OCR reads 'PKS2-5-504', expected 'PKS2-S-504' (match 0.88) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-504.png #1] [crop 008_VIS-004_PKS2-S-504.png] |  |
 
 ### LOW (338)
 
@@ -260,21 +243,7 @@ None.
 
 ## Annotated visual evidence
 
-- PKS2-A-101: `evidence/PKS2-A-101.png`
-- PKS2-A-102: `evidence/PKS2-A-102.png`
-- PKS2-A-103: `evidence/PKS2-A-103.png`
-- PKS2-A-104: `evidence/PKS2-A-104.png`
-- PKS2-A-105: `evidence/PKS2-A-105.png`
-- PKS2-A-201: `evidence/PKS2-A-201.png`
-- PKS2-A-202: `evidence/PKS2-A-202.png`
-- PKS2-A-203: `evidence/PKS2-A-203.png`
-- PKS2-A-204: `evidence/PKS2-A-204.png`
-- PKS2-A-301: `evidence/PKS2-A-301.png`
-- PKS2-A-302: `evidence/PKS2-A-302.png`
-- PKS2-A-401: `evidence/PKS2-A-401.png`
 - PKS2-A-501: `evidence/PKS2-A-501.png`
-- PKS2-A-502: `evidence/PKS2-A-502.png`
-- PKS2-A-601: `evidence/PKS2-A-601.png`
 - PKS2-S-101: `evidence/PKS2-S-101.png`
 - PKS2-S-102: `evidence/PKS2-S-102.png`
 - PKS2-S-103: `evidence/PKS2-S-103.png`
@@ -282,9 +251,6 @@ None.
 - PKS2-S-502: `evidence/PKS2-S-502.png`
 - PKS2-S-503: `evidence/PKS2-S-503.png`
 - PKS2-S-504: `evidence/PKS2-S-504.png`
-- PKS2-ME-101: `evidence/PKS2-ME-101.png`
-- PKS2-ME-102: `evidence/PKS2-ME-102.png`
-- PKS2-ME-501: `evidence/PKS2-ME-501.png`
 
 ## Not checked automatically / requires a human
 

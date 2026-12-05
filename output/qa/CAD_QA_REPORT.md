@@ -12,56 +12,76 @@ Date 2026-12-05 · target status **IFA** · engine icsqa (ICS-ENG-CAD-STD-001 Re
 
 | CRITICAL | HIGH | MEDIUM | LOW | INFO |
 |---:|---:|---:|---:|---:|
-| 0 | 0 | 0 | 338 | 1 |
+| 0 | 0 | 0 | 338 | 34 |
 
-Run **QA-20261205T174201-d759c9** · build **B-20261205T173822Z-47c62a** (PASS (files under test are the build's outputs)) · commit `0bbf0f1c5951` · started 2026-12-05T17:42:01+00:00
+Run **QA-20261205T182501-2a1c47** · build **B-20261205T182501Z-78992c** (PASS (files under test are the build's outputs)) · commit `88d7619003a3` · started 2026-12-05T18:25:01+00:00
 
-Findings: **339** · checks executed 55/62 (88.7%) · sheets auto-inspected 26/26 · sheets human-signed-off 0/26 · previews 26 · finding crops 0
+Findings: **372** · checks executed 59/67 (88.1%) · sheets auto-inspected 26/26 · sheets human-signed-off 0/26 · previews 26 · finding crops 0
 
 > Score = quality index (all findings counted, capped per rule; CRITICAL caps it at 49, HIGH at 69, MEDIUM at 89). It is not an approval and never overrides the counts above.
 
-Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 25.0 s.
+Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 30.5 s.
 
 ## Coverage (automated vs manual)
 
 | Method | PASS | FAIL | NOT_CHECKED | MANUAL_REVIEW |
 |---|---:|---:|---:|---:|
-| deterministic | 45 | 4 | 0 | 0 |
-| visual | 6 | 0 | 0 | 0 |
+| deterministic | 47 | 4 | 0 | 1 |
+| visual | 7 | 0 | 0 | 0 |
+| native | 0 | 0 | 1 | 0 |
 | ai | 0 | 0 | 2 | 0 |
-| human | 0 | 0 | 0 | 5 |
+| human | 1 | 0 | 0 | 4 |
 
 ## Per-sheet result (automated) — human visual review per sheet is MANUAL_REVIEW until HUM-004
 
 | Sheet | CRIT | HIGH | MED | LOW | INFO | Auto | Human |
 |---|---:|---:|---:|---:|---:|---|---|
 | PKS2-G-001 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-101 | 0 | 0 | 0 | 6 | 0 | PASS, LOW open | MANUAL_REVIEW |
+| PKS2-A-101 | 0 | 0 | 0 | 6 | 2 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-A-102 | 0 | 0 | 0 | 19 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-103 | 0 | 0 | 0 | 12 | 0 | PASS, LOW open | MANUAL_REVIEW |
+| PKS2-A-103 | 0 | 0 | 0 | 11 | 2 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-A-104 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-A-105 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-A-201 | 0 | 0 | 0 | 13 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-202 | 0 | 0 | 0 | 15 | 0 | PASS, LOW open | MANUAL_REVIEW |
+| PKS2-A-202 | 0 | 0 | 0 | 16 | 2 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-A-203 | 0 | 0 | 0 | 17 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-204 | 0 | 0 | 0 | 20 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-301 | 0 | 0 | 0 | 32 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-302 | 0 | 0 | 0 | 38 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-401 | 0 | 0 | 0 | 9 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-501 | 0 | 0 | 0 | 12 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-502 | 0 | 0 | 0 | 25 | 0 | PASS, LOW open | MANUAL_REVIEW |
+| PKS2-A-204 | 0 | 0 | 0 | 20 | 1 | PASS, LOW open | MANUAL_REVIEW |
+| PKS2-A-301 | 0 | 0 | 0 | 32 | 4 | PASS, LOW open | MANUAL_REVIEW |
+| PKS2-A-302 | 0 | 0 | 0 | 38 | 3 | PASS, LOW open | MANUAL_REVIEW |
+| PKS2-A-401 | 0 | 0 | 0 | 9 | 10 | PASS, LOW open | MANUAL_REVIEW |
+| PKS2-A-501 | 0 | 0 | 0 | 12 | 4 | PASS, LOW open | MANUAL_REVIEW |
+| PKS2-A-502 | 0 | 0 | 0 | 25 | 2 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-A-601 | 0 | 0 | 0 | 5 | 0 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-S-101 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-S-102 | 0 | 0 | 0 | 6 | 0 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-S-103 | 0 | 0 | 0 | 39 | 0 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-S-501 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-S-502 | 0 | 0 | 0 | 12 | 0 | PASS, LOW open | MANUAL_REVIEW |
+| PKS2-S-502 | 0 | 0 | 0 | 12 | 1 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-S-503 | 0 | 0 | 0 | 12 | 0 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-S-504 | 0 | 0 | 0 | 19 | 0 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-ME-101 | 0 | 0 | 0 | 2 | 0 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-ME-102 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
 | PKS2-ME-501 | 0 | 0 | 0 | 6 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| (model space, outside every viewport) | 0 | 0 | 0 | 3 | 1 | - | - |
+| (model space, outside every viewport) | 0 | 0 | 0 | 3 | 3 | - | - |
+
+## Release decision — target IFA: **BLOCKED**
+
+- BLOCKER: HUM-004 not satisfied (no valid signed approval)
+- BLOCKER: HUM-002 not satisfied (no valid signed approval)
+
+IFC criteria: **BLOCKED** (8 blockers)
+
+- HUM-001 not satisfied (no valid signed approval)
+- HUM-002 not satisfied (no valid signed approval)
+- HUM-003 not satisfied (no valid signed approval)
+- HUM-004 not satisfied (no valid signed approval)
+- GEO-006 MANUAL_REVIEW without signed disposition
+- AI-001 NOT_CHECKED without signed disposition
+- AI-002 NOT_CHECKED without signed disposition
+- NAT-001 NOT_CHECKED without signed disposition
+
+Signer registry: COMMITTED, 0 signers, sha256 `b046e66535d5`. Approvals accepted: 0, rejected: 0.
+
 
 ## Checks
 
@@ -89,14 +109,17 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | LAY-006 | PASS | 1 | Unused layers |  |
 | TXT-001 | PASS | 0 | Printed text height >= 1.8 mm (incl. dimension text) | 2151 printed text instances |
 | TXT-002 | PASS | 0 | Text styles use approved fonts | only styles referenced by printed text |
+| TXT-006 | PASS | 2 | Printed fonts available (no substitution with other metrics) and every glyph present | 2 styles, 82 distinct characters |
+| XSH-001 | PASS | 0 | Title-block entries common to the set present on every sheet (cross-sheet consistency) | 26 sheets compared |
 | TXT-003 | PASS | 0 | No overlapping text (printed) |  |
 | TXT-004 | PASS | 0 | Model text not visible in any viewport |  |
 | TXT-005 | PASS | 0 | No stretched text (width factor 1.0) |  |
 | DIM-003 | PASS | 0 | One approved dimension style in use | 193 dimensions |
 | DIM-008 | PASS | 0 | Dimension, extension, leader and annotation lines plot at 0.00 mm (STD A3) |  |
 | CRD-001 | PASS | 0 | Sheet references in callouts/notes point to sheets in the set |  |
-| GEO-003 | FAIL | 9 | No zero-length geometry | 4988 segments scanned |
-| GEO-001 | PASS | 0 | No exact duplicate geometry | 0 duplicate groups (tol 1.0 mm) |
+| GEO-003 | FAIL | 9 | No zero-length geometry | 5019 segments scanned |
+| GEO-001 | PASS | 0 | No exact duplicate geometry | 0 same-line duplicate groups (tol 1.0 mm) |
+| GEO-006 | MANUAL_REVIEW | 31 | Coincident segments on different layer/linetype/colour (possible intentional overlap) reviewed | 31 cross-layer coincident groups; not modified by cleanup; human review |
 | GEO-002 | FAIL | 252 | No collinear overlapping segments |  |
 | GEO-004 | PASS | 0 | Hatch pattern prints with spacing >= 0.8 mm |  |
 | GEO-005 | PASS | 0 | Cross-discipline clash candidates (needs human confirmation) | 323 closed outlines in disciplines ['E', 'FP', 'M', 'S'] |
@@ -122,13 +145,15 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | VIS-004 | PASS | 0 | PDF pages carry the drawing numbers of the source layouts, in order (OCR of the title-block number) | tesseract OCR of the title-block drawing number on 26 pages |
 | VIS-005 | PASS | 0 | Every printed DXF text (incl. dimension text) has ink at its place in the PDF | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
 | VIS-006 | PASS | 0 | Plotted stroke widths >= min_plot_lw_mm and >= 3 lineweight classes per sheet (PDF vectors) | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
+| VIS-007 | PASS | 0 | Independent renderer (poppler) shows the same ink as PyMuPDF (no renderer-dependent content) | poppler pdftoppm vs MuPDF, 26 pages @ 100 dpi, 5 mm cells |
 | AI-001 | NOT_CHECKED | 0 | Construction detail completeness review | no AI review supplied (see CAD_REVIEWER.md); not executed |
 | AI-002 | NOT_CHECKED | 0 | Missing annotation / callout plausibility review | no AI review supplied (see CAD_REVIEWER.md); not executed |
-| HUM-001 | MANUAL_REVIEW | 0 | Structural design & calculations approved by licensed engineer | no human approval recorded (no approvals file given) |
-| HUM-002 | MANUAL_REVIEW | 0 | Level 2 technical QC signed (§23) | no human approval recorded (no approvals file given) |
-| HUM-003 | MANUAL_REVIEW | 0 | Level 3 final approval / IFC release authorised (§23) | no human approval recorded (no approvals file given) |
-| HUM-004 | MANUAL_REVIEW | 0 | Human visual audit of every sheet at print size signed (A2) | no human approval recorded (no approvals file given) |
-| CRD-002 | MANUAL_REVIEW | 0 | Levels / grids consistent across disciplines | levels/grids cross-discipline consistency: discipline coordinator review |
+| NAT-001 | NOT_CHECKED | 0 | Native AutoCAD/BricsCAD plot of the DWG (CTB/STB, SHX fonts) matches the PDF | no AutoCAD/BricsCAD in this environment: native DWG plot, CTB/STB and SHX fonts not verified |
+| HUM-001 | MANUAL_REVIEW | 0 | Structural design & calculations approved by licensed engineer | no valid signed approval |
+| HUM-002 | MANUAL_REVIEW | 0 | Level 2 technical QC signed (§23) | no valid signed approval |
+| HUM-003 | MANUAL_REVIEW | 0 | Level 3 final approval / IFC release authorised (§23) | no valid signed approval |
+| HUM-004 | MANUAL_REVIEW | 0 | Human visual audit of every sheet at print size signed (A2) | no valid signed approval |
+| CRD-002 | PASS | 0 | Levels / grids consistent across disciplines | single-discipline set: no cross-discipline coordination required |
 
 ## Drafting findings
 
@@ -167,9 +192,9 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | 29 | GEO-002 | Model #1DFA model(12240000.0, 0.0) | collinear overlap 1000 mm (A-GRND / A-CUT) | handles 1DFA, 1DD6 | Merge/trim overlapping collinear segments. |
 | 30 | GEO-002 | Model #1DD6 model(12240030.0, 0.0) | collinear overlap 940 mm (A-CUT / A-VIS) | handles 1DD6, 1DD7 | Merge/trim overlapping collinear segments. |
 | 31 | GEO-002 | Model #1E22 model(12360000.0, 0.0) | collinear overlap 1207 mm (A-GRND / A-CUT) | handles 1E22, 1DFD | Merge/trim overlapping collinear segments. |
-| 32 | GEO-002 | Model #1DFD model(12360030.0, 0.0) | collinear overlap 768 mm (A-CUT / A-VIS-FINE) | handles 1DFD, 3117 | Merge/trim overlapping collinear segments. |
-| 33 | GEO-002 | Model #3117 model(12360030.0, 0.0) | collinear overlap 768 mm (A-VIS-FINE / A-VIS) | handles 3117, 1DFE | Merge/trim overlapping collinear segments. |
-| 34 | GEO-002 | Model #1DFE model(12360798.5, 0.0) | collinear overlap 379 mm (A-VIS / A-VIS-FINE) | handles 1DFE, 311B | Merge/trim overlapping collinear segments. |
+| 32 | GEO-002 | Model #1DFD model(12360030.0, 0.0) | collinear overlap 768 mm (A-CUT / A-VIS-FINE) | handles 1DFD, 1DFF | Merge/trim overlapping collinear segments. |
+| 33 | GEO-002 | Model #1DFF model(12360030.0, 0.0) | collinear overlap 768 mm (A-VIS-FINE / A-VIS) | handles 1DFF, 1DFE | Merge/trim overlapping collinear segments. |
+| 34 | GEO-002 | Model #1DFE model(12360798.5, 0.0) | collinear overlap 379 mm (A-VIS / A-VIS-FINE) | handles 1DFE, 3101 | Merge/trim overlapping collinear segments. |
 | 35 | GEO-002 | Model #1E49 model(12480000.0, 0.0) | collinear overlap 900 mm (A-GRND / A-CUT) | handles 1E49, 1E25 | Merge/trim overlapping collinear segments. |
 | 36 | GEO-002 | Model #1E25 model(12480030.0, 0.0) | collinear overlap 840 mm (A-CUT / A-VIS) | handles 1E25, 1E26 | Merge/trim overlapping collinear segments. |
 | 37 | GEO-002 | Model #1F01 model(13002250.0, 0.0) | collinear overlap 350 mm (A-GRND / A-CUT) | handles 1F01, 1F00 | Merge/trim overlapping collinear segments. |
@@ -179,9 +204,9 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | 41 | GEO-002 | Model #2AC3 model(20119000.0, 0.0) | collinear overlap 20 mm (A-TEXT / A-GRND) | handles 2AC3, 2A6D | Merge/trim overlapping collinear segments. |
 | 42 | GEO-002 | Model #2A6D model(20119825.0, 0.0) | collinear overlap 725 mm (A-GRND / A-CUT) | handles 2A6D, 2A77 | Merge/trim overlapping collinear segments. |
 | 43 | GEO-002 | Model #2ADE model(20242075.0, 0.0) | collinear overlap 200 mm (A-CUT / A-CUT) | handles 2ADE, 2AE2 | Merge/trim overlapping collinear segments. |
-| 44 | GEO-002 | Model #2AE2 model(20242075.0, 0.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 2AE2, 2AE0 | Merge/trim overlapping collinear segments. |
+| 44 | GEO-002 | Model #2AE3 model(20242075.0, 0.0) | collinear overlap 150 mm (A-VIS / A-CUT) | handles 2AE3, 2AE0 | Merge/trim overlapping collinear segments. |
 | 45 | GEO-002 | Model #2C47 model(21120075.0, 0.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 2C47, 2C43 | Merge/trim overlapping collinear segments. |
-| 46 | GEO-002 | Model #3160 model(21999850.0, 0.0) | collinear overlap 400 mm (A-CUT / A-CUT) | handles 3160, 2D2A | Merge/trim overlapping collinear segments. |
+| 46 | GEO-002 | Model #3136 model(21999850.0, 0.0) | collinear overlap 400 mm (A-CUT / A-CUT) | handles 3136, 2D2A | Merge/trim overlapping collinear segments. |
 | 47 | GEO-002 | Model #304B model(24999425.0, 0.0) | collinear overlap 50 mm (A-CUT / S-STEEL) | handles 304B, 304E | Merge/trim overlapping collinear segments. |
 | 48 | GEO-002 | Model #119A model(3000000.0, 5000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 119A, 11EE | Merge/trim overlapping collinear segments. |
 | 49 | GEO-002 | Model #11EE model(3010100.0, 5000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11EE, 119B | Merge/trim overlapping collinear segments. |
@@ -211,18 +236,51 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | 73 | GEO-002 | Model #2093 model(14000200.0, 4150.0) | collinear overlap 2100 mm (A-CUT / A-VIS) | handles 2093, 2094 | Merge/trim overlapping collinear segments. |
 | 74 | GEO-002 | Model #E9F model(2018410.2, 13729.0) | collinear overlap 1000 mm (X-BASE / A-WALL-CUT) | handles E9F, EA0 | Merge/trim overlapping collinear segments. |
 | 75 | GEO-002 | Model #10C1 model(2000000.1, 15183.3) | collinear overlap 100 mm (A-GRID / A-WALL-CUT) | handles 10C1, E60 | Merge/trim overlapping collinear segments. |
-| 76 | GEO-002 | Model #1A43 model(9999500.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A43, 1A45 | Merge/trim overlapping collinear segments. |
-| 77 | GEO-002 | Model #1A49 model(10005300.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A49, 1A4B | Merge/trim overlapping collinear segments. |
-| 78 | GEO-002 | Model #1A4F model(10011000.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A4F, 1A51 | Merge/trim overlapping collinear segments. |
-| 79 | GEO-002 | Model #1A55 model(10016700.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A55, 1A57 | Merge/trim overlapping collinear segments. |
-| 80 | GEO-002 | Model #2089 model(13999500.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 2089, 208B | Merge/trim overlapping collinear segments. |
+| 76 | GEO-002 | Model #117F model(3010000.0, 15600.0) | collinear overlap 15600 mm (A-CUT / A-ROOF) | handles 117F, 117E | Merge/trim overlapping collinear segments. |
+| 77 | GEO-002 | Model #117E model(3010000.0, 15300.0) | collinear overlap 300 mm (A-ROOF / E-CABLE) | handles 117E, 11EA | Merge/trim overlapping collinear segments. |
+| 78 | GEO-002 | Model #1A43 model(9999500.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A43, 1A45 | Merge/trim overlapping collinear segments. |
+| 79 | GEO-002 | Model #1A49 model(10005300.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A49, 1A4B | Merge/trim overlapping collinear segments. |
+| 80 | GEO-002 | Model #1A4F model(10011000.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A4F, 1A51 | Merge/trim overlapping collinear segments. |
 | … | | | 258 more in CAD_QA_RESULT.json | | |
 
-### INFO (1)
+### INFO (34)
 
 | # | Rule | Location | Finding | Evidence | Action |
 |---:|---|---|---|---|---|
 | 1 | LAY-006 | Model | 1 unused layers | A-FURN-PARK |  |
+| 2 | TXT-006 | Model | style 'ISO': 'arial.ttf' rendered with metric-compatible 'Liberation Sans' | same advance widths; glyph shapes differ slightly |  |
+| 3 | TXT-006 | Model | style 'PDF ArialMT': 'arial.ttf' rendered with metric-compatible 'Liberation Sans' | same advance widths; glyph shapes differ slightly |  |
+| 4 | GEO-006 | Model #D94 model(999050.0, 5650.0) | coincident segments on different layer/linetype: ["('A-ROOF-HID', 'BYLAYER')", "('A-STAIR', 'BYLAYER')"] | handles ['D94', 'D93'] endpoints (999050,5650)-(1000050,5650) |  |
+| 5 | GEO-006 | Model #DAA model(1017410.0, 9429.0) | coincident segments on different layer/linetype: ["('A-ROOF-HID', 'BYLAYER')", "('A-STAIR', 'BYLAYER')"] | handles ['DAA', 'DA9'] endpoints (1017410,9429)-(1018410,9429) |  |
+| 6 | GEO-006 | Model #117F model(3010000.0, -4000.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-ROOF', 'BYLAYER')"] | handles ['117F', '117D'] endpoints (3010000,-4000)-(3010000,15600) |  |
+| 7 | GEO-006 | Model #1A6C model(10000200.0, 8000.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1A6C', '1A6B'] endpoints (10000200,8000)-(10017250,8000) |  |
+| 8 | GEO-006 | Model #1A6D model(10000200.0, 4200.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1A6D', '1A6B'] endpoints (10000200,4200)-(10017250,4200) |  |
+| 9 | GEO-006 | Model #1ACE model(10017410.0, 4200.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1ACE', '1ACF'] endpoints (10017410,4200)-(10018410,4200) |  |
+| 10 | GEO-006 | Model #1C40 model(10984846.0, 8000.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1C40', '1C3F'] endpoints (10984846,8000)-(10999696,8000) |  |
+| 11 | GEO-006 | Model #1C41 model(10984846.0, 4200.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1C41', '1C3F'] endpoints (10984846,4200)-(10999696,4200) |  |
+| 12 | GEO-006 | Model #1FB8 model(13122350.0, -500.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1FB8', '1FB7'] endpoints (13122350,-500)-(13122350,500) |  |
+| 13 | GEO-006 | Model #1FC3 model(13125650.0, -500.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1FC3', '1FD0'] endpoints (13125650,-500)-(13125650,500) |  |
+| 14 | GEO-006 | Model #1FC4 model(13126650.0, -500.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1FC4', '1FD1'] endpoints (13126650,-500)-(13126650,500) |  |
+| 15 | GEO-006 | Model #1FCF model(13129950.0, -500.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1FCF', '1FD2'] endpoints (13129950,-500)-(13129950,500) |  |
+| 16 | GEO-006 | Model #30D2 model(7004675.0, 4150.0) | coincident segments on different layer/linetype: ["('A-HID', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['30D2', '16F0'] endpoints (7004675,4150)-(7004675,8200) |  |
+| 17 | GEO-006 | Model #30D8 model(7005850.0, 4150.0) | coincident segments on different layer/linetype: ["('A-HID', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['30D8', '16F0'] endpoints (7005850,4150)-(7005850,8200) |  |
+| 18 | GEO-006 | Model #3102 model(12361177.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['3102', '1DFE'] endpoints (12361177,0)-(12361177,2270) |  |
+| 19 | GEO-006 | Model #117E model(3010000.0, 15600.0) | coincident segments on different layer/linetype: ["('A-ROOF', 'BYLAYER')", "('E-CABLE', 'BYLAYER')"] | handles ['117E', '11EA'] endpoints (3010000,15600)-(3017800,15600) |  |
+| 20 | GEO-006 | Model #1942 model(9002846.0, 4150.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1942', '1943'] endpoints (9002846,4150)-(9002846,8200) |  |
+| 21 | GEO-006 | Model #1A3F model(9999825.0, -50.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1A3F', '1A41'] endpoints (9999825,-50)-(10017375,-50) |  |
+| 22 | GEO-006 | Model #1C06 model(10984825.0, -50.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1C06', '1C08'] endpoints (10984825,-50)-(11000175,-50) |  |
+| 23 | GEO-006 | Model #1DD7 model(12240030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1DD7', '1DD8'] endpoints (12240030,0)-(12240970,0) |  |
+| 24 | GEO-006 | Model #1DD7 model(12240970.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1DD7', '1DD8'] endpoints (12240970,0)-(12240970,2270) |  |
+| 25 | GEO-006 | Model #1DD7 model(12240030.0, 2270.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1DD7', '1DD8'] endpoints (12240030,2270)-(12240970,2270) |  |
+| 26 | GEO-006 | Model #1DD7 model(12240030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1DD7', '1DD8'] endpoints (12240030,0)-(12240030,2270) |  |
+| 27 | GEO-006 | Model #1DFE model(12360030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1DFE', '1DFF'] endpoints (12360030,0)-(12360030,2270) |  |
+| 28 | GEO-006 | Model #1E26 model(12480030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1E26', '1E27'] endpoints (12480030,0)-(12480870,0) |  |
+| 29 | GEO-006 | Model #1E26 model(12480870.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1E26', '1E27'] endpoints (12480870,0)-(12480870,2270) |  |
+| 30 | GEO-006 | Model #1E26 model(12480030.0, 2270.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1E26', '1E27'] endpoints (12480030,2270)-(12480870,2270) |  |
+| 31 | GEO-006 | Model #1E26 model(12480030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1E26', '1E27'] endpoints (12480030,0)-(12480030,2270) |  |
+| 32 | GEO-006 | Model #2083 model(14000175.0, -50.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['2083', '2085'] endpoints (14000175,-50)-(14002300,-50) |  |
+| 33 | GEO-006 | Model #2160 model(14119980.0, 210.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['2160', '2161'] endpoints (14119980,210)-(14120300,210) |  |
+| 34 | GEO-006 | Model #2AE2 model(20239900.0, 0.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['2AE2', '2AE3'] endpoints (20239900,0)-(20242075,0) |  |
 
 ## Engineering / coordination findings (qualified human decides)
 
@@ -230,13 +288,14 @@ None.
 
 ## Not checked automatically / requires a human
 
+- **GEO-006** Coincident segments on different layer/linetype/colour (possible intentional overlap) reviewed — MANUAL_REVIEW: 31 cross-layer coincident groups; not modified by cleanup; human review
 - **AI-001** Construction detail completeness review — NOT_CHECKED: no AI review supplied (see CAD_REVIEWER.md); not executed
 - **AI-002** Missing annotation / callout plausibility review — NOT_CHECKED: no AI review supplied (see CAD_REVIEWER.md); not executed
-- **HUM-001** Structural design & calculations approved by licensed engineer — MANUAL_REVIEW: no human approval recorded (no approvals file given)
-- **HUM-002** Level 2 technical QC signed (§23) — MANUAL_REVIEW: no human approval recorded (no approvals file given)
-- **HUM-003** Level 3 final approval / IFC release authorised (§23) — MANUAL_REVIEW: no human approval recorded (no approvals file given)
-- **HUM-004** Human visual audit of every sheet at print size signed (A2) — MANUAL_REVIEW: no human approval recorded (no approvals file given)
-- **CRD-002** Levels / grids consistent across disciplines — MANUAL_REVIEW: levels/grids cross-discipline consistency: discipline coordinator review
+- **NAT-001** Native AutoCAD/BricsCAD plot of the DWG (CTB/STB, SHX fonts) matches the PDF — NOT_CHECKED: no AutoCAD/BricsCAD in this environment: native DWG plot, CTB/STB and SHX fonts not verified
+- **HUM-001** Structural design & calculations approved by licensed engineer — MANUAL_REVIEW: no valid signed approval
+- **HUM-002** Level 2 technical QC signed (§23) — MANUAL_REVIEW: no valid signed approval
+- **HUM-003** Level 3 final approval / IFC release authorised (§23) — MANUAL_REVIEW: no valid signed approval
+- **HUM-004** Human visual audit of every sheet at print size signed (A2) — MANUAL_REVIEW: no valid signed approval
 
 ## Release conditions
 

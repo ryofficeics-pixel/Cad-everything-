@@ -326,3 +326,8 @@ def test_renderer_ink_diff_finds_missing_block():
     assert ink_diff(a, b, 101.6)
     b[100:140, 100:140] = 0
     assert ink_diff(a, b, 101.6) == []
+
+
+def test_discipline_parsing_of_real_sheet_numbers():
+    assert G.disciplines(["PKS2-G-001", "PKS2-A-101", "PKS2-S-101", "PKS2-ME-101"]) == {"A", "S", "ME"}
+    assert G.disciplines(["TST-A-101"]) == {"A"}

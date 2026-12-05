@@ -55,6 +55,16 @@ def make_tiles(pdf: Path, out: Path, dpi: int = 200, nx: int = 3, ny: int = 2) -
     return paths
 
 
+def disciplines(sheets: list) -> set:
+    """Discipline codes of PROJECT-DISC-NNN[-REVxx] sheet numbers, general (G) excluded."""
+    out = set()
+    for n in sheets:
+        parts = n.split("-")
+        if len(parts) >= 3:
+            out.add(parts[1])
+    return out - {"G", ""}
+
+
 HUMAN_RULES = ("HUM-001", "HUM-002", "HUM-003", "HUM-004", "CRD-002")
 
 
@@ -352,8 +362,7 @@ def run(dxf: Path, pdf: Path | None, out: Path, target: str = "IFA", approvals: 
             if not fp.is_file() or _sha(fp) != h:
                 drift.append(rel)
     sheets = [lay.name for lay in d.layouts] if d else []
-    discs = {n.split("-")[-3] if n.count("-") >= 2 else "" for n in sheets} - {"G", ""}
-    multi_disc = len(discs) > 1
+    multi_disc = len(disciplines(sheets)) > 1
     reg_path = Path(registry) if registry else A.REGISTRY
     reg = A.load_registry(reg_path)
     ctx = dict(revision=(bm or {}).get("revision"), build_id=(bm or {}).get("build_id"),

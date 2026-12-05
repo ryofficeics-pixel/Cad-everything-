@@ -14,13 +14,13 @@ Date 2026-12-05 · target status **IFA** · engine icsqa (ICS-ENG-CAD-STD-001 Re
 |---:|---:|---:|---:|---:|
 | 0 | 0 | 0 | 338 | 34 |
 
-Run **QA-20261205T182501-2a1c47** · build **B-20261205T182501Z-78992c** (PASS (files under test are the build's outputs)) · commit `88d7619003a3` · started 2026-12-05T18:25:01+00:00
+Run **QA-20261205T182707-43e262** · build **B-20261205T182501Z-78992c** (PASS (files under test are the build's outputs)) · commit `e7142b66946e` · started 2026-12-05T18:27:07+00:00
 
-Findings: **372** · checks executed 59/67 (88.1%) · sheets auto-inspected 26/26 · sheets human-signed-off 0/26 · previews 26 · finding crops 0
+Findings: **372** · checks executed 58/67 (86.6%) · sheets auto-inspected 26/26 · sheets human-signed-off 0/26 · previews 26 · finding crops 0
 
 > Score = quality index (all findings counted, capped per rule; CRITICAL caps it at 49, HIGH at 69, MEDIUM at 89). It is not an approval and never overrides the counts above.
 
-Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 30.5 s.
+Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 31.9 s.
 
 ## Coverage (automated vs manual)
 
@@ -30,7 +30,7 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | visual | 7 | 0 | 0 | 0 |
 | native | 0 | 0 | 1 | 0 |
 | ai | 0 | 0 | 2 | 0 |
-| human | 1 | 0 | 0 | 4 |
+| human | 0 | 0 | 0 | 5 |
 
 ## Per-sheet result (automated) — human visual review per sheet is MANUAL_REVIEW until HUM-004
 
@@ -69,12 +69,13 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 - BLOCKER: HUM-004 not satisfied (no valid signed approval)
 - BLOCKER: HUM-002 not satisfied (no valid signed approval)
 
-IFC criteria: **BLOCKED** (8 blockers)
+IFC criteria: **BLOCKED** (9 blockers)
 
 - HUM-001 not satisfied (no valid signed approval)
 - HUM-002 not satisfied (no valid signed approval)
 - HUM-003 not satisfied (no valid signed approval)
 - HUM-004 not satisfied (no valid signed approval)
+- CRD-002 not satisfied (no valid signed approval (coordination REQUIRED: multi-discipline set))
 - GEO-006 MANUAL_REVIEW without signed disposition
 - AI-001 NOT_CHECKED without signed disposition
 - AI-002 NOT_CHECKED without signed disposition
@@ -153,7 +154,7 @@ Signer registry: COMMITTED, 0 signers, sha256 `b046e66535d5`. Approvals accepted
 | HUM-002 | MANUAL_REVIEW | 0 | Level 2 technical QC signed (§23) | no valid signed approval |
 | HUM-003 | MANUAL_REVIEW | 0 | Level 3 final approval / IFC release authorised (§23) | no valid signed approval |
 | HUM-004 | MANUAL_REVIEW | 0 | Human visual audit of every sheet at print size signed (A2) | no valid signed approval |
-| CRD-002 | PASS | 0 | Levels / grids consistent across disciplines | single-discipline set: no cross-discipline coordination required |
+| CRD-002 | MANUAL_REVIEW | 0 | Levels / grids consistent across disciplines | no valid signed approval (coordination REQUIRED: multi-discipline set) |
 
 ## Drafting findings
 
@@ -296,6 +297,7 @@ None.
 - **HUM-002** Level 2 technical QC signed (§23) — MANUAL_REVIEW: no valid signed approval
 - **HUM-003** Level 3 final approval / IFC release authorised (§23) — MANUAL_REVIEW: no valid signed approval
 - **HUM-004** Human visual audit of every sheet at print size signed (A2) — MANUAL_REVIEW: no valid signed approval
+- **CRD-002** Levels / grids consistent across disciplines — MANUAL_REVIEW: no valid signed approval (coordination REQUIRED: multi-discipline set)
 
 ## Release conditions
 

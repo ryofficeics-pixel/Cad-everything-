@@ -76,3 +76,19 @@ VIS-001 page size/count, VIS-002 margin/clipping ink, VIS-003 hatch blobs, VIS-0
 OCR (NOT_CHECKED without tesseract), VIS-005 ink at every DXF text, VIS-006 plotted stroke widths from PDF vectors
 (>= 0.13 mm, >= 3 classes). Evidence: 100 dpi preview of every sheet, 300 dpi annotated crop of every
 CRITICAL/HIGH/MEDIUM finding, annotated sheet images, 3x2 zoom tiles at 200 dpi for HUM-004.
+
+## Approvals and release targets (added 2026-12-05, improvement phase)
+
+- `approvals.py`: an approval is a YAML record (rule, signer, name, role, decision, date, revision, build_id, dxf_sha256,
+  scope) + OpenSSH signature (`ssh-keygen -Y sign -n ics-cad-approval`) over its canonical JSON. `validate()` checks it
+  against the controlled registry `AUTHORIZED_SIGNERS.yaml` (signers, roles, allowed rules, keys, valid_until; policy
+  rule→roles, max_age_days) and the build under test. Rejections are listed with reasons in the result and report.
+- `CAD_DELIVERY_GATE.release_blockers(target, …)`:
+  WIP = CRITICAL; IFR = + HIGH, HVA, HUM-004; IFA = + HUM-002; IFC/ASB = + MEDIUM, HUM-001, HUM-003, CRD-002 (multi-
+  discipline, from `disciplines()`), signed disposition for every NOT_CHECKED/MANUAL_REVIEW check, clean build, committed
+  registry. Integrity failures (build link, source drift, source changed during run) block every target.
+- `verify_evidence.py`: re-hashes EVIDENCE_MANIFEST, flags unlisted files, run_id/build_id mismatch.
+- New rules: GEO-006 (cross-signature coincident geometry, MANUAL_REVIEW), VIS-007 (poppler vs MuPDF), TXT-006 (renderer
+  font substitution / missing glyphs), XSH-001 (title-block consistency), NAT-001 (native CAD, NOT_CHECKED by method).
+- `pkscad/cleanup.py`: removes only duplicates with identical (layer, linetype, colour, lineweight); every action logged in
+  BUILD_MANIFEST; `restore_deleted()` reverses it; `--no-cleanup` skips it.

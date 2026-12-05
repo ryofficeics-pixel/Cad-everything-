@@ -57,7 +57,7 @@ python -m pytest icsqa/tests -q        # seeded defect fixtures, false-positive 
 ```
 
 - Verdict: CRITICAL/HIGH → FAIL; MEDIUM or unexecuted automated check → CONDITIONAL PASS; else PASS.
-- IFC release stays BLOCKED until HUM-001/002/003 are recorded by authorised people in an approvals file.
+- Release (IFR/IFA/IFC/ASB) stays BLOCKED until authorised people sign the HUM/CRD approvals (see Signing).
 - Checks that cannot run are reported NOT_CHECKED, never PASS. Source files are hashed and never modified.
 - **PASS does not equal engineering approval.**
 
@@ -66,3 +66,13 @@ python -m pytest icsqa/tests -q        # seeded defect fixtures, false-positive 
 - `AUDIT_FULL.md`, `VISUAL_QA_AUDIT.md` — audit results, residual findings, limitations.
 - `tools/build_all.sh` — reproducible build + QA + tests; `output/BUILD_MANIFEST.json`, `output/qa/` (report, JSON, evidence manifest, previews, tiles).
 - Superseded outputs: `output/archive/`.
+
+## Signing (human approvals)
+
+1. QA lead adds each real signer (name, roles, allowed rules, OpenSSH public key, valid_until) to
+   `icsqa/AUTHORIZED_SIGNERS.yaml` via a reviewed commit. Never add a signer on someone's behalf.
+2. Signer writes a record for the build under test (`revision`, `build_id`, `dxf_sha256` from `output/qa/CAD_QA_RESULT.json`),
+   e.g. `rule: HUM-002, signer: S01, name: ..., role: Checker, decision: APPROVED, date: 2026-12-06T09:00:00Z, scope: ALL`.
+3. `python -m icsqa.approvals sign rec.yaml ~/.ssh/id_ed25519` (signer's own key), collect records in `approvals.yaml`.
+4. `python -m icsqa.CAD_DELIVERY_GATE output/PKS2-SET-REV00.dxf --pdf output/PKS2-SET-REV00.pdf --out output/qa
+   --approvals approvals.yaml --target IFC`. Rejected records are listed with the reason.

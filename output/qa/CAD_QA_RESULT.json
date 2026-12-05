@@ -1,8 +1,8 @@
 {
- "run_id": "QA-20261205T182501-2a1c47",
- "started_utc": "2026-12-05T18:25:01+00:00",
+ "run_id": "QA-20261205T182707-43e262",
+ "started_utc": "2026-12-05T18:27:07+00:00",
  "git": {
-  "commit": "88d7619003a345ae0d34210cd6bfe7743ed999e4",
+  "commit": "e7142b66946ee040d898966e74fa2af4a401f846",
   "branch": "ccr-4e6ea193-bsn1p4",
   "source_dirty": false,
   "dirty_files": []
@@ -40,6 +40,7 @@
   "HUM-002 not satisfied (no valid signed approval)",
   "HUM-003 not satisfied (no valid signed approval)",
   "HUM-004 not satisfied (no valid signed approval)",
+  "CRD-002 not satisfied (no valid signed approval (coordination REQUIRED: multi-discipline set))",
   "GEO-006 MANUAL_REVIEW without signed disposition",
   "AI-001 NOT_CHECKED without signed disposition",
   "AI-002 NOT_CHECKED without signed disposition",
@@ -55,11 +56,11 @@
   "valid": 0,
   "rejected": []
  },
- "multi_discipline": false,
+ "multi_discipline": true,
  "coverage": {
   "checks_total": 67,
-  "checks_executed": 59,
-  "checks_executed_pct": 88.1,
+  "checks_executed": 58,
+  "checks_executed_pct": 86.6,
   "sheets_total": 26,
   "sheets_auto_inspected": 26,
   "sheets_auto_inspected_pct": 100.0,
@@ -91,9 +92,9 @@
    },
    "human": {
     "total": 5,
-    "executed": 1,
+    "executed": 0,
     "not_checked": 0,
-    "manual_review": 4
+    "manual_review": 5
    }
   }
  },
@@ -363,7 +364,7 @@
   "output/PKS2-SET-REV00.pdf": "26f886b04ad414b6ae972d1f432d5e3f4e5815b859a49dc227a7b8e078df6e5e"
  },
  "source_unchanged": true,
- "seconds": 30.5,
+ "seconds": 31.9,
  "evidence_images": {},
  "disclaimer": "PASS does not equal engineering approval. IFC release requires authorized human technical approval (ICS-ENG-CAD-STD-001 \u00a723 Level 2 + Level 3).",
  "checks": [
@@ -7279,12 +7280,12 @@
    "title": "Levels / grids consistent across disciplines",
    "module": "CAD_DELIVERY_GATE",
    "method": "human",
-   "status": "PASS",
-   "note": "single-discipline set: no cross-discipline coordination required",
+   "status": "MANUAL_REVIEW",
+   "note": "no valid signed approval (coordination REQUIRED: multi-discipline set)",
    "findings": []
   }
  ],
  "previews": 26,
  "crops": 0,
- "finished_utc": "2026-12-05T18:25:32+00:00"
+ "finished_utc": "2026-12-05T18:27:39+00:00"
 }

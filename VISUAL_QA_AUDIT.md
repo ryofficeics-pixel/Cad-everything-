@@ -1,51 +1,54 @@
 # VISUAL QA AUDIT — PKS2-SET-REV00 (26 sheets)
 
-Build `B-20261205T173822Z-47c62a` (commit `765b6e21d6`) · QA run `QA-20261205T174201-d759c9` (commit `0bbf0f1c59`; between the two
-commits only `icsqa/` gate reporting changed, so the drawing outputs are unchanged; the hash link is checked: **PASS (files under test are the build's outputs)**).
-Evidence: `output/qa/` (report, JSON, `previews/` 26 full sheets @100 dpi, `tiles/` 156 zoom tiles @200 dpi, `EVIDENCE_MANIFEST.json`),
-before/after: `docs/audit/2026-12-05/`.
+Build `B-20261205T182501Z-78992c` (commit `88d76190`, source clean) · QA run `QA-20261205T182707-43e262` (commit `e7142b66`; only the gate's
+discipline parsing changed in between; build link **PASS**, source drift **none**, signer registry **COMMITTED**).
+Evidence: `output/qa/` (report, JSON, `previews/`, `tiles/`, `EVIDENCE_MANIFEST.json`; `python -m icsqa.verify_evidence output/qa`
+→ EVIDENCE OK), before/after: `docs/audit/2026-12-05/`.
 
-> PASS ≠ engineering approval. IFC needs authorised human technical approval (HUM-001..004). Release: **BLOCKED**.
+> PASS ≠ engineering approval. Release (IFA): **BLOCKED** (HUM-002, HUM-004). IFC: **BLOCKED** (9 blockers, AUDIT_FULL §6).
 
 ## Method
 
-1. Automated, on the plotted PDF and the DXF: VIS-001..006, HVA-001..008, TXT/DIM/LAY/GEO rules (55/62 checks executed).
-2. Renderer cross-check: the PDF rendered with pdf.js (Playwright/Chromium) vs PyMuPDF → 0 differing 5 mm cells on 26 pages
-   (no renderer-dependent missing text/lines).
-3. Personal inspection: every sheet of build `dac7435` was read page by page at zoom (pj00–pj25). For this build every sheet was
-   diffed against that reviewed build at high sensitivity; the 4 sheets that changed were inspected at 200–300 dpi.
-4. OCR (tesseract 5.3.4) reads the printed drawing number on all 26 sheets (VIS-004 PASS after homoglyph normalisation S/5, Z/2, B/8).
+1. Automated on DXF + plotted PDF: 58/67 checks executed (deterministic 51/52, visual 7/7,
+   native 0/1 NOT_CHECKED, AI 0/2 NOT_CHECKED, human 0/5 MANUAL_REVIEW).
+2. Independent renderer: VIS-007 poppler `pdftoppm` vs MuPDF → 0 differing cells on 26 pages (earlier also pdf.js).
+3. Personal inspection: all 26 sheets read at zoom on build `dac7435`; this build diffed page by page against reviewed build
+   `004800e` (<245 grey); every changed page inspected (diff crops; A-101, A-103, A-301, A-502 zoomed).
+4. OCR (tesseract 5.3.4) reads the drawing number on all 26 sheets (VIS-004 PASS).
+5. Font: TXT-006 confirms `arial.ttf` renders with metric-compatible Liberation Sans, locally and in CI (CI first substituted
+   DejaVu Sans; TXT-006 caught it; fixed by `tools/fonts.sh`).
 
 ## Per-sheet result
 
 | Sheet | CRIT | HIGH | MED | LOW | Auto | Personal visual check | Human sign-off |
 |---|---:|---:|---:|---:|---|---|---|
-| PKS2-G-001 | 0 | 0 | 0 | 0 | PASS | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-A-101 | 0 | 0 | 0 | 6 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-A-102 | 0 | 0 | 0 | 19 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-A-103 | 0 | 0 | 0 | 12 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-A-104 | 0 | 0 | 0 | 4 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-A-105 | 0 | 0 | 0 | 4 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-A-201 | 0 | 0 | 0 | 13 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-A-202 | 0 | 0 | 0 | 15 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-A-203 | 0 | 0 | 0 | 17 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-A-204 | 0 | 0 | 0 | 20 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-A-301 | 0 | 0 | 0 | 32 | PASS, LOW open | changed, zoom-inspected | MANUAL_REVIEW |
-| PKS2-A-302 | 0 | 0 | 0 | 38 | PASS, LOW open | changed, zoom-inspected | MANUAL_REVIEW |
-| PKS2-A-401 | 0 | 0 | 0 | 9 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-A-501 | 0 | 0 | 0 | 12 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-A-502 | 0 | 0 | 0 | 25 | PASS, LOW open | changed, zoom-inspected | MANUAL_REVIEW |
-| PKS2-A-601 | 0 | 0 | 0 | 5 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-S-101 | 0 | 0 | 0 | 4 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-S-102 | 0 | 0 | 0 | 6 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-S-103 | 0 | 0 | 0 | 39 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-S-501 | 0 | 0 | 0 | 4 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-S-502 | 0 | 0 | 0 | 12 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-S-503 | 0 | 0 | 0 | 12 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-S-504 | 0 | 0 | 0 | 19 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-ME-101 | 0 | 0 | 0 | 2 | PASS, LOW open | changed, zoom-inspected | MANUAL_REVIEW |
-| PKS2-ME-102 | 0 | 0 | 0 | 0 | PASS | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
-| PKS2-ME-501 | 0 | 0 | 0 | 6 | PASS, LOW open | pixel-identical to the fully reviewed build (<245 grey, 8 px/20 px cell) | MANUAL_REVIEW |
+| PKS2-G-001 | 0 | 0 | 0 | 0 | PASS | pixel-identical to reviewed build `004800e` | MANUAL_REVIEW |
+| PKS2-A-101 | 0 | 0 | 0 | 6 | PASS, LOW open | changed (1721 px), zoom-inspected 100–250 dpi | MANUAL_REVIEW |
+| PKS2-A-102 | 0 | 0 | 0 | 19 | PASS, LOW open | changed (1705 px: hatch dots / restored overlaps / label shift), diff crop inspected | MANUAL_REVIEW |
+| PKS2-A-103 | 0 | 0 | 0 | 11 | PASS, LOW open | changed (1545 px), zoom-inspected 100–250 dpi | MANUAL_REVIEW |
+| PKS2-A-104 | 0 | 0 | 0 | 4 | PASS, LOW open | changed (9 px: hatch dots / restored overlaps / label shift), diff crop inspected | MANUAL_REVIEW |
+| PKS2-A-105 | 0 | 0 | 0 | 4 | PASS, LOW open | changed (11 px: hatch dots / restored overlaps / label shift), diff crop inspected | MANUAL_REVIEW |
+| PKS2-A-201 | 0 | 0 | 0 | 13 | PASS, LOW open | pixel-identical to reviewed build `004800e` | MANUAL_REVIEW |
+| PKS2-A-202 | 0 | 0 | 0 | 16 | PASS, LOW open | pixel-identical to reviewed build `004800e` | MANUAL_REVIEW |
+| PKS2-A-203 | 0 | 0 | 0 | 17 | PASS, LOW open | pixel-identical to reviewed build `004800e` | MANUAL_REVIEW |
+| PKS2-A-204 | 0 | 0 | 0 | 20 | PASS, LOW open | changed (1 px: hatch dots / restored overlaps / label shift), diff crop inspected | MANUAL_REVIEW |
+| PKS2-A-301 | 0 | 0 | 0 | 32 | PASS, LOW open | changed (1704 px), zoom-inspected 100–250 dpi | MANUAL_REVIEW |
+| PKS2-A-302 | 0 | 0 | 0 | 38 | PASS, LOW open | changed (127 px: hatch dots / restored overlaps / label shift), diff crop inspected | MANUAL_REVIEW |
+| PKS2-A-401 | 0 | 0 | 0 | 9 | PASS, LOW open | changed (45 px: hatch dots / restored overlaps / label shift), diff crop inspected | MANUAL_REVIEW |
+| PKS2-A-501 | 0 | 0 | 0 | 12 | PASS, LOW open | changed (18 px: hatch dots / restored overlaps / label shift), diff crop inspected | MANUAL_REVIEW |
+| PKS2-A-502 | 0 | 0 | 0 | 25 | PASS, LOW open | changed (251 px), zoom-inspected 100–250 dpi | MANUAL_REVIEW |
+| PKS2-A-601 | 0 | 0 | 0 | 5 | PASS, LOW open | pixel-identical to reviewed build `004800e` | MANUAL_REVIEW |
+| PKS2-S-101 | 0 | 0 | 0 | 4 | PASS, LOW open | pixel-identical to reviewed build `004800e` | MANUAL_REVIEW |
+| PKS2-S-102 | 0 | 0 | 0 | 6 | PASS, LOW open | pixel-identical to reviewed build `004800e` | MANUAL_REVIEW |
+| PKS2-S-103 | 0 | 0 | 0 | 39 | PASS, LOW open | pixel-identical to reviewed build `004800e` | MANUAL_REVIEW |
+| PKS2-S-501 | 0 | 0 | 0 | 4 | PASS, LOW open | changed (106 px: hatch dots / restored overlaps / label shift), diff crop inspected | MANUAL_REVIEW |
+| PKS2-S-502 | 0 | 0 | 0 | 12 | PASS, LOW open | changed (153 px: hatch dots / restored overlaps / label shift), diff crop inspected | MANUAL_REVIEW |
+| PKS2-S-503 | 0 | 0 | 0 | 12 | PASS, LOW open | changed (1 px: hatch dots / restored overlaps / label shift), diff crop inspected | MANUAL_REVIEW |
+| PKS2-S-504 | 0 | 0 | 0 | 19 | PASS, LOW open | changed (29 px: hatch dots / restored overlaps / label shift), diff crop inspected | MANUAL_REVIEW |
+| PKS2-ME-101 | 0 | 0 | 0 | 2 | PASS, LOW open | changed (6 px: hatch dots / restored overlaps / label shift), diff crop inspected | MANUAL_REVIEW |
+| PKS2-ME-102 | 0 | 0 | 0 | 0 | PASS | pixel-identical to reviewed build `004800e` | MANUAL_REVIEW |
+| PKS2-ME-501 | 0 | 0 | 0 | 6 | PASS, LOW open | changed (23 px: hatch dots / restored overlaps / label shift), diff crop inspected | MANUAL_REVIEW |
+| (model space, outside every viewport) | 0 | 0 | 0 | 3 | — | not plotted | — |
 
 LOW findings are DIM-002 (74, dimension point not on a construction point within tolerance), GEO-002 (252, collinear partial
 overlaps), GEO-003 (9, zero-length polyline segments), LAY-004 (3, non-ByLayer property) — listed with coordinates in the report.
@@ -54,6 +57,8 @@ overlaps), GEO-003 (9, zero-length polyline segments), LAY-004 (3, non-ByLayer p
 
 | Sheet | Defect | Fix | Evidence |
 |---|---|---|---|
+| A-101, A-102 | 8× HVA-005: 7 mm sheet ref touching section-mark circle (found once curves were checked as linework) | section-mark radius 450→520 | page diff, HVA PASS |
+| A-301, A-302, A-502, … | previous cleanup deleted cross-layer coincident lines (dashed hidden + solid edge) | only same layer/linetype/colour/lineweight duplicates removed; 31 cross-layer groups kept → GEO-006 MANUAL_REVIEW | BUILD_MANIFEST cleanup log |
 | ME-101 | cable-tray centre line through smoke detectors and floor outlets (x=8600) | tray at x=9100: 320 mm from SD/outlet, 333 mm from lamp ends | `docs/audit/2026-12-05/ME-101_cable_tray_before_after.png` |
 | A-301, A-302, A-502, others | 57 duplicate segment groups (GEO-001 MEDIUM; e.g. dashed + solid column edge below grade) | 42 polylines exploded, 92 duplicate/zero LINEs removed on the generated copy (logged in BUILD_MANIFEST) | `docs/audit/2026-12-05/A-301_duplicate_geometry_before_after.png` |
 | all | 0.05 mm strokes in the PDF (below ISO 128 minimum, near-invisible on print) | plot minimum 0.13 mm; new rule VIS-006 measures widths in the PDF | VIS-006 PASS, `CAD_QA_RESULT.json` |
@@ -63,7 +68,7 @@ overlaps), GEO-003 (9, zero-length polyline segments), LAY-004 (3, non-ByLayer p
 
 | Sheet | Observation | Severity (judgement) |
 |---|---|---|
-| A-301 | leader notes "Sloof tarik S2", "Lantai kerja 5 cm" sit on the earth hatch (masked, legible) | LOW |
+| A-301 | leader notes "Aspal (E.60) + sirtu 15 cm" (moved by declutter this build), "Sloof tarik S2", "Lantai kerja 5 cm" sit on the earth hatch (masked, legible) | LOW |
 | A-501 | "Base plate + angkur…" text close to the first stair stringer line | LOW |
 | S-502 | "Lantai kerja 5 cm" text ends at the earth-hatch edge | LOW |
 | ME-101 | grid lines 2/3 pass through the floor-outlet symbols at x=5733/11467 (outlets sit on the column lines) | LOW |

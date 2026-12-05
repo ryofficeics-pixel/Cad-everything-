@@ -302,7 +302,7 @@ def wall_detail(s: Sheet):
     view_title(s, 8000, 1700, "POTONGAN DINDING SELATAN", "1:50", w=8000)
 
     # ---- detail A: tumpuan kuda-kuda di ring balok 1:10 (k=10)
-    v = View(s, 24000, 18500, 10)
+    v = View(s, 23300, 18500, 10)
     v.cut_rect(0, -300, 150, 0, "ANSI37")
     v.cut_rect(0, 0, 150, 200, "AR-CONC")
     for x, z in ((35, 35), (115, 35), (35, 165), (115, 165)):
@@ -316,10 +316,10 @@ def wall_detail(s: Sheet):
     v.label("Kuda-kuda CNP200 (bottom chord)", (200, 300), (400, 330), h=170)
     v.label("Ring balok 15x20, 4D10", (75, 100), (400, 80), h=170)
     v.label("Dinding hebel 10 cm", (75, -200), (400, -200), h=170)
-    s.text("DETAIL A - TUMPUAN KUDA-KUDA 1:10", 26500, 13200, h=230)
+    s.text("DETAIL A - TUMPUAN KUDA-KUDA 1:10", 25800, 13200, h=230)
 
     # ---- detail B: hubungan plat - dinding Lt2 1:10
-    v = View(s, 24000, 6500, 10)
+    v = View(s, 23300, 6500, 10)
     v.cut_rect(-100, -450, 100, -120, "AR-CONC")
     v.cut_rect(-100, -120, 300, 0, "AR-CONC")
     v.cut_rect(50, 0, 200, 450, "ANSI37")
@@ -331,4 +331,4 @@ def wall_detail(s: Sheet):
     v.label("Plat t=12 cm", (250, -60), (380, -150), h=170)
     v.label("Balok B1 20x45 (tepi)", (0, -300), (380, -380), h=170)
     v.label("Waterproofing coating tepi plat 30 cm - ASUMSI", (-100, -20), (-150, 300), h=170)
-    s.text("DETAIL B - TEPI PLAT & DINDING LT.2 1:10", 26500, 1700, h=230)
+    s.text("DETAIL B - TEPI PLAT & DINDING LT.2 1:10", 25800, 1700, h=230)

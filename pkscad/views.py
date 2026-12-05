@@ -27,7 +27,7 @@ def _inview(fn):
     return w
 
 HATCH_SCALE = {"ANSI31": 40, "ANSI32": 40, "ANSI37": 40, "AR-CONC": 2.5, "EARTH": 35, "AR-SAND": 2.5,
-               "STEEL": 25, "BRICK": 25, "AR-B816": 1.5, "NET": 40, "GRAVEL": 15}
+               "STEEL": 25, "BRICK": 25, "AR-B816": 1.5, "NET": 40, "GRAVEL": 120}  # 15 printed 0.12 mm (icsqa GEO-004)
 
 EXTRA_LAYERS = {
     # name: (color, linetype, lineweight 1/100 mm)

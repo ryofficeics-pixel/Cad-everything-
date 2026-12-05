@@ -45,3 +45,18 @@ python -c "from pathlib import Path; from pkscad import model3d as D; o=Path('ou
 - 3D: `PKS2-3D-REV00.dae` (Collada, import langsung ke SketchUp → Save As .skp), `.obj`, `.dxf` (3DFACE).
 - Isi: G-001, A-101…A-105, A-201…A-204, A-301/302, A-401, A-501/502, A-601, S-101…103, S-501…504,
   ME-101/102, ME-501.
+
+## ICS CAD anti-slop QA engine (`icsqa/`)
+
+Deterministic QA + delivery gate for DXF drawing sets against ICS-ENG-CAD-STD-001 Rev00 + A1.
+Reference-repo audit and reuse/build decision: `docs/anti-slop/REPO_AUDIT.md`. Design: `icsqa/ARCHITECTURE.md`.
+
+```bash
+python -m icsqa.CAD_DELIVERY_GATE output/PKS2-SET-REV00.dxf --pdf output/PKS2-SET-REV00.pdf --out output/qa
+python -m pytest icsqa/tests -q        # seeded defect fixtures, false-positive guards, contract tests
+```
+
+- Verdict: CRITICAL/HIGH → FAIL; MEDIUM or unexecuted automated check → CONDITIONAL PASS; else PASS.
+- IFC release stays BLOCKED until HUM-001/002/003 are recorded by authorised people in an approvals file.
+- Checks that cannot run are reported NOT_CHECKED, never PASS. Source files are hashed and never modified.
+- **PASS does not equal engineering approval.**

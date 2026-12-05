@@ -104,6 +104,31 @@ def finalize_layers(doc):
             lay.color, lay.dxf.linetype, lay.dxf.lineweight = color, lt, lw
 
 
+# owner (legacy) layers imported with the owner DWG -> ICS layer table (§15); found by icsqa LAY-001/003
+OWNER_LAYER_MAP = {"KOLOM-BAJA": ("S-COL-STEEL", 5, 50), "DINDING": ("A-WALL-CUT", None, None),
+                   "ARSIRAN": ("A-HATCH", None, None), "KOLOM BETON": ("S-COL", None, None),
+                   "TEKS DAN DIMENSI": ("A-ANNO", None, None), "KUSEN PINTU DAN JENDELA": ("A-DOOR", None, None)}
+
+
+def normalize_owner_layers(doc):
+    """Move entities from legacy owner layers (and model-space layer 0) onto ICS layers, then drop the legacy
+    layers. Block definitions keep layer 0 (allowed for block construction, §15.3)."""
+    spaces = [lay for lay in doc.layouts] + [b for b in doc.blocks if not b.block_record.is_any_layout]
+    for old, (new, color, lw) in OWNER_LAYER_MAP.items():
+        if old not in doc.layers:
+            continue
+        if new not in doc.layers:
+            doc.layers.add(new, color=color or 7, lineweight=lw or 25)
+        for sp in spaces:
+            for e in sp:
+                if e.dxf.layer == old:
+                    e.dxf.layer = new
+        doc.layers.remove(old)
+    for e in doc.modelspace():
+        if e.dxf.layer == "0":
+            e.dxf.layer = "X-BASE"
+
+
 @dataclass
 class XF:
     ox: float

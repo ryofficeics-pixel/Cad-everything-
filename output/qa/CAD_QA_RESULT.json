@@ -3,42 +3,40 @@
  "pdf": "output/PKS2-SET-REV00.pdf",
  "date": "2026-12-05",
  "target": "IFA",
- "verdict": "FAIL",
+ "verdict": "CONDITIONAL PASS",
  "ifc_release": "BLOCKED",
- "score": 48,
+ "score": 93,
  "severity_counts": {
   "CRITICAL": 0,
-  "HIGH": 10,
-  "MEDIUM": 103,
-  "LOW": 346,
+  "HIGH": 0,
+  "MEDIUM": 87,
+  "LOW": 345,
   "INFO": 1
  },
  "source_hashes": {
-  "output/PKS2-SET-REV00.dxf": "6ba6dfce188455da962586f52f6cbaa6e875af0e9a20d989b683ed89af5a7fb3",
-  "output/PKS2-SET-REV00.pdf": "c6deb86c9d14581d466ccfafd0998a298fe277a8b3e649392f3fd09d2ae302a3"
+  "output/PKS2-SET-REV00.dxf": "5fc1aa64277da00c263fe730c1f7c90c9bcc35598c722e91f211a78c1def9eaf",
+  "output/PKS2-SET-REV00.pdf": "a760de30630848f7ff8e1832b6b89930d772ac8eaacc065b8b719d0c870a08bb"
  },
  "source_unchanged": true,
  "seconds": 9.1,
  "evidence_images": {
-  "PKS2-A-502": "output/qa/evidence/PKS2-A-502.png",
-  "PKS2-A-102": "output/qa/evidence/PKS2-A-102.png",
-  "PKS2-A-301": "output/qa/evidence/PKS2-A-301.png",
-  "PKS2-A-302": "output/qa/evidence/PKS2-A-302.png",
-  "PKS2-S-102": "output/qa/evidence/PKS2-S-102.png",
   "PKS2-A-101": "output/qa/evidence/PKS2-A-101.png",
   "PKS2-A-103": "output/qa/evidence/PKS2-A-103.png",
   "PKS2-A-201": "output/qa/evidence/PKS2-A-201.png",
   "PKS2-A-202": "output/qa/evidence/PKS2-A-202.png",
   "PKS2-A-203": "output/qa/evidence/PKS2-A-203.png",
   "PKS2-A-204": "output/qa/evidence/PKS2-A-204.png",
+  "PKS2-A-301": "output/qa/evidence/PKS2-A-301.png",
+  "PKS2-A-302": "output/qa/evidence/PKS2-A-302.png",
   "PKS2-A-501": "output/qa/evidence/PKS2-A-501.png",
+  "PKS2-A-102": "output/qa/evidence/PKS2-A-102.png",
   "PKS2-A-401": "output/qa/evidence/PKS2-A-401.png",
+  "PKS2-A-502": "output/qa/evidence/PKS2-A-502.png",
   "PKS2-A-601": "output/qa/evidence/PKS2-A-601.png",
   "PKS2-S-103": "output/qa/evidence/PKS2-S-103.png",
   "PKS2-S-502": "output/qa/evidence/PKS2-S-502.png",
   "PKS2-S-503": "output/qa/evidence/PKS2-S-503.png",
-  "PKS2-S-504": "output/qa/evidence/PKS2-S-504.png",
-  "PKS2-ME-101": "output/qa/evidence/PKS2-ME-101.png"
+  "PKS2-S-504": "output/qa/evidence/PKS2-S-504.png"
  },
  "disclaimer": "PASS does not equal engineering approval. IFC release requires authorized human technical approval (ICS-ENG-CAD-STD-001 \u00a723 Level 2 + Level 3).",
  "checks": [
@@ -101,32 +99,9 @@
    "title": "Text and viewports inside the drawing border",
    "module": "CAD_LINT",
    "method": "deterministic",
-   "status": "FAIL",
+   "status": "PASS",
    "note": "",
-   "findings": [
-    {
-     "rule": "SHT-002",
-     "severity": "HIGH",
-     "message": "viewport outside border (1:50)",
-     "evidence": "viewport paper box (19.5, 24.6, 218.9, 247.9) [img PKS2-A-502.png #1]",
-     "layout": "PKS2-A-502",
-     "handle": "2119",
-     "xy": [
-      119.2,
-      136.2
-     ],
-     "space": "paper",
-     "bbox": [
-      19.48,
-      24.56,
-      218.88,
-      247.93
-     ],
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    }
-   ]
+   "findings": []
   },
   {
    "rule": "SHT-003",
@@ -187,187 +162,27 @@
    "title": "Layer names follow DISCIPLINE-ELEMENT (\u00a715)",
    "module": "CAD_LINT",
    "method": "deterministic",
-   "status": "FAIL",
+   "status": "PASS",
    "note": "",
-   "findings": [
-    {
-     "rule": "LAY-001",
-     "severity": "MEDIUM",
-     "message": "layer 'KOLOM-BAJA' violates DISCIPLINE-ELEMENT naming",
-     "evidence": "regex ^(A|S|C|M|E|P|FP|L|G|X)-[A-Z0-9]+(-[A-Z0-9]+)*$; 28 entities",
-     "layout": "Model",
-     "handle": null,
-     "xy": null,
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "LAY-001",
-     "severity": "MEDIUM",
-     "message": "layer 'DINDING' violates DISCIPLINE-ELEMENT naming",
-     "evidence": "regex ^(A|S|C|M|E|P|FP|L|G|X)-[A-Z0-9]+(-[A-Z0-9]+)*$; 61 entities",
-     "layout": "Model",
-     "handle": null,
-     "xy": null,
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "LAY-001",
-     "severity": "MEDIUM",
-     "message": "layer 'ARSIRAN' violates DISCIPLINE-ELEMENT naming",
-     "evidence": "regex ^(A|S|C|M|E|P|FP|L|G|X)-[A-Z0-9]+(-[A-Z0-9]+)*$; 31 entities",
-     "layout": "Model",
-     "handle": null,
-     "xy": null,
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "LAY-001",
-     "severity": "MEDIUM",
-     "message": "layer 'KOLOM BETON' violates DISCIPLINE-ELEMENT naming",
-     "evidence": "regex ^(A|S|C|M|E|P|FP|L|G|X)-[A-Z0-9]+(-[A-Z0-9]+)*$; 16 entities",
-     "layout": "Model",
-     "handle": null,
-     "xy": null,
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "LAY-001",
-     "severity": "MEDIUM",
-     "message": "layer 'TEKS DAN DIMENSI' violates DISCIPLINE-ELEMENT naming",
-     "evidence": "regex ^(A|S|C|M|E|P|FP|L|G|X)-[A-Z0-9]+(-[A-Z0-9]+)*$; 45 entities",
-     "layout": "Model",
-     "handle": null,
-     "xy": null,
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "LAY-001",
-     "severity": "MEDIUM",
-     "message": "layer 'KUSEN PINTU DAN JENDELA' violates DISCIPLINE-ELEMENT naming",
-     "evidence": "regex ^(A|S|C|M|E|P|FP|L|G|X)-[A-Z0-9]+(-[A-Z0-9]+)*$; 7 entities",
-     "layout": "Model",
-     "handle": null,
-     "xy": null,
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    }
-   ]
+   "findings": []
   },
   {
    "rule": "LAY-002",
    "title": "No drawing entities on layer 0",
    "module": "CAD_LINT",
    "method": "deterministic",
-   "status": "FAIL",
+   "status": "PASS",
    "note": "",
-   "findings": [
-    {
-     "rule": "LAY-002",
-     "severity": "MEDIUM",
-     "message": "1 entities on layer 0 in Model",
-     "evidence": "types {'LINE': 1}; first #E3E [img PKS2-A-102.png #1]",
-     "layout": "PKS2-A-102",
-     "handle": "E3E",
-     "xy": [
-      2018399.9,
-      13729.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    }
-   ]
+   "findings": []
   },
   {
    "rule": "LAY-003",
    "title": "Layer lineweight in ISO office palette and matches element class (\u00a75)",
    "module": "CAD_LINT",
    "method": "deterministic",
-   "status": "FAIL",
+   "status": "PASS",
    "note": "",
-   "findings": [
-    {
-     "rule": "LAY-003",
-     "severity": "MEDIUM",
-     "message": "layer 'KOLOM-BAJA' lineweight -3 not in ISO office palette",
-     "evidence": "lineweight=-3 (1/100 mm; negative = default/ByBlock)",
-     "layout": "Model",
-     "handle": null,
-     "xy": null,
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "LAY-003",
-     "severity": "MEDIUM",
-     "message": "layer 'ARSIRAN' lineweight 5 not in ISO office palette",
-     "evidence": "lineweight=5 (1/100 mm; negative = default/ByBlock)",
-     "layout": "Model",
-     "handle": null,
-     "xy": null,
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "LAY-003",
-     "severity": "MEDIUM",
-     "message": "layer 'TEKS DAN DIMENSI' lineweight 9 not in ISO office palette",
-     "evidence": "lineweight=9 (1/100 mm; negative = default/ByBlock)",
-     "layout": "Model",
-     "handle": null,
-     "xy": null,
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "LAY-003",
-     "severity": "MEDIUM",
-     "message": "layer 'KUSEN PINTU DAN JENDELA' lineweight 15 not in ISO office palette",
-     "evidence": "lineweight=15 (1/100 mm; negative = default/ByBlock)",
-     "layout": "Model",
-     "handle": null,
-     "xy": null,
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    }
-   ]
+   "findings": []
   },
   {
    "rule": "LAY-004",
@@ -441,8 +256,8 @@
     {
      "rule": "LAY-006",
      "severity": "INFO",
-     "message": "4 unused layers",
-     "evidence": "A-DOOR, S-COL, A-WALL-CUT, A-FURN-PARK",
+     "message": "1 unused layers",
+     "evidence": "A-FURN-PARK",
      "layout": "Model",
      "handle": null,
      "xy": null,
@@ -460,7 +275,7 @@
    "module": "CAD_LINT",
    "method": "deterministic",
    "status": "PASS",
-   "note": "2132 printed text instances",
+   "note": "2136 printed text instances",
    "findings": []
   },
   {
@@ -477,98 +292,9 @@
    "title": "No overlapping text (printed)",
    "module": "CAD_LINT",
    "method": "deterministic",
-   "status": "FAIL",
+   "status": "PASS",
    "note": "",
-   "findings": [
-    {
-     "rule": "TXT-003",
-     "severity": "HIGH",
-     "message": "text overlap 'W01' / 'Tangga darurat baja (E.59)'",
-     "evidence": "paper boxes (84.3, 140.5, 89.7, 142.3) & (79.8, 139.1, 111.2, 140.9) [img PKS2-A-301.png #1]",
-     "layout": "PKS2-A-301",
-     "handle": "19F6",
-     "xy": [
-      10002900.0,
-      4840.0
-     ],
-     "space": "model",
-     "bbox": [
-      79.8,
-      139.1,
-      111.22,
-      142.3
-     ],
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "TXT-003",
-     "severity": "HIGH",
-     "message": "text overlap 'BANGUNAN' / 'Ruang 2 annex: balok tumpu ban'",
-     "evidence": "paper boxes (243.6, 118.1, 258.4, 119.9) & (238.8, 118.1, 308.3, 119.9) [img PKS2-A-302.png #1]",
-     "layout": "PKS2-A-302",
-     "handle": "1BE8",
-     "xy": [
-      11004900.0,
-      2600.0
-     ],
-     "space": "model",
-     "bbox": [
-      238.8,
-      118.1,
-      308.32,
-      119.9
-     ],
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "TXT-003",
-     "severity": "HIGH",
-     "message": "text overlap 'plafon FFL+3.80' / 'Partisi semi permanen (E.31)'",
-     "evidence": "paper boxes (117.4, 169.1, 136.6, 170.9) & (136.3, 168.1, 170.2, 169.9) [img PKS2-A-302.png #2]",
-     "layout": "PKS2-A-302",
-     "handle": "1CC5",
-     "xy": [
-      10992500.0,
-      7700.0
-     ],
-     "space": "model",
-     "bbox": [
-      117.44,
-      168.1,
-      170.2,
-      170.9
-     ],
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "TXT-003",
-     "severity": "HIGH",
-     "message": "text overlap 'B3' / 'B1 20x45 semua as (E.18);  B2 '",
-     "evidence": "paper boxes (181.8, 62.4, 183.6, 65.6) & (181.7, 65.1, 263.7, 66.9) [img PKS2-S-102.png #1]",
-     "layout": "PKS2-S-102",
-     "handle": "24A3",
-     "xy": [
-      17010400.0,
-      -1900.0
-     ],
-     "space": "model",
-     "bbox": [
-      181.7,
-      62.4,
-      263.73,
-      66.9
-     ],
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    }
-   ]
+   "findings": []
   },
   {
    "rule": "TXT-004",
@@ -594,7 +320,7 @@
    "module": "CAD_LINT",
    "method": "deterministic",
    "status": "PASS",
-   "note": "191 dimensions",
+   "note": "195 dimensions",
    "findings": []
   },
   {
@@ -617,7 +343,7 @@
     {
      "rule": "GEO-003",
      "severity": "LOW",
-     "message": "zero-length segment on DINDING",
+     "message": "zero-length segment on A-WALL-CUT",
      "evidence": "start=end=(1009249.7,229.4)",
      "layout": "Model",
      "handle": "7A6",
@@ -1087,7 +813,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "3x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['19E5', '19F0', '19EE'] endpoints (10000200,4200)-(10017250,4200) [img PKS2-A-301.png #2]",
+     "evidence": "handles ['19E5', '19F0', '19EE'] endpoints (10000200,4200)-(10017250,4200) [img PKS2-A-301.png #1]",
      "layout": "PKS2-A-301",
      "handle": "19E5",
      "xy": [
@@ -1104,7 +830,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "3x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['19EF', '1A03', '19EE'] endpoints (10000200,8000)-(10017250,8000) [img PKS2-A-301.png #3]",
+     "evidence": "handles ['19EF', '1A03', '19EE'] endpoints (10000200,8000)-(10017250,8000) [img PKS2-A-301.png #2]",
      "layout": "PKS2-A-301",
      "handle": "19EF",
      "xy": [
@@ -1121,7 +847,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1A51', '1A52'] endpoints (10017410,4200)-(10018410,4200) [img PKS2-A-301.png #4]",
+     "evidence": "handles ['1A51', '1A52'] endpoints (10017410,4200)-(10018410,4200) [img PKS2-A-301.png #3]",
      "layout": "PKS2-A-301",
      "handle": "1A51",
      "xy": [
@@ -1138,7 +864,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "3x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1BD1', '1BE5', '1BD0'] endpoints (10984846,8000)-(10999696,8000) [img PKS2-A-302.png #3]",
+     "evidence": "handles ['1BD1', '1BE5', '1BD0'] endpoints (10984846,8000)-(10999696,8000) [img PKS2-A-302.png #1]",
      "layout": "PKS2-A-302",
      "handle": "1BD1",
      "xy": [
@@ -1155,7 +881,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1BD2', '1BD0'] endpoints (10984846,4200)-(10999696,4200) [img PKS2-A-302.png #4]",
+     "evidence": "handles ['1BD2', '1BD0'] endpoints (10984846,4200)-(10999696,4200) [img PKS2-A-302.png #2]",
      "layout": "PKS2-A-302",
      "handle": "1BD2",
      "xy": [
@@ -1290,8 +1016,8 @@
     {
      "rule": "GEO-001",
      "severity": "MEDIUM",
-     "message": "2x duplicate segment (DINDING)",
-     "evidence": "handles ['E32', 'E33'] endpoints (2000250,228)-(2000250,278) [img PKS2-A-102.png #2]",
+     "message": "2x duplicate segment (A-WALL-CUT)",
+     "evidence": "handles ['E32', 'E33'] endpoints (2000250,228)-(2000250,278) [img PKS2-A-102.png #1]",
      "layout": "PKS2-A-102",
      "handle": "E32",
      "xy": [
@@ -1307,8 +1033,8 @@
     {
      "rule": "GEO-001",
      "severity": "MEDIUM",
-     "message": "2x duplicate segment (DINDING)",
-     "evidence": "handles ['E5F', 'E60'] endpoints (2007400,228)-(2007400,278) [img PKS2-A-102.png #3]",
+     "message": "2x duplicate segment (A-WALL-CUT)",
+     "evidence": "handles ['E5F', 'E60'] endpoints (2007400,228)-(2007400,278) [img PKS2-A-102.png #2]",
      "layout": "PKS2-A-102",
      "handle": "E5F",
      "xy": [
@@ -1461,7 +1187,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['19C2', '19C4'] endpoints (9999825,-50)-(10017375,-50) [img PKS2-A-301.png #5]",
+     "evidence": "handles ['19C2', '19C4'] endpoints (9999825,-50)-(10017375,-50) [img PKS2-A-301.png #4]",
      "layout": "PKS2-A-301",
      "handle": "19C2",
      "xy": [
@@ -1478,7 +1204,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['19E7', '19E9'] endpoints (10000050,8000)-(10000200,8000) [img PKS2-A-301.png #6]",
+     "evidence": "handles ['19E7', '19E9'] endpoints (10000050,8000)-(10000200,8000) [img PKS2-A-301.png #5]",
      "layout": "PKS2-A-301",
      "handle": "19E7",
      "xy": [
@@ -1495,7 +1221,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['19EB', '19ED'] endpoints (10017250,8000)-(10017400,8000) [img PKS2-A-301.png #7]",
+     "evidence": "handles ['19EB', '19ED'] endpoints (10017250,8000)-(10017400,8000) [img PKS2-A-301.png #6]",
      "layout": "PKS2-A-301",
      "handle": "19EB",
      "xy": [
@@ -1512,7 +1238,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1B97', '1B99'] endpoints (10984825,-50)-(11000175,-50) [img PKS2-A-302.png #5]",
+     "evidence": "handles ['1B97', '1B99'] endpoints (10984825,-50)-(11000175,-50) [img PKS2-A-302.png #3]",
      "layout": "PKS2-A-302",
      "handle": "1B97",
      "xy": [
@@ -1529,7 +1255,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1BBF', '1BC1'] endpoints (10984696,8000)-(10984846,8000) [img PKS2-A-302.png #6]",
+     "evidence": "handles ['1BBF', '1BC1'] endpoints (10984696,8000)-(10984846,8000) [img PKS2-A-302.png #4]",
      "layout": "PKS2-A-302",
      "handle": "1BBF",
      "xy": [
@@ -1546,7 +1272,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1BC1', '1BC3'] endpoints (10984696,8200)-(10984846,8200) [img PKS2-A-302.png #7]",
+     "evidence": "handles ['1BC1', '1BC3'] endpoints (10984696,8200)-(10984846,8200) [img PKS2-A-302.png #5]",
      "layout": "PKS2-A-302",
      "handle": "1BC1",
      "xy": [
@@ -1563,7 +1289,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1BC3', '1BC5'] endpoints (10984696,10368)-(10984846,10368) [img PKS2-A-302.png #8]",
+     "evidence": "handles ['1BC3', '1BC5'] endpoints (10984696,10368)-(10984846,10368) [img PKS2-A-302.png #6]",
      "layout": "PKS2-A-302",
      "handle": "1BC3",
      "xy": [
@@ -1580,7 +1306,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1BC7', '1BC9'] endpoints (11003696,8000)-(11003846,8000) [img PKS2-A-302.png #9]",
+     "evidence": "handles ['1BC7', '1BC9'] endpoints (11003696,8000)-(11003846,8000) [img PKS2-A-302.png #7]",
      "layout": "PKS2-A-302",
      "handle": "1BC7",
      "xy": [
@@ -1597,7 +1323,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1BC9', '1BCB'] endpoints (11003696,8200)-(11003846,8200) [img PKS2-A-302.png #10]",
+     "evidence": "handles ['1BC9', '1BCB'] endpoints (11003696,8200)-(11003846,8200) [img PKS2-A-302.png #8]",
      "layout": "PKS2-A-302",
      "handle": "1BC9",
      "xy": [
@@ -1614,7 +1340,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1BCB', '1BCD'] endpoints (11003696,10368)-(11003846,10368) [img PKS2-A-302.png #11]",
+     "evidence": "handles ['1BCB', '1BCD'] endpoints (11003696,10368)-(11003846,10368) [img PKS2-A-302.png #9]",
      "layout": "PKS2-A-302",
      "handle": "1BCB",
      "xy": [
@@ -1852,7 +1578,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['2008', '200A'] endpoints (14000175,-50)-(14002300,-50) [img PKS2-A-502.png #2]",
+     "evidence": "handles ['2008', '200A'] endpoints (14000175,-50)-(14002300,-50) [img PKS2-A-502.png #1]",
      "layout": "PKS2-A-502",
      "handle": "2008",
      "xy": [
@@ -1869,7 +1595,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['201C', '201D'] endpoints (14000050,5100)-(14000200,5100) [img PKS2-A-502.png #3]",
+     "evidence": "handles ['201C', '201D'] endpoints (14000050,5100)-(14000200,5100) [img PKS2-A-502.png #2]",
      "layout": "PKS2-A-502",
      "handle": "201C",
      "xy": [
@@ -1886,7 +1612,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "3x duplicate segment (A-CUT)",
-     "evidence": "handles ['201D', '2020', '2022'] endpoints (14000050,6600)-(14000200,6600) [img PKS2-A-502.png #4]",
+     "evidence": "handles ['201D', '2020', '2022'] endpoints (14000050,6600)-(14000200,6600) [img PKS2-A-502.png #3]",
      "layout": "PKS2-A-502",
      "handle": "201D",
      "xy": [
@@ -1903,7 +1629,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2020', '2024'] endpoints (14000050,8000)-(14000200,8000) [img PKS2-A-502.png #5]",
+     "evidence": "handles ['2020', '2024'] endpoints (14000050,8000)-(14000200,8000) [img PKS2-A-502.png #4]",
      "layout": "PKS2-A-502",
      "handle": "2020",
      "xy": [
@@ -1920,7 +1646,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['20DA', '20DC'] endpoints (14120000,0)-(14120150,0) [img PKS2-A-502.png #6]",
+     "evidence": "handles ['20DA', '20DC'] endpoints (14120000,0)-(14120150,0) [img PKS2-A-502.png #5]",
      "layout": "PKS2-A-502",
      "handle": "20DA",
      "xy": [
@@ -1937,7 +1663,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT, A-VIS)",
-     "evidence": "handles ['20E5', '20E6'] endpoints (14119980,210)-(14120300,210) [img PKS2-A-502.png #7]",
+     "evidence": "handles ['20E5', '20E6'] endpoints (14119980,210)-(14120300,210) [img PKS2-A-502.png #6]",
      "layout": "PKS2-A-502",
      "handle": "20E5",
      "xy": [
@@ -1954,7 +1680,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['20FE', '2102'] endpoints (14239900,0)-(14240300,0) [img PKS2-A-502.png #8]",
+     "evidence": "handles ['20FE', '2102'] endpoints (14239900,0)-(14240300,0) [img PKS2-A-502.png #7]",
      "layout": "PKS2-A-502",
      "handle": "20FE",
      "xy": [
@@ -2243,9 +1969,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2C6E', '2C70'] endpoints (21999700,-50)-(22000600,-50) [img PKS2-S-504.png #1]",
+     "evidence": "handles ['2CAA', '2CAC'] endpoints (21999700,-50)-(22000600,-50) [img PKS2-S-504.png #1]",
      "layout": "PKS2-S-504",
-     "handle": "2C6E",
+     "handle": "2CAA",
      "xy": [
       21999700.0,
       -50.0
@@ -2260,9 +1986,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['2CAF', '2CB0'] endpoints (22239500,50)-(22239890,50) [img PKS2-S-504.png #2]",
+     "evidence": "handles ['2CEB', '2CEC'] endpoints (22239500,50)-(22239890,50) [img PKS2-S-504.png #2]",
      "layout": "PKS2-S-504",
-     "handle": "2CAF",
+     "handle": "2CEB",
      "xy": [
       22239500.0,
       50.0
@@ -2831,9 +2557,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 400 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2C70, 2C72",
+     "evidence": "handles 2CAC, 2CAE",
      "layout": "Model",
-     "handle": "2C70",
+     "handle": "2CAC",
      "xy": [
       21999850.0,
       0.0
@@ -2848,9 +2574,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (A-CUT / S-STEEL)",
-     "evidence": "handles 2F8E, 2F91",
+     "evidence": "handles 2FCA, 2FCD",
      "layout": "Model",
-     "handle": "2F8E",
+     "handle": "2FCA",
      "xy": [
       24999425.0,
       0.0
@@ -2916,9 +2642,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 250 mm (A-GRID / M-HVAC)",
-     "evidence": "handles 2D88, 2E4D",
+     "evidence": "handles 2DC4, 2E89",
      "layout": "Model",
-     "handle": "2D88",
+     "handle": "2DC4",
      "xy": [
       23016825.0,
       5000.0
@@ -2984,9 +2710,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 250 mm (A-GRID / M-HVAC)",
-     "evidence": "handles 2D8B, 2E50",
+     "evidence": "handles 2DC7, 2E8C",
      "layout": "Model",
-     "handle": "2D8B",
+     "handle": "2DC7",
      "xy": [
       23016825.0,
       10000.0
@@ -3306,7 +3032,7 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 1000 mm (0 / DINDING)",
+     "message": "collinear overlap 1000 mm (X-BASE / A-WALL-CUT)",
      "evidence": "handles E3E, E3F",
      "layout": "Model",
      "handle": "E3E",
@@ -3323,7 +3049,7 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 100 mm (A-GRID / DINDING)",
+     "message": "collinear overlap 100 mm (A-GRID / A-WALL-CUT)",
      "evidence": "handles 1052, DFF",
      "layout": "Model",
      "handle": "1052",
@@ -3493,23 +3219,6 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 205 mm (M-HVAC / E-POWER)",
-     "evidence": "handles 2E47, 2E05",
-     "layout": "Model",
-     "handle": "2E47",
-     "xy": [
-      23000320.0,
-      2500.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
      "message": "collinear overlap 4000 mm (A-VIS-FINE / A-ANNO)",
      "evidence": "handles 1127, 115F",
      "layout": "Model",
@@ -3534,23 +3243,6 @@
      "xy": [
       3012500.0,
       4000.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 205 mm (M-HVAC / E-POWER)",
-     "evidence": "handles 2E4A, 2E07",
-     "layout": "Model",
-     "handle": "2E4A",
-     "xy": [
-      23000320.0,
-      7500.0
      ],
      "space": "model",
      "bbox": null,
@@ -3698,9 +3390,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2CC4, 2CC5",
+     "evidence": "handles 2D00, 2D01",
      "layout": "Model",
-     "handle": "2CC4",
+     "handle": "2D00",
      "xy": [
       22360330.0,
       175.0
@@ -3715,9 +3407,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2CC6, 2CC7",
+     "evidence": "handles 2D02, 2D03",
      "layout": "Model",
-     "handle": "2CC6",
+     "handle": "2D02",
      "xy": [
       22360630.0,
       350.0
@@ -3732,9 +3424,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2CC8, 2CC9",
+     "evidence": "handles 2D04, 2D05",
      "layout": "Model",
-     "handle": "2CC8",
+     "handle": "2D04",
      "xy": [
       22360930.0,
       525.0
@@ -4632,12 +4324,12 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 350 mm (A-CUT / A-CUT)",
-     "evidence": "handles 19E4, 19D0",
+     "message": "collinear overlap 600 mm (A-CUT / A-ANNO)",
+     "evidence": "handles 19E4, 1B49",
      "layout": "Model",
      "handle": "19E4",
      "xy": [
-      10005975.0,
+      10001500.0,
       3700.0
      ],
      "space": "model",
@@ -5058,9 +4750,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 310 mm (A-VIS / A-VIS)",
-     "evidence": "handles 2C8F, 2C8E",
+     "evidence": "handles 2CCB, 2CCA",
      "layout": "Model",
-     "handle": "2C8F",
+     "handle": "2CCB",
      "xy": [
       22120190.0,
       -75.0
@@ -5075,9 +4767,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-VIS / A-VIS)",
-     "evidence": "handles 2C8E, 2C90",
+     "evidence": "handles 2CCA, 2CCC",
      "layout": "Model",
-     "handle": "2C8E",
+     "handle": "2CCA",
      "xy": [
       22120900.0,
       75.0
@@ -5653,9 +5345,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (S-STEEL / A-VIS-FINE)",
-     "evidence": "handles 2F95, 2F98",
+     "evidence": "handles 2FD1, 2FD4",
      "layout": "Model",
-     "handle": "2F95",
+     "handle": "2FD1",
      "xy": [
       25000500.0,
       -750.0
@@ -5670,9 +5362,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 900 mm (A-VIS-FINE / A-VIS)",
-     "evidence": "handles 2F98, 2F96",
+     "evidence": "handles 2FD4, 2FD2",
      "layout": "Model",
-     "handle": "2F98",
+     "handle": "2FD4",
      "xy": [
       25000450.0,
       -750.0
@@ -5686,10 +5378,27 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 5 mm (S-STEEL / S-STEEL)",
-     "evidence": "handles 2F91, 2F92",
+     "message": "collinear overlap 50 mm (S-STEEL / S-STEEL)",
+     "evidence": "handles 2FD1, 2FCD",
      "layout": "Model",
-     "handle": "2F91",
+     "handle": "2FD1",
+     "xy": [
+      24999375.0,
+      -700.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 5 mm (S-STEEL / S-STEEL)",
+     "evidence": "handles 2FCD, 2FCE",
+     "layout": "Model",
+     "handle": "2FCD",
      "xy": [
       24999375.0,
       -5.0
@@ -5704,9 +5413,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 5 mm (S-STEEL / S-STEEL)",
-     "evidence": "handles 2F93, 2F94",
+     "evidence": "handles 2FCF, 2FD0",
      "layout": "Model",
-     "handle": "2F93",
+     "handle": "2FCF",
      "xy": [
       25000575.0,
       -5.0
@@ -5737,7 +5446,7 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 67 mm (DINDING / DINDING)",
+     "message": "collinear overlap 67 mm (A-WALL-CUT / A-WALL-CUT)",
      "evidence": "handles E00, DFF",
      "layout": "Model",
      "handle": "E00",
@@ -5754,7 +5463,7 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 56 mm (DINDING / DINDING)",
+     "message": "collinear overlap 56 mm (A-WALL-CUT / A-WALL-CUT)",
      "evidence": "handles E23, E22",
      "layout": "Model",
      "handle": "E23",
@@ -5771,7 +5480,7 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 1242 mm (DINDING / DINDING)",
+     "message": "collinear overlap 1242 mm (A-WALL-CUT / A-WALL-CUT)",
      "evidence": "handles E33, E32",
      "layout": "Model",
      "handle": "E33",
@@ -5788,7 +5497,7 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 1218 mm (DINDING / DINDING)",
+     "message": "collinear overlap 1218 mm (A-WALL-CUT / A-WALL-CUT)",
      "evidence": "handles E35, E36",
      "layout": "Model",
      "handle": "E35",
@@ -5805,7 +5514,7 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 1242 mm (DINDING / DINDING)",
+     "message": "collinear overlap 1242 mm (A-WALL-CUT / A-WALL-CUT)",
      "evidence": "handles E33, E32",
      "layout": "Model",
      "handle": "E33",
@@ -5822,7 +5531,7 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 1218 mm (DINDING / DINDING)",
+     "message": "collinear overlap 1218 mm (A-WALL-CUT / A-WALL-CUT)",
      "evidence": "handles E35, E36",
      "layout": "Model",
      "handle": "E35",
@@ -6452,9 +6161,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (S-STEEL / A-CUT)",
-     "evidence": "handles 2C0C, 2C0B",
+     "evidence": "handles 2C48, 2C47",
      "layout": "Model",
-     "handle": "2C0C",
+     "handle": "2C48",
      "xy": [
       21359960.0,
       280.0
@@ -6469,9 +6178,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2C8B, 2C8D",
+     "evidence": "handles 2CC7, 2CC9",
      "layout": "Model",
-     "handle": "2C8B",
+     "handle": "2CC7",
      "xy": [
       22120175.0,
       150.0
@@ -6486,9 +6195,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT)",
-     "evidence": "handles 2C8F, 2C8D",
+     "evidence": "handles 2CCB, 2CC9",
      "layout": "Model",
-     "handle": "2C8F",
+     "handle": "2CCB",
      "xy": [
       22120190.0,
       -150.0
@@ -6503,9 +6212,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2CA7, 2CA9",
+     "evidence": "handles 2CE3, 2CE5",
      "layout": "Model",
-     "handle": "2CA7",
+     "handle": "2CE3",
      "xy": [
       22240200.0,
       0.0
@@ -6520,9 +6229,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2CA7, 2CAB",
+     "evidence": "handles 2CE3, 2CE7",
      "layout": "Model",
-     "handle": "2CA7",
+     "handle": "2CE3",
      "xy": [
       22240000.0,
       -300.0
@@ -6537,9 +6246,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 10 mm (A-CUT / S-STEEL)",
-     "evidence": "handles 2CAB, 2CAC",
+     "evidence": "handles 2CE7, 2CE8",
      "layout": "Model",
-     "handle": "2CAB",
+     "handle": "2CE7",
      "xy": [
       22239990.0,
       -110.0
@@ -6554,9 +6263,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2CC4, 2CC5",
+     "evidence": "handles 2D00, 2D01",
      "layout": "Model",
-     "handle": "2CC4",
+     "handle": "2D00",
      "xy": [
       22360000.0,
       175.0
@@ -6571,9 +6280,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2CC6, 2CC7",
+     "evidence": "handles 2D02, 2D03",
      "layout": "Model",
-     "handle": "2CC6",
+     "handle": "2D02",
      "xy": [
       22360300.0,
       350.0
@@ -6588,9 +6297,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2CC8, 2CC9",
+     "evidence": "handles 2D04, 2D05",
      "layout": "Model",
-     "handle": "2CC8",
+     "handle": "2D04",
      "xy": [
       22360600.0,
       525.0
@@ -6605,9 +6314,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2D09, 2D0B",
+     "evidence": "handles 2D45, 2D47",
      "layout": "Model",
-     "handle": "2D09",
+     "handle": "2D45",
      "xy": [
       22480000.0,
       0.0
@@ -6622,9 +6331,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2D0B, 2D0D",
+     "evidence": "handles 2D47, 2D49",
      "layout": "Model",
-     "handle": "2D0B",
+     "handle": "2D47",
      "xy": [
       22480150.0,
       0.0
@@ -6639,9 +6348,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2F90, 2F8E",
+     "evidence": "handles 2FCC, 2FCA",
      "layout": "Model",
-     "handle": "2F90",
+     "handle": "2FCC",
      "xy": [
       24999100.0,
       120.0
@@ -6659,156 +6368,18 @@
    "title": "Hatch pattern prints with spacing >= 0.8 mm",
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
-   "status": "FAIL",
+   "status": "PASS",
    "note": "",
-   "findings": [
-    {
-     "rule": "GEO-004",
-     "severity": "MEDIUM",
-     "message": "hatch 'GRAVEL' prints 0.12 mm spacing (< 0.8)",
-     "evidence": "pattern spacing 12.23 model units; layout PKS2-A-301 [img PKS2-A-301.png #8]",
-     "layout": "PKS2-A-301",
-     "handle": "19C3",
-     "xy": [
-      10008600.0,
-      -125.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-004",
-     "severity": "MEDIUM",
-     "message": "hatch 'GRAVEL' prints 0.12 mm spacing (< 0.8)",
-     "evidence": "pattern spacing 12.23 model units; layout PKS2-A-302 [img PKS2-A-302.png #12]",
-     "layout": "PKS2-A-302",
-     "handle": "1B98",
-     "xy": [
-      10992500.0,
-      -125.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-004",
-     "severity": "MEDIUM",
-     "message": "hatch 'GRAVEL' prints 0.12 mm spacing (< 0.8)",
-     "evidence": "pattern spacing 6.12 model units; layout PKS2-A-502 [img PKS2-A-502.png #9]",
-     "layout": "PKS2-A-502",
-     "handle": "2009",
-     "xy": [
-      14001237.5,
-      -125.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    }
-   ]
+   "findings": []
   },
   {
    "rule": "GEO-005",
    "title": "Cross-discipline clash candidates (needs human confirmation)",
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
-   "status": "FAIL",
+   "status": "PASS",
    "note": "322 closed outlines in disciplines ['E', 'FP', 'M', 'S']",
-   "findings": [
-    {
-     "rule": "GEO-005",
-     "severity": "HIGH",
-     "message": "clash candidate E-POWER x M-HVAC (0.0223 m2)",
-     "evidence": "handles 2E04 & 2E47 overlap area 22334 mm2 [img PKS2-ME-101.png #1]",
-     "layout": "PKS2-ME-101",
-     "handle": "2E04",
-     "xy": [
-      23000432.4,
-      2557.5
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "engineering",
-     "method": "deterministic",
-     "fix": "Confirm with discipline coordinator; geometry overlap only"
-    },
-    {
-     "rule": "GEO-005",
-     "severity": "HIGH",
-     "message": "clash candidate E-POWER x M-HVAC (0.0223 m2)",
-     "evidence": "handles 2E06 & 2E4A overlap area 22334 mm2 [img PKS2-ME-101.png #2]",
-     "layout": "PKS2-ME-101",
-     "handle": "2E06",
-     "xy": [
-      23000432.4,
-      7557.5
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "engineering",
-     "method": "deterministic",
-     "fix": "Confirm with discipline coordinator; geometry overlap only"
-    },
-    {
-     "rule": "GEO-005",
-     "severity": "HIGH",
-     "message": "clash candidate E-POWER x M-HVAC (0.0328 m2)",
-     "evidence": "handles 2E12 & 2E3E overlap area 32815 mm2 [img PKS2-ME-101.png #3]",
-     "layout": "PKS2-ME-101",
-     "handle": "2E12",
-     "xy": [
-      23003000.0,
-      14891.8
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "engineering",
-     "method": "deterministic",
-     "fix": "Confirm with discipline coordinator; geometry overlap only"
-    },
-    {
-     "rule": "GEO-005",
-     "severity": "HIGH",
-     "message": "clash candidate E-POWER x M-HVAC (0.0328 m2)",
-     "evidence": "handles 2E14 & 2E41 overlap area 32815 mm2 [img PKS2-ME-101.png #4]",
-     "layout": "PKS2-ME-101",
-     "handle": "2E14",
-     "xy": [
-      23008600.0,
-      14891.8
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "engineering",
-     "method": "deterministic",
-     "fix": "Confirm with discipline coordinator; geometry overlap only"
-    },
-    {
-     "rule": "GEO-005",
-     "severity": "HIGH",
-     "message": "clash candidate E-POWER x M-HVAC (0.0100 m2)",
-     "evidence": "handles 2E1E & 2E56 overlap area 9969 mm2 [img PKS2-ME-101.png #5]",
-     "layout": "PKS2-ME-101",
-     "handle": "2E1E",
-     "xy": [
-      23009148.0,
-      -3468.7
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "engineering",
-     "method": "deterministic",
-     "fix": "Confirm with discipline coordinator; geometry overlap only"
-    }
-   ]
+   "findings": []
   },
   {
    "rule": "DIM-001",
@@ -6816,7 +6387,7 @@
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
    "status": "PASS",
-   "note": "191 dims, 0 with override text",
+   "note": "195 dims, 0 with override text",
    "findings": []
   },
   {
@@ -6825,7 +6396,7 @@
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
    "status": "FAIL",
-   "note": "191 linear dims; endpoint must lie within 5.0 mm of a vertex or segment",
+   "note": "195 linear dims; endpoint must lie within 5.0 mm of a vertex or segment",
    "findings": [
     {
      "rule": "DIM-002",
@@ -8074,7 +7645,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint3=(22360300,0); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2CD0",
+     "handle": "2D0C",
      "xy": [
       22360300.0,
       0.0
@@ -8091,7 +7662,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(22361000,350); defpoint3=(22361000,525); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2CDF",
+     "handle": "2D1B",
      "xy": [
       22361000.0,
       350.0
@@ -8108,7 +7679,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(22361100,700); defpoint3=(22361100,1700); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2CEE",
+     "handle": "2D2A",
      "xy": [
       22361100.0,
       700.0
@@ -8153,54 +7724,9 @@
    "title": "Plan/section/detail views carry dimensions",
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
-   "status": "FAIL",
+   "status": "PASS",
    "note": "keyword heuristic on view titles; detail completeness itself is AI-001/human",
-   "findings": [
-    {
-     "rule": "DIM-007",
-     "severity": "MEDIUM",
-     "message": "view 'DETAIL A - TUMPUAN KK1' (1:20) shows no dimensions",
-     "evidence": "0 DIMENSION entities inside viewport model window (21119520, -580, 21121492, 712) [img PKS2-S-503.png #2]",
-     "layout": "PKS2-S-503",
-     "handle": "2C26",
-     "xy": [
-      80.5,
-      113.3
-     ],
-     "space": "paper",
-     "bbox": [
-      31.16,
-      81.0,
-      129.76,
-      145.6
-     ],
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "DIM-007",
-     "severity": "MEDIUM",
-     "message": "view 'DETAIL B - PUNCAK KK1' (1:20) shows no dimensions",
-     "evidence": "0 DIMENSION entities inside viewport model window (21239370, -812, 21241354, 362) [img PKS2-S-503.png #3]",
-     "layout": "PKS2-S-503",
-     "handle": "2C27",
-     "xy": [
-      183.3,
-      108.8
-     ],
-     "space": "paper",
-     "bbox": [
-      133.66,
-      79.4,
-      232.84,
-      138.1
-     ],
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    }
-   ]
+   "findings": []
   },
   {
    "rule": "VIS-001",

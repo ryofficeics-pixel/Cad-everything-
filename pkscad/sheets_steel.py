@@ -81,6 +81,8 @@ def truss_details(s: Sheet):
     v.label("Base plate 220x150x10", (100, 5), (700, 50), h=H)
     v.label("Angkur 2 M12 L=300", (45, -200), (700, -250), h=H)
     v.label("Ring balok 15x20", (0, -300), (700, -450), h=H)
+    v.dim((-45, 0), (45, 0), -650)                                   # anchor spacing (icsqa DIM-007)
+    v.dim((-110, 0), (110, 0), -850)                                 # base plate width
     view_title(s, 4500, 6300, "DETAIL A - TUMPUAN KK1", "1:20", w=6500)
 
     # --- detail B: puncak (1:20)
@@ -98,6 +100,8 @@ def truss_details(s: Sheet):
     v.label("Nok uPVC", (100, 40), (650, 300), h=H)
     v.label("Buhul t=6, baut M12", (120, -600), (650, -450), h=H)
     v.label("King post CNP100", (50, -700), (650, -750), h=H)
+    v.dim((-120, -700), (120, -700), -200)                           # buhul bottom edge (icsqa DIM-007)
+    v.dim((-250, 40), (250, 40), 200)                                # nok cap
     view_title(s, 15500, 6300, "DETAIL B - PUNCAK KK1", "1:20", w=6500)
 
     # --- detail C: gording (1:10), drawn along the top chord

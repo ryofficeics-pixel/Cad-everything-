@@ -112,6 +112,7 @@ def build(spec: dict, root: Path, only=None):
         draw_frame(s, spec["project"], title, name, NOTES_BASE + notes, i + 1, total, disc)
         names.append(name)
     paper.finalize_layers(doc)
+    paper.normalize_owner_layers(doc)
     for n in [ly.name for ly in doc.layouts if ly.name not in names and ly.name != "Model"]:
         doc.layouts.delete(n)
     return doc, names

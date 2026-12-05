@@ -105,7 +105,7 @@ def beam_plan(s: Sheet):
     tag(v, "B2 15x25", 4300, 2800)
     tag(v, "B2 15x25", 3200, 9000, rot=90)
     tag(v, "B3", 400, -1400, rot=90)
-    tag(v, "B3", 10400, -1900, rot=90)
+    tag(v, "B3", 9800, -1900, rot=90)  # clear of notes (icsqa TXT-003)
     tag(v, "B4", 2400, -3100)
     tag(v, "B4", 8700, -4100)
     grid_dims(v)

@@ -354,7 +354,7 @@ def sec_AA(s: Sheet):
     L("Sloof S1 15x40 (E.13)", (17200, -450), (18200, -3050))
     L("Footplat 100x100x20 D13-150 (E.12)", (5800, -1400), (7000, -3050))
     L("Lantai kerja 5 cm (E.10)", (11000, -1525), (12400, -3050))
-    L("Tangga darurat baja (E.59)", (-450, 4180), (1500, 4700))
+    L("Tangga darurat baja (E.59)", (-450, 4180), (1500, 3700))
     view_title(s, TITLE_X, 25000, "POTONGAN A-A", "1 : 100", w=5800)
     s.text("(memotong as B, arah pandang ke Barat)", TITLE_X, 23900, h=170)
 
@@ -418,9 +418,9 @@ def sec_BB(s: Sheet):
     v.text("plafon FFL+3.80", 7500, M.PLAFON - 300, h=180)
     v.text("plafon FFL+3.20", -1800, M.PLAFON_R - 300, h=180)
     L = v.label
-    L("Ruang 2 annex: balok tumpu bangunan lama (angkur kimia)", (-2000, 4090), (-3000, 2600))
+    L("Ruang 2 annex: balok tumpu bangunan lama (angkur kimia)", (-2000, 4090), (-3000, 1300))
     L("Balok tepi B4 15x30  ASUMSI", (-3770, 3900), (-4600, 3300))
-    L("Partisi semi permanen (E.31)", (253, 7200), (2500, 7600))
+    L("Partisi semi permanen (E.31)", (253, 7200), (2500, 6900))
     L("Sopi-sopi + ring miring", (15229, 9500), (12500, 10200))
     L("Batang kuda-kuda terpotong", (5000, 10300), (6500, 11800))
     L("Dinding R2 s/d nok", (-1500, 9500), (-2500, 7300))

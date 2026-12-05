@@ -1,0 +1,236 @@
+"""Plan-based sheets on the owner's Lt1/Lt2 base: rencana lantai, plafon, ME Lt2, ME Lt1."""
+from __future__ import annotations
+
+from ezdxf.addons import Importer
+from ezdxf.enums import TextEntityAlignment as TA
+from ezdxf.math import Matrix44
+
+from pkscad import model as M
+from pkscad.plans import Sheet
+from pkscad.rework import grid_bubbles, load_source, pick
+from pkscad.views import View
+
+GRID = {"x": {"labels": M.GX_LAB, "pos": M.GX}, "y": {"labels": M.GY_LAB, "pos": M.GY}}
+HALL = (200, 304, 17250, 15154)          # interior hall (x0, y0, x1, y1)
+R1_IN = (200, -2696, 4625, 228)
+R2_IN = (7400, -3696, 10050, 228)
+
+
+def make_base_blocks(doc, spec, root):
+    src = load_source(root / spec["source"])
+    for sh, name in zip(spec["sheets"], ("BASE_LT1", "BASE_LT2")):
+        ents = [e for e in pick(src, sh["region"], set(spec["skip_layers"]), spec["skip_texts"] + ["DN"])
+                if e.dxftype() not in ("DIMENSION", "MTEXT", "TEXT")]
+        blk = doc.blocks.new(name)
+        imp = Importer(src, doc)
+        imp.import_entities(ents, blk)
+        imp.finalize()
+        m = Matrix44.translate(-sh["origin"][0], -sh["origin"][1], 0)
+        for e in blk:
+            e.transform(m)
+            e.dxf.color = 8
+            if e.dxftype() == "INSERT":
+                e.dxf.layer = "BASE"
+
+
+def base(s: Sheet, name):
+    s.msp.add_blockref(name, s.p(0, 0), dxfattribs={"layer": "BASE", "color": 8})
+    grid_bubbles(s, GRID)
+
+
+def grid_dims(v: View):
+    v.dim_chain([(x, 15304) for x in M.GX], 1800)
+    v.dim_chain([(17400, y) for y in M.GY], 2600, vertical=True)
+
+
+def room_labels(v: View, z="+4.20"):
+    v.text("HALL", 8600, 8600, h=350)
+    v.text(z, 8600, 8000, h=250)
+    v.text("RUANG 1", 2400, -1000, h=200)
+    v.text("RUANG 2", 8700, -1600, h=180)
+    v.text("SHAFT", 6600, -1300, h=150, rot=90)
+
+
+def pattern(v: View, box, dx, dy, layer="V-THIN"):
+    x0, y0, x1, y1 = box
+    x = x0 + dx
+    while x < x1:
+        v.line((x, y0), (x, y1), layer)
+        x += dx
+    y = y0 + dy
+    while y < y1:
+        v.line((x0, y), (x1, y), layer)
+        y += dy
+
+
+# --------------------------------------------------------------- ME positions (ASUMSI, jumlah sesuai RAB)
+LAMPS = ([(x, y) for x in (1433, 4300, 7167, 10033, 12900, 15767)
+          for y in (1071, 3214, 5357, 7500, 9643, 11786, 13929)]
+         + [(1400, -1400), (3400, -1400), (8700, -2500), (8700, -1000), (-500, 12600)])        # 47 (E.50)
+SWITCHES = [(450, 11900), (450, 12150), (450, 12400), (16950, 13700), (16950, 13450),
+            (1300, 0), (9800, 0)]                                                              # 7 (E.49)
+OUTLETS = [(450, 2500), (450, 7500), (450, 13000), (450, -1800), (16950, 2800), (16950, 7500),
+           (16950, 11500), (3000, 14850), (8600, 14850), (13600, 14850), (16200, 14850),
+           (12500, 650), (15500, 650), (9200, -3400)]                                         # 14 (E.47)
+FLOOR_OUTLETS = [(x, y) for x in (2867, 5733, 8600, 11467, 14333) for y in (3750, 7500, 11250)]   # 15 (E.48)
+AC_2PK = [(2900, 14950, 0), (8600, 14950, 0), (14300, 14950, 0), (400, 3000, 90), (400, 8000, 90),
+          (16950, 5500, 270), (16950, 10500, 270)]                                            # 7 (E.53)
+AC_1PK = [(2300, -2550, 180), (8700, -3550, 180)]                                              # 2 (E.52)
+SMOKE = [(x, y) for x in (2867, 8600, 14333) for y in (2500, 7500, 12500)]                     # 9 (E.58)
+MCP = [(450, 10200), (16950, 13000)]
+SDP = (6650, 500)
+FACP = (10700, 500)
+PARK_LAMPS = [(x, y) for x in (2900, 8650, 14350) for y in (2500, 7500, 12500)]                # 9 (E.55)
+PARK_SW = [(250, 5000), (16950, 5000)]                                                          # 2 (E.54)
+ODU = [(1200 + 2300 * i, 14650) for i in range(7)] + [(16850, 3000), (16850, 8500)]          # 9
+
+
+def sym_lamp(v, x, y):
+    v.rect(x - 600, y - 75, x + 600, y + 75, "M-ELEC")
+    v.line((x - 600, y), (x + 600, y), "M-ELEC")
+
+
+def sym_switch(v, x, y):
+    v.circle(x, y, 90, "M-ELEC", fill=True)
+    v.line((x, y), (x + 200, y + 200), "M-ELEC")
+
+
+def sym_outlet(v, x, y, floor=False):
+    v.circle(x, y, 130, "M-ELEC")
+    if floor:
+        v.rect(x - 180, y - 180, x + 180, y + 180, "M-ELEC")
+    else:
+        v.line((x - 130, y), (x + 130, y), "M-ELEC")
+
+
+def sym_ac(v, x, y, rot, label):
+    w, d = (1000, 250) if rot in (0, 180) else (250, 1000)
+    v.rect(x - w / 2, y - d / 2, x + w / 2, y + d / 2, "M-HVAC")
+    v.line((x - w / 2, y - d / 2), (x + w / 2, y + d / 2), "M-HVAC")
+    v.text(label, x, y + (d / 2 + 200 if rot in (0, 180) else 0), h=130)
+
+
+def sym_smoke(v, x, y):
+    v.circle(x, y, 180, "M-FIRE")
+    v.text("S", x, y, h=150)
+
+
+def legend(v: View, x, y, rows, title, per_col=5, col_w=7000):
+    v.text(title, x, y, h=230, align=TA.MIDDLE_LEFT)
+    v.line((x, y - 250), (x + 2 * col_w - 400, y - 250), "V-ANNO")
+    for i, (draw, txt) in enumerate(rows):
+        cx = x + (i // per_col) * col_w
+        yy = y - 700 - (i % per_col) * 650
+        draw(v, cx + 500, yy)
+        v.text(txt, cx + 1200, yy, h=150, align=TA.MIDDLE_LEFT)
+
+
+# --------------------------------------------------------------- sheets
+def floor_plan(s: Sheet):
+    base(s, "BASE_LT2")
+    v = View(s, 0, 0)
+    for box in (HALL, R1_IN, R2_IN):
+        pattern(v, box, 600, 600)
+    room_labels(v)
+    grid_dims(v)
+    v.label("Keramik 60x60 ex Platinum (E.38)", (15500, 12500), (20400, 13500), h=170)
+    v.label("Plint keramik h=10 cm (ASUMSI)", (17240, 3000), (20400, 2000), h=170)
+    v.label("Stop kontak lantai: lihat ME-101", (16000, 7500), (20400, 8000), h=170)
+
+
+def ceiling_plan(s: Sheet):
+    base(s, "BASE_LT2")
+    v = View(s, 0, 0)
+    for box in (HALL, R1_IN, R2_IN):
+        pattern(v, box, 1200, 600)
+    for x, y in LAMPS[:-1]:
+        v.rect(x - 600, y - 75, x + 600, y + 75, "V-THIN")
+    for x, y in SMOKE:
+        v.circle(x, y, 180, "V-THIN")
+    for x, y in ((3000, 13000), (14300, 2000)):
+        v.rect(x - 300, y - 300, x + 300, y + 300, "V-SEEN")
+        v.line((x - 300, y - 300), (x + 300, y + 300), "V-SEEN")
+    room_labels(v, "plafon +8.00")
+    grid_dims(v)
+    v.label("Plafon akustik 60x120 (E.37)", (15500, 12500), (20400, 13500), h=170)
+    v.label("Manhole 60x60 (ASUMSI)", (14300, 2000), (20400, 1500), h=170)
+    lx, ly = max(LAMPS[:-1], key=lambda p: (round(p[0], -2), -abs(p[1] - 9000)))
+    v.label("Lampu & smoke det.: ME-101", (lx + 600, ly), (20400, 9000), h=170)
+
+
+def me_lt2(s: Sheet):
+    base(s, "BASE_LT2")
+    v = View(s, 0, 0)
+    for p in LAMPS:
+        sym_lamp(v, *p)
+    for p in SWITCHES:
+        sym_switch(v, *p)
+    for p in OUTLETS:
+        sym_outlet(v, *p)
+    for p in FLOOR_OUTLETS:
+        sym_outlet(v, *p, floor=True)
+    for x, y, r in AC_2PK:
+        sym_ac(v, x, y, r, "AC 2PK")
+    for x, y, r in AC_1PK:
+        sym_ac(v, x, y, r, "AC 1PK")
+    for p in SMOKE:
+        sym_smoke(v, *p)
+    for x, y in MCP:
+        v.rect(x - 120, y - 120, x + 120, y + 120, "M-FIRE")
+        v.text("MCP", x + 450, y, h=120)
+    for (x, y), t in ((SDP, "SDP"), (FACP, "FACP")):
+        v.cut_rect(x - 300, y - 100, x + 300, y + 100, "SOLID", outline="M-ELEC")
+        v.text(t, x, y + 350, h=170)
+    v.poly([(1000, 1300), (16200, 1300), (16200, 14150), (1000, 14150)], "M-TRAY", closed=True)
+    v.line((8600, 1300), (8600, 14150), "M-TRAY")
+    v.line((6650, 600), (6650, 1300), "M-TRAY")
+    room_labels(v)
+    rows = [
+        (lambda v, x, y: sym_lamp(v, x, y), "Lampu T8 36W ex Inlite - 47 titik (E.50)"),
+        (lambda v, x, y: sym_switch(v, x, y), "Saklar ex Schneider - 7 titik (E.49)"),
+        (lambda v, x, y: sym_outlet(v, x, y), "Stop kontak dinding h+0.30 - 14 (E.47)"),
+        (lambda v, x, y: sym_outlet(v, x, y, True), "Stop kontak lantai isi 2 - 15 (E.48)"),
+        (lambda v, x, y: sym_ac(v, x, y, 0, ""), "AC 2PK 7 unit / 1PK 2 unit Gree (E.52/53)"),
+        (lambda v, x, y: sym_smoke(v, x, y), "Smoke detector - 9 unit (E.58)"),
+        (lambda v, x, y: v.rect(x - 120, y - 120, x + 120, y + 120, "M-FIRE"), "Manual call point + panel FACP"),
+        (lambda v, x, y: v.line((x - 400, y), (x + 400, y), "M-TRAY"), "Cable tray atas plafon (E.45) rute usulan"),
+        (lambda v, x, y: v.cut_rect(x - 300, y - 100, x + 300, y + 100, "SOLID", outline="M-ELEC"),
+         "SDP (E.43); feeder NYY dari MDP by owner"),
+    ]
+    legend(v, 10900, -1000, rows, "LEGENDA ME LT.2")
+    v.text("Stop kontak AC 9 titik (E.51) di dekat tiap unit AC.", 10900, -5000, h=150, align=TA.MIDDLE_LEFT)
+    v.text("Kabel NYM 3x2.5 / 3x4 dlm conduit (E.44).", 10900, -5400, h=150, align=TA.MIDDLE_LEFT)
+    v.text("Posisi titik = ASUMSI; jumlah sesuai RAB.", 10900, -5800, h=150, align=TA.MIDDLE_LEFT)
+    v.text("Pipa AC ke ODU di bawah dak Lt1 (ME-102).", 10900, -6200, h=150, align=TA.MIDDLE_LEFT)
+
+
+def me_lt1(s: Sheet):
+    base(s, "BASE_LT1")
+    v = View(s, 0, 0)
+    for x, y in PARK_LAMPS:
+        v.circle(x, y, 200, "M-ELEC")
+        v.line((x - 140, y - 140), (x + 140, y + 140), "M-ELEC")
+        v.line((x - 140, y + 140), (x + 140, y - 140), "M-ELEC")
+    for p in PARK_SW:
+        sym_switch(v, *p)
+    for x, y in ODU:
+        v.rect(x - 450, y - 175, x + 450, y + 175, "M-HVAC")
+        v.circle(x, y, 120, "M-HVAC")
+    v.cut_rect(17900, 15600, 18300, 16000, "SOLID", outline="M-ELEC")
+    v.poly([(17200, 15000), (17900, 15600)], "M-TRAY")
+    v.line((6650, 0), (6650, -1200), "M-TRAY")
+    v.text("riser kabel ke SDP Lt2 (via shaft)", 6900, -1500, h=150, align=TA.MIDDLE_LEFT)
+    v.text("PARKIR ±0.00", 8650, 8300, h=300)
+    rows = [
+        (lambda v, x, y: v.circle(x, y, 200, "M-ELEC"), "Lampu parkir LED 50W E27 - 9 unit (E.55)"),
+        (lambda v, x, y: sym_switch(v, x, y), "Saklar lampu parkir - 2 titik (E.54)"),
+        (lambda v, x, y: v.rect(x - 450, y - 175, x + 450, y + 175, "M-HVAC"),
+         "ODU AC 9 unit digantung bawah dak (E.52/53)"),
+        (lambda v, x, y: v.cut_rect(x - 200, y - 200, x + 200, y + 200, "SOLID", outline="M-ELEC"),
+         "Bak kontrol grounding + uji megger (E.56)"),
+        (lambda v, x, y: v.line((x - 400, y), (x + 400, y), "M-TRAY"), "Kabel turun penangkal petir (E.57)"),
+    ]
+    legend(v, 10900, -2600, rows, "LEGENDA ME LT.1", per_col=3)
+    v.text("Bawah ODU min. +2.40 dari lantai (ASUMSI).", 10900, -5600, h=150, align=TA.MIDDLE_LEFT)
+    v.text("Garis parkir cat minyak (E.61).", 10900, -6000, h=150, align=TA.MIDDLE_LEFT)
+    v.text("Posisi titik = ASUMSI; jumlah sesuai RAB.", 10900, -6400, h=150, align=TA.MIDDLE_LEFT)

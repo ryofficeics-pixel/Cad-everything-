@@ -54,6 +54,7 @@ class Sheet:
         h.paths.add_polyline_path([self.p(x0, y0), self.p(x1, y0), self.p(x1, y1), self.p(x0, y1)])
 
     def text(self, s, x, y, h=TXT, layer="A-TEXT", align=TA.MIDDLE_CENTER, rot=0):
+        s = s.replace("Ø", "ϕ").replace("ø", "ϕ")   # renderer fills Ø holes; ϕ is safe
         t = self.msp.add_text(s, height=h, rotation=rot, dxfattribs={"layer": layer, "style": "PKS"})
         t.set_placement(self.p(x, y), align=align)
 

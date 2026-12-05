@@ -50,7 +50,7 @@ def truss_details(s: Sheet):
     for x, lab in ((M.GX[0], "A"), (M.RIDGE_X, "B"), (6000, "C")):
         z = M.roof_top(x) if lab != "A" else M.RING_TOP + 100
         v.circle(x, z, 450, "V-SYMB")
-        v.text(lab, x + 600, z + 500, h=250)
+        v.text(lab, *((x - 800, z - 400) if lab == "A" else (x + 600, z + 500)), h=250)   # A: clear of the eave
     v.label("Top chord CNP200x75x20x2.3 (E.34)", (3000, M.roof_top(3000) - 100), (3500, M.RIDGE_TOP + 900), h=H)
     v.label("Bottom chord CNP200", (12500, M.RING_TOP + 100), (13000, M.RING_TOP - 600), h=H)
     xn = M.truss_nodes()[3]

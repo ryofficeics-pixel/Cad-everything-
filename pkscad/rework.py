@@ -180,7 +180,7 @@ def section_mark(s: Sheet, x, y, letter, ref, direction):
 
 def callouts(s: Sheet):
     # potongan A-A: memotong y=9300, pandang ke Barat (atas)
-    for x in (-4300, 23700):
+    for x in (-3500, 23700):                    # west mark clear of the grid B bubble
         s.line((x - 700 if x > 0 else x + 700, 9300), (x + 1500 if x < 0 else x - 1500, 9300), "V-CUT", )
         section_mark(s, x, 9300 + 0, "A", "A-301", (0, 1))
     # potongan B-B: x=8650, pandang ke Utara (kanan)

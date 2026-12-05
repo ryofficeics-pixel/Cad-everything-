@@ -454,12 +454,12 @@ def roof_plan(s: Sheet):
         v.line((x, M.ROOF_Y_E_SOUTH if x < 0 else 0), (x, M.ROOF_Y_W), "V-SEEN")      # talang
     sk = M.ROOF_SKYLIGHT
     v.cut_rect(sk["x"][0], sk["y"][0], sk["x"][1], sk["y"][1], "NET", outline="V-SEEN")
-    for yy in (-2800, 4000, 11000):
+    for yy in (-3250, 3750, 10750):                 # gording lines every 500: arrow and text in the gaps
         v.s.arrow(v.P(6500, yy), v.P(2500, yy), "V-SYMB", size=350)
-        v.text("i = 15°", 4500, yy + 400, h=220)
-    for yy in (4000, 11000):
+        v.text("i = 15°", 4500, yy + 500, h=220)
+    for yy in (3750, 10750):
         v.s.arrow(v.P(12500, yy), v.P(16000, yy), "V-SYMB", size=350)
-        v.text("i = 20°", 14200, yy + 400, h=220)
+        v.text("i = 20°", 14200, yy + 500, h=220)
     for p in [(-450, -3800), (-450, 5800), (-450, 15400), (17650, 200), (17650, 15400)]:
         v.circle(*p, 120, "V-SEEN")
     v.text("RWP Ø3\" (5 titik) ASUMSI", -1500, -4600, h=170, align=TA.MIDDLE_LEFT)
@@ -473,7 +473,7 @@ def roof_plan(s: Sheet):
         v.text("KK1", 1500, y + 250, h=170)
     for y in M.KK2_Y:
         v.line((0, y), (M.RIDGE_X, y), "S-BEAM")
-        v.text("KK2", 1500, y + 250, h=170)
+        v.text("KK2", 1500, min(k * 500 + 250 for k in range(-10, 40) if k * 500 + 250 - y >= 200), h=170)
     v.rect(50, -2846, 17400, 15304, "V-HIDDEN")
     L = v.label
     L("Atap uPVC 2 layer (E.35)", (15000, 13000), (20400, 14000))
@@ -484,5 +484,9 @@ def roof_plan(s: Sheet):
     v.dim_chain([(M.ROOF_X0, M.ROOF_Y_W), (M.RIDGE_X, M.ROOF_Y_W), (M.ROOF_X1, M.ROOF_Y_W)], 1500)
     v.dim_chain([(M.ROOF_X1, 0), (M.ROOF_X1, M.ROOF_Y_W)], 1800, vertical=True, total=False)
     v.dim_chain([(M.ROOF_X0, M.ROOF_Y_E_SOUTH), (M.ROOF_X0, M.ROOF_Y_W)], -2600, vertical=True, total=False)
-    v.dim_chain([(M.ROOF_X0, 15600), (0, 15600)], 700, total=False)
-    v.dim_chain([(17200, 15600), (M.ROOF_X1, 15600)], 700, total=False)
+    for a, b, dx in (((M.ROOF_X0, 15600), (0, 15600), -1), ((17200, 15600), (M.ROOF_X1, 15600), 1)):
+        d = v.dim(a, b, 700)                        # 600 overhang: text outboard, clear of the extension lines
+        xs = (d.dxf.defpoint2.x, d.dxf.defpoint3.x)
+        ov = d.override()
+        ov.set_location(((min(xs) - 450) if dx < 0 else (max(xs) + 450), d.dxf.text_midpoint.y), leader=False)
+        ov.render()

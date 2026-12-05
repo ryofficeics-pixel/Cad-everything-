@@ -23,7 +23,7 @@ from icsqa.CAD_VISUAL_HARD import _shrink, collect_hatches, collect_paper_segmen
 from icsqa.collect import from_doc
 from icsqa.core import Rules
 
-INSET, CLEAR, MARGIN = 0.25, 1.0, 1.5          # mm printed
+INSET, CLEAR, MARGIN = 0.0, 1.0, 1.5           # mm printed (INSET = icsqa hva_text_inset_mm)
 RADII = (5, 7, 9, 12, 15, 19, 24, 30, 38)       # mm printed
 ANGLES = range(0, 360, 10)
 HALO = 0.7

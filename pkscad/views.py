@@ -104,6 +104,7 @@ class View:
             base = (pa[0], pa[1] + offset * self.k)
             ang = 0
         self.s.dim(pa, pb, base, ang)
+        return self.s._last_dim
 
     def dim_chain(self, pts, offset, vertical=False, total=True):
         for a, b in zip(pts, pts[1:]):

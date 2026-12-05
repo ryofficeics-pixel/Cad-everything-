@@ -39,7 +39,7 @@ params:
   edge_band_mm: 3.0
   leader_layers: ['*-ANNO*', '*LDR*', '*LEADER*']
   hva_ignore_layers: [G-VPORT]
-  hva_text_inset_mm: 0.25
+  hva_text_inset_mm: 0.0       # A3 visual review: grazing lines read as strike-through
   hva_attach_mm: 1.5
   hva_text_clearance_mm: 1.0
   hva_leader_target_mm: 1.0

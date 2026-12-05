@@ -13,15 +13,15 @@
   "CRITICAL": 0,
   "HIGH": 0,
   "MEDIUM": 57,
-  "LOW": 341,
+  "LOW": 337,
   "INFO": 1
  },
  "source_hashes": {
-  "output/PKS2-SET-REV00.dxf": "a0b547c0a262b1c612e4b32d765d257aed0915b9d531d8ca5e83c8f74880df19",
-  "output/PKS2-SET-REV00.pdf": "03247667d5e909803e9bee5a18509b84d7ccdf372f48ed36e22063476a9f8a62"
+  "output/PKS2-SET-REV00.dxf": "4119ed1dbc6da65e80926bb487c2dbf626bd87cae4804aa3d1a9d499bcdb6ccc",
+  "output/PKS2-SET-REV00.pdf": "e2d91780cbc9a1c6652ea968f59f2a4fabb674b0b0cb431ca5608f6905c570f2"
  },
  "source_unchanged": true,
- "seconds": 19.6,
+ "seconds": 19.2,
  "evidence_images": {
   "PKS2-A-102": "output/qa/evidence/PKS2-A-102.png",
   "PKS2-A-103": "output/qa/evidence/PKS2-A-103.png",
@@ -223,9 +223,9 @@
      "rule": "LAY-004",
      "severity": "LOW",
      "message": "139 entities with explicit color in Model",
-     "evidence": "first #11C7 HATCH color=7",
+     "evidence": "first #11C8 HATCH color=7",
      "layout": "Model",
-     "handle": "11C7",
+     "handle": "11C8",
      "xy": null,
      "space": "model",
      "bbox": null,
@@ -283,7 +283,7 @@
    "module": "CAD_LINT",
    "method": "deterministic",
    "status": "PASS",
-   "note": "2133 printed text instances",
+   "note": "2151 printed text instances",
    "findings": []
   },
   {
@@ -355,7 +355,7 @@
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
    "status": "FAIL",
-   "note": "5044 segments scanned",
+   "note": "5046 segments scanned",
    "findings": [
     {
      "rule": "GEO-003",
@@ -380,7 +380,7 @@
      "message": "zero-length segment on A-VIS",
      "evidence": "start=end=(8009429.0,2100.0)",
      "layout": "Model",
-     "handle": "181E",
+     "handle": "1844",
      "xy": [
       8009429.0,
       2100.0
@@ -397,7 +397,7 @@
      "message": "zero-length segment on A-VIS",
      "evidence": "start=end=(8013729.0,4200.0)",
      "layout": "Model",
-     "handle": "1826",
+     "handle": "184C",
      "xy": [
       8013729.0,
       4200.0
@@ -414,7 +414,7 @@
      "message": "zero-length segment on A-VIS",
      "evidence": "start=end=(8994350.0,2100.0)",
      "layout": "Model",
-     "handle": "194F",
+     "handle": "1975",
      "xy": [
       8994350.0,
       2100.0
@@ -431,7 +431,7 @@
      "message": "zero-length segment on A-VIS",
      "evidence": "start=end=(8990050.0,4200.0)",
      "layout": "Model",
-     "handle": "1957",
+     "handle": "197D",
      "xy": [
       8990050.0,
       4200.0
@@ -448,7 +448,7 @@
      "message": "zero-length segment on A-VIS",
      "evidence": "start=end=(13005650.0,2100.0)",
      "layout": "Model",
-     "handle": "1EBF",
+     "handle": "1EE5",
      "xy": [
       13005650.0,
       2100.0
@@ -465,7 +465,7 @@
      "message": "zero-length segment on A-VIS",
      "evidence": "start=end=(13009950.0,4200.0)",
      "layout": "Model",
-     "handle": "1EC7",
+     "handle": "1EED",
      "xy": [
       13009950.0,
       4200.0
@@ -482,7 +482,7 @@
      "message": "zero-length segment on A-VIS",
      "evidence": "start=end=(14989037.0,2918.1)",
      "layout": "Model",
-     "handle": "220B",
+     "handle": "2232",
      "xy": [
       14989037.0,
       2918.1
@@ -499,7 +499,7 @@
      "message": "zero-length segment on A-VIS",
      "evidence": "start=end=(15000000.0,3547.8)",
      "layout": "Model",
-     "handle": "22D3",
+     "handle": "22FA",
      "xy": [
       15000000.0,
       3547.8
@@ -558,9 +558,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-ROOF, E-CABLE)",
-     "evidence": "handles ['117D', '11E9'] endpoints (3010000,15600)-(3017800,15600) [img PKS2-A-103.png #1]",
+     "evidence": "handles ['117E', '11EA'] endpoints (3010000,15600)-(3017800,15600) [img PKS2-A-103.png #1]",
      "layout": "PKS2-A-103",
-     "handle": "117D",
+     "handle": "117E",
      "xy": [
       3010000.0,
       15600.0
@@ -575,9 +575,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['16BB', '16BC'] endpoints (7000050,4150)-(7004675,4150) [img PKS2-A-202.png #1]",
+     "evidence": "handles ['16E1', '16E2'] endpoints (7000050,4150)-(7004675,4150) [img PKS2-A-202.png #1]",
      "layout": "PKS2-A-202",
-     "handle": "16BB",
+     "handle": "16E1",
      "xy": [
       7000050.0,
       4150.0
@@ -592,9 +592,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-HID, A-VIS)",
-     "evidence": "handles ['16BC', '16CA'] endpoints (7004675,4150)-(7004675,8200) [img PKS2-A-202.png #2]",
+     "evidence": "handles ['16E2', '16F0'] endpoints (7004675,4150)-(7004675,8200) [img PKS2-A-202.png #2]",
      "layout": "PKS2-A-202",
-     "handle": "16BC",
+     "handle": "16E2",
      "xy": [
       7004675.0,
       4150.0
@@ -609,9 +609,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['16BF', '16C0'] endpoints (7005850,4150)-(7007400,4150) [img PKS2-A-202.png #3]",
+     "evidence": "handles ['16E5', '16E6'] endpoints (7005850,4150)-(7007400,4150) [img PKS2-A-202.png #3]",
      "layout": "PKS2-A-202",
-     "handle": "16BF",
+     "handle": "16E5",
      "xy": [
       7005850.0,
       4150.0
@@ -626,9 +626,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-HID, A-VIS)",
-     "evidence": "handles ['16C0', '16CA'] endpoints (7005850,4150)-(7005850,8200) [img PKS2-A-202.png #4]",
+     "evidence": "handles ['16E6', '16F0'] endpoints (7005850,4150)-(7005850,8200) [img PKS2-A-202.png #4]",
      "layout": "PKS2-A-202",
-     "handle": "16C0",
+     "handle": "16E6",
      "xy": [
       7005850.0,
       4150.0
@@ -643,9 +643,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['16C3', '16C4'] endpoints (7007250,4150)-(7010200,4150) [img PKS2-A-202.png #5]",
+     "evidence": "handles ['16E9', '16EA'] endpoints (7007250,4150)-(7010200,4150) [img PKS2-A-202.png #5]",
      "layout": "PKS2-A-202",
-     "handle": "16C3",
+     "handle": "16E9",
      "xy": [
       7007250.0,
       4150.0
@@ -660,9 +660,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['16C4', '16C7'] endpoints (7010200,4150)-(7010200,8200) [img PKS2-A-202.png #6]",
+     "evidence": "handles ['16EA', '16ED'] endpoints (7010200,4150)-(7010200,8200) [img PKS2-A-202.png #6]",
      "layout": "PKS2-A-202",
-     "handle": "16C4",
+     "handle": "16EA",
      "xy": [
       7010200.0,
       4150.0
@@ -677,9 +677,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['191C', '191D'] endpoints (9002846,4150)-(9002846,8200) [img PKS2-A-204.png #1]",
+     "evidence": "handles ['1942', '1943'] endpoints (9002846,4150)-(9002846,8200) [img PKS2-A-204.png #1]",
      "layout": "PKS2-A-204",
-     "handle": "191C",
+     "handle": "1942",
      "xy": [
       9002846.0,
       4150.0
@@ -694,9 +694,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1A19', '1A1B'] endpoints (9999825,-50)-(10017375,-50) [img PKS2-A-301.png #1]",
+     "evidence": "handles ['1A3F', '1A41'] endpoints (9999825,-50)-(10017375,-50) [img PKS2-A-301.png #1]",
      "layout": "PKS2-A-301",
-     "handle": "1A19",
+     "handle": "1A3F",
      "xy": [
       9999825.0,
       -50.0
@@ -711,9 +711,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1A3E', '1A40'] endpoints (10000050,8000)-(10000200,8000) [img PKS2-A-301.png #2]",
+     "evidence": "handles ['1A64', '1A66'] endpoints (10000050,8000)-(10000200,8000) [img PKS2-A-301.png #2]",
      "layout": "PKS2-A-301",
-     "handle": "1A3E",
+     "handle": "1A64",
      "xy": [
       10000050.0,
       8000.0
@@ -728,9 +728,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1A42', '1A44'] endpoints (10017250,8000)-(10017400,8000) [img PKS2-A-301.png #3]",
+     "evidence": "handles ['1A68', '1A6A'] endpoints (10017250,8000)-(10017400,8000) [img PKS2-A-301.png #3]",
      "layout": "PKS2-A-301",
-     "handle": "1A42",
+     "handle": "1A68",
      "xy": [
       10017250.0,
       8000.0
@@ -745,9 +745,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1BE0', '1BE2'] endpoints (10984825,-50)-(11000175,-50) [img PKS2-A-302.png #1]",
+     "evidence": "handles ['1C06', '1C08'] endpoints (10984825,-50)-(11000175,-50) [img PKS2-A-302.png #1]",
      "layout": "PKS2-A-302",
-     "handle": "1BE0",
+     "handle": "1C06",
      "xy": [
       10984825.0,
       -50.0
@@ -762,9 +762,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C08', '1C0A'] endpoints (10984696,8000)-(10984846,8000) [img PKS2-A-302.png #2]",
+     "evidence": "handles ['1C2E', '1C30'] endpoints (10984696,8000)-(10984846,8000) [img PKS2-A-302.png #2]",
      "layout": "PKS2-A-302",
-     "handle": "1C08",
+     "handle": "1C2E",
      "xy": [
       10984696.0,
       8000.0
@@ -779,9 +779,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C0A', '1C0C'] endpoints (10984696,8200)-(10984846,8200) [img PKS2-A-302.png #3]",
+     "evidence": "handles ['1C30', '1C32'] endpoints (10984696,8200)-(10984846,8200) [img PKS2-A-302.png #3]",
      "layout": "PKS2-A-302",
-     "handle": "1C0A",
+     "handle": "1C30",
      "xy": [
       10984696.0,
       8200.0
@@ -796,9 +796,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C0C', '1C0E'] endpoints (10984696,10368)-(10984846,10368) [img PKS2-A-302.png #4]",
+     "evidence": "handles ['1C32', '1C34'] endpoints (10984696,10368)-(10984846,10368) [img PKS2-A-302.png #4]",
      "layout": "PKS2-A-302",
-     "handle": "1C0C",
+     "handle": "1C32",
      "xy": [
       10984696.0,
       10368.0
@@ -813,9 +813,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C10', '1C12'] endpoints (11003696,8000)-(11003846,8000) [img PKS2-A-302.png #5]",
+     "evidence": "handles ['1C36', '1C38'] endpoints (11003696,8000)-(11003846,8000) [img PKS2-A-302.png #5]",
      "layout": "PKS2-A-302",
-     "handle": "1C10",
+     "handle": "1C36",
      "xy": [
       11003696.0,
       8000.0
@@ -830,9 +830,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C12', '1C14'] endpoints (11003696,8200)-(11003846,8200) [img PKS2-A-302.png #6]",
+     "evidence": "handles ['1C38', '1C3A'] endpoints (11003696,8200)-(11003846,8200) [img PKS2-A-302.png #6]",
      "layout": "PKS2-A-302",
-     "handle": "1C12",
+     "handle": "1C38",
      "xy": [
       11003696.0,
       8200.0
@@ -847,9 +847,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C14', '1C16'] endpoints (11003696,10368)-(11003846,10368) [img PKS2-A-302.png #7]",
+     "evidence": "handles ['1C3A', '1C3C'] endpoints (11003696,10368)-(11003846,10368) [img PKS2-A-302.png #7]",
      "layout": "PKS2-A-302",
-     "handle": "1C14",
+     "handle": "1C3A",
      "xy": [
       11003696.0,
       10368.0
@@ -864,9 +864,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1DB1', '1DB2'] endpoints (12240030,0)-(12240970,0) [img PKS2-A-401.png #1]",
+     "evidence": "handles ['1DD7', '1DD8'] endpoints (12240030,0)-(12240970,0) [img PKS2-A-401.png #1]",
      "layout": "PKS2-A-401",
-     "handle": "1DB1",
+     "handle": "1DD7",
      "xy": [
       12240030.0,
       0.0
@@ -881,9 +881,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1DB1', '1DB2'] endpoints (12240970,0)-(12240970,2270) [img PKS2-A-401.png #2]",
+     "evidence": "handles ['1DD7', '1DD8'] endpoints (12240970,0)-(12240970,2270) [img PKS2-A-401.png #2]",
      "layout": "PKS2-A-401",
-     "handle": "1DB1",
+     "handle": "1DD7",
      "xy": [
       12240970.0,
       0.0
@@ -898,9 +898,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1DB1', '1DB2'] endpoints (12240030,2270)-(12240970,2270) [img PKS2-A-401.png #3]",
+     "evidence": "handles ['1DD7', '1DD8'] endpoints (12240030,2270)-(12240970,2270) [img PKS2-A-401.png #3]",
      "layout": "PKS2-A-401",
-     "handle": "1DB1",
+     "handle": "1DD7",
      "xy": [
       12240030.0,
       2270.0
@@ -915,9 +915,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1DB1', '1DB2'] endpoints (12240030,0)-(12240030,2270) [img PKS2-A-401.png #4]",
+     "evidence": "handles ['1DD7', '1DD8'] endpoints (12240030,0)-(12240030,2270) [img PKS2-A-401.png #4]",
      "layout": "PKS2-A-401",
-     "handle": "1DB1",
+     "handle": "1DD7",
      "xy": [
       12240030.0,
       0.0
@@ -932,9 +932,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1DD8', '1DDA'] endpoints (12361177,0)-(12361177,2270) [img PKS2-A-401.png #5]",
+     "evidence": "handles ['1DFE', '1E00'] endpoints (12361177,0)-(12361177,2270) [img PKS2-A-401.png #5]",
      "layout": "PKS2-A-401",
-     "handle": "1DD8",
+     "handle": "1DFE",
      "xy": [
       12361177.0,
       0.0
@@ -949,9 +949,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1DD8', '1DD9'] endpoints (12360030,0)-(12360030,2270) [img PKS2-A-401.png #6]",
+     "evidence": "handles ['1DFE', '1DFF'] endpoints (12360030,0)-(12360030,2270) [img PKS2-A-401.png #6]",
      "layout": "PKS2-A-401",
-     "handle": "1DD8",
+     "handle": "1DFE",
      "xy": [
       12360030.0,
       0.0
@@ -966,9 +966,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['1DD9', '1DDA'] endpoints (12360798,0)-(12360798,2270) [img PKS2-A-401.png #7]",
+     "evidence": "handles ['1DFF', '1E00'] endpoints (12360798,0)-(12360798,2270) [img PKS2-A-401.png #7]",
      "layout": "PKS2-A-401",
-     "handle": "1DD9",
+     "handle": "1DFF",
      "xy": [
       12360798.0,
       0.0
@@ -983,9 +983,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1E00', '1E01'] endpoints (12480030,0)-(12480870,0) [img PKS2-A-401.png #8]",
+     "evidence": "handles ['1E26', '1E27'] endpoints (12480030,0)-(12480870,0) [img PKS2-A-401.png #8]",
      "layout": "PKS2-A-401",
-     "handle": "1E00",
+     "handle": "1E26",
      "xy": [
       12480030.0,
       0.0
@@ -1000,9 +1000,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1E00', '1E01'] endpoints (12480870,0)-(12480870,2270) [img PKS2-A-401.png #9]",
+     "evidence": "handles ['1E26', '1E27'] endpoints (12480870,0)-(12480870,2270) [img PKS2-A-401.png #9]",
      "layout": "PKS2-A-401",
-     "handle": "1E00",
+     "handle": "1E26",
      "xy": [
       12480870.0,
       0.0
@@ -1017,9 +1017,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1E00', '1E01'] endpoints (12480030,2270)-(12480870,2270) [img PKS2-A-401.png #10]",
+     "evidence": "handles ['1E26', '1E27'] endpoints (12480030,2270)-(12480870,2270) [img PKS2-A-401.png #10]",
      "layout": "PKS2-A-401",
-     "handle": "1E00",
+     "handle": "1E26",
      "xy": [
       12480030.0,
       2270.0
@@ -1034,9 +1034,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1E00', '1E01'] endpoints (12480030,0)-(12480030,2270) [img PKS2-A-401.png #11]",
+     "evidence": "handles ['1E26', '1E27'] endpoints (12480030,0)-(12480030,2270) [img PKS2-A-401.png #11]",
      "layout": "PKS2-A-401",
-     "handle": "1E00",
+     "handle": "1E26",
      "xy": [
       12480030.0,
       0.0
@@ -1051,9 +1051,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1E5E', '1E61'] endpoints (12600000,150)-(12600100,150) [img PKS2-A-401.png #12]",
+     "evidence": "handles ['1E84', '1E87'] endpoints (12600000,150)-(12600100,150) [img PKS2-A-401.png #12]",
      "layout": "PKS2-A-401",
-     "handle": "1E5E",
+     "handle": "1E84",
      "xy": [
       12600000.0,
       150.0
@@ -1068,9 +1068,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1E60', '1E61'] endpoints (12600000,250)-(12600100,250) [img PKS2-A-401.png #13]",
+     "evidence": "handles ['1E86', '1E87'] endpoints (12600000,250)-(12600100,250) [img PKS2-A-401.png #13]",
      "layout": "PKS2-A-401",
-     "handle": "1E60",
+     "handle": "1E86",
      "xy": [
       12600000.0,
       250.0
@@ -1085,9 +1085,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['205C', '205E'] endpoints (14000175,-50)-(14002300,-50) [img PKS2-A-502.png #1]",
+     "evidence": "handles ['2083', '2085'] endpoints (14000175,-50)-(14002300,-50) [img PKS2-A-502.png #1]",
      "layout": "PKS2-A-502",
-     "handle": "205C",
+     "handle": "2083",
      "xy": [
       14000175.0,
       -50.0
@@ -1102,9 +1102,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2070', '2071'] endpoints (14000050,5100)-(14000200,5100) [img PKS2-A-502.png #2]",
+     "evidence": "handles ['2097', '2098'] endpoints (14000050,5100)-(14000200,5100) [img PKS2-A-502.png #2]",
      "layout": "PKS2-A-502",
-     "handle": "2070",
+     "handle": "2097",
      "xy": [
       14000050.0,
       5100.0
@@ -1119,9 +1119,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "3x duplicate segment (A-CUT)",
-     "evidence": "handles ['2071', '2074', '2076'] endpoints (14000050,6600)-(14000200,6600) [img PKS2-A-502.png #3]",
+     "evidence": "handles ['2098', '209B', '209D'] endpoints (14000050,6600)-(14000200,6600) [img PKS2-A-502.png #3]",
      "layout": "PKS2-A-502",
-     "handle": "2071",
+     "handle": "2098",
      "xy": [
       14000050.0,
       6600.0
@@ -1136,9 +1136,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2074', '2078'] endpoints (14000050,8000)-(14000200,8000) [img PKS2-A-502.png #4]",
+     "evidence": "handles ['209B', '209F'] endpoints (14000050,8000)-(14000200,8000) [img PKS2-A-502.png #4]",
      "layout": "PKS2-A-502",
-     "handle": "2074",
+     "handle": "209B",
      "xy": [
       14000050.0,
       8000.0
@@ -1153,9 +1153,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['212E', '2130'] endpoints (14120000,0)-(14120150,0) [img PKS2-A-502.png #5]",
+     "evidence": "handles ['2155', '2157'] endpoints (14120000,0)-(14120150,0) [img PKS2-A-502.png #5]",
      "layout": "PKS2-A-502",
-     "handle": "212E",
+     "handle": "2155",
      "xy": [
       14120000.0,
       0.0
@@ -1170,9 +1170,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT, A-VIS)",
-     "evidence": "handles ['2139', '213A'] endpoints (14119980,210)-(14120300,210) [img PKS2-A-502.png #6]",
+     "evidence": "handles ['2160', '2161'] endpoints (14119980,210)-(14120300,210) [img PKS2-A-502.png #6]",
      "layout": "PKS2-A-502",
-     "handle": "2139",
+     "handle": "2160",
      "xy": [
       14119980.0,
       210.0
@@ -1187,9 +1187,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2152', '2156'] endpoints (14239900,0)-(14240300,0) [img PKS2-A-502.png #7]",
+     "evidence": "handles ['2179', '217D'] endpoints (14239900,0)-(14240300,0) [img PKS2-A-502.png #7]",
      "layout": "PKS2-A-502",
-     "handle": "2152",
+     "handle": "2179",
      "xy": [
       14239900.0,
       0.0
@@ -1204,9 +1204,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['21C6', '21CD'] endpoints (14989502,-889)-(14989641,-830) [img PKS2-A-601.png #1]",
+     "evidence": "handles ['21ED', '21F4'] endpoints (14989502,-889)-(14989641,-830) [img PKS2-A-601.png #1]",
      "layout": "PKS2-A-601",
-     "handle": "21C6",
+     "handle": "21ED",
      "xy": [
       14989502.0,
       -889.0
@@ -1221,9 +1221,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['21E8', '21EE'] endpoints (14993698,258)-(14993848,195) [img PKS2-A-601.png #2]",
+     "evidence": "handles ['220F', '2215'] endpoints (14993698,258)-(14993848,195) [img PKS2-A-601.png #2]",
      "layout": "PKS2-A-601",
-     "handle": "21E8",
+     "handle": "220F",
      "xy": [
       14993698.0,
       258.0
@@ -1238,9 +1238,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['2201', '2208'] endpoints (14994122,120)-(14994272,57) [img PKS2-A-601.png #3]",
+     "evidence": "handles ['2228', '222F'] endpoints (14994122,120)-(14994272,57) [img PKS2-A-601.png #3]",
      "layout": "PKS2-A-601",
-     "handle": "2201",
+     "handle": "2228",
      "xy": [
       14994122.0,
       120.0
@@ -1255,9 +1255,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['260F', '2639'] endpoints (18000050,-2846)-(18000200,-2846) [img PKS2-S-103.png #1]",
+     "evidence": "handles ['263C', '2666'] endpoints (18000050,-2846)-(18000200,-2846) [img PKS2-S-103.png #1]",
      "layout": "PKS2-S-103",
-     "handle": "260F",
+     "handle": "263C",
      "xy": [
       18000050.0,
       -2846.0
@@ -1272,9 +1272,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['260F', '2639'] endpoints (18000200,-2846)-(18000200,-2696) [img PKS2-S-103.png #2]",
+     "evidence": "handles ['263C', '2666'] endpoints (18000200,-2846)-(18000200,-2696) [img PKS2-S-103.png #2]",
      "layout": "PKS2-S-103",
-     "handle": "260F",
+     "handle": "263C",
      "xy": [
       18000200.0,
       -2846.0
@@ -1289,9 +1289,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['260F', '2639'] endpoints (18000050,-2696)-(18000200,-2696) [img PKS2-S-103.png #3]",
+     "evidence": "handles ['263C', '2666'] endpoints (18000050,-2696)-(18000200,-2696) [img PKS2-S-103.png #3]",
      "layout": "PKS2-S-103",
-     "handle": "260F",
+     "handle": "263C",
      "xy": [
       18000050.0,
       -2696.0
@@ -1306,9 +1306,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['260F', '2639'] endpoints (18000050,-2846)-(18000050,-2696) [img PKS2-S-103.png #4]",
+     "evidence": "handles ['263C', '2666'] endpoints (18000050,-2846)-(18000050,-2696) [img PKS2-S-103.png #4]",
      "layout": "PKS2-S-103",
-     "handle": "260F",
+     "handle": "263C",
      "xy": [
       18000050.0,
       -2846.0
@@ -1323,9 +1323,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2637', '2647'] endpoints (18010050,154)-(18010200,154) [img PKS2-S-103.png #5]",
+     "evidence": "handles ['2664', '2674'] endpoints (18010050,154)-(18010200,154) [img PKS2-S-103.png #5]",
      "layout": "PKS2-S-103",
-     "handle": "2637",
+     "handle": "2664",
      "xy": [
       18010050.0,
       154.0
@@ -1340,9 +1340,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2637', '2647'] endpoints (18010200,154)-(18010200,304) [img PKS2-S-103.png #6]",
+     "evidence": "handles ['2664', '2674'] endpoints (18010200,154)-(18010200,304) [img PKS2-S-103.png #6]",
      "layout": "PKS2-S-103",
-     "handle": "2637",
+     "handle": "2664",
      "xy": [
       18010200.0,
       154.0
@@ -1357,9 +1357,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2637', '2647'] endpoints (18010050,304)-(18010200,304) [img PKS2-S-103.png #7]",
+     "evidence": "handles ['2664', '2674'] endpoints (18010050,304)-(18010200,304) [img PKS2-S-103.png #7]",
      "layout": "PKS2-S-103",
-     "handle": "2637",
+     "handle": "2664",
      "xy": [
       18010050.0,
       304.0
@@ -1374,9 +1374,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2637', '2647'] endpoints (18010050,154)-(18010050,304) [img PKS2-S-103.png #8]",
+     "evidence": "handles ['2664', '2674'] endpoints (18010050,154)-(18010050,304) [img PKS2-S-103.png #8]",
      "layout": "PKS2-S-103",
-     "handle": "2637",
+     "handle": "2664",
      "xy": [
       18010050.0,
       154.0
@@ -1391,9 +1391,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT, A-VIS)",
-     "evidence": "handles ['2AB2', '2AB3'] endpoints (20239900,0)-(20242075,0) [img PKS2-S-502.png #1]",
+     "evidence": "handles ['2AE2', '2AE3'] endpoints (20239900,0)-(20242075,0) [img PKS2-S-502.png #1]",
      "layout": "PKS2-S-502",
-     "handle": "2AB2",
+     "handle": "2AE2",
      "xy": [
       20239900.0,
       0.0
@@ -1408,9 +1408,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2B0A', '2B0E'] endpoints (20359925,-75)-(20359925,75) [img PKS2-S-502.png #2]",
+     "evidence": "handles ['2B3A', '2B3E'] endpoints (20359925,-75)-(20359925,75) [img PKS2-S-502.png #2]",
      "layout": "PKS2-S-502",
-     "handle": "2B0A",
+     "handle": "2B3A",
      "xy": [
       20359925.0,
       -75.0
@@ -1425,9 +1425,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2B0C', '2B0E'] endpoints (20360075,-75)-(20360075,75) [img PKS2-S-502.png #3]",
+     "evidence": "handles ['2B3C', '2B3E'] endpoints (20360075,-75)-(20360075,75) [img PKS2-S-502.png #3]",
      "layout": "PKS2-S-502",
-     "handle": "2B0C",
+     "handle": "2B3C",
      "xy": [
       20360075.0,
       -75.0
@@ -1442,9 +1442,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2C13', '2C15'] endpoints (21119925,-400)-(21120075,-400) [img PKS2-S-503.png #1]",
+     "evidence": "handles ['2C43', '2C45'] endpoints (21119925,-400)-(21120075,-400) [img PKS2-S-503.png #1]",
      "layout": "PKS2-S-503",
-     "handle": "2C13",
+     "handle": "2C43",
      "xy": [
       21119925.0,
       -400.0
@@ -1459,9 +1459,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2CF6', '2CF8'] endpoints (21999700,-50)-(22000600,-50) [img PKS2-S-504.png #1]",
+     "evidence": "handles ['2D26', '2D28'] endpoints (21999700,-50)-(22000600,-50) [img PKS2-S-504.png #1]",
      "layout": "PKS2-S-504",
-     "handle": "2CF6",
+     "handle": "2D26",
      "xy": [
       21999700.0,
       -50.0
@@ -1476,9 +1476,9 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['2D37', '2D38'] endpoints (22239500,50)-(22239890,50) [img PKS2-S-504.png #2]",
+     "evidence": "handles ['2D67', '2D68'] endpoints (22239500,50)-(22239890,50) [img PKS2-S-504.png #2]",
      "layout": "PKS2-S-504",
-     "handle": "2D37",
+     "handle": "2D67",
      "xy": [
       22239500.0,
       50.0
@@ -1503,9 +1503,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID)",
-     "evidence": "handles 1186, 11EB",
+     "evidence": "handles 1187, 11EC",
      "layout": "Model",
-     "handle": "1186",
+     "handle": "1187",
      "xy": [
       3000000.0,
       0.0
@@ -1520,9 +1520,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1250 mm (S-BEAM-HID / A-VIS)",
-     "evidence": "handles 11EB, 11C8",
+     "evidence": "handles 11EC, 11C9",
      "layout": "Model",
-     "handle": "11EB",
+     "handle": "11EC",
      "xy": [
       3007225.0,
       0.0
@@ -1537,9 +1537,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-GRND / A-VIS)",
-     "evidence": "handles 1538, 15AD",
+     "evidence": "handles 155E, 15D3",
      "layout": "Model",
-     "handle": "1538",
+     "handle": "155E",
      "xy": [
       5981690.0,
       0.0
@@ -1554,9 +1554,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 15 mm (A-VIS / A-VIS)",
-     "evidence": "handles 15AC, 1574",
+     "evidence": "handles 15D2, 159A",
      "layout": "Model",
-     "handle": "15AC",
+     "handle": "15D2",
      "xy": [
       5982975.0,
       0.0
@@ -1571,9 +1571,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1571, 1590",
+     "evidence": "handles 1597, 15B6",
      "layout": "Model",
-     "handle": "1571",
+     "handle": "1597",
      "xy": [
       6000050.0,
       0.0
@@ -1588,9 +1588,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-GRND / A-VIS)",
-     "evidence": "handles 167D, 16EA",
+     "evidence": "handles 16A3, 1710",
      "layout": "Model",
-     "handle": "167D",
+     "handle": "16A3",
      "xy": [
       6999000.0,
       0.0
@@ -1605,9 +1605,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-VIS / A-VIS)",
-     "evidence": "handles 16B6, 16EB",
+     "evidence": "handles 16DC, 1711",
      "layout": "Model",
-     "handle": "16B6",
+     "handle": "16DC",
      "xy": [
       6999950.0,
       0.0
@@ -1622,9 +1622,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 15 mm (A-VIS / A-VIS)",
-     "evidence": "handles 16B9, 1707",
+     "evidence": "handles 16DF, 172D",
      "layout": "Model",
-     "handle": "16B9",
+     "handle": "16DF",
      "xy": [
       7017360.0,
       0.0
@@ -1639,9 +1639,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-GRND / A-VIS)",
-     "evidence": "handles 17B7, 17EF",
+     "evidence": "handles 17DD, 1815",
      "layout": "Model",
-     "handle": "17B7",
+     "handle": "17DD",
      "xy": [
       7999825.0,
       0.0
@@ -1656,9 +1656,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-GRND / A-VIS)",
-     "evidence": "handles 18DE, 1919",
+     "evidence": "handles 1904, 193F",
      "layout": "Model",
-     "handle": "18DE",
+     "handle": "1904",
      "xy": [
       8985175.0,
       0.0
@@ -1673,9 +1673,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-GRND / A-VIS)",
-     "evidence": "handles 1A17, 1A9A",
+     "evidence": "handles 1A3D, 1AC0",
      "layout": "Model",
-     "handle": "1A17",
+     "handle": "1A3D",
      "xy": [
       9999050.0,
       0.0
@@ -1690,9 +1690,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 155 mm (A-VIS / A-FURN-PPL)",
-     "evidence": "handles 1A19, 1B53",
+     "evidence": "handles 1A3F, 1B79",
      "layout": "Model",
-     "handle": "1A19",
+     "handle": "1A3F",
      "xy": [
       10014830.7,
       0.0
@@ -1707,9 +1707,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-GRND / A-VIS)",
-     "evidence": "handles 1BDE, 1BEE",
+     "evidence": "handles 1C04, 1C14",
      "layout": "Model",
-     "handle": "1BDE",
+     "handle": "1C04",
      "xy": [
       10985175.0,
       0.0
@@ -1724,9 +1724,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1BEE, 1BE0",
+     "evidence": "handles 1C14, 1C06",
      "layout": "Model",
-     "handle": "1BEE",
+     "handle": "1C14",
      "xy": [
       10984825.0,
       0.0
@@ -1741,9 +1741,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1BE0, 1BEB",
+     "evidence": "handles 1C06, 1C11",
      "layout": "Model",
-     "handle": "1BE0",
+     "handle": "1C06",
      "xy": [
       10990175.0,
       0.0
@@ -1758,9 +1758,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 700 mm (A-HID / A-TEXT)",
-     "evidence": "handles 1C30, 1C4F",
+     "evidence": "handles 1C56, 1C75",
      "layout": "Model",
-     "handle": "1C30",
+     "handle": "1C56",
      "xy": [
       11005300.0,
       0.0
@@ -1775,9 +1775,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-GRND / A-CUT)",
-     "evidence": "handles 1DD4, 1DB0",
+     "evidence": "handles 1DFA, 1DD6",
      "layout": "Model",
-     "handle": "1DD4",
+     "handle": "1DFA",
      "xy": [
       12240000.0,
       0.0
@@ -1792,9 +1792,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 940 mm (A-CUT / A-VIS)",
-     "evidence": "handles 1DB0, 1DB1",
+     "evidence": "handles 1DD6, 1DD7",
      "layout": "Model",
-     "handle": "1DB0",
+     "handle": "1DD6",
      "xy": [
       12240030.0,
       0.0
@@ -1809,9 +1809,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1207 mm (A-GRND / A-CUT)",
-     "evidence": "handles 1DFC, 1DD7",
+     "evidence": "handles 1E22, 1DFD",
      "layout": "Model",
-     "handle": "1DFC",
+     "handle": "1E22",
      "xy": [
       12360000.0,
       0.0
@@ -1826,9 +1826,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 768 mm (A-CUT / A-VIS-FINE)",
-     "evidence": "handles 1DD7, 1DD9",
+     "evidence": "handles 1DFD, 1DFF",
      "layout": "Model",
-     "handle": "1DD7",
+     "handle": "1DFD",
      "xy": [
       12360030.0,
       0.0
@@ -1843,9 +1843,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 768 mm (A-VIS-FINE / A-VIS)",
-     "evidence": "handles 1DD9, 1DD8",
+     "evidence": "handles 1DFF, 1DFE",
      "layout": "Model",
-     "handle": "1DD9",
+     "handle": "1DFF",
      "xy": [
       12360030.0,
       0.0
@@ -1860,9 +1860,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 379 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 1DD8, 1DDA",
+     "evidence": "handles 1DFE, 1E00",
      "layout": "Model",
-     "handle": "1DD8",
+     "handle": "1DFE",
      "xy": [
       12360798.5,
       0.0
@@ -1877,9 +1877,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 900 mm (A-GRND / A-CUT)",
-     "evidence": "handles 1E23, 1DFF",
+     "evidence": "handles 1E49, 1E25",
      "layout": "Model",
-     "handle": "1E23",
+     "handle": "1E49",
      "xy": [
       12480000.0,
       0.0
@@ -1894,9 +1894,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 840 mm (A-CUT / A-VIS)",
-     "evidence": "handles 1DFF, 1E00",
+     "evidence": "handles 1E25, 1E26",
      "layout": "Model",
-     "handle": "1DFF",
+     "handle": "1E25",
      "xy": [
       12480030.0,
       0.0
@@ -1911,9 +1911,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-GRND / A-CUT)",
-     "evidence": "handles 1EDB, 1EDA",
+     "evidence": "handles 1F01, 1F00",
      "layout": "Model",
-     "handle": "1EDB",
+     "handle": "1F01",
      "xy": [
       13002250.0,
       0.0
@@ -1928,9 +1928,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2156, 2154",
+     "evidence": "handles 217D, 217B",
      "layout": "Model",
-     "handle": "2156",
+     "handle": "217D",
      "xy": [
       14240050.0,
       0.0
@@ -1945,9 +1945,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1175 mm (A-GRID / A-VIS)",
-     "evidence": "handles 2491, 24E9",
+     "evidence": "handles 24BB, 2513",
      "layout": "Model",
-     "handle": "2491",
+     "handle": "24BB",
      "xy": [
       17005850.0,
       0.0
@@ -1962,9 +1962,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 17200 mm (A-GRID / S-REBAR)",
-     "evidence": "handles 25D0, 2648",
+     "evidence": "handles 25FD, 2675",
      "layout": "Model",
-     "handle": "25D0",
+     "handle": "25FD",
      "xy": [
       18000000.0,
       0.0
@@ -1979,9 +1979,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 20 mm (A-TEXT / A-GRND)",
-     "evidence": "handles 2A93, 2A3D",
+     "evidence": "handles 2AC3, 2A6D",
      "layout": "Model",
-     "handle": "2A93",
+     "handle": "2AC3",
      "xy": [
       20119000.0,
       0.0
@@ -1996,9 +1996,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 725 mm (A-GRND / A-CUT)",
-     "evidence": "handles 2A3D, 2A47",
+     "evidence": "handles 2A6D, 2A77",
      "layout": "Model",
-     "handle": "2A3D",
+     "handle": "2A6D",
      "xy": [
       20119825.0,
       0.0
@@ -2013,9 +2013,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2AAE, 2AB2",
+     "evidence": "handles 2ADE, 2AE2",
      "layout": "Model",
-     "handle": "2AAE",
+     "handle": "2ADE",
      "xy": [
       20242075.0,
       0.0
@@ -2030,9 +2030,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT)",
-     "evidence": "handles 2AB3, 2AB0",
+     "evidence": "handles 2AE3, 2AE0",
      "layout": "Model",
-     "handle": "2AB3",
+     "handle": "2AE3",
      "xy": [
       20242075.0,
       0.0
@@ -2047,9 +2047,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2C17, 2C13",
+     "evidence": "handles 2C47, 2C43",
      "layout": "Model",
-     "handle": "2C17",
+     "handle": "2C47",
      "xy": [
       21120075.0,
       0.0
@@ -2064,9 +2064,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 400 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2CF8, 2CFA",
+     "evidence": "handles 2D28, 2D2A",
      "layout": "Model",
-     "handle": "2CF8",
+     "handle": "2D28",
      "xy": [
       21999850.0,
       0.0
@@ -2081,9 +2081,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (A-CUT / S-STEEL)",
-     "evidence": "handles 3013, 3016",
+     "evidence": "handles 304B, 304E",
      "layout": "Model",
-     "handle": "3013",
+     "handle": "304B",
      "xy": [
       24999425.0,
       0.0
@@ -2098,9 +2098,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID)",
-     "evidence": "handles 1199, 11ED",
+     "evidence": "handles 119A, 11EE",
      "layout": "Model",
-     "handle": "1199",
+     "handle": "119A",
      "xy": [
       3000000.0,
       5000.0
@@ -2115,9 +2115,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE)",
-     "evidence": "handles 11ED, 119A",
+     "evidence": "handles 11EE, 119B",
      "layout": "Model",
-     "handle": "11ED",
+     "handle": "11EE",
      "xy": [
       3010100.0,
       5000.0
@@ -2132,9 +2132,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 17200 mm (A-GRID / S-REBAR)",
-     "evidence": "handles 25D3, 264A",
+     "evidence": "handles 2600, 2677",
      "layout": "Model",
-     "handle": "25D3",
+     "handle": "2600",
      "xy": [
       18000000.0,
       5000.0
@@ -2149,9 +2149,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 250 mm (A-GRID / M-HVAC)",
-     "evidence": "handles 2E0F, 2ED4",
+     "evidence": "handles 2E3F, 2F04",
      "layout": "Model",
-     "handle": "2E0F",
+     "handle": "2E3F",
      "xy": [
       23016825.0,
       5000.0
@@ -2166,9 +2166,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID)",
-     "evidence": "handles 11AD, 11EF",
+     "evidence": "handles 11AE, 11F0",
      "layout": "Model",
-     "handle": "11AD",
+     "handle": "11AE",
      "xy": [
       3000000.0,
       10000.0
@@ -2183,9 +2183,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE)",
-     "evidence": "handles 11EF, 11AE",
+     "evidence": "handles 11F0, 11AF",
      "layout": "Model",
-     "handle": "11EF",
+     "handle": "11F0",
      "xy": [
       3010100.0,
       10000.0
@@ -2200,9 +2200,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 17200 mm (A-GRID / S-REBAR)",
-     "evidence": "handles 25D6, 264C",
+     "evidence": "handles 2603, 2679",
      "layout": "Model",
-     "handle": "25D6",
+     "handle": "2603",
      "xy": [
       18000000.0,
       10000.0
@@ -2217,9 +2217,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 250 mm (A-GRID / M-HVAC)",
-     "evidence": "handles 2E12, 2ED7",
+     "evidence": "handles 2E42, 2F07",
      "layout": "Model",
-     "handle": "2E12",
+     "handle": "2E42",
      "xy": [
       23016825.0,
       10000.0
@@ -2234,9 +2234,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID)",
-     "evidence": "handles 11C1, 11F1",
+     "evidence": "handles 11C2, 11F2",
      "layout": "Model",
-     "handle": "11C1",
+     "handle": "11C2",
      "xy": [
       3000000.0,
       15000.0
@@ -2251,9 +2251,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE)",
-     "evidence": "handles 11F1, 11C2",
+     "evidence": "handles 11F2, 11C3",
      "layout": "Model",
-     "handle": "11F1",
+     "handle": "11F2",
      "xy": [
       3010100.0,
       15000.0
@@ -2268,9 +2268,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 17200 mm (A-GRID / S-REBAR)",
-     "evidence": "handles 25D9, 264E",
+     "evidence": "handles 2606, 267B",
      "layout": "Model",
-     "handle": "25D9",
+     "handle": "2606",
      "xy": [
       18000000.0,
       15000.0
@@ -2285,9 +2285,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 17325 mm (A-VIS / A-VIS)",
-     "evidence": "handles 15B0, 1575",
+     "evidence": "handles 15D6, 159B",
      "layout": "Model",
-     "handle": "15B0",
+     "handle": "15D6",
      "xy": [
       5982625.0,
       4150.0
@@ -2302,9 +2302,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 4625 mm (A-VIS / A-VIS)",
-     "evidence": "handles 16BA, 16BB",
+     "evidence": "handles 16E0, 16E1",
      "layout": "Model",
-     "handle": "16BA",
+     "handle": "16E0",
      "xy": [
       7004675.0,
       4150.0
@@ -2319,9 +2319,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS)",
-     "evidence": "handles 16C0, 16C3",
+     "evidence": "handles 16E6, 16E9",
      "layout": "Model",
-     "handle": "16C0",
+     "handle": "16E6",
      "xy": [
       7010200.0,
       4150.0
@@ -2336,9 +2336,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 404 mm (A-VIS-FINE / A-VIS)",
-     "evidence": "handles 17F4, 17F3",
+     "evidence": "handles 181A, 1819",
      "layout": "Model",
-     "handle": "17F4",
+     "handle": "181A",
      "xy": [
       8015175.0,
       4150.0
@@ -2353,9 +2353,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 15021 mm (A-VIS / A-VIS)",
-     "evidence": "handles 17F3, 17F6",
+     "evidence": "handles 1819, 181C",
      "layout": "Model",
-     "handle": "17F3",
+     "handle": "1819",
      "xy": [
       8000154.0,
       4150.0
@@ -2370,9 +2370,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 15350 mm (A-VIS / A-VIS)",
-     "evidence": "handles 191D, 191A",
+     "evidence": "handles 1943, 1940",
      "layout": "Model",
-     "handle": "191D",
+     "handle": "1943",
      "xy": [
       8984825.0,
       4150.0
@@ -2387,9 +2387,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS)",
-     "evidence": "handles 191A, 191B",
+     "evidence": "handles 1940, 1941",
      "layout": "Model",
-     "handle": "191A",
+     "handle": "1940",
      "xy": [
       9000000.0,
       4150.0
@@ -2404,9 +2404,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 225 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A96, 1A3B",
+     "evidence": "handles 1ABC, 1A61",
      "layout": "Model",
-     "handle": "1A96",
+     "handle": "1ABC",
      "xy": [
       10017375.0,
       4150.0
@@ -2421,9 +2421,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A3B, 1A3E",
+     "evidence": "handles 1A61, 1A64",
      "layout": "Model",
-     "handle": "1A3B",
+     "handle": "1A61",
      "xy": [
       10000050.0,
       4150.0
@@ -2438,9 +2438,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 21 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1C08, 1BF8",
+     "evidence": "handles 1C2E, 1C1E",
      "layout": "Model",
-     "handle": "1C08",
+     "handle": "1C2E",
      "xy": [
       10984825.0,
       4150.0
@@ -2455,9 +2455,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 4000 mm (A-CUT / A-VIS-FINE)",
-     "evidence": "handles 1BF8, 1C2D",
+     "evidence": "handles 1C1E, 1C53",
      "layout": "Model",
-     "handle": "1BF8",
+     "handle": "1C1E",
      "xy": [
       11003771.0,
       4150.0
@@ -2472,9 +2472,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS-FINE / A-CUT)",
-     "evidence": "handles 1C2D, 1C10",
+     "evidence": "handles 1C53, 1C36",
      "layout": "Model",
-     "handle": "1C2D",
+     "handle": "1C53",
      "xy": [
       11003846.0,
       4150.0
@@ -2489,9 +2489,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (A-CUT / A-CUT)",
-     "evidence": "handles 206A, 2070",
+     "evidence": "handles 2091, 2097",
      "layout": "Model",
-     "handle": "206A",
+     "handle": "2091",
      "xy": [
       14000050.0,
       4150.0
@@ -2506,9 +2506,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2070, 206C",
+     "evidence": "handles 2097, 2093",
      "layout": "Model",
-     "handle": "2070",
+     "handle": "2097",
      "xy": [
       14002300.0,
       4150.0
@@ -2523,9 +2523,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 2100 mm (A-CUT / A-VIS)",
-     "evidence": "handles 206C, 206D",
+     "evidence": "handles 2093, 2094",
      "layout": "Model",
-     "handle": "206C",
+     "handle": "2093",
      "xy": [
       14000200.0,
       4150.0
@@ -2574,9 +2574,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A1D, 1A1F",
+     "evidence": "handles 1A43, 1A45",
      "layout": "Model",
-     "handle": "1A1D",
+     "handle": "1A43",
      "xy": [
       9999500.0,
       -1500.0
@@ -2591,9 +2591,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A23, 1A25",
+     "evidence": "handles 1A49, 1A4B",
      "layout": "Model",
-     "handle": "1A23",
+     "handle": "1A49",
      "xy": [
       10005300.0,
       -1500.0
@@ -2608,9 +2608,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A29, 1A2B",
+     "evidence": "handles 1A4F, 1A51",
      "layout": "Model",
-     "handle": "1A29",
+     "handle": "1A4F",
      "xy": [
       10011000.0,
       -1500.0
@@ -2625,9 +2625,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A2F, 1A31",
+     "evidence": "handles 1A55, 1A57",
      "layout": "Model",
-     "handle": "1A2F",
+     "handle": "1A55",
      "xy": [
       10016700.0,
       -1500.0
@@ -2642,9 +2642,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2062, 2064",
+     "evidence": "handles 2089, 208B",
      "layout": "Model",
-     "handle": "2062",
+     "handle": "2089",
      "xy": [
       13999500.0,
       -1500.0
@@ -2659,9 +2659,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2A3F, 2A41",
+     "evidence": "handles 2A6F, 2A71",
      "layout": "Model",
-     "handle": "2A3F",
+     "handle": "2A6F",
      "xy": [
       20119500.0,
       -1500.0
@@ -2675,44 +2675,10 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 4000 mm (A-VIS-FINE / A-SYMB)",
-     "evidence": "handles 1195, 11CD",
-     "layout": "Model",
-     "handle": "1195",
-     "xy": [
-      3006500.0,
-      4000.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 3500 mm (A-VIS-FINE / A-SYMB)",
-     "evidence": "handles 1196, 11D5",
-     "layout": "Model",
-     "handle": "1196",
-     "xy": [
-      3012500.0,
-      4000.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS-FINE / A-VIS-FINE)",
-     "evidence": "handles 16C1, 16C5",
+     "evidence": "handles 16E7, 16EB",
      "layout": "Model",
-     "handle": "16C1",
+     "handle": "16E7",
      "xy": [
       7007250.0,
       8000.0
@@ -2726,30 +2692,13 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 4000 mm (A-VIS-FINE / A-SYMB)",
-     "evidence": "handles 11B1, 11D1",
+     "message": "collinear overlap 500 mm (A-ANNO / A-VIS)",
+     "evidence": "handles 1201, 11C6",
      "layout": "Model",
-     "handle": "11B1",
+     "handle": "1201",
      "xy": [
-      3006500.0,
-      11000.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 3500 mm (A-VIS-FINE / A-SYMB)",
-     "evidence": "handles 11B2, 11D9",
-     "layout": "Model",
-     "handle": "11B2",
-     "xy": [
-      3012500.0,
-      11000.0
+      2999600.0,
+      -4000.0
      ],
      "space": "model",
      "bbox": null,
@@ -2761,9 +2710,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (S-REBAR / A-CUT)",
-     "evidence": "handles 2652, 263F",
+     "evidence": "handles 267F, 266C",
      "layout": "Model",
-     "handle": "2652",
+     "handle": "267F",
      "xy": [
       18007250.0,
       -3846.0
@@ -2778,9 +2727,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 263F, 25EE",
+     "evidence": "handles 266C, 261B",
      "layout": "Model",
-     "handle": "263F",
+     "handle": "266C",
      "xy": [
       18007325.0,
       -3846.0
@@ -2795,9 +2744,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25EE, 2645",
+     "evidence": "handles 261B, 2672",
      "layout": "Model",
-     "handle": "25EE",
+     "handle": "261B",
      "xy": [
       18010050.0,
       -3846.0
@@ -2811,27 +2760,10 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 600 mm (A-VIS-FINE / A-VIS)",
-     "evidence": "handles 1408, 146B",
-     "layout": "Model",
-     "handle": "1408",
-     "xy": [
-      5014600.0,
-      1700.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2D4C, 2D4D",
+     "evidence": "handles 2D7C, 2D7D",
      "layout": "Model",
-     "handle": "2D4C",
+     "handle": "2D7C",
      "xy": [
       22360330.0,
       175.0
@@ -2846,9 +2778,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2D4E, 2D4F",
+     "evidence": "handles 2D7E, 2D7F",
      "layout": "Model",
-     "handle": "2D4E",
+     "handle": "2D7E",
      "xy": [
       22360630.0,
       350.0
@@ -2863,9 +2795,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2D50, 2D51",
+     "evidence": "handles 2D80, 2D81",
      "layout": "Model",
-     "handle": "2D50",
+     "handle": "2D80",
      "xy": [
       22360930.0,
       525.0
@@ -2880,9 +2812,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS-FINE / A-VIS-FINE)",
-     "evidence": "handles 16C2, 16C6",
+     "evidence": "handles 16E8, 16EC",
      "layout": "Model",
-     "handle": "16C2",
+     "handle": "16E8",
      "xy": [
       7007250.0,
       4200.0
@@ -2897,9 +2829,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1554 mm (A-VIS-FINE / A-VIS)",
-     "evidence": "handles 17F8, 1832",
+     "evidence": "handles 181E, 1858",
      "layout": "Model",
-     "handle": "17F8",
+     "handle": "181E",
      "xy": [
       8015283.0,
       4200.0
@@ -2914,9 +2846,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1020 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1832, 1805",
+     "evidence": "handles 1858, 182B",
      "layout": "Model",
-     "handle": "1832",
+     "handle": "1858",
      "xy": [
       8013980.0,
       4200.0
@@ -2931,9 +2863,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 5329 mm (A-VIS-FINE / A-VIS)",
-     "evidence": "handles 191F, 1963",
+     "evidence": "handles 1945, 1989",
      "layout": "Model",
-     "handle": "191F",
+     "handle": "1945",
      "xy": [
       8984721.0,
       4200.0
@@ -2948,9 +2880,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1020 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1963, 192C",
+     "evidence": "handles 1989, 1952",
      "layout": "Model",
-     "handle": "1963",
+     "handle": "1989",
      "xy": [
       8989550.0,
       4200.0
@@ -2965,9 +2897,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 25 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A98, 1A96",
+     "evidence": "handles 1ABE, 1ABC",
      "layout": "Model",
-     "handle": "1A98",
+     "handle": "1ABE",
      "xy": [
       10000050.0,
       4200.0
@@ -2982,9 +2914,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 14850 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1C19, 1C06",
+     "evidence": "handles 1C3F, 1C2C",
      "layout": "Model",
-     "handle": "1C19",
+     "handle": "1C3F",
      "xy": [
       11003846.0,
       4200.0
@@ -2999,9 +2931,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1020 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1C06, 1C28",
+     "evidence": "handles 1C2C, 1C4E",
      "layout": "Model",
-     "handle": "1C06",
+     "handle": "1C2C",
      "xy": [
       10986020.0,
       4200.0
@@ -3016,9 +2948,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1100 mm (A-VIS / A-ANNO)",
-     "evidence": "handles 206D, 210A",
+     "evidence": "handles 2094, 2131",
      "layout": "Model",
-     "handle": "206D",
+     "handle": "2094",
      "xy": [
       14001200.0,
       4200.0
@@ -3033,9 +2965,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-ANNO / A-TEXT)",
-     "evidence": "handles 210C, 2088",
+     "evidence": "handles 2133, 20AF",
      "layout": "Model",
-     "handle": "210C",
+     "handle": "2133",
      "xy": [
       14002550.0,
       4200.0
@@ -3050,9 +2982,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS)",
-     "evidence": "handles 15C3, 15BF",
+     "evidence": "handles 15E9, 15E5",
      "layout": "Model",
-     "handle": "15C3",
+     "handle": "15E9",
      "xy": [
       5983400.0,
       5100.0
@@ -3067,9 +2999,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS)",
-     "evidence": "handles 15BD, 15B9",
+     "evidence": "handles 15E3, 15DF",
      "layout": "Model",
-     "handle": "15BD",
+     "handle": "15E3",
      "xy": [
       5991700.0,
       5100.0
@@ -3084,9 +3016,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS)",
-     "evidence": "handles 15B7, 15B3",
+     "evidence": "handles 15DD, 15D9",
      "layout": "Model",
-     "handle": "15B7",
+     "handle": "15DD",
      "xy": [
       5997400.0,
       5100.0
@@ -3101,9 +3033,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS)",
-     "evidence": "handles 17FD, 17F9",
+     "evidence": "handles 1823, 181F",
      "layout": "Model",
-     "handle": "17FD",
+     "handle": "1823",
      "xy": [
       8000450.0,
       5100.0
@@ -3118,9 +3050,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1803, 17FF",
+     "evidence": "handles 1829, 1825",
      "layout": "Model",
-     "handle": "1803",
+     "handle": "1829",
      "xy": [
       8003000.0,
       5100.0
@@ -3135,9 +3067,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1935, 1931",
+     "evidence": "handles 195B, 1957",
      "layout": "Model",
-     "handle": "1935",
+     "handle": "195B",
      "xy": [
       8985600.0,
       5100.0
@@ -3152,9 +3084,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS)",
-     "evidence": "handles 192A, 1926",
+     "evidence": "handles 1950, 194C",
      "layout": "Model",
-     "handle": "192A",
+     "handle": "1950",
      "xy": [
       8995600.0,
       5100.0
@@ -3169,9 +3101,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1924, 1920",
+     "evidence": "handles 194A, 1946",
      "layout": "Model",
-     "handle": "1924",
+     "handle": "194A",
      "xy": [
       9000600.0,
       5100.0
@@ -3186,9 +3118,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1A4C, 1A48",
+     "evidence": "handles 1A72, 1A6E",
      "layout": "Model",
-     "handle": "1A4C",
+     "handle": "1A72",
      "xy": [
       10002600.0,
       5100.0
@@ -3203,9 +3135,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1A52, 1A4E",
+     "evidence": "handles 1A78, 1A74",
      "layout": "Model",
-     "handle": "1A52",
+     "handle": "1A78",
      "xy": [
       10008300.0,
       5100.0
@@ -3220,9 +3152,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1A58, 1A54",
+     "evidence": "handles 1A7E, 1A7A",
      "layout": "Model",
-     "handle": "1A58",
+     "handle": "1A7E",
      "xy": [
       10016600.0,
       5100.0
@@ -3237,9 +3169,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1C26, 1C22",
+     "evidence": "handles 1C4C, 1C48",
      "layout": "Model",
-     "handle": "1C26",
+     "handle": "1C4C",
      "xy": [
       10997000.0,
       5100.0
@@ -3254,9 +3186,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1C20, 1C1C",
+     "evidence": "handles 1C46, 1C42",
      "layout": "Model",
-     "handle": "1C20",
+     "handle": "1C46",
      "xy": [
       10999550.0,
       5100.0
@@ -3271,9 +3203,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS)",
-     "evidence": "handles 16C0, 16C4",
+     "evidence": "handles 16E6, 16EA",
      "layout": "Model",
-     "handle": "16C0",
+     "handle": "16E6",
      "xy": [
       7010200.0,
       8200.0
@@ -3288,9 +3220,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT)",
-     "evidence": "handles 1A6A, 1A40",
+     "evidence": "handles 1A90, 1A66",
      "layout": "Model",
-     "handle": "1A6A",
+     "handle": "1A90",
      "xy": [
       10000200.0,
       8200.0
@@ -3305,9 +3237,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 700 mm (A-HID / A-TEXT)",
-     "evidence": "handles 1C30, 1C55",
+     "evidence": "handles 1C56, 1C7B",
      "layout": "Model",
-     "handle": "1C30",
+     "handle": "1C56",
      "xy": [
       11005300.0,
       8200.0
@@ -3322,9 +3254,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2078, 207E",
+     "evidence": "handles 209F, 20A5",
      "layout": "Model",
-     "handle": "2078",
+     "handle": "209F",
      "xy": [
       14000050.0,
       8200.0
@@ -3339,9 +3271,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2B9A, 2B6E",
+     "evidence": "handles 2BCA, 2B9E",
      "layout": "Model",
-     "handle": "2B9A",
+     "handle": "2BCA",
      "xy": [
       21000000.0,
       8200.0
@@ -3356,9 +3288,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT)",
-     "evidence": "handles 2B6E, 2B9D",
+     "evidence": "handles 2B9E, 2BCD",
      "layout": "Model",
-     "handle": "2B6E",
+     "handle": "2B9E",
      "xy": [
       21017275.0,
       8200.0
@@ -3373,9 +3305,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 181E, 1821",
+     "evidence": "handles 1844, 1847",
      "layout": "Model",
-     "handle": "181E",
+     "handle": "1844",
      "xy": [
       8006129.0,
       0.0
@@ -3390,9 +3322,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS)",
-     "evidence": "handles 181F, 181E",
+     "evidence": "handles 1845, 1844",
      "layout": "Model",
-     "handle": "181F",
+     "handle": "1845",
      "xy": [
       8009429.0,
       1925.0
@@ -3407,9 +3339,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS)",
-     "evidence": "handles 181E, 182E",
+     "evidence": "handles 1844, 1854",
      "layout": "Model",
-     "handle": "181E",
+     "handle": "1844",
      "xy": [
       8009429.0,
       2100.0
@@ -3424,9 +3356,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 1826, 1829",
+     "evidence": "handles 184C, 184F",
      "layout": "Model",
-     "handle": "1826",
+     "handle": "184C",
      "xy": [
       8010429.0,
       2100.0
@@ -3441,9 +3373,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1827, 1826",
+     "evidence": "handles 184D, 184C",
      "layout": "Model",
-     "handle": "1827",
+     "handle": "184D",
      "xy": [
       8013729.0,
       4025.0
@@ -3458,9 +3390,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1826, 1832",
+     "evidence": "handles 184C, 1858",
      "layout": "Model",
-     "handle": "1826",
+     "handle": "184C",
      "xy": [
       8013729.0,
       4200.0
@@ -3475,9 +3407,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 194F, 1952",
+     "evidence": "handles 1975, 1978",
      "layout": "Model",
-     "handle": "194F",
+     "handle": "1975",
      "xy": [
       8997650.0,
       0.0
@@ -3492,9 +3424,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 1917, 1955",
+     "evidence": "handles 193D, 197B",
      "layout": "Model",
-     "handle": "1917",
+     "handle": "193D",
      "xy": [
       8995175.0,
       1575.0
@@ -3509,9 +3441,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1950, 194F",
+     "evidence": "handles 1976, 1975",
      "layout": "Model",
-     "handle": "1950",
+     "handle": "1976",
      "xy": [
       8994350.0,
       1925.0
@@ -3526,9 +3458,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS)",
-     "evidence": "handles 194F, 195F",
+     "evidence": "handles 1975, 1985",
      "layout": "Model",
-     "handle": "194F",
+     "handle": "1975",
      "xy": [
       8994350.0,
       2100.0
@@ -3543,9 +3475,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 1957, 195A",
+     "evidence": "handles 197D, 1980",
      "layout": "Model",
-     "handle": "1957",
+     "handle": "197D",
      "xy": [
       8993350.0,
       2100.0
@@ -3560,9 +3492,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1958, 1957",
+     "evidence": "handles 197E, 197D",
      "layout": "Model",
-     "handle": "1958",
+     "handle": "197E",
      "xy": [
       8990050.0,
       4025.0
@@ -3577,9 +3509,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1957, 1963",
+     "evidence": "handles 197D, 1989",
      "layout": "Model",
-     "handle": "1957",
+     "handle": "197D",
      "xy": [
       8990050.0,
       4200.0
@@ -3594,9 +3526,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1574, 1575",
+     "evidence": "handles 159A, 159B",
      "layout": "Model",
-     "handle": "1574",
+     "handle": "159A",
      "xy": [
       6000175.0,
       3700.0
@@ -3611,9 +3543,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1575, 1573",
+     "evidence": "handles 159B, 1599",
      "layout": "Model",
-     "handle": "1575",
+     "handle": "159B",
      "xy": [
       5988325.0,
       3700.0
@@ -3628,9 +3560,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS)",
-     "evidence": "handles 16B6, 16BA",
+     "evidence": "handles 16DC, 16E0",
      "layout": "Model",
-     "handle": "16B6",
+     "handle": "16DC",
      "xy": [
       6999825.0,
       3700.0
@@ -3645,9 +3577,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 4625 mm (A-VIS / A-VIS)",
-     "evidence": "handles 16BA, 16BB",
+     "evidence": "handles 16E0, 16E1",
      "layout": "Model",
-     "handle": "16BA",
+     "handle": "16E0",
      "xy": [
       7000050.0,
       3700.0
@@ -3662,9 +3594,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 125 mm (A-VIS / A-VIS)",
-     "evidence": "handles 16B7, 16BF",
+     "evidence": "handles 16DD, 16E5",
      "layout": "Model",
-     "handle": "16B7",
+     "handle": "16DD",
      "xy": [
       7005850.0,
       3700.0
@@ -3679,9 +3611,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS)",
-     "evidence": "handles 16BF, 16C3",
+     "evidence": "handles 16E5, 16E9",
      "layout": "Model",
-     "handle": "16BF",
+     "handle": "16E5",
      "xy": [
       7007250.0,
       3700.0
@@ -3696,9 +3628,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS)",
-     "evidence": "handles 17EF, 17F3",
+     "evidence": "handles 1815, 1819",
      "layout": "Model",
-     "handle": "17EF",
+     "handle": "1815",
      "xy": [
       7999825.0,
       3700.0
@@ -3713,9 +3645,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS)",
-     "evidence": "handles 17F3, 17F0",
+     "evidence": "handles 1819, 1816",
      "layout": "Model",
-     "handle": "17F3",
+     "handle": "1819",
      "xy": [
       8005175.0,
       3700.0
@@ -3730,9 +3662,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1919, 191A",
+     "evidence": "handles 193F, 1940",
      "layout": "Model",
-     "handle": "1919",
+     "handle": "193F",
      "xy": [
       9000175.0,
       3700.0
@@ -3747,9 +3679,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS)",
-     "evidence": "handles 191A, 1918",
+     "evidence": "handles 1940, 193E",
      "layout": "Model",
-     "handle": "191A",
+     "handle": "1940",
      "xy": [
       8989825.0,
       3700.0
@@ -3764,9 +3696,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1916, 191B",
+     "evidence": "handles 193C, 1941",
      "layout": "Model",
-     "handle": "1916",
+     "handle": "193C",
      "xy": [
       9002846.0,
       3700.0
@@ -3781,9 +3713,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A21, 1A3B",
+     "evidence": "handles 1A47, 1A61",
      "layout": "Model",
-     "handle": "1A21",
+     "handle": "1A47",
      "xy": [
       9999825.0,
       3700.0
@@ -3798,9 +3730,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A3B, 1A27",
+     "evidence": "handles 1A61, 1A4D",
      "layout": "Model",
-     "handle": "1A3B",
+     "handle": "1A61",
      "xy": [
       10005975.0,
       3700.0
@@ -3815,9 +3747,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-VIS / A-CUT)",
-     "evidence": "handles 1BEE, 1C02",
+     "evidence": "handles 1C14, 1C28",
      "layout": "Model",
-     "handle": "1BEE",
+     "handle": "1C14",
      "xy": [
       10985100.0,
       3700.0
@@ -3832,9 +3764,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-VIS / A-CUT)",
-     "evidence": "handles 1BEB, 1C00",
+     "evidence": "handles 1C11, 1C26",
      "layout": "Model",
-     "handle": "1BEB",
+     "handle": "1C11",
      "xy": [
       10990100.0,
       3700.0
@@ -3849,9 +3781,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-VIS / A-CUT)",
-     "evidence": "handles 1BE8, 1BFE",
+     "evidence": "handles 1C0E, 1C24",
      "layout": "Model",
-     "handle": "1BE8",
+     "handle": "1C0E",
      "xy": [
       10995100.0,
       3700.0
@@ -3866,9 +3798,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-VIS / A-CUT)",
-     "evidence": "handles 1BE5, 1BFC",
+     "evidence": "handles 1C0B, 1C22",
      "layout": "Model",
-     "handle": "1BE5",
+     "handle": "1C0B",
      "xy": [
       11000100.0,
       3700.0
@@ -3883,9 +3815,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-CUT / A-VIS)",
-     "evidence": "handles 1BFC, 1C05",
+     "evidence": "handles 1C22, 1C2B",
      "layout": "Model",
-     "handle": "1BFC",
+     "handle": "1C22",
      "xy": [
       11003846.0,
       3700.0
@@ -3900,9 +3832,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-VIS / A-CUT)",
-     "evidence": "handles 2067, 206A",
+     "evidence": "handles 208E, 2091",
      "layout": "Model",
-     "handle": "2067",
+     "handle": "208E",
      "xy": [
       13999900.0,
       3700.0
@@ -3917,9 +3849,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS-FINE / A-CUT)",
-     "evidence": "handles 1C34, 1C0E",
+     "evidence": "handles 1C5A, 1C34",
      "layout": "Model",
-     "handle": "1C34",
+     "handle": "1C5A",
      "xy": [
       10984696.0,
       10517.8
@@ -3934,9 +3866,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 40 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1C16, 1C4D",
+     "evidence": "handles 1C3C, 1C73",
      "layout": "Model",
-     "handle": "1C16",
+     "handle": "1C3C",
      "xy": [
       11003886.0,
       10517.8
@@ -3951,9 +3883,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 1EBF, 1EC2",
+     "evidence": "handles 1EE5, 1EE8",
      "layout": "Model",
-     "handle": "1EBF",
+     "handle": "1EE5",
      "xy": [
       13002350.0,
       0.0
@@ -3968,9 +3900,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1EC0, 1EBF",
+     "evidence": "handles 1EE6, 1EE5",
      "layout": "Model",
-     "handle": "1EC0",
+     "handle": "1EE6",
      "xy": [
       13005650.0,
       1925.0
@@ -3985,9 +3917,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1EBF, 1ECF",
+     "evidence": "handles 1EE5, 1EF5",
      "layout": "Model",
-     "handle": "1EBF",
+     "handle": "1EE5",
      "xy": [
       13005650.0,
       2100.0
@@ -4002,9 +3934,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 1EC7, 1ECA",
+     "evidence": "handles 1EED, 1EF0",
      "layout": "Model",
-     "handle": "1EC7",
+     "handle": "1EED",
      "xy": [
       13006650.0,
       2100.0
@@ -4019,9 +3951,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1EC8, 1EC7",
+     "evidence": "handles 1EEE, 1EED",
      "layout": "Model",
-     "handle": "1EC8",
+     "handle": "1EEE",
      "xy": [
       13009950.0,
       4025.0
@@ -4036,9 +3968,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS)",
-     "evidence": "handles 1EC7, 1ED3",
+     "evidence": "handles 1EED, 1EF9",
      "layout": "Model",
-     "handle": "1EC7",
+     "handle": "1EED",
      "xy": [
       13009950.0,
       4200.0
@@ -4053,9 +3985,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-CUT / A-VIS)",
-     "evidence": "handles 1F01, 1ED3",
+     "evidence": "handles 1F27, 1EF9",
      "layout": "Model",
-     "handle": "1F01",
+     "handle": "1F27",
      "xy": [
       13015279.0,
       4050.0
@@ -4070,9 +4002,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-VIS-FINE / A-CUT)",
-     "evidence": "handles 206E, 206C",
+     "evidence": "handles 2095, 2093",
      "layout": "Model",
-     "handle": "206E",
+     "handle": "2095",
      "xy": [
       14002300.0,
       4030.0
@@ -4087,9 +4019,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS-FINE / A-CUT)",
-     "evidence": "handles 1A1B, 1A37",
+     "evidence": "handles 1A41, 1A5D",
      "layout": "Model",
-     "handle": "1A1B",
+     "handle": "1A41",
      "xy": [
       10000075.0,
       -200.0
@@ -4104,9 +4036,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A37, 1A35",
+     "evidence": "handles 1A5D, 1A5B",
      "layout": "Model",
-     "handle": "1A37",
+     "handle": "1A5D",
      "xy": [
       10017275.0,
       -200.0
@@ -4121,9 +4053,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A35, 1A39",
+     "evidence": "handles 1A5B, 1A5F",
      "layout": "Model",
-     "handle": "1A35",
+     "handle": "1A5B",
      "xy": [
       10017275.0,
       -200.0
@@ -4138,9 +4070,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-HID / A-VIS-FINE)",
-     "evidence": "handles 1BED, 1BE2",
+     "evidence": "handles 1C13, 1C08",
      "layout": "Model",
-     "handle": "1BED",
+     "handle": "1C13",
      "xy": [
       11000175.0,
       -200.0
@@ -4155,9 +4087,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS-FINE / A-CUT)",
-     "evidence": "handles 1BE2, 1BF2",
+     "evidence": "handles 1C08, 1C18",
      "layout": "Model",
-     "handle": "1BE2",
+     "handle": "1C08",
      "xy": [
       10984925.0,
       -200.0
@@ -4172,9 +4104,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-HID / A-CUT)",
-     "evidence": "handles 1BEA, 1BF6",
+     "evidence": "handles 1C10, 1C1C",
      "layout": "Model",
-     "handle": "1BEA",
+     "handle": "1C10",
      "xy": [
       10989925.0,
       -200.0
@@ -4189,9 +4121,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-HID / A-CUT)",
-     "evidence": "handles 1BE7, 1BF4",
+     "evidence": "handles 1C0D, 1C1A",
      "layout": "Model",
-     "handle": "1BE7",
+     "handle": "1C0D",
      "xy": [
       10994925.0,
       -200.0
@@ -4206,9 +4138,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-HID / A-CUT)",
-     "evidence": "handles 1BE4, 1BF0",
+     "evidence": "handles 1C0A, 1C16",
      "layout": "Model",
-     "handle": "1BE4",
+     "handle": "1C0A",
      "xy": [
       10999925.0,
       -200.0
@@ -4223,9 +4155,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 310 mm (A-VIS / A-VIS)",
-     "evidence": "handles 2D17, 2D16",
+     "evidence": "handles 2D47, 2D46",
      "layout": "Model",
-     "handle": "2D17",
+     "handle": "2D47",
      "xy": [
       22120190.0,
       -75.0
@@ -4240,9 +4172,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-VIS / A-VIS)",
-     "evidence": "handles 2D16, 2D18",
+     "evidence": "handles 2D46, 2D48",
      "layout": "Model",
-     "handle": "2D16",
+     "handle": "2D46",
      "xy": [
       22120900.0,
       75.0
@@ -4257,9 +4189,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1250 mm (A-HID / A-VIS)",
-     "evidence": "handles 11F7, 11C8",
+     "evidence": "handles 11F8, 11C9",
      "layout": "Model",
-     "handle": "11F7",
+     "handle": "11F8",
      "xy": [
       3005975.0,
       -2846.0
@@ -4274,9 +4206,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2639, 25E4",
+     "evidence": "handles 2666, 2611",
      "layout": "Model",
-     "handle": "2639",
+     "handle": "2666",
      "xy": [
       18000125.0,
       -2846.0
@@ -4291,9 +4223,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25E4, 263B",
+     "evidence": "handles 2611, 2668",
      "layout": "Model",
-     "handle": "25E4",
+     "handle": "2611",
      "xy": [
       18004550.0,
       -2846.0
@@ -4308,9 +4240,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 263D, 25EA",
+     "evidence": "handles 266A, 2617",
      "layout": "Model",
-     "handle": "263D",
+     "handle": "266A",
      "xy": [
       18005925.0,
       -2846.0
@@ -4325,9 +4257,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1250 mm (S-BEAM-HID / A-VIS)",
-     "evidence": "handles 24C6, 24EC",
+     "evidence": "handles 24F0, 2516",
      "layout": "Model",
-     "handle": "24C6",
+     "handle": "24F0",
      "xy": [
       17006000.0,
       -2696.0
@@ -4342,9 +4274,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2639, 25E5",
+     "evidence": "handles 2666, 2612",
      "layout": "Model",
-     "handle": "2639",
+     "handle": "2666",
      "xy": [
       18000125.0,
       -2696.0
@@ -4359,9 +4291,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25E5, 263B",
+     "evidence": "handles 2612, 2668",
      "layout": "Model",
-     "handle": "25E5",
+     "handle": "2612",
      "xy": [
       18004700.0,
       -2696.0
@@ -4376,9 +4308,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 263D, 25EB",
+     "evidence": "handles 266A, 2618",
      "layout": "Model",
-     "handle": "263D",
+     "handle": "266A",
      "xy": [
       18005925.0,
       -2696.0
@@ -4393,9 +4325,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 263F, 25EF",
+     "evidence": "handles 266C, 261C",
      "layout": "Model",
-     "handle": "263F",
+     "handle": "266C",
      "xy": [
       18007325.0,
       -3696.0
@@ -4410,9 +4342,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25EF, 2645",
+     "evidence": "handles 261C, 2672",
      "layout": "Model",
-     "handle": "25EF",
+     "handle": "261C",
      "xy": [
       18010200.0,
       -3696.0
@@ -4427,9 +4359,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2639, 25DC",
+     "evidence": "handles 2666, 2609",
      "layout": "Model",
-     "handle": "2639",
+     "handle": "2666",
      "xy": [
       18000050.0,
       -2771.0
@@ -4444,9 +4376,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25DC, 2611",
+     "evidence": "handles 2609, 263E",
      "layout": "Model",
-     "handle": "25DC",
+     "handle": "2609",
      "xy": [
       18000050.0,
       -525.0
@@ -4461,9 +4393,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2639, 25DD",
+     "evidence": "handles 2666, 260A",
      "layout": "Model",
-     "handle": "2639",
+     "handle": "2666",
      "xy": [
       18000200.0,
       -2771.0
@@ -4478,9 +4410,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25DD, 2611",
+     "evidence": "handles 260A, 263E",
      "layout": "Model",
-     "handle": "25DD",
+     "handle": "260A",
      "xy": [
       18000200.0,
       -675.0
@@ -4495,9 +4427,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25DE, 261F",
+     "evidence": "handles 260B, 264C",
      "layout": "Model",
-     "handle": "25DE",
+     "handle": "260B",
      "xy": [
       18017250.0,
       525.0
@@ -4512,9 +4444,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25DF, 261F",
+     "evidence": "handles 260C, 264C",
      "layout": "Model",
-     "handle": "25DF",
+     "handle": "260C",
      "xy": [
       18017400.0,
       375.0
@@ -4529,9 +4461,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25E0, 262B",
+     "evidence": "handles 260D, 2658",
      "layout": "Model",
-     "handle": "25E0",
+     "handle": "260D",
      "xy": [
       18002525.0,
       15154.0
@@ -4546,9 +4478,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25E1, 262B",
+     "evidence": "handles 260E, 2658",
      "layout": "Model",
-     "handle": "25E1",
+     "handle": "260E",
      "xy": [
       18002675.0,
       15304.0
@@ -4563,9 +4495,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2647, 25E2",
+     "evidence": "handles 2674, 260F",
      "layout": "Model",
-     "handle": "2647",
+     "handle": "2674",
      "xy": [
       18010125.0,
       154.0
@@ -4580,9 +4512,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25E2, 25FF",
+     "evidence": "handles 260F, 262C",
      "layout": "Model",
-     "handle": "25E2",
+     "handle": "260F",
      "xy": [
       18011400.0,
       154.0
@@ -4597,9 +4529,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2647, 25E3",
+     "evidence": "handles 2674, 2610",
      "layout": "Model",
-     "handle": "2647",
+     "handle": "2674",
      "xy": [
       18010125.0,
       304.0
@@ -4614,9 +4546,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25E3, 25FF",
+     "evidence": "handles 2610, 262C",
      "layout": "Model",
-     "handle": "25E3",
+     "handle": "2610",
      "xy": [
       18011600.0,
       304.0
@@ -4631,9 +4563,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 263D, 25E8",
+     "evidence": "handles 266A, 2615",
      "layout": "Model",
-     "handle": "263D",
+     "handle": "266A",
      "xy": [
       18005850.0,
       -2771.0
@@ -4648,9 +4580,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 263D, 25E9",
+     "evidence": "handles 266A, 2616",
      "layout": "Model",
-     "handle": "263D",
+     "handle": "266A",
      "xy": [
       18006000.0,
       -2771.0
@@ -4665,9 +4597,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 263F, 25EC",
+     "evidence": "handles 266C, 2619",
      "layout": "Model",
-     "handle": "263F",
+     "handle": "266C",
      "xy": [
       18007250.0,
       -3771.0
@@ -4682,9 +4614,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25EC, 2641",
+     "evidence": "handles 2619, 266E",
      "layout": "Model",
-     "handle": "25EC",
+     "handle": "2619",
      "xy": [
       18007250.0,
       -2694.0
@@ -4699,9 +4631,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 263F, 25ED",
+     "evidence": "handles 266C, 261A",
      "layout": "Model",
-     "handle": "263F",
+     "handle": "266C",
      "xy": [
       18007400.0,
       -3771.0
@@ -4716,9 +4648,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25ED, 2641",
+     "evidence": "handles 261A, 266E",
      "layout": "Model",
-     "handle": "25ED",
+     "handle": "261A",
      "xy": [
       18007400.0,
       -2844.0
@@ -4733,9 +4665,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2645, 25F0",
+     "evidence": "handles 2672, 261D",
      "layout": "Model",
-     "handle": "2645",
+     "handle": "2672",
      "xy": [
       18010050.0,
       -3771.0
@@ -4750,9 +4682,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25F0, 2637",
+     "evidence": "handles 261D, 2664",
      "layout": "Model",
-     "handle": "25F0",
+     "handle": "261D",
      "xy": [
       18010050.0,
       304.0
@@ -4767,9 +4699,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2645, 25F1",
+     "evidence": "handles 2672, 261E",
      "layout": "Model",
-     "handle": "2645",
+     "handle": "2672",
      "xy": [
       18010200.0,
       -3771.0
@@ -4784,9 +4716,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT)",
-     "evidence": "handles 25F1, 2637",
+     "evidence": "handles 261E, 2664",
      "layout": "Model",
-     "handle": "25F1",
+     "handle": "261E",
      "xy": [
       18010200.0,
       154.0
@@ -4801,9 +4733,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2150, 2156",
+     "evidence": "handles 2177, 217D",
      "layout": "Model",
-     "handle": "2150",
+     "handle": "2177",
      "xy": [
       14239900.0,
       -450.0
@@ -4818,9 +4750,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (S-STEEL / A-VIS-FINE)",
-     "evidence": "handles 301A, 301D",
+     "evidence": "handles 3052, 3055",
      "layout": "Model",
-     "handle": "301A",
+     "handle": "3052",
      "xy": [
       25000500.0,
       -750.0
@@ -4835,9 +4767,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 900 mm (A-VIS-FINE / A-VIS)",
-     "evidence": "handles 301D, 301B",
+     "evidence": "handles 3055, 3053",
      "layout": "Model",
-     "handle": "301D",
+     "handle": "3055",
      "xy": [
       25000450.0,
       -750.0
@@ -4852,9 +4784,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2139, 2130",
+     "evidence": "handles 2160, 2157",
      "layout": "Model",
-     "handle": "2139",
+     "handle": "2160",
      "xy": [
       14120150.0,
       200.0
@@ -4869,9 +4801,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 400 mm (A-ANNO / A-VIS)",
-     "evidence": "handles 2C07, 2B71",
+     "evidence": "handles 2C37, 2BA1",
      "layout": "Model",
-     "handle": "2C07",
+     "handle": "2C37",
      "xy": [
       21004285.7,
       8400.0
@@ -4886,9 +4818,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 5 mm (S-STEEL / S-STEEL)",
-     "evidence": "handles 3016, 3017",
+     "evidence": "handles 304E, 304F",
      "layout": "Model",
-     "handle": "3016",
+     "handle": "304E",
      "xy": [
       24999375.0,
       -5.0
@@ -4903,9 +4835,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 5 mm (S-STEEL / S-STEEL)",
-     "evidence": "handles 3018, 3019",
+     "evidence": "handles 3050, 3051",
      "layout": "Model",
-     "handle": "3018",
+     "handle": "3050",
      "xy": [
       25000575.0,
       -5.0
@@ -5022,9 +4954,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 15600 mm (A-ROOF / A-ROOF)",
-     "evidence": "handles 117C, 117D",
+     "evidence": "handles 117D, 117E",
      "layout": "Model",
-     "handle": "117C",
+     "handle": "117D",
      "xy": [
       3010000.0,
       15600.0
@@ -5039,9 +4971,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-VIS / A-VIS)",
-     "evidence": "handles 15AD, 15AA",
+     "evidence": "handles 15D3, 15D0",
      "layout": "Model",
-     "handle": "15AD",
+     "handle": "15D3",
      "xy": [
       5982590.0,
       4050.0
@@ -5056,9 +4988,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 1590, 158E",
+     "evidence": "handles 15B6, 15B4",
      "layout": "Model",
-     "handle": "1590",
+     "handle": "15B6",
      "xy": [
       5999950.0,
       1950.0
@@ -5073,9 +5005,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 15AD, 15AB",
+     "evidence": "handles 15D3, 15D1",
      "layout": "Model",
-     "handle": "15AD",
+     "handle": "15D3",
      "xy": [
       5981590.0,
       1950.0
@@ -5090,9 +5022,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 20 mm (A-VIS / A-VIS)",
-     "evidence": "handles 15B0, 15C5",
+     "evidence": "handles 15D6, 15EB",
      "layout": "Model",
-     "handle": "15B0",
+     "handle": "15D6",
      "xy": [
       5982600.0,
       8180.3
@@ -5107,9 +5039,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 16EB, 16E9",
+     "evidence": "handles 1711, 170F",
      "layout": "Model",
-     "handle": "16EB",
+     "handle": "1711",
      "xy": [
       7000050.0,
       1950.0
@@ -5124,9 +5056,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 20 mm (A-VIS / A-VIS)",
-     "evidence": "handles 16C7, 16CC",
+     "evidence": "handles 16ED, 16F2",
      "layout": "Model",
-     "handle": "16C7",
+     "handle": "16ED",
      "xy": [
       7017400.0,
       8180.3
@@ -5141,9 +5073,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 1708, 1706",
+     "evidence": "handles 172E, 172C",
      "layout": "Model",
-     "handle": "1708",
+     "handle": "172E",
      "xy": [
       7018410.0,
       1950.0
@@ -5158,9 +5090,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-VIS-FINE)",
-     "evidence": "handles 1A33, 1A1B",
+     "evidence": "handles 1A59, 1A41",
      "layout": "Model",
-     "handle": "1A33",
+     "handle": "1A59",
      "xy": [
       10017375.0,
       -200.0
@@ -5175,9 +5107,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-VIS-FINE)",
-     "evidence": "handles 1A21, 1A1B",
+     "evidence": "handles 1A47, 1A41",
      "layout": "Model",
-     "handle": "1A21",
+     "handle": "1A47",
      "xy": [
       9999825.0,
       -50.0
@@ -5192,9 +5124,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A1F, 1A21",
+     "evidence": "handles 1A45, 1A47",
      "layout": "Model",
-     "handle": "1A1F",
+     "handle": "1A45",
      "xy": [
       9999825.0,
       -1300.0
@@ -5209,9 +5141,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A39, 1A35",
+     "evidence": "handles 1A5F, 1A5B",
      "layout": "Model",
-     "handle": "1A39",
+     "handle": "1A5F",
      "xy": [
       10017275.0,
       -400.0
@@ -5226,9 +5158,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A37, 1A35",
+     "evidence": "handles 1A5D, 1A5B",
      "layout": "Model",
-     "handle": "1A37",
+     "handle": "1A5D",
      "xy": [
       9999925.0,
       -200.0
@@ -5243,9 +5175,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3800 mm (A-CUT / A-VIS)",
-     "evidence": "handles 1A3E, 1A45",
+     "evidence": "handles 1A64, 1A6B",
      "layout": "Model",
-     "handle": "1A3E",
+     "handle": "1A64",
      "xy": [
       10000200.0,
       8000.0
@@ -5260,9 +5192,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1A96, 1A3E",
+     "evidence": "handles 1ABC, 1A64",
      "layout": "Model",
-     "handle": "1A96",
+     "handle": "1ABC",
      "xy": [
       10000050.0,
       8000.0
@@ -5277,9 +5209,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3800 mm (A-CUT / A-VIS)",
-     "evidence": "handles 1A42, 1A45",
+     "evidence": "handles 1A68, 1A6B",
      "layout": "Model",
-     "handle": "1A42",
+     "handle": "1A68",
      "xy": [
       10017250.0,
       4200.0
@@ -5294,9 +5226,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1BF8, 1C02",
+     "evidence": "handles 1C1E, 1C28",
      "layout": "Model",
-     "handle": "1BF8",
+     "handle": "1C1E",
      "xy": [
       10984900.0,
       4030.0
@@ -5311,9 +5243,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 180 mm (A-HID / A-CUT)",
-     "evidence": "handles 1C30, 1C04",
+     "evidence": "handles 1C56, 1C2A",
      "layout": "Model",
-     "handle": "1C30",
+     "handle": "1C56",
      "xy": [
       11003846.0,
       4030.0
@@ -5328,9 +5260,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3800 mm (A-CUT / A-VIS)",
-     "evidence": "handles 1C08, 1C19",
+     "evidence": "handles 1C2E, 1C3F",
      "layout": "Model",
-     "handle": "1C08",
+     "handle": "1C2E",
      "xy": [
       10984846.0,
       4200.0
@@ -5345,9 +5277,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 2067, 205E",
+     "evidence": "handles 208E, 2085",
      "layout": "Model",
-     "handle": "2067",
+     "handle": "208E",
      "xy": [
       14000175.0,
       -50.0
@@ -5362,9 +5294,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
-     "evidence": "handles 206A, 206C",
+     "evidence": "handles 2091, 2093",
      "layout": "Model",
-     "handle": "206A",
+     "handle": "2091",
      "xy": [
       14000100.0,
       4150.0
@@ -5379,9 +5311,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (A-VIS / A-CUT)",
-     "evidence": "handles 206D, 2070",
+     "evidence": "handles 2094, 2097",
      "layout": "Model",
-     "handle": "206D",
+     "handle": "2094",
      "xy": [
       14000200.0,
       4150.0
@@ -5396,9 +5328,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 207 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2083, 207D",
+     "evidence": "handles 20AA, 20A4",
      "layout": "Model",
-     "handle": "2083",
+     "handle": "20AA",
      "xy": [
       13999400.0,
       8039.2
@@ -5413,9 +5345,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 330 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2150, 2156",
+     "evidence": "handles 2177, 217D",
      "layout": "Model",
-     "handle": "2150",
+     "handle": "2177",
      "xy": [
       14239900.0,
       0.0
@@ -5430,9 +5362,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2156, 2152",
+     "evidence": "handles 217D, 2179",
      "layout": "Model",
-     "handle": "2156",
+     "handle": "217D",
      "xy": [
       14240300.0,
       -120.0
@@ -5447,9 +5379,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (A-VIS / A-CUT)",
-     "evidence": "handles 2155, 2154",
+     "evidence": "handles 217C, 217B",
      "layout": "Model",
-     "handle": "2155",
+     "handle": "217C",
      "xy": [
       14240200.0,
       0.0
@@ -5464,9 +5396,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 115 mm (A-VIS / A-VIS)",
-     "evidence": "handles 21B5, 21F2",
+     "evidence": "handles 21DC, 2219",
      "layout": "Model",
-     "handle": "21B5",
+     "handle": "21DC",
      "xy": [
       14976874.8,
       8058.1
@@ -5481,9 +5413,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 378 mm (A-VIS / A-VIS)",
-     "evidence": "handles 2226, 22E9",
+     "evidence": "handles 224D, 2310",
      "layout": "Model",
-     "handle": "2226",
+     "handle": "224D",
      "xy": [
       14985044.7,
       448.3
@@ -5498,9 +5430,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 378 mm (A-VIS / A-VIS)",
-     "evidence": "handles 22AB, 22FA",
+     "evidence": "handles 22D2, 2321",
      "layout": "Model",
-     "handle": "22AB",
+     "handle": "22D2",
      "xy": [
       14981014.2,
       2151.6
@@ -5515,9 +5447,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 450 mm (A-VIS / A-CUT)",
-     "evidence": "handles 2960, 2962",
+     "evidence": "handles 2990, 2992",
      "layout": "Model",
-     "handle": "2960",
+     "handle": "2990",
      "xy": [
       20320175.0,
       450.0
@@ -5532,9 +5464,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 450 mm (A-VIS / A-CUT)",
-     "evidence": "handles 2961, 2962",
+     "evidence": "handles 2991, 2992",
      "layout": "Model",
-     "handle": "2961",
+     "handle": "2991",
      "xy": [
       20325625.0,
       0.0
@@ -5549,9 +5481,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 400 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2A43, 2A45",
+     "evidence": "handles 2A73, 2A75",
      "layout": "Model",
-     "handle": "2A43",
+     "handle": "2A73",
      "xy": [
       20120175.0,
       -200.0
@@ -5566,9 +5498,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2A43, 2A47",
+     "evidence": "handles 2A73, 2A77",
      "layout": "Model",
-     "handle": "2A43",
+     "handle": "2A73",
      "xy": [
       20119825.0,
       -50.0
@@ -5583,9 +5515,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2AAE, 2AB2",
+     "evidence": "handles 2ADE, 2AE2",
      "layout": "Model",
-     "handle": "2AAE",
+     "handle": "2ADE",
      "xy": [
       20239900.0,
       0.0
@@ -5600,9 +5532,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2AB0, 2AB2",
+     "evidence": "handles 2AE0, 2AE2",
      "layout": "Model",
-     "handle": "2AB0",
+     "handle": "2AE0",
      "xy": [
       20242075.0,
       -120.0
@@ -5617,9 +5549,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 220 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2C17, 2C1C",
+     "evidence": "handles 2C47, 2C4C",
      "layout": "Model",
-     "handle": "2C17",
+     "handle": "2C47",
      "xy": [
       21119890.0,
       10.0
@@ -5634,9 +5566,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (S-STEEL / A-CUT)",
-     "evidence": "handles 2C95, 2C94",
+     "evidence": "handles 2CC5, 2CC4",
      "layout": "Model",
-     "handle": "2C95",
+     "handle": "2CC5",
      "xy": [
       21359960.0,
       280.0
@@ -5651,9 +5583,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2D13, 2D15",
+     "evidence": "handles 2D43, 2D45",
      "layout": "Model",
-     "handle": "2D13",
+     "handle": "2D43",
      "xy": [
       22120175.0,
       150.0
@@ -5668,9 +5600,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT)",
-     "evidence": "handles 2D17, 2D15",
+     "evidence": "handles 2D47, 2D45",
      "layout": "Model",
-     "handle": "2D17",
+     "handle": "2D47",
      "xy": [
       22120190.0,
       -150.0
@@ -5685,9 +5617,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2D2F, 2D31",
+     "evidence": "handles 2D5F, 2D61",
      "layout": "Model",
-     "handle": "2D2F",
+     "handle": "2D5F",
      "xy": [
       22240200.0,
       0.0
@@ -5702,9 +5634,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2D2F, 2D33",
+     "evidence": "handles 2D5F, 2D63",
      "layout": "Model",
-     "handle": "2D2F",
+     "handle": "2D5F",
      "xy": [
       22240000.0,
       -300.0
@@ -5719,9 +5651,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 10 mm (A-CUT / S-STEEL)",
-     "evidence": "handles 2D33, 2D34",
+     "evidence": "handles 2D63, 2D64",
      "layout": "Model",
-     "handle": "2D33",
+     "handle": "2D63",
      "xy": [
       22239990.0,
       -110.0
@@ -5736,9 +5668,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2D4C, 2D4D",
+     "evidence": "handles 2D7C, 2D7D",
      "layout": "Model",
-     "handle": "2D4C",
+     "handle": "2D7C",
      "xy": [
       22360000.0,
       175.0
@@ -5753,9 +5685,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2D4E, 2D4F",
+     "evidence": "handles 2D7E, 2D7F",
      "layout": "Model",
-     "handle": "2D4E",
+     "handle": "2D7E",
      "xy": [
       22360300.0,
       350.0
@@ -5770,9 +5702,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2D50, 2D51",
+     "evidence": "handles 2D80, 2D81",
      "layout": "Model",
-     "handle": "2D50",
+     "handle": "2D80",
      "xy": [
       22360600.0,
       525.0
@@ -5787,9 +5719,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2D91, 2D93",
+     "evidence": "handles 2DC1, 2DC3",
      "layout": "Model",
-     "handle": "2D91",
+     "handle": "2DC1",
      "xy": [
       22480000.0,
       0.0
@@ -5804,9 +5736,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2D93, 2D95",
+     "evidence": "handles 2DC3, 2DC5",
      "layout": "Model",
-     "handle": "2D93",
+     "handle": "2DC3",
      "xy": [
       22480150.0,
       0.0
@@ -5821,9 +5753,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
-     "evidence": "handles 3015, 3013",
+     "evidence": "handles 304D, 304B",
      "layout": "Model",
-     "handle": "3015",
+     "handle": "304D",
      "xy": [
       24999100.0,
       120.0
@@ -5851,7 +5783,7 @@
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
    "status": "PASS",
-   "note": "322 closed outlines in disciplines ['E', 'FP', 'M', 'S']",
+   "note": "323 closed outlines in disciplines ['E', 'FP', 'M', 'S']",
    "findings": []
   },
   {
@@ -6064,7 +5996,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(4017400,0); defpoint3=(4017400,5000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1360",
+     "handle": "1380",
      "xy": [
       4017400.0,
       0.0
@@ -6081,7 +6013,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(4017400,5000); defpoint3=(4017400,10000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "136F",
+     "handle": "138F",
      "xy": [
       4017400.0,
       5000.0
@@ -6098,7 +6030,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(4017400,10000); defpoint3=(4017400,15000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "137E",
+     "handle": "139E",
      "xy": [
       4017400.0,
       10000.0
@@ -6115,7 +6047,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(4017400,0); defpoint3=(4017400,15000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "138D",
+     "handle": "13AD",
      "xy": [
       4017400.0,
       0.0
@@ -6132,7 +6064,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(5017400,0); defpoint3=(5017400,5000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "14B0",
+     "handle": "14D3",
      "xy": [
       5017400.0,
       0.0
@@ -6149,7 +6081,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(5017400,5000); defpoint3=(5017400,10000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "14BF",
+     "handle": "14E2",
      "xy": [
       5017400.0,
       5000.0
@@ -6166,7 +6098,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(5017400,10000); defpoint3=(5017400,15000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "14CE",
+     "handle": "14F1",
      "xy": [
       5017400.0,
       10000.0
@@ -6183,7 +6115,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(5017400,0); defpoint3=(5017400,15000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "14DD",
+     "handle": "1500",
      "xy": [
       5017400.0,
       0.0
@@ -6200,7 +6132,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint3=(10019700,3700); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1ACD",
+     "handle": "1AF3",
      "xy": [
       10019700.0,
       3700.0
@@ -6217,7 +6149,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(10019700,3700); defpoint3=(10019700,4150); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1ADC",
+     "handle": "1B02",
      "xy": [
       10019700.0,
       3700.0
@@ -6234,7 +6166,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(10019700,4150); defpoint3=(10019700,8000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1AEB",
+     "handle": "1B11",
      "xy": [
       10019700.0,
       4150.0
@@ -6251,7 +6183,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(10019700,8000); defpoint3=(10019700,8200); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1AFA",
+     "handle": "1B20",
      "xy": [
       10019700.0,
       8000.0
@@ -6268,7 +6200,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(10019700,8200); defpoint3=(10019700,11137); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1B09",
+     "handle": "1B2F",
      "xy": [
       10019700.0,
       8200.0
@@ -6285,7 +6217,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint3=(10983400,3700); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1C69",
+     "handle": "1C8F",
      "xy": [
       10983400.0,
       3700.0
@@ -6302,7 +6234,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(10983400,3700); defpoint3=(10983400,4150); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1C78",
+     "handle": "1C9E",
      "xy": [
       10983400.0,
       3700.0
@@ -6319,7 +6251,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(10983400,4150); defpoint3=(10983400,8000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1C87",
+     "handle": "1CAD",
      "xy": [
       10983400.0,
       4150.0
@@ -6336,7 +6268,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(10983400,8000); defpoint3=(10983400,8200); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1C96",
+     "handle": "1CBC",
      "xy": [
       10983400.0,
       8000.0
@@ -6353,7 +6285,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(10983400,8200); defpoint3=(10983400,10775); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1CA5",
+     "handle": "1CCB",
      "xy": [
       10983400.0,
       8200.0
@@ -6370,7 +6302,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(11000000,-1550); defpoint3=(10995000,-1550); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1CB4",
+     "handle": "1CDA",
      "xy": [
       11000000.0,
       -1550.0
@@ -6387,7 +6319,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(10995000,-1550); defpoint3=(10990000,-1550); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1CC3",
+     "handle": "1CE9",
      "xy": [
       10995000.0,
       -1550.0
@@ -6404,7 +6336,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(10990000,-1550); defpoint3=(10985000,-1550); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1CD2",
+     "handle": "1CF8",
      "xy": [
       10990000.0,
       -1550.0
@@ -6421,7 +6353,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(11000000,-1550); defpoint3=(10985000,-1550); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1CE1",
+     "handle": "1D07",
      "xy": [
       11000000.0,
       -1550.0
@@ -6438,7 +6370,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint3=(11000000,650); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1CF0",
+     "handle": "1D16",
      "xy": [
       11000000.0,
       650.0
@@ -6455,7 +6387,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(12119850,0); defpoint3=(12119850,900); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1D9F",
+     "handle": "1DC5",
      "xy": [
       12119850.0,
       0.0
@@ -6472,7 +6404,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint3=(13001650,2100); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1F4F",
+     "handle": "1F75",
      "xy": [
       13001650.0,
       2100.0
@@ -6489,7 +6421,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(13001650,2100); defpoint3=(13001650,4200); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1F5E",
+     "handle": "1F84",
      "xy": [
       13001650.0,
       2100.0
@@ -6506,7 +6438,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint3=(13998600,4200); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2090",
+     "handle": "20B7",
      "xy": [
       13998600.0,
       4200.0
@@ -6523,7 +6455,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(13998600,4200); defpoint3=(13998600,5100); tol 5.0 mm",
      "layout": "Model",
-     "handle": "209F",
+     "handle": "20C6",
      "xy": [
       13998600.0,
       4200.0
@@ -6540,7 +6472,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(13998600,5100); defpoint3=(13998600,6600); tol 5.0 mm",
      "layout": "Model",
-     "handle": "20AE",
+     "handle": "20D5",
      "xy": [
       13998600.0,
       5100.0
@@ -6557,7 +6489,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(13998600,6600); defpoint3=(13998600,8200); tol 5.0 mm",
      "layout": "Model",
-     "handle": "20BD",
+     "handle": "20E4",
      "xy": [
       13998600.0,
       6600.0
@@ -6574,7 +6506,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint3=(13998600,8200); tol 5.0 mm",
      "layout": "Model",
-     "handle": "20CC",
+     "handle": "20F3",
      "xy": [
       13998600.0,
       8200.0
@@ -6591,7 +6523,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(13999400,8646); defpoint3=(14000000,8646); tol 5.0 mm",
      "layout": "Model",
-     "handle": "20DB",
+     "handle": "2102",
      "xy": [
       13999400.0,
       8646.3
@@ -6608,7 +6540,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(16017400,0); defpoint3=(16017400,5000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2401",
+     "handle": "2428",
      "xy": [
       16017400.0,
       0.0
@@ -6625,7 +6557,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(16017400,5000); defpoint3=(16017400,10000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2410",
+     "handle": "2437",
      "xy": [
       16017400.0,
       5000.0
@@ -6642,7 +6574,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(16017400,10000); defpoint3=(16017400,15000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "241F",
+     "handle": "2446",
      "xy": [
       16017400.0,
       10000.0
@@ -6659,7 +6591,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(16017400,0); defpoint3=(16017400,15000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "242E",
+     "handle": "2455",
      "xy": [
       16017400.0,
       0.0
@@ -6676,7 +6608,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(17017400,0); defpoint3=(17017400,5000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2540",
+     "handle": "256A",
      "xy": [
       17017400.0,
       0.0
@@ -6693,7 +6625,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(17017400,5000); defpoint3=(17017400,10000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "254F",
+     "handle": "2579",
      "xy": [
       17017400.0,
       5000.0
@@ -6710,7 +6642,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(17017400,10000); defpoint3=(17017400,15000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "255E",
+     "handle": "2588",
      "xy": [
       17017400.0,
       10000.0
@@ -6727,26 +6659,9 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(17017400,0); defpoint3=(17017400,15000); tol 5.0 mm",
      "layout": "Model",
-     "handle": "256D",
+     "handle": "2597",
      "xy": [
       17017400.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": "Snap dimension to construction reference point (\u00a78.1.6)"
-    },
-    {
-     "rule": "DIM-002",
-     "severity": "LOW",
-     "message": "dimension endpoint(s) not on any vertex (1/2)",
-     "evidence": "defpoint2=(18017400,0); tol 5.0 mm",
-     "layout": "Model",
-     "handle": "2692",
-     "xy": [
-      18017400.0,
       0.0
      ],
      "space": "model",
@@ -6776,9 +6691,26 @@
      "rule": "DIM-002",
      "severity": "LOW",
      "message": "dimension endpoint(s) not on any vertex (1/2)",
+     "evidence": "defpoint2=(18017400,0); tol 5.0 mm",
+     "layout": "Model",
+     "handle": "26EC",
+     "xy": [
+      18017400.0,
+      0.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": "Snap dimension to construction reference point (\u00a78.1.6)"
+    },
+    {
+     "rule": "DIM-002",
+     "severity": "LOW",
+     "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint2=(20320000,0); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2981",
+     "handle": "29B1",
      "xy": [
       20320000.0,
       0.0
@@ -6795,7 +6727,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint3=(20325800,0); tol 5.0 mm",
      "layout": "Model",
-     "handle": "299F",
+     "handle": "29CF",
      "xy": [
       20325800.0,
       0.0
@@ -6812,7 +6744,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint3=(20242075,-450); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2AD6",
+     "handle": "2B06",
      "xy": [
       20242075.0,
       -450.0
@@ -6829,7 +6761,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint2=(20999400,7600); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2B9F",
+     "handle": "2BCF",
      "xy": [
       20999400.0,
       7600.0
@@ -6846,7 +6778,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint3=(21010000,7600); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2BAE",
+     "handle": "2BDE",
      "xy": [
       21010000.0,
       7600.0
@@ -6863,7 +6795,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint2=(21010000,7600); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2BBD",
+     "handle": "2BED",
      "xy": [
       21010000.0,
       7600.0
@@ -6880,7 +6812,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint3=(21017800,7600); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2BCC",
+     "handle": "2BFC",
      "xy": [
       21017800.0,
       7600.0
@@ -6897,7 +6829,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(20999400,7600); defpoint3=(21017800,7600); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2BDB",
+     "handle": "2C0B",
      "xy": [
       20999400.0,
       7600.0
@@ -6914,7 +6846,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(21018100,8200); defpoint3=(21018100,11087); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2BEA",
+     "handle": "2C1A",
      "xy": [
       21018100.0,
       8200.0
@@ -6931,7 +6863,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint3=(22360300,0); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2D58",
+     "handle": "2D88",
      "xy": [
       22360300.0,
       0.0
@@ -6948,7 +6880,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(22361000,350); defpoint3=(22361000,525); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2D67",
+     "handle": "2D97",
      "xy": [
       22361000.0,
       350.0
@@ -6965,7 +6897,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(22361100,700); defpoint3=(22361100,1700); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2D76",
+     "handle": "2DA6",
      "xy": [
       22361100.0,
       700.0
@@ -7067,7 +6999,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint2=(10019700,-1300); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1ABE",
+     "handle": "1AE4",
      "xy": [
       10019700.0,
       -1300.0
@@ -7084,7 +7016,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint2=(10983400,-600); tol 5.0 mm",
      "layout": "Model",
-     "handle": "1C5A",
+     "handle": "1C80",
      "xy": [
       10983400.0,
       -600.0
@@ -7101,7 +7033,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2)",
      "evidence": "defpoint2=(20120600,-1500); defpoint3=(20120600,-1300); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2A74",
+     "handle": "2AA4",
      "xy": [
       20120600.0,
       -1500.0
@@ -7118,7 +7050,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2)",
      "evidence": "defpoint2=(20120600,-1300); tol 5.0 mm",
      "layout": "Model",
-     "handle": "2A83",
+     "handle": "2AB3",
      "xy": [
       20120600.0,
       -1300.0
@@ -7291,6 +7223,15 @@
    "method": "visual",
    "status": "NOT_CHECKED",
    "note": "PDF has no text layer (text drawn as vectors) and no OCR engine; page numbers not verified",
+   "findings": []
+  },
+  {
+   "rule": "VIS-005",
+   "title": "Every printed DXF text (incl. dimension text) has ink at its place in the PDF",
+   "module": "CAD_VISUAL_QA",
+   "method": "visual",
+   "status": "PASS",
+   "note": "PKS2-SET-REV00.pdf, 26 pages @ 50 dpi",
    "findings": []
   },
   {

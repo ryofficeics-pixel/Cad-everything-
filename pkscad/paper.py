@@ -293,6 +293,7 @@ class Sheet:
                                     dimstyle="ICS", override={"dimscale": self.f},
                                     dxfattribs={"layer": "A-DIMS"})
         d.render()
+        self._last_dim = d.dimension
         if self.cur:   # text above the dimension line
             bx, by = base
             if angle == 0:

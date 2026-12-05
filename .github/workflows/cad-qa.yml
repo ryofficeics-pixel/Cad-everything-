@@ -13,10 +13,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: System tools (tesseract OCR, poppler second renderer)
-        run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr poppler-utils
+      - name: System tools (tesseract OCR, poppler second renderer, Arial-metric fonts)
+        run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr poppler-utils fonts-liberation fontconfig && fc-list | grep -q "Liberation Sans"
       - name: Python deps (exact lock, no resolver, no fallback)
         run: pip install --no-deps -r requirements.lock && pip check
+      - name: Drawing font (Arial or metric-compatible Liberation Sans alias)
+        run: bash tools/fonts.sh
       - uses: dtolnay/rust-toolchain@stable
       - name: Cache cadcraft-cli (pinned commit)
         id: cc

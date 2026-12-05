@@ -33,13 +33,13 @@ LAYER_MAP = {
     "A-WALL": ("A-WALL-CUT", 5, "CONTINUOUS", 50), "A-WIND": ("A-WINDOW", 3, "CONTINUOUS", 35),
     "A-DOOR": ("A-DOOR", 3, "CONTINUOUS", 35), "A-STAIR": ("A-STAIR", 3, "CONTINUOUS", 35),
     "A-PARK": ("A-FURN-PARK", 1, "CONTINUOUS", 18), "A-ROOF": ("A-ROOF-HID", 2, "DASHED", 25),
-    "A-DIMS": ("A-DIMS", 2, "CONTINUOUS", 25), "A-TEXT": ("A-TEXT", 7, "CONTINUOUS", 25),
+    "A-DIMS": ("A-DIMS", 2, "CONTINUOUS", 0), "A-TEXT": ("A-TEXT", 7, "CONTINUOUS", 0),   # 0.00 mm: STD A3
     "A-FRAME": ("G-BORDER", 5, "CONTINUOUS", 50),
     "V-CUT": ("A-CUT", 5, "CONTINUOUS", 50), "V-SEEN": ("A-VIS", 3, "CONTINUOUS", 35),
     "V-THIN": ("A-VIS-FINE", 1, "CONTINUOUS", 18), "V-HIDDEN": ("A-HID", 2, "DASHED", 25),
     "V-HATCH": ("A-HATCH", 8, "CONTINUOUS", 13), "V-GROUND": ("A-GRND", 5, "CONTINUOUS", 70),
     "V-GLASS": ("A-GLAZ", 4, "CONTINUOUS", 25), "V-ROOF": ("A-ROOF", 3, "CONTINUOUS", 35),
-    "V-ANNO": ("A-ANNO", 2, "CONTINUOUS", 25), "S-BEAM": ("S-BEAM-HID", 2, "DASHED", 35),
+    "V-ANNO": ("A-ANNO", 2, "CONTINUOUS", 0), "S-BEAM": ("S-BEAM-HID", 2, "DASHED", 35),
     "S-REBAR": ("S-REBAR", 6, "CONTINUOUS", 35), "S-FOUND": ("S-FOUND", 3, "CONTINUOUS", 35),
     "S-STEEL": ("S-STEEL", 5, "CONTINUOUS", 50), "M-ELEC": ("E-POWER", 2, "CONTINUOUS", 25),
     "M-HVAC": ("M-HVAC", 2, "CONTINUOUS", 25), "M-FIRE": ("FP-DEVICE", 2, "CONTINUOUS", 25),
@@ -91,7 +91,7 @@ def setup(doc):
     doc.dimstyles.new("ICS", dxfattribs={
         "dimtxt": 250, "dimtsz": 125, "dimasz": 250, "dimexo": 100, "dimexe": 150,
         "dimgap": 100, "dimdec": 0, "dimtad": 1, "dimtxsty": "ISO", "dimclrd": 256, "dimclre": 256,
-        "dimclrt": 256, "dimtih": 0, "dimtoh": 0, "dimlwd": 25, "dimlwe": 18,
+        "dimclrt": 256, "dimtih": 0, "dimtoh": 0, "dimlwd": 0, "dimlwe": 0,
     })
 
 

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from icsqa import CAD_DELIVERY_GATE, CAD_GEOMETRY_QA, CAD_LINT, CAD_VISUAL_QA
+from icsqa import CAD_DELIVERY_GATE, CAD_GEOMETRY_QA, CAD_LINT, CAD_VISUAL_HARD, CAD_VISUAL_QA
 from icsqa.collect import load
 from icsqa.core import Finding, Rules, sha256
 from icsqa.tests.make_fixtures import build
@@ -27,7 +27,8 @@ def fx(tmp_path_factory):
 def run_all(fx, name, pdf=True):
     d = load(fx / f"{name}.dxf")
     p = fx / f"{name}.pdf"
-    return CAD_LINT.run(d, R) + CAD_GEOMETRY_QA.run(d, R) + CAD_VISUAL_QA.run(d, R, p if pdf and p.exists() else None)
+    return (CAD_LINT.run(d, R) + CAD_GEOMETRY_QA.run(d, R) + CAD_VISUAL_HARD.run(d, R)
+            + CAD_VISUAL_QA.run(d, R, p if pdf and p.exists() else None))
 
 
 def found(checks, rule, sev=None):
@@ -66,6 +67,14 @@ def test_no_false_positives(fx, name):
     ("pdf_clipping", "SHT-002", "HIGH"),
     ("pdf_clipping", "VIS-002", "HIGH"),
     ("clash", "GEO-005", "HIGH"),
+    ("leader_text", "HVA-001", "HIGH"),
+    ("leader_cross", "HVA-002", "HIGH"),
+    ("leader_dim", "HVA-004", "HIGH"),
+    ("dim_title", "HVA-003", "HIGH"),
+    ("text_touch", "HVA-006", "MEDIUM"),
+    ("leader_void", "HVA-007", "MEDIUM"),
+    ("thick_dims", "DIM-008", "HIGH"),
+    ("thick_dims", "LAY-003", "MEDIUM"),
 ])
 def test_seeded_defect_detected(fx, name, rule, sev):
     fs = found(run_all(fx, name), rule, sev)
@@ -107,6 +116,14 @@ def test_gate_clean_not_full_pass_without_humans(fx, tmp_path):
     assert "PASS does not equal engineering approval" in md
 
 
+def test_hardcore_blocks_release(fx, tmp_path):
+    res = CAD_DELIVERY_GATE.run(fx / "text_touch.dxf", fx / "text_touch.pdf", tmp_path / "q")
+    assert res["hardcore_visual_audit"] == "FAIL" and res["verdict"] == "FAIL" and res["release"] == "BLOCKED"
+    res = CAD_DELIVERY_GATE.run(fx / "clean.dxf", fx / "clean.pdf", tmp_path / "q2")
+    assert res["hardcore_visual_audit"] == "PASS" and res["release"] == "BLOCKED"     # HUM-004 not recorded
+    assert res["review_tiles"] == 6
+
+
 def test_gate_fail_blocks(fx, tmp_path):
     res = CAD_DELIVERY_GATE.run(fx / "pdf_clipping.dxf", fx / "pdf_clipping.pdf", tmp_path / "q")
     assert res["verdict"] == "FAIL" and res["ifc_release"] == "BLOCKED"
@@ -129,7 +146,7 @@ def test_human_approval_only_from_file(fx, tmp_path):
     ap = tmp_path / "approvals.yaml"
     ap.write_text(yaml.safe_dump({"approvals": [
         {"rule": r, "name": "Agung", "role": "Approver", "date": "2026-12-05", "decision": "APPROVED"}
-        for r in ("HUM-001", "HUM-002", "HUM-003")]}))
+        for r in ("HUM-001", "HUM-002", "HUM-003", "HUM-004")]}))
     res = CAD_DELIVERY_GATE.run(fx / "clean.dxf", fx / "clean.pdf", tmp_path / "q", "IFC", ap)
     hum = {c["rule"]: c["status"] for c in res["checks"] if c["rule"].startswith("HUM-")}
     assert set(hum.values()) == {"PASS"}

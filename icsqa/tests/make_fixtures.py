@@ -11,9 +11,9 @@ import ezdxf
 
 K = 100                      # 1:100 plan
 VP_C, VP_W, VP_H = (150, 150), 250, 180
-LAYERS = {"A-WALL-CUT": (50, "CONTINUOUS"), "A-DIMS": (25, "CONTINUOUS"), "A-TEXT": (25, "CONTINUOUS"),
+LAYERS = {"A-WALL-CUT": (50, "CONTINUOUS"), "A-DIMS": (0, "CONTINUOUS"), "A-TEXT": (0, "CONTINUOUS"),
           "A-HATCH": (13, "CONTINUOUS"), "G-BORDER": (50, "CONTINUOUS"), "G-TITLE": (25, "CONTINUOUS"),
-          "G-VPORT": (13, "CONTINUOUS"), "S-COL": (50, "CONTINUOUS"), "M-DUCT": (25, "CONTINUOUS")}
+          "G-VPORT": (13, "CONTINUOUS"), "A-ANNO": (0, "CONTINUOUS"), "S-COL": (50, "CONTINUOUS"), "M-DUCT": (25, "CONTINUOUS")}
 
 
 def base(number="TST-A-101", title="DENAH", vp_scale=100, dims=True, scale_text=True):
@@ -26,6 +26,7 @@ def base(number="TST-A-101", title="DENAH", vp_scale=100, dims=True, scale_text=
     ds = doc.dimstyles.new("ICS")
     ds.dxf.dimtxt, ds.dxf.dimasz, ds.dxf.dimexo, ds.dxf.dimexe, ds.dxf.dimgap = 2.5, 2.5, 1.0, 1.5, 1.0
     ds.dxf.dimscale, ds.dxf.dimtxsty, ds.dxf.dimdec = K, "ICS", 0
+    ds.dxf.dimlwd, ds.dxf.dimlwe = 0, 0
     msp = doc.modelspace()
     # plan: 10 x 6 m room
     msp.add_lwpolyline([(0, 0), (10000, 0), (10000, 6000), (0, 6000)], close=True, dxfattribs={"layer": "A-WALL-CUT"})
@@ -168,6 +169,47 @@ def f_near_miss(d, m, p):
     m.add_lwpolyline([(6500, 1000), (8000, 1000), (8000, 1200), (6500, 1200)], close=True, dxfattribs={"layer": "M-DUCT"})
 
 
+def _leader(m, a, b, txt):
+    m.add_line(a, b, dxfattribs={"layer": "A-ANNO"})
+    m.add_circle(a, 35, dxfattribs={"layer": "A-ANNO"})
+    m.add_line(b, (b[0] + 600, b[1]), dxfattribs={"layer": "A-ANNO"})
+    m.add_text(txt, height=180, dxfattribs={"layer": "A-TEXT", "style": "ICS"}).set_placement(
+        (b[0] + 680, b[1]), align=ezdxf.enums.TextEntityAlignment.MIDDLE_LEFT)
+
+
+def f_leader_text(d, m, p):
+    _leader(m, (2000, 150), (8000, 5850), "LABEL MELINTAS TEKS")       # passes through "RUANG" at (5000, 3000)
+
+
+def f_leader_cross(d, m, p):
+    _leader(m, (150, 1000), (3500, 4500), "LABEL SATU")
+    _leader(m, (150, 4500), (3500, 1000), "LABEL DUA")
+
+
+def f_leader_dim(d, m, p):
+    _leader(m, (3000, 0), (3600, -2600), "LABEL MEMOTONG DIMENSI")    # crosses dimension line at y=-1500
+
+
+def f_dim_title(d, m, p):
+    p.add_text("JUDUL TERCORET", height=3.5, dxfattribs={"layer": "A-TEXT", "style": "ICS"}).set_placement(
+        (130, 110), align=ezdxf.enums.TextEntityAlignment.MIDDLE_LEFT)   # on the plotted dimension line (y=110)
+
+
+def f_text_touch(d, m, p):
+    m.add_text("NEMPEL", height=250, dxfattribs={"layer": "A-TEXT", "style": "ICS"}).set_placement(
+        (5000, 3200), align=ezdxf.enums.TextEntityAlignment.BOTTOM_CENTER)   # 0.5 mm above "RUANG"
+
+
+def f_leader_void(d, m, p):
+    _leader(m, (5000, 4500), (7000, 5000), "MENUNJUK RUANG KOSONG")   # start dot in empty room
+
+
+def f_thick_dims(d, m, p):
+    d.layers.get("A-DIMS").dxf.lineweight = 25                      # layer too heavy
+    d.dimstyles.get("ICS").dxf.dimlwd = 25                          # dimstyle too heavy
+    m.add_line((0, 7000), (3000, 7000), dxfattribs={"layer": "A-ANNO", "lineweight": 35})   # entity override
+
+
 def f_large(d, m, p):
     for i in range(50000):
         y = 100 + (i % 500) * 11.0
@@ -192,6 +234,13 @@ FIXTURES = {
     "pdf_clipping": (f_pdf_clipping, {}),
     "clash": (f_clash, {}),
     "near_miss": (f_near_miss, {}),
+    "leader_text": (f_leader_text, {}),
+    "leader_cross": (f_leader_cross, {}),
+    "leader_dim": (f_leader_dim, {}),
+    "dim_title": (f_dim_title, {}),
+    "text_touch": (f_text_touch, {}),
+    "leader_void": (f_leader_void, {}),
+    "thick_dims": (f_thick_dims, {}),
     "large": (f_large, {}),
 }
 

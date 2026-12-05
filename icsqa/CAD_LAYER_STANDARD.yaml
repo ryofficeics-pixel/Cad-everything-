@@ -1,16 +1,19 @@
 # Layer standard (ICS-ENG-CAD-STD-001 §5, §6, §15). Lineweights in 1/100 mm (DXF units).
 name_regex: '^(A|S|C|M|E|P|FP|L|G|X)-[A-Z0-9]+(-[A-Z0-9]+)*$'
 exempt: ['0', 'Defpoints']
-approved_lineweights: [13, 18, 25, 35, 50, 70, 100]
+approved_lineweights: [0, 13, 18, 25, 35, 50, 70, 100]   # 0 = 0.00 mm (thinnest plot line), STD A3
 approved_linetypes: [CONTINUOUS, DASHED, HIDDEN, CENTER, DASHDOT, PHANTOM, DOT, BYLAYER, BYBLOCK]
 # first matching class wins; lw = allowed lineweights, lt = allowed linetypes
 classes:
   - {match: '*-HID*',            lw: [18, 25, 35], lt: [DASHED, HIDDEN]}
   - {match: '*-GRID*',           lw: [18, 25],     lt: [CENTER, DASHDOT]}
   - {match: '*-HATCH*',          lw: [13, 18],     lt: [CONTINUOUS]}
-  - {match: '*-DIMS*',           lw: [18, 25],     lt: [CONTINUOUS]}
-  - {match: '*-TEXT*',           lw: [18, 25, 35], lt: [CONTINUOUS]}
-  - {match: '*-ANNO*',           lw: [18, 25],     lt: [CONTINUOUS]}
+  # STD A3: dimensions, extension lines, leaders, text and annotation = 0.00 mm only
+  - {match: '*-DIMS*',           lw: [0],          lt: [CONTINUOUS]}
+  - {match: '*-TEXT*',           lw: [0],          lt: [CONTINUOUS]}
+  - {match: '*-ANNO*',           lw: [0],          lt: [CONTINUOUS]}
+  - {match: '*-LDR*',            lw: [0],          lt: [CONTINUOUS]}
+  - {match: '*-LEADER*',         lw: [0],          lt: [CONTINUOUS]}
   - {match: '*-WALL-CUT*',       lw: [50, 70],     lt: [CONTINUOUS]}
   - {match: '*-CUT*',            lw: [50, 70],     lt: [CONTINUOUS]}
   - {match: 'S-COL*',            lw: [50, 70],     lt: [CONTINUOUS]}

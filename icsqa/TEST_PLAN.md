@@ -19,6 +19,10 @@ Run: `python -m pytest icsqa/tests -q` (fixtures are generated into a temp dir e
 | dense_hatch | ANSI31 printing at 0.02 mm | GEO-004 M, VIS-003 M |
 | pdf_clipping | text at x=3 mm, viewport over the border | SHT-002 H, VIS-002 H |
 | clash | S-COL outline overlapping M-DUCT | GEO-005 H (engineering) |
+| leader_text / leader_cross / leader_dim | leader through text / leaders crossing / leader x dimension | HVA-001 H, HVA-002 H, HVA-004 H |
+| dim_title | title on a plotted dimension line | HVA-003 H |
+| text_touch / leader_void | text 0.5 mm apart / leader dot in empty room | HVA-006 M, HVA-007 M |
+| thick_dims | A-DIMS 0.25 mm, DIMLWD 25, leader override 0.35 | DIM-008 H, LAY-003 M |
 | large | 50 000 lines + 2 000 texts | < 30 s, no spurious duplicates |
 
 ## Contract tests
@@ -27,6 +31,7 @@ Run: `python -m pytest icsqa/tests -q` (fixtures are generated into a temp dir e
 - Gate on clean: verdict PASS/CONDITIONAL PASS, IFC **BLOCKED**, HUM-* MANUAL, disclaimer in report.
 - Gate on FAIL fixture: evidence PNG produced.
 - Source sha256 unchanged after a gate run.
+- Any HVA finding → FAIL, release BLOCKED; clean set still BLOCKED until HUM-004 recorded; 6 review tiles/sheet.
 - Approvals only via file; AI findings capped at MEDIUM, evidence-less ones dropped, AI checks stay MANUAL.
 
 ## Real-set regression
@@ -34,5 +39,5 @@ Run: `python -m pytest icsqa/tests -q` (fixtures are generated into a temp dir e
 Findings must be reviewed by a person before being suppressed; no suppression mechanism exists in v1 on purpose.
 
 ## Known limits (reported, not hidden)
-DWG input (needs converter) · OCR for vector-text PDFs (VIS-004) · leader-line/extension-line crossings ·
+DWG input (needs converter) · OCR for vector-text PDFs (VIS-004) · extension-line crossings ·
 block-internal duplicates · CTB parsing · 3D clash · design adequacy (always human).

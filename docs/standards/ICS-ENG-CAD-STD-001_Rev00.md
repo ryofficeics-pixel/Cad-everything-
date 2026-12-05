@@ -223,7 +223,7 @@ A construction drawing must have a clear visual hierarchy. All lines must not ap
 
 The ISO lineweight series includes:
 
-**0.13 / 0.18 / 0.25 / 0.35 / 0.50 / 0.70 / 1.00 / 1.40 / 2.00 mm**
+**0.13 / 0.18 / 0.25 / 0.35 / 0.50 / 0.70 / 1.00 / 1.40 / 2.00 mm**, plus **0.00 mm** reserved for annotation (A3)
 
 Use this reduced office palette:
 
@@ -254,11 +254,11 @@ Avoid 1.40 mm and 2.00 mm for ordinary building drawings.
 | Hidden elements | 0.25 mm |
 | Centerline | 0.25 mm |
 | Gridline | 0.25 mm |
-| Dimension line | 0.25 mm |
-| Extension line | 0.18–0.25 mm |
-| Leader line | 0.25 mm |
+| Dimension line | **0.00 mm** (A3) |
+| Extension line | **0.00 mm** (A3) |
+| Leader line | **0.00 mm** (A3) |
 | Hatch | 0.13–0.18 mm |
-| Text | 0.18–0.25 mm |
+| Text / annotation | **0.00 mm** (A3) |
 | Drawing border | 0.50–0.70 mm |
 
 ## 5.3 Section hierarchy
@@ -412,8 +412,8 @@ Reference: ISO 129-1:2018.
 | Extension line offset from object | 1.0 mm |
 | Extension line overshoot | 1.5 mm |
 | Text gap | 1.0 mm |
-| Dimension lineweight | 0.25 mm |
-| Extension lineweight | 0.18–0.25 mm |
+| Dimension lineweight | **0.00 mm** (A3) |
+| Extension lineweight | **0.00 mm** (A3) |
 
 Use one approved dimension style. These are office defaults and must be verified in actual plots.
 
@@ -531,7 +531,7 @@ Do not mix `3000`, `3.000`, and `3 m` in the same dimension system without a cle
 
 | Parameter | Office default |
 |---|---:|
-| Leader lineweight | 0.25 mm |
+| Leader lineweight | **0.00 mm** (A3) |
 | Arrowhead size | 2.0–2.5 mm |
 | Text height | 2.5 mm |
 | Landing length | 5–8 mm |
@@ -1357,3 +1357,42 @@ Overrides §3.3 and §4.1 where they conflict:
   Preferred order: 1:5, 1:10, 1:20, 1:25, 1:50, 1:75, 1:100, 1:125, 1:150, 1:200.
 - Scale stated per view (§4.2 rule 5) and in the title block ("AS SHOWN" for mixed-scale sheets).
 - Text heights of §7.2 remain mandatory at A3 print size (min 1.8 mm, general 2.5 mm).
+
+---
+
+# AMENDMENT A2 (project instruction, 2026-12-05) — HARDCORE VISUAL AUDIT, RELEASE BLOCKER
+
+Reason: visual errors (leaders crossing dimension text and other leaders, dimension line striking a view title,
+labels touching) passed the earlier QC. Effective immediately, **no sheet may be released (IFR, IFA or IFC) until it
+passes the hardcore visual audit**:
+
+1. Automated audit (`icsqa`, rules HVA-001…HVA-009) reports **zero findings, including MEDIUM**, measured in printed
+   (paper) space:
+   - no leader through any text except its own; no leaders crossing each other; no leader crossing a dimension or
+     extension line; no leader cutting through more than 3 drawing lines;
+   - no dimension or extension line through text; no linework through text;
+   - printed text clearance ≥ 1.0 mm; leaders point at drawn geometry; no text clipped by a viewport.
+2. Every sheet is inspected zoomed (review tiles, ≥ 200 dpi) by the drafter and the result recorded as **HUM-004**
+   (name, role, date) before issue. Automated PASS alone is not sufficient.
+3. A set that fails 1 or 2 is not sent, not even as a preview, except explicitly labelled "WIP — NOT FOR REVIEW".
+
+---
+
+# AMENDMENT A3 — annotation lineweight 0.00 mm (2026-12-05)
+
+Supersedes §5.1, §5.2, §8 and §9.2 values for annotation.
+
+| Element | Layer class | DXF lineweight | Plot |
+|---|---|---:|---|
+| Dimension line | `*-DIMS*`, dimstyle DIMLWD | 0 | 0.00 mm = thinnest line the device prints |
+| Extension line | dimstyle DIMLWE | 0 | 0.00 mm |
+| Leader / label line, tag circle | `*-ANNO*`, `*-LDR*`, `*-LEADER*` | 0 | 0.00 mm |
+| Text / annotation linework | `*-TEXT*` | 0 | 0.00 mm |
+
+Hard rules:
+1. DIMLWD = DIMLWE = 0 in the office dimension style; ByLayer/ByBlock allowed only if they resolve to a layer at 0.
+2. Annotation layers above carry lineweight 0 only; DEFAULT (-3) or any other value is non-compliant.
+3. No per-entity lineweight override on dimensions, leaders or annotation linework.
+4. Enforced by engine rules **DIM-008 (HIGH → gate FAIL)** and **LAY-003**. A set failing them may not be released.
+5. PDF renderers clamp 0.00 mm to their minimum hairline (ezdxf PyMuPDF backend: 0.05 mm); this is accepted.
+

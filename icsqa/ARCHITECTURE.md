@@ -8,7 +8,8 @@ all already used by `pkscad/`. `pkscad/` (drawing generator) is not modified by 
 ```
  SET.dxf ─┐                      ┌─ CAD_LINT ──────── rule engine (PAR/SHT/LAY/TXT/DIM-003/CRD-001)
  SET.pdf ─┼─ copy + sha256 ─ collect.load ─┼─ CAD_GEOMETRY_QA ─ geometry analyzer (GEO/DIM)
-          │   (work dir)    (CAD parser)   ├─ CAD_VISUAL_QA ─── raster/PDF checks (VIS) + evidence PNG
+          │   (work dir)    (CAD parser)   ├─ CAD_VISUAL_HARD ─ printed-space collisions (HVA)
+          │                                ├─ CAD_VISUAL_QA ─── raster/PDF checks (VIS) + evidence PNG
           │                                ├─ AI reviewer ───── optional JSON, capped, MANUAL (CAD_REVIEWER.md)
           │                                └─ human/coord ───── approvals.yaml (HUM-*, CRD-002)
           └──────────────── CAD_DELIVERY_GATE ── verdict + score + CAD_QA_REPORT.md + CAD_QA_RESULT.json
@@ -19,6 +20,7 @@ all already used by `pkscad/`. `pkscad/` (drawing generator) is not modified by 
 | CAD Parser | `collect.py` | Read DXF (recover mode on structure errors), audit, viewports, printed text instances (paper + model via viewport + dimension text + block text) |
 | Rule Engine | `CAD_LINT.py` + `CAD_RULES.yaml`, `CAD_LAYER_STANDARD.yaml`, `CAD_DIMENSION_RULES.yaml` | Config-driven deterministic rules |
 | Geometry Analyzer | `CAD_GEOMETRY_QA.py` | Dimension truth, collisions, duplicates, hatch density, clash candidates |
+| Hardcore visual audit | `CAD_VISUAL_HARD.py` | printed-space leader/dimension/linework × text, leader crossings, clearance, leader target, viewport clipping (HVA, release blocker) |
 | Visual QA | `CAD_VISUAL_QA.py` | PDF page/size, margin ink & clipping, black blobs, page numbering, annotated evidence |
 | AI Reviewer | `CAD_REVIEWER.md` + `CAD_DELIVERY_GATE.ai_checks` | Advisory, evidence-bound, capped |
 | Discipline Coordinator | GEO-005, CRD-001 (D), CRD-002 (H) | Clash candidates, sheet references, levels/grids by human |

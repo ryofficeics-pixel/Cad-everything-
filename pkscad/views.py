@@ -33,7 +33,7 @@ EXTRA_LAYERS = {
     # name: (color, linetype, lineweight 1/100 mm)
     "V-CUT": (7, "CONTINUOUS", 50), "V-SEEN": (7, "CONTINUOUS", 25), "V-THIN": (8, "CONTINUOUS", 13),
     "V-HIDDEN": (8, "DASHED", 13), "V-HATCH": (8, "CONTINUOUS", 9), "V-GROUND": (7, "CONTINUOUS", 70),
-    "V-GLASS": (4, "CONTINUOUS", 13), "V-ROOF": (7, "CONTINUOUS", 35), "V-ANNO": (7, "CONTINUOUS", 18),
+    "V-GLASS": (4, "CONTINUOUS", 13), "V-ROOF": (7, "CONTINUOUS", 35), "V-ANNO": (7, "CONTINUOUS", 0),
     "S-BEAM": (7, "DASHED", 25), "S-REBAR": (1, "CONTINUOUS", 35), "S-FOUND": (7, "CONTINUOUS", 35),
     "M-ELEC": (1, "CONTINUOUS", 25), "M-HVAC": (5, "CONTINUOUS", 25), "M-FIRE": (1, "CONTINUOUS", 25),
     "M-TRAY": (6, "DASHED", 25), "BASE": (8, "CONTINUOUS", 13),

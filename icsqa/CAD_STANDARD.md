@@ -33,6 +33,23 @@ review, evidence-bound, cannot pass anything · **H** human approval.
 | Structural safety / calculations | Important note, 23 | HUM-001 | H | never automated | |
 | Final approval / IFC | 23, 24 | HUM-002, HUM-003 + gate | H | approvals file only | |
 
+## Amendment A2 — hardcore visual audit (release blocker)
+| Clause | Rule | Method |
+|---|---|---|
+| Leader through text / leaders crossing / leader x dimension / leader through >3 lines | HVA-001, HVA-002, HVA-004, HVA-009 | D (printed space) |
+| Dimension or linework through text | HVA-003, HVA-005 | D |
+| Text clearance ≥ 1.0 mm, text clipped by viewport | HVA-006, HVA-008 | D |
+| Leader points at empty space | HVA-007 | D |
+| Zoomed visual inspection of every sheet signed | HUM-004 | H (tiles from gate) |
+
+Gate: any HVA finding (even MEDIUM) → verdict FAIL; release BLOCKED until HVA clean **and** HUM-004 recorded.
+
+## Amendment A3 — annotation lineweight 0.00 mm
+| Clause | Rule | Method |
+|---|---|---|
+| Dimension/extension lines (DIMLWD/DIMLWE, overrides), leaders, annotation linework plot at 0.00 mm | DIM-008 (HIGH) | D |
+| Layers `*-DIMS*`, `*-TEXT*`, `*-ANNO*`, `*-LDR*`, `*-LEADER*` lineweight = 0 | LAY-003 | D |
+
 ## Severity policy (Phase 6)
 CRITICAL, HIGH → block IFC (gate verdict FAIL). MEDIUM → correction required (CONDITIONAL PASS). LOW → fix when
 touched. INFO → statistics. Severity per rule is set in `CAD_RULES.yaml`, not by the AI.

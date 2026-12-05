@@ -27,12 +27,30 @@ from pathlib import Path
 
 import yaml
 
-from icsqa import CAD_GEOMETRY_QA, CAD_LINT, CAD_VISUAL_QA
+from icsqa import CAD_GEOMETRY_QA, CAD_LINT, CAD_VISUAL_HARD, CAD_VISUAL_QA
 from icsqa.collect import load
 from icsqa.core import SEV_WEIGHT, SEVERITIES, Check, Finding, Rules, sha256
 
 DISCLAIMER = ("PASS does not equal engineering approval. IFC release requires authorized human technical approval "
               "(ICS-ENG-CAD-STD-001 §23 Level 2 + Level 3).")
+
+
+def make_tiles(pdf: Path, out: Path, dpi: int = 200, nx: int = 3, ny: int = 2) -> list[str]:
+    """Zoomed review tiles (3x2 per sheet, 200 dpi) for the mandatory human/AI visual inspection (HUM-004).
+    Reads the PDF only."""
+    import pymupdf
+    out.mkdir(parents=True, exist_ok=True)
+    doc = pymupdf.open(pdf)
+    paths = []
+    for i, pg in enumerate(doc):
+        W, H = pg.rect.width, pg.rect.height
+        for a in range(nx):
+            for b in range(ny):
+                r = pymupdf.Rect(W * a / nx - 10, H * b / ny - 10, W * (a + 1) / nx + 10, H * (b + 1) / ny + 10) & pg.rect
+                p = out / f"p{i + 1:02d}_{b}{a}.png"
+                pg.get_pixmap(dpi=dpi, clip=r).save(p)
+                paths.append(str(p))
+    return paths
 
 
 def human_checks(R: Rules, approvals: Path | None) -> list[Check]:
@@ -43,7 +61,7 @@ def human_checks(R: Rules, approvals: Path | None) -> list[Check]:
             if all(a.get(k) for k in ("rule", "name", "role", "date")) and str(a.get("decision", "")).upper() == "APPROVED":
                 rec[a["rule"]] = a
     out = []
-    for rid in ("HUM-001", "HUM-002", "HUM-003"):
+    for rid in ("HUM-001", "HUM-002", "HUM-003", "HUM-004"):
         c = R.check(rid, "CAD_DELIVERY_GATE")
         a = rec.get(rid)
         if a:
@@ -102,8 +120,12 @@ def verdict(checks: list[Check], target: str):
     else:
         v = "PASS"
     hum = [c for c in checks if c.rule.startswith("HUM-")]
-    ifc_ok = v == "PASS" and all(c.status == "PASS" for c in hum)
-    return v, sev, not_checked, ifc_ok
+    hva = [c for c in checks if c.rule.startswith("HVA-")]
+    hardcore = bool(hva) and all(c.status == "PASS" and not c.findings for c in hva)
+    if not hardcore:
+        v = "FAIL"                     # A2: any hardcore visual finding (incl. MEDIUM) fails the set
+    ifc_ok = v == "PASS" and hardcore and all(c.status == "PASS" for c in hum)
+    return v, sev, not_checked, ifc_ok, hardcore
 
 
 def run(dxf: Path, pdf: Path | None, out: Path, target: str = "IFA", approvals: Path | None = None,
@@ -131,6 +153,7 @@ def run(dxf: Path, pdf: Path | None, out: Path, target: str = "IFA", approvals: 
     if d is not None:
         checks += CAD_LINT.run(d, R)
         checks += CAD_GEOMETRY_QA.run(d, R)
+        checks += CAD_VISUAL_HARD.run(d, R)
         checks += CAD_VISUAL_QA.run(d, R, wpdf)
         checks += ai_checks(R, ai_json)
         checks += human_checks(R, approvals)
@@ -139,11 +162,16 @@ def run(dxf: Path, pdf: Path | None, out: Path, target: str = "IFA", approvals: 
         if not R.enabled(c.rule):
             c.skip("rule disabled in CAD_RULES.yaml")
     imgs = CAD_VISUAL_QA.evidence(wpdf, d, [f for c in checks for f in c.findings], out / "evidence") if d else {}
+    wpdf_keep = pdf if pdf and pdf.is_file() else None
     h1 = {p: sha256(Path(p)) for p in h0}
     intact = h0 == h1
     shutil.rmtree(work, ignore_errors=True)
-    v, sev, nc, ifc_ok = verdict(checks, target)
+    v, sev, nc, ifc_ok, hardcore = verdict(checks, target)
+    hv4 = next((c for c in checks if c.rule == "HUM-004"), None)
+    release = "ALLOWED" if hardcore and hv4 is not None and hv4.status == "PASS" and v != "FAIL" else "BLOCKED"
+    tiles = make_tiles(wpdf_keep, out / "tiles") if wpdf_keep else []
     res = dict(file=str(dxf), pdf=str(pdf) if pdf else None, date=str(date.today()), target=target, verdict=v,
+               hardcore_visual_audit="PASS" if hardcore else "FAIL", release=release, review_tiles=len(tiles),
                ifc_release="AUTHORISED (human records present)" if ifc_ok else "BLOCKED",
                score=score(checks), severity_counts={s: sev.get(s, 0) for s in SEVERITIES},
                source_hashes=h0, source_unchanged=intact, seconds=round(time.time() - t0, 1),
@@ -178,6 +206,9 @@ def report_md(res, checks: list[Check]) -> str:
     L = [f"# CAD QA REPORT — {Path(res['file']).name}", "",
          f"Date {res['date']} · target status **{res['target']}** · engine icsqa (ICS-ENG-CAD-STD-001 Rev00 + A1)", "",
          f"## VERDICT: **{res['verdict']}**  ·  Score {res['score']}/100  ·  IFC release: **{res['ifc_release']}**", "",
+         f"## HARDCORE VISUAL AUDIT (A2): **{res['hardcore_visual_audit']}**  ·  RELEASE (any issue): **{res['release']}**",
+         "", "> A2: no sheet may be released (IFR/IFA/IFC) until every HVA rule has zero findings AND HUM-004 "
+         f"(human visual audit of each sheet at print size, {res['review_tiles']} zoom tiles in `tiles/`) is recorded.", "",
          f"> {res['disclaimer']}", "",
          "| CRITICAL | HIGH | MEDIUM | LOW | INFO |", "|---:|---:|---:|---:|---:|",
          "| " + " | ".join(str(res["severity_counts"][s]) for s in SEVERITIES) + " |", "",
@@ -239,7 +270,8 @@ def main(argv=None):
     ap.add_argument("--ai-findings", type=Path)
     a = ap.parse_args(argv)
     res = run(a.dxf, a.pdf, a.out, a.target, a.approvals, a.ai_findings)
-    print(f"VERDICT {res['verdict']}  score {res['score']}  IFC {res['ifc_release']}  {res['severity_counts']}  "
+    print(f"VERDICT {res['verdict']}  HARDCORE {res['hardcore_visual_audit']}  RELEASE {res['release']}  "
+          f"score {res['score']}  IFC {res['ifc_release']}  {res['severity_counts']}  "
           f"source_unchanged={res['source_unchanged']}  -> {a.out / 'CAD_QA_REPORT.md'}")
     print(DISCLAIMER)
     return 0 if res["verdict"] != "FAIL" else 2

@@ -362,9 +362,59 @@ def reference_check(d: Drawing, R: Rules):
     yield c.done(out)
 
 
+# ------------------------------------------------------------------ annotation lineweight (STD A3)
+ANNO_LAYERS = ("*-DIMS*", "*-TEXT*", "*-ANNO*", "*-LDR*", "*-LEADER*")
+ANNO_TYPES = {"DIMENSION", "LEADER", "MULTILEADER"}
+
+
+def _eff_lw(doc, e, v=None):
+    """Plotted lineweight of an entity value: ByLayer/ByBlock resolve to the layer; DEFAULT (-3) stays -3."""
+    v = e.dxf.get("lineweight", -1) if v is None else v
+    if v in (-1, -2):
+        lay = doc.layers.get(e.dxf.layer) if e.dxf.layer in doc.layers else None
+        return lay.dxf.lineweight if lay is not None else -3
+    return v
+
+
+def anno_lineweight_check(d: Drawing, R: Rules):
+    """Dimension lines, extension lines, leaders and annotation linework must plot at 0.00 mm (DXF value 0)."""
+    from ezdxf.entities import DimStyleOverride
+    doc = d.doc
+    pats = list(ANNO_LAYERS) + list(R.param("leader_layers", []) or [])
+    c = R.check("DIM-008", M)
+    bad = Counter()
+    first = {}
+    for lay in doc.layouts:
+        for e in lay.query(DRAW_TYPES):
+            t = e.dxftype()
+            on_anno = any(fnmatch.fnmatchcase(e.dxf.layer, p) for p in pats)
+            if t in ("TEXT", "MTEXT", "INSERT", "HATCH") or not (on_anno or t in ANNO_TYPES):
+                continue
+            vals = [("line", _eff_lw(doc, e))]
+            if t == "DIMENSION":
+                ov = DimStyleOverride(e)
+                for k in ("dimlwd", "dimlwe"):
+                    raw = ov.get(k, -2)
+                    vals.append((k, _eff_lw(doc, e) if raw in (-1, -2) else raw))
+            for what, v in vals:
+                if v != 0:
+                    k = (lay.name, t, what, v)
+                    bad[k] += 1
+                    first.setdefault(k, e)
+    out = []
+    for (ln, t, what, v), n in sorted(bad.items()):
+        e = first[(ln, t, what, v)]
+        mm = "DEFAULT" if v == -3 else f"{v / 100:.2f} mm"
+        out.append(F(R, "DIM-008", f"{n} {t} ({what}) in {ln} plot at {mm}, required 0.00 mm",
+                     f"first #{e.dxf.handle} layer {e.dxf.layer}; dimstyle {e.dxf.dimstyle if t == 'DIMENSION' else '-'}",
+                     layout=ln, handle=e.dxf.handle, space="model" if ln == "Model" else "paper"))
+    yield c.done(out)
+
+
 def run(d: Drawing, R: Rules) -> list[Check]:
     out = []
-    for gen in (par_checks, sheet_checks, layer_checks, text_checks, dimstyle_check, reference_check):
+    for gen in (par_checks, sheet_checks, layer_checks, text_checks, dimstyle_check, anno_lineweight_check,
+                reference_check):
         out += list(gen(d, R))
     return out
 

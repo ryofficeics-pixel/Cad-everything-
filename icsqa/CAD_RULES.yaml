@@ -37,6 +37,13 @@ params:
   clash_pairs: [[S, M], [S, E], [S, P], [S, FP], [M, E], [M, P]]
   blob_dark_ratio: 0.55           # visual: fraction of dark pixels in a 10x10 mm cell
   edge_band_mm: 3.0
+  leader_layers: ['*-ANNO*', '*LDR*', '*LEADER*']
+  hva_ignore_layers: [G-VPORT]
+  hva_text_inset_mm: 0.25
+  hva_attach_mm: 1.5
+  hva_text_clearance_mm: 1.0
+  hva_leader_target_mm: 1.0
+  hva_leader_max_crossings: 3
   bylayer_exempt_layers: [G-LOGO]   # documented exception: brand logo keeps true colours (LAY-004)
 rules:
   # ---------------------------------------------------------------- parser
@@ -75,6 +82,7 @@ rules:
   - {id: DIM-005, title: "Dimension lines do not cross each other", severity: MEDIUM, method: deterministic}
   - {id: DIM-006, title: "No duplicate dimensions", severity: MEDIUM, method: deterministic}
   - {id: DIM-007, title: "Plan/section/detail views carry dimensions", severity: MEDIUM, method: deterministic}
+  - {id: DIM-008, title: "Dimension, extension, leader and annotation lines plot at 0.00 mm (STD A3)", severity: HIGH, method: deterministic}
   # ---------------------------------------------------------------- geometry
   - {id: GEO-001, title: "No exact duplicate geometry", severity: MEDIUM, method: deterministic}
   - {id: GEO-002, title: "No collinear overlapping segments", severity: LOW, method: deterministic}
@@ -86,6 +94,17 @@ rules:
   - {id: VIS-002, title: "No ink in margin band / page edge (clipping)", severity: HIGH, method: visual}
   - {id: VIS-003, title: "No solid-black blobs from dense hatch", severity: MEDIUM, method: visual}
   - {id: VIS-004, title: "PDF pages carry the drawing numbers of the source layouts, in order", severity: MEDIUM, method: visual}
+  # ---------------------------------------------------------------- HARDCORE VISUAL AUDIT (A2: release blocker)
+  - {id: HVA-001, title: "Leader line does not cross any text except its own", severity: HIGH, method: deterministic}
+  - {id: HVA-002, title: "Leaders do not cross each other", severity: HIGH, method: deterministic}
+  - {id: HVA-003, title: "Dimension/extension lines do not cross text", severity: HIGH, method: deterministic}
+  - {id: HVA-004, title: "Leaders do not cross dimension/extension lines", severity: HIGH, method: deterministic}
+  - {id: HVA-005, title: "Linework does not cross text", severity: HIGH, method: deterministic}
+  - {id: HVA-006, title: "Text clearance >= 1.0 mm printed", severity: MEDIUM, method: deterministic}
+  - {id: HVA-007, title: "Leader start points at drawn geometry", severity: MEDIUM, method: deterministic}
+  - {id: HVA-008, title: "No text clipped by a viewport edge", severity: HIGH, method: deterministic}
+  - {id: HVA-009, title: "Leader does not cut through more than 3 drawing lines", severity: MEDIUM, method: deterministic}
+  - {id: HUM-004, title: "Human visual audit of every sheet at print size signed (A2)", severity: CRITICAL, method: human}
   # ---------------------------------------------------------------- coordination
   - {id: CRD-001, title: "Sheet references in callouts/notes point to sheets in the set", severity: HIGH, method: deterministic, category: engineering}
   - {id: CRD-002, title: "Levels / grids consistent across disciplines", severity: MEDIUM, method: human, category: engineering}

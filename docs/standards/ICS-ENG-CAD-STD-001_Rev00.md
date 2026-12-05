@@ -1345,3 +1345,15 @@ Additional applicable Indonesian regulations and SNI standards must be selected 
 **Approval Authority:** Authorized Technical Manager
 
 **Implementation principle:** No drawing shall be released for construction unless it complies with this standard or has an explicitly documented and approved exception.
+
+---
+
+# AMENDMENT A1 (project instruction, 2026-12-05)
+
+Overrides §3.3 and §4.1 where they conflict:
+
+- **All sheets are issued and printed on A3** (420 × 297 mm, landscape default).
+- **Scale follows the sheet:** each view uses the largest scale that fits A3 legibly.
+  Preferred order: 1:5, 1:10, 1:20, 1:25, 1:50, 1:75, 1:100, 1:125, 1:150, 1:200.
+- Scale stated per view (§4.2 rule 5) and in the title block ("AS SHOWN" for mixed-scale sheets).
+- Text heights of §7.2 remain mandatory at A3 print size (min 1.8 mm, general 2.5 mm).

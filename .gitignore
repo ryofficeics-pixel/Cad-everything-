@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# 153 MB PDF > GitHub 100 MB limit; regenerate via pkscad.drawset
+output/PKS2-SET-REV00.pdf

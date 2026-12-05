@@ -44,6 +44,13 @@ def segments(msp):
             yield e.dxf.handle, e.dxf.layer, (a[0], a[1], b[0], b[1])
 
 
+def seg_sig(e) -> tuple:
+    """What makes two coincident segments the *same* drawing line: layer, linetype, colour, lineweight.
+    Coincident segments that differ in any of these may be intentional (other discipline, hidden vs cut line)."""
+    return (e.dxf.layer, str(e.dxf.get("linetype", "BYLAYER")).upper(), e.dxf.get("color", 256),
+            e.dxf.get("lineweight", -1))
+
+
 def _norm(seg, q):
     x1, y1, x2, y2 = (round(v / q) * q for v in seg)
     return (x1, y1, x2, y2) if (x1, y1) <= (x2, y2) else (x2, y2, x1, y1)
@@ -65,19 +72,43 @@ def geometry_checks(d: Drawing, R: Rules):
             for e in zc[:20]]
     yield c.done(out, note=f"{len(segs)} segments scanned")
 
-    # GEO-001 exact duplicates (same normalized endpoints, different entity or same polyline twice)
-    c = R.check("GEO-001", M)
+    # GEO-001 exact duplicates of the SAME drawing line (same layer/linetype/colour/lineweight)
+    # GEO-006 coincident segments that differ in layer/linetype/colour/lineweight -> MANUAL_REVIEW (may be intended)
+    db = d.doc.entitydb
+    sig = {}
+    for h, _, _ in segs:
+        if h not in sig:
+            e = db.get(h)
+            sig[h] = seg_sig(e) if e is not None else ("?",)
     groups = defaultdict(list)
     for h, ly, s in segs:
         if math.hypot(s[2] - s[0], s[3] - s[1]) >= 1e-6:
             groups[_norm(s, q)].append((h, ly))
-    dups = [(k, v) for k, v in groups.items() if len(v) > 1]
-    out = []
-    for k, v in dups[:200]:
-        out.append(F(R, "GEO-001", f"{len(v)}x duplicate segment ({', '.join(sorted({ly for _, ly in v}))})",
-                     f"handles {[h for h, _ in v][:6]} endpoints ({k[0]:.0f},{k[1]:.0f})-({k[2]:.0f},{k[3]:.0f})",
-                     handle=v[0][0], xy=k[:2]))
-    yield c.done(out, note=f"{len(dups)} duplicate groups (tol {q} mm)" + (" (first 200 listed)" if len(dups) > 200 else ""))
+    same, cross = [], []
+    for k, v in groups.items():
+        if len(v) < 2:
+            continue
+        by = defaultdict(list)
+        for h, ly in v:
+            by[sig[h]].append((h, ly))
+        for vv in by.values():
+            if len(vv) > 1:
+                same.append((k, vv))
+        if len(by) > 1:
+            cross.append((k, v))
+    c = R.check("GEO-001", M)
+    out = [F(R, "GEO-001", f"{len(v)}x duplicate segment ({v[0][1]})",
+             f"handles {[h for h, _ in v][:6]} endpoints ({k[0]:.0f},{k[1]:.0f})-({k[2]:.0f},{k[3]:.0f})",
+             handle=v[0][0], xy=k[:2]) for k, v in same[:200]]
+    yield c.done(out, note=f"{len(same)} same-line duplicate groups (tol {q} mm)" + (" (first 200 listed)" if len(same) > 200 else ""))
+    c = R.check("GEO-006", M)
+    out = [F(R, "GEO-006", f"coincident segments on different layer/linetype: {sorted({str(sig[h][:2]) for h, _ in v})}",
+             f"handles {[h for h, _ in v][:6]} endpoints ({k[0]:.0f},{k[1]:.0f})-({k[2]:.0f},{k[3]:.0f})",
+             handle=v[0][0], xy=k[:2]) for k, v in cross[:200]]
+    c.done(out, note=f"{len(cross)} cross-layer coincident groups; not modified by cleanup; human review")
+    if cross:
+        c.status = "MANUAL_REVIEW"
+    yield c
 
     # GEO-002 collinear partial overlaps (same line, intervals overlap, not identical)
     c = R.check("GEO-002", M)

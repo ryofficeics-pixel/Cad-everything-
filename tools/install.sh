@@ -1,11 +1,21 @@
 #!/usr/bin/env bash
-# Install toolchain: Python libs (ezdxf, matplotlib, pyyaml) + CADCraft CLI (storytold/cadcraft, Rust >= 1.95).
+# Install the exact toolchain. No fallbacks: any failure stops the script.
+#  - Python deps: requirements.lock (full pinned set, installed without resolver) + pip check
+#  - tesseract-ocr (VIS-004 OCR), poppler-utils (VIS-007 second renderer): system packages, must be present
+#  - cadcraft-cli (DWG<->DXF) built from a pinned upstream commit (Rust >= 1.95)
 set -euo pipefail
-pip install --quiet -r "$(dirname "$0")/../requirements.lock" || pip install --quiet -r "$(dirname "$0")/../requirements.txt"
-command -v tesseract >/dev/null || echo "WARN: tesseract-ocr missing -> VIS-004 will be NOT_CHECKED (apt-get install tesseract-ocr)"
-CC_DIR="${CADCRAFT_DIR:-$HOME/cadcraft}"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+CADCRAFT_REV="0fcbe92a4544f78426b80b46c4968b6e72b5a6de"
+pip install --quiet --no-deps -r "$ROOT/requirements.lock"
+pip check
+for t in tesseract pdftoppm; do
+  command -v "$t" >/dev/null || { echo "ERROR: $t missing (apt-get install tesseract-ocr poppler-utils)"; exit 1; }
+done
 if ! command -v cadcraft-cli >/dev/null; then
-  [ -d "$CC_DIR/.git" ] || git clone --depth 1 https://github.com/storytold/cadcraft "$CC_DIR"
+  CC_DIR="${CADCRAFT_DIR:-$HOME/cadcraft}"
+  [ -d "$CC_DIR/.git" ] || git clone https://github.com/storytold/cadcraft "$CC_DIR"
+  git -C "$CC_DIR" fetch --quiet origin "$CADCRAFT_REV" || true
+  git -C "$CC_DIR" checkout --quiet "$CADCRAFT_REV"
   cargo install --locked --path "$CC_DIR/apps/cadcraft-cli"
 fi
-cadcraft-cli --version || true
+cadcraft-cli --version

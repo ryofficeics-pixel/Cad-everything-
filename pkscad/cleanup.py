@@ -1,9 +1,12 @@
 """Geometry hygiene on our generated copy (STD-001 §22): drop zero-length and exactly duplicated segments.
 
-- Duplicate / zero-length LINEs are deleted (the heaviest layer is kept).
-- A straight, zero-width LWPOLYLINE that shares a segment with another polyline is exploded into LINEs on the
-  same layer, and the now-duplicate LINE is deleted (OVERKILL equivalent). Polylines with bulges or width are
-  never touched.
+Safety policy: only the SAME drawing line drawn twice is removed — identical layer, linetype, colour and
+lineweight (`seg_sig`). Coincident segments that differ in any of these (other discipline, hidden vs cut line,
+annotation over geometry) are never modified; QA reports them as GEO-006 MANUAL_REVIEW. Never decided by
+lineweight alone.
+- Zero-length LINEs and same-signature duplicate LINEs are deleted (the oldest handle is kept; a polyline wins).
+- A straight, zero-width LWPOLYLINE sharing a segment with a same-signature polyline is exploded into LINEs on the
+  same layer, then the duplicate LINE is deleted. Polylines with bulges or width are never touched.
 Every action is logged (returned as a list for BUILD_MANIFEST.json). It is reversible: the set is generated from
 source, and `python -m pkscad.drawset SPEC OUT --no-cleanup` builds without it. Owner source files are not touched.
 """
@@ -12,7 +15,7 @@ from __future__ import annotations
 import math
 from collections import defaultdict
 
-from icsqa.CAD_GEOMETRY_QA import _norm, segments
+from icsqa.CAD_GEOMETRY_QA import _norm, seg_sig, segments
 from icsqa.core import Rules
 
 
@@ -34,45 +37,70 @@ def _groups(msp, q):
 def dedupe_lines(doc, log=print):
     msp = doc.modelspace()
     q = Rules().rules["params"]["dup_tol"]
+    db = doc.entitydb
     actions = []
 
-    def lw(layer):
-        ly = doc.layers.get(layer) if doc.layers.has_entry(layer) else None
-        return ly.dxf.lineweight if ly is not None else -3
+    def sig(h):
+        e = db.get(h)
+        return seg_sig(e) if e is not None else None
 
-    # 1. explode plain polylines that take part in a polyline-polyline duplicate (keep the first/heaviest one)
+    # 1. explode plain polylines that duplicate a segment of a same-signature polyline (keep the oldest)
     groups, _ = _groups(msp, q)
     polys = {e.dxf.handle: e for e in msp.query("LWPOLYLINE")}
     explode = set()
+    skipped = 0
     for v in groups.values():
-        ph = [(h, ly) for h, ly in v if h in polys]
-        if len(v) < 2 or len(ph) < 2 or len(ph) < len(v):
+        if len(v) < 2:
             continue
-        ph.sort(key=lambda t: lw(t[1]), reverse=True)
-        explode.update(h for h, _ in ph[1:] if _plain(polys[h]))
+        by = defaultdict(list)
+        for h, _ in v:
+            by[sig(h)].append(h)
+        skipped += len(by) > 1
+        for hs in by.values():
+            ph = sorted((h for h in hs if h in polys), key=lambda h: int(h, 16))
+            if len(ph) >= 2 and len(ph) == len(hs):
+                explode.update(h for h in ph[1:] if _plain(polys[h]))
     for h in sorted(explode):
         e = polys[h]
         n, layer = len(list(e.virtual_entities())), e.dxf.layer
         e.explode()
-        actions.append({"action": "explode_polyline", "handle": h, "layer": layer, "segments": n})
-    # 2. delete zero-length and duplicate LINEs
+        actions.append({"action": "explode_polyline", "handle": h, "layer": layer, "segments": n,
+                        "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"})
+    # 2. delete zero-length LINEs and same-signature duplicate LINEs
     groups, zero = _groups(msp, q)
     lines = {e.dxf.handle: e for e in msp.query("LINE")}
     drop = {h for h in zero if h in lines}
     for v in groups.values():
         if len(v) < 2:
             continue
-        ln = [(h, ly) for h, ly in v if h in lines]
-        if not ln:
-            continue
-        keep_poly = len(ln) < len(v)
-        ln.sort(key=lambda t: lw(t[1]), reverse=True)  # keep the heaviest layer
-        drop.update(h for h, _ in (ln if keep_poly else ln[1:]))
+        by = defaultdict(list)
+        for h, _ in v:
+            by[sig(h)].append(h)
+        for hs in by.values():
+            ln = sorted((h for h in hs if h in lines), key=lambda h: int(h, 16))
+            if not ln or len(hs) < 2:
+                continue
+            drop.update(ln if len(ln) < len(hs) else ln[1:])    # keep the polyline, else the oldest LINE
     for h in sorted(drop):
         e = lines[h]
         s, t = e.dxf.start, e.dxf.end
         actions.append({"action": "delete_line", "handle": h, "layer": e.dxf.layer,
-                        "start": [round(s.x, 1), round(s.y, 1)], "end": [round(t.x, 1), round(t.y, 1)]})
+                        "linetype": e.dxf.get("linetype", "BYLAYER"), "color": e.dxf.get("color", 256),
+                        "start": [round(s.x, 3), round(s.y, 3)], "end": [round(t.x, 3), round(t.y, 3)],
+                        "reason": "zero-length" if h in zero else "same-signature duplicate"})
         msp.delete_entity(e)
-    log(f"cleanup: {len(explode)} polylines exploded, {len(drop)} zero-length/duplicate LINEs removed")
+    log(f"cleanup: {len(explode)} polylines exploded, {len(drop)} zero-length/duplicate LINEs removed, "
+        f"{skipped} cross-layer coincident groups left for review (GEO-006)")
     return actions
+
+
+def restore_deleted(doc, actions) -> int:
+    """Undo the LINE deletions of a cleanup log on a document (exploded polylines stay as equivalent LINEs)."""
+    msp = doc.modelspace()
+    n = 0
+    for a in actions:
+        if a.get("action") == "delete_line":
+            msp.add_line(a["start"], a["end"], dxfattribs={"layer": a["layer"], "linetype": a.get("linetype", "BYLAYER"),
+                                                           "color": a.get("color", 256)})
+            n += 1
+    return n

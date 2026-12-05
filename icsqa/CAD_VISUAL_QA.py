@@ -50,7 +50,7 @@ def _solid_boxes(d: Drawing, layout: str):
 
 
 def run(d: Drawing, R: Rules, pdf: Path | None, dpi: int = 50) -> list[Check]:
-    checks = [R.check(r, M) for r in ("VIS-001", "VIS-002", "VIS-003", "VIS-004", "VIS-005", "VIS-006")]
+    checks = [R.check(r, M) for r in ("VIS-001", "VIS-002", "VIS-003", "VIS-004", "VIS-005", "VIS-006", "VIS-007")]
     if pdf is None or not Path(pdf).is_file():
         return [c.skip("no PDF supplied/found; visual checks not executed") for c in checks]
     try:
@@ -64,7 +64,7 @@ def run(d: Drawing, R: Rules, pdf: Path | None, dpi: int = 50) -> list[Check]:
     band = P["edge_band_mm"]
     doc = pymupdf.open(pdf)
     names = [lay.name for lay in d.layouts]
-    o = {k: [] for k in range(1, 7)}
+    o = {k: [] for k in range(1, 8)}
     if doc.page_count != len(names):
         o[1].append(F(R, "VIS-001", f"PDF has {doc.page_count} pages, DXF has {len(names)} layouts",
                       f"{Path(pdf).name} page_count", space="pdf"))
@@ -163,6 +163,11 @@ def run(d: Drawing, R: Rules, pdf: Path | None, dpi: int = 50) -> list[Check]:
                               f"PDF stroke widths mm:count {sorted(ws.items())}", layout=lay, space="paper"))
     for kk, c in zip(range(1, 7), checks):
         c.done(o[kk], note=f"{Path(pdf).name}, {doc.page_count} pages @ {dpi} dpi")
+    rc = _renderer_compare(R, pdf, doc, names, ph)
+    if rc is None:
+        checks[6].skip("pdftoppm (poppler) not installed: no independent renderer comparison")
+    else:
+        checks[6].done(rc, note=f"poppler pdftoppm vs MuPDF, {doc.page_count} pages @ 100 dpi, 5 mm cells")
     if not has_text:
         ocr = _ocr_numbers(d, R, doc, names, ph)
         if ocr is None:
@@ -171,6 +176,64 @@ def run(d: Drawing, R: Rules, pdf: Path | None, dpi: int = 50) -> list[Check]:
         else:
             checks[3].done(ocr, note=f"tesseract OCR of the title-block drawing number on {min(doc.page_count, len(names))} pages")
     return checks
+
+
+def _dilate(m, r):
+    import numpy as np
+    p = np.pad(m, r)
+    o = np.zeros_like(m)
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            o |= p[r + dy:r + dy + m.shape[0], r + dx:r + dx + m.shape[1]]
+    return o
+
+
+def ink_diff(ga, gb, ph, dpi=100):
+    """Cells (x0 mm, top y mm, px) where clear ink (<150) of one 8-bit grey render has no trace (<245) in the other
+    within 3 px; 5 mm cells with >= 15 px; outermost 2 px ignored (page-edge rounding)."""
+    h, w = min(ga.shape[0], gb.shape[0]), min(ga.shape[1], gb.shape[1])
+    ga, gb = ga[:h, :w], gb[:h, :w]
+    only = ((ga < 150) & ~_dilate(gb < 245, 3)) | ((gb < 150) & ~_dilate(ga < 245, 3))
+    only[:2, :] = only[-2:, :] = False
+    only[:, :2] = only[:, -2:] = False
+    C = round(5 * dpi / 25.4)
+    res = []
+    for y in range(0, h, C):
+        for x in range(0, w, C):
+            n = int(only[y:y + C, x:x + C].sum())
+            if n >= 15:
+                res.append((x / dpi * 25.4, ph - y / dpi * 25.4, n))
+    return res
+
+
+def _renderer_compare(R: Rules, pdf, doc, names, ph) -> list[Finding] | None:
+    """VIS-007: render every page with poppler (independent code base) and MuPDF; ink that exists in only one
+    renderer (beyond 1.8 mm antialias/stroke tolerance, >= 15 px per 5 mm cell) means renderer-dependent content."""
+    import shutil
+    import subprocess
+    import tempfile
+    import numpy as np
+    import pymupdf
+    from PIL import Image
+    if not shutil.which("pdftoppm"):
+        return None
+    out = []
+    with tempfile.TemporaryDirectory() as td:
+        subprocess.run(["pdftoppm", "-r", "100", "-gray", "-png", str(pdf), f"{td}/p"], check=True, timeout=600)
+        files = sorted(Path(td).glob("p-*.png"))
+        for i, pg in enumerate(doc):
+            if i >= len(files):
+                out.append(F(R, "VIS-007", f"page {i + 1} missing in poppler render", "pdftoppm page count",
+                             layout=names[i] if i < len(names) else "Model", space="paper"))
+                continue
+            pix = pg.get_pixmap(dpi=100, colorspace=pymupdf.csGRAY)
+            ga = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
+            gb = np.array(Image.open(files[i]).convert("L"))
+            for x0, y1, n in ink_diff(ga, gb, ph):
+                out.append(F(R, "VIS-007", f"ink differs between poppler and MuPDF ({n} px)",
+                             f"page {i + 1} cell @100 dpi", layout=names[i] if i < len(names) else "Model",
+                             space="paper", xy=(x0, y1 - 5), bbox=(x0, y1 - 5.08, x0 + 5.08, y1)))
+    return out
 
 
 def _canon(s: str) -> str:

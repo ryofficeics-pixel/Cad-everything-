@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -28,6 +29,7 @@ from pathlib import Path
 import yaml
 
 from icsqa import CAD_GEOMETRY_QA, CAD_LINT, CAD_VISUAL_HARD, CAD_VISUAL_QA
+from icsqa import approvals as A
 from icsqa.collect import load
 from icsqa.core import SEV_WEIGHT, SEVERITIES, Check, Finding, Rules, sha256
 
@@ -53,24 +55,37 @@ def make_tiles(pdf: Path, out: Path, dpi: int = 200, nx: int = 3, ny: int = 2) -
     return paths
 
 
-def human_checks(R: Rules, approvals: Path | None) -> list[Check]:
-    rec = {}
-    if approvals and approvals.is_file():
-        data = yaml.safe_load(approvals.read_text()) or {}
-        for a in data.get("approvals", []):
-            if all(a.get(k) for k in ("rule", "name", "role", "date")) and str(a.get("decision", "")).upper() == "APPROVED":
-                rec[a["rule"]] = a
+HUMAN_RULES = ("HUM-001", "HUM-002", "HUM-003", "HUM-004", "CRD-002")
+
+
+def read_approvals(approvals: Path | None) -> list:
+    if not approvals or not Path(approvals).is_file():
+        return []
+    data = yaml.safe_load(Path(approvals).read_text()) or {}
+    recs = data.get("approvals", []) if isinstance(data, dict) else []
+    return recs if isinstance(recs, list) else []
+
+
+def human_checks(R: Rules, valid: dict, rejected: list, sheets: list, multi_disc: bool) -> list[Check]:
+    """HUM-001..004 and CRD-002 pass only on signed, validated records covering every sheet (approvals.py)."""
     out = []
-    for rid in ("HUM-001", "HUM-002", "HUM-003", "HUM-004"):
+    for rid in HUMAN_RULES:
         c = R.check(rid, "CAD_DELIVERY_GATE")
-        a = rec.get(rid)
-        if a:
-            c.status, c.note = "PASS", f"human record: {a['name']} ({a['role']}) {a['date']}"
+        recs = valid.get(rid, [])
+        why = [w for r, w in rejected if isinstance(r, dict) and r.get("rule") == rid]
+        if recs and A.covers_all(recs, sheets):
+            c.status = "PASS"
+            c.note = "signed: " + "; ".join(f"{r['name']} ({r['role']}) {r['date']}" for r in recs)
+        elif rid == "CRD-002" and not multi_disc:
+            c.status, c.note = "PASS", "single-discipline set: no cross-discipline coordination required"
         else:
-            c.manual("no human approval recorded" + ("" if approvals else " (no approvals file given)"))
+            msg = "no valid signed approval"
+            if recs:
+                msg = "signed approvals do not cover every sheet"
+            if why:
+                msg += "; rejected: " + "; ".join(sorted(set(why)))[:300]
+            c.manual(msg + (" (coordination REQUIRED: multi-discipline set)" if rid == "CRD-002" else ""))
         out.append(c)
-    c = R.check("CRD-002", "CAD_DELIVERY_GATE")
-    out.append(c.manual("levels/grids cross-discipline consistency: discipline coordinator review"))
     return out
 
 
@@ -93,10 +108,70 @@ def ai_checks(R: Rules, ai_json: Path | None) -> list[Check]:
             fs.append(Finding(rid, sev, f"[AI advisory] {f.get('message', '')}", f["evidence"],
                               layout=f.get("layout", "Model"), category=R.cat(rid), method="ai"))
         c.findings = fs
-        c.status = "MANUAL_REVIEW"   # AI never passes a check; a human confirms the advisory list
-        c.note = f"{len(fs)} advisory findings; human confirmation required"
+        c.status = "MANUAL_REVIEW"   # AI never passes a check; a signed human disposition is needed
+        c.note = f"{len(fs)} advisory findings; signed human disposition required"
         out.append(c)
     return out
+
+
+def native_check(R: Rules) -> Check:
+    return R.check("NAT-001", "CAD_DELIVERY_GATE").skip(
+        "no AutoCAD/BricsCAD in this environment: native DWG plot, CTB/STB and SHX fonts not verified")
+
+
+def apply_dispositions(checks: list[Check], valid: dict, sheets: list):
+    """A NOT_CHECKED / MANUAL_REVIEW check (other than HUM/CRD) becomes PASS only by a signed human disposition."""
+    for c in checks:
+        if c.rule in HUMAN_RULES or c.status not in ("NOT_CHECKED", "MANUAL_REVIEW"):
+            continue
+        if c.rule.startswith("AI-") and c.status == "NOT_CHECKED":
+            continue                                  # an AI review that never ran cannot be signed off
+        recs = valid.get(c.rule, [])
+        if recs and A.covers_all(recs, sheets):
+            c.status = "PASS"
+            c.note += " | human disposition signed: " + "; ".join(f"{r['name']} ({r['role']}) {r['date']}" for r in recs)
+
+
+TARGET_HUMAN = {"WIP": (), "IFR": ("HUM-004",), "IFA": ("HUM-004", "HUM-002"),
+                "IFC": ("HUM-001", "HUM-002", "HUM-003", "HUM-004", "CRD-002"),
+                "ASB": ("HUM-001", "HUM-002", "HUM-003", "HUM-004", "CRD-002")}
+
+
+def release_blockers(target: str, checks: list[Check], sev, hardcore: bool, integrity: dict) -> list[str]:
+    """Explicit list of what blocks release at `target`; empty list = allowed."""
+    b = []
+    if not integrity["source_unchanged"]:
+        b.append("files under test changed during the QA run")
+    if integrity["build_link"].startswith("FAIL"):
+        b.append("files under test are not the outputs recorded in BUILD_MANIFEST.json")
+    elif target != "WIP" and not integrity["build_link"].startswith("PASS"):
+        b.append("no BUILD_MANIFEST.json: build provenance unknown")
+    if integrity["source_drift"]:
+        b.append("inputs changed since the build: " + ", ".join(integrity["source_drift"][:5]))
+    if target in ("IFC", "ASB"):
+        if integrity["built_dirty"]:
+            b.append("build made from uncommitted source code")
+        if integrity["registry"] != "COMMITTED":
+            b.append(f"signer registry not the committed one ({integrity['registry']})")
+    if sev["CRITICAL"]:
+        b.append(f"{sev['CRITICAL']} CRITICAL findings")
+    if target != "WIP":
+        if sev["HIGH"]:
+            b.append(f"{sev['HIGH']} HIGH findings")
+        if not hardcore:
+            b.append("hardcore visual audit (HVA) not clean")
+    if target in ("IFC", "ASB") and sev["MEDIUM"]:
+        b.append(f"{sev['MEDIUM']} MEDIUM findings")
+    by = {c.rule: c for c in checks}
+    for rid in TARGET_HUMAN[target]:
+        c = by.get(rid)
+        if c is None or c.status != "PASS":
+            b.append(f"{rid} not satisfied ({c.note[:80] if c else 'missing'})")
+    if target in ("IFC", "ASB"):
+        for c in checks:
+            if c.rule not in TARGET_HUMAN[target] and c.status in ("NOT_CHECKED", "MANUAL_REVIEW"):
+                b.append(f"{c.rule} {c.status} without signed disposition")
+    return b
 
 
 def score(checks: list[Check]) -> int:
@@ -120,7 +195,7 @@ def coverage(checks: list[Check], d, findings) -> dict:
     n = len(checks)
     ran = [c for c in checks if c.status in ("PASS", "FAIL")]
     by = {}
-    for m in ("deterministic", "visual", "ai", "human"):
+    for m in ("deterministic", "visual", "native", "ai", "human"):
         cs = [c for c in checks if c.method == m]
         by[m] = {"total": len(cs), "executed": sum(c.status in ("PASS", "FAIL") for c in cs),
                  "not_checked": sum(c.status == "NOT_CHECKED" for c in cs),
@@ -218,8 +293,12 @@ def verdict(checks: list[Check], target: str):
 
 
 def run(dxf: Path, pdf: Path | None, out: Path, target: str = "IFA", approvals: Path | None = None,
-        ai_json: Path | None = None, R: Rules | None = None):
+        ai_json: Path | None = None, R: Rules | None = None, registry: Path | None = None, now_utc=None):
+    """`registry` is for tests only (the CLI always uses icsqa/AUTHORIZED_SIGNERS.yaml); a non-committed registry
+    can never authorise IFC/ASB."""
     R = R or Rules()
+    if target not in TARGET_HUMAN:
+        raise ValueError(f"unknown target {target}")
     from pkscad.manifest import files_hash, git_state, now, sha256 as _sha, tool_versions
     import uuid
     for sub in ("evidence", "tiles", "previews", "crops"):          # no stale evidence from an earlier run
@@ -253,41 +332,73 @@ def run(dxf: Path, pdf: Path | None, out: Path, target: str = "IFA", approvals: 
         checks += CAD_VISUAL_HARD.run(d, R)
         checks += CAD_VISUAL_QA.run(d, R, wpdf)
         checks += ai_checks(R, ai_json)
-        checks += human_checks(R, approvals)
+        checks.append(native_check(R))
     # never PASS a disabled rule silently
     for c in checks:
         if not R.enabled(c.rule):
             c.skip("rule disabled in CAD_RULES.yaml")
+    # build provenance: the files under test must be the outputs recorded in BUILD_MANIFEST.json beside the DXF
+    bm_path = dxf.parent / "BUILD_MANIFEST.json"
+    bm = json.loads(bm_path.read_text()) if bm_path.is_file() else None
+    link = "NOT_CHECKED (no BUILD_MANIFEST.json beside the DXF)"
+    drift = []
+    if bm:
+        want = {Path(k).name: v for k, v in bm.get("outputs_sha256", {}).items()}
+        ok = all(want.get(Path(p).name) == h for p, h in h0.items())
+        link = "PASS (files under test are the build's outputs)" if ok else "FAIL (files differ from BUILD_MANIFEST)"
+        root = Path(__file__).resolve().parent.parent
+        for rel, h in bm.get("inputs_sha256", {}).items():
+            fp = root / rel
+            if not fp.is_file() or _sha(fp) != h:
+                drift.append(rel)
+    sheets = [lay.name for lay in d.layouts] if d else []
+    discs = {n.split("-")[-3] if n.count("-") >= 2 else "" for n in sheets} - {"G", ""}
+    multi_disc = len(discs) > 1
+    reg_path = Path(registry) if registry else A.REGISTRY
+    reg = A.load_registry(reg_path)
+    ctx = dict(revision=(bm or {}).get("revision"), build_id=(bm or {}).get("build_id"),
+               dxf_sha256=h0.get(str(dxf)), sheets=sheets)
+    valid, rejected = A.validate(read_approvals(approvals), ctx, reg, now_utc)
+    if d is not None:
+        checks += human_checks(R, valid, rejected, sheets, multi_disc)
+        apply_dispositions(checks, valid, sheets)
+    reg_state = "NON-STANDARD (test/override registry)"
+    if reg_path.resolve() == A.REGISTRY.resolve():
+        r = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", str(A.REGISTRY)], cwd=A.HERE, capture_output=True)
+        reg_state = "COMMITTED" if r.returncode == 0 else "MODIFIED (differs from git HEAD)"
     imgs = CAD_VISUAL_QA.evidence(wpdf, d, [f for c in checks for f in c.findings], out / "evidence") if d else {}
     wpdf_keep = pdf if pdf and pdf.is_file() else None
     h1 = {p: sha256(Path(p)) for p in h0}
     intact = h0 == h1
     shutil.rmtree(work, ignore_errors=True)
-    v, sev, nc, ifc_ok, hardcore = verdict(checks, target)
-    hv4 = next((c for c in checks if c.rule == "HUM-004"), None)
-    release = "ALLOWED" if hardcore and hv4 is not None and hv4.status == "PASS" and v != "FAIL" else "BLOCKED"
+    v, sev, nc, _ifc, hardcore = verdict(checks, target)
+    if link.startswith("FAIL") or not intact:
+        v = "FAIL"
+    integ = dict(source_unchanged=intact, build_link=link, source_drift=drift,
+                 built_dirty=bool((bm or {}).get("git", {}).get("source_dirty", True)), registry=reg_state)
+    blockers = release_blockers(target, checks, sev, hardcore, integ)
+    ifc_block = release_blockers("IFC", checks, sev, hardcore, integ)
+    release = "ALLOWED" if not blockers else "BLOCKED"
     tiles = make_tiles(wpdf_keep, out / "tiles") if wpdf_keep else []
     allf = [f for c in checks for f in c.findings]
     prev, crops = previews_and_crops(wpdf_keep, d, allf, out)
-    # link to the build that produced the files under test: hashes must match BUILD_MANIFEST.json beside the DXF
-    bm_path = dxf.parent / "BUILD_MANIFEST.json"
-    bm = json.loads(bm_path.read_text()) if bm_path.is_file() else None
-    link = "NOT_CHECKED (no BUILD_MANIFEST.json beside the DXF)"
-    if bm:
-        want = {Path(k).name: v for k, v in bm.get("outputs_sha256", {}).items()}
-        ok = all(want.get(Path(p).name) == h for p, h in h0.items())
-        link = "PASS (files under test are the build's outputs)" if ok else "FAIL (files differ from BUILD_MANIFEST)"
-        if not ok:
-            v, release, ifc_ok = "FAIL", "BLOCKED", False
     rules_hash = {n: _sha(Path(R_dir) / n) for R_dir in [Path(__file__).parent]
                   for n in ("CAD_RULES.yaml", "CAD_LAYER_STANDARD.yaml", "CAD_DIMENSION_RULES.yaml")}
     cov = coverage(checks, d, allf)
     res = dict(run_id=run_id, started_utc=started, git=git_state(), tools=tool_versions(),
                rules_sha256=rules_hash, build_id=bm.get("build_id") if bm else None, build_link=link,
+               integrity=integ, release_blockers=blockers, ifc_blockers=ifc_block,
+               signer_registry=dict(path=str(reg_path), sha256=_sha(reg_path) if reg_path.is_file() else None,
+                                    state=reg_state, signers=len(reg["signers"])),
+               approvals=dict(valid=sum(len(v) for v in valid.values()),
+                              rejected=[dict(rule=r.get("rule") if isinstance(r, dict) else None,
+                                             signer=r.get("signer") if isinstance(r, dict) else None, reason=w)
+                                        for r, w in rejected]),
+               multi_discipline=multi_disc,
                coverage=cov, per_sheet=per_sheet(d, allf), finding_count=len(allf),
                file=str(dxf), pdf=str(pdf) if pdf else None, date=str(date.today()), target=target, verdict=v,
                hardcore_visual_audit="PASS" if hardcore else "FAIL", release=release, review_tiles=len(tiles),
-               ifc_release="AUTHORISED (human records present)" if ifc_ok else "BLOCKED",
+               ifc_release="AUTHORISED (all IFC criteria met, signed approvals verified)" if not ifc_block else "BLOCKED",
                score=score(checks), severity_counts={s: sev.get(s, 0) for s in SEVERITIES},
                source_hashes=h0, source_unchanged=intact, seconds=round(time.time() - t0, 1),
                evidence_images=imgs, disclaimer=DISCLAIMER,
@@ -349,7 +460,7 @@ def report_md(res, checks: list[Check]) -> str:
          f"(sha256 before/after; engine works on copies; no automated fixes applied). Run time {res['seconds']} s.", ""]
     # coverage
     st = Counter((c.method, c.status) for c in checks)
-    meth = ["deterministic", "visual", "ai", "human"]
+    meth = ["deterministic", "visual", "native", "ai", "human"]
     L += ["## Coverage (automated vs manual)", "", "| Method | PASS | FAIL | NOT_CHECKED | MANUAL_REVIEW |", "|---|---:|---:|---:|---:|"]
     for m in meth:
         L.append(f"| {m} | " + " | ".join(str(st.get((m, s), 0)) for s in ("PASS", "FAIL", "NOT_CHECKED", "MANUAL_REVIEW")) + " |")
@@ -359,6 +470,16 @@ def report_md(res, checks: list[Check]) -> str:
     for n, c in res["per_sheet"].items():
         L.append(f"| {n} | " + " | ".join(str(c[s]) for s in SEVERITIES) +
                  f" | {c.get('auto_status', '-')} | {c.get('human_visual_review', '-')} |")
+    L.append("")
+    L += [f"## Release decision — target {res['target']}: **{res['release']}**", ""]
+    L += [f"- BLOCKER: {x}" for x in res["release_blockers"]] or ["- no blocker for this target"]
+    L += ["", f"IFC criteria: **{res['ifc_release']}** ({len(res['ifc_blockers'])} blockers)", ""]
+    L += [f"- {x}" for x in res["ifc_blockers"][:40]]
+    rj = res["approvals"]["rejected"]
+    L += ["", f"Signer registry: {res['signer_registry']['state']}, {res['signer_registry']['signers']} signers, "
+          f"sha256 `{(res['signer_registry']['sha256'] or '')[:12]}`. Approvals accepted: {res['approvals']['valid']}, "
+          f"rejected: {len(rj)}.", ""]
+    L += [f"- rejected {x['rule']} by {x['signer']}: {x['reason']}" for x in rj[:30]]
     L.append("")
     # check table
     L += ["## Checks", "", "| Rule | Status | # | Title | Note |", "|---|---|---:|---|---|"]

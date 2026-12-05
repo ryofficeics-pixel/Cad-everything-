@@ -29,6 +29,10 @@ SHEET_DX = 60000
 
 def load_source(path: Path) -> ezdxf.document.Drawing:
     if path.suffix.lower() == ".dwg":
+        import shutil
+        if not shutil.which("cadcraft-cli"):
+            raise SystemExit(f"ERROR: owner source {path.name} is DWG and cadcraft-cli is not on PATH "
+                             "(tools/install.sh builds the pinned version); cannot convert DWG->DXF")
         tmp = Path(tempfile.mkdtemp()) / (path.stem + ".dxf")
         subprocess.run(["cadcraft-cli", "convert", str(path), str(tmp)], check=True,
                        stdout=subprocess.DEVNULL)
@@ -164,8 +168,9 @@ L_ = TA.MIDDLE_LEFT
 
 
 def section_mark(s: Sheet, x, y, letter, ref, direction):
-    """Section end symbol: circle (letter / sheet), arrow toward the viewing direction (dx, dy)."""
-    r = 450
+    """Section end symbol: circle (letter / sheet), arrow toward the viewing direction (dx, dy).
+    r = 520: the 7 mm wide sheet ref (h 1.8 mm) at y-200 needs a chord >= 7.4 mm (HVA-005 clearance)."""
+    r = 520
     dx, dy = direction
     s.circle(x, y, r, "A-SYMB")
     s.line((x - r, y), (x + r, y), "A-SYMB")

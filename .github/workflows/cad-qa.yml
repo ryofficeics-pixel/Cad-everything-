@@ -2,24 +2,47 @@ name: cad-qa
 on:
   push:
   pull_request:
+env:
+  CADCRAFT_REV: 0fcbe92a4544f78426b80b46c4968b6e72b5a6de
 jobs:
   qa:
     runs-on: ubuntu-24.04
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: System tools (OCR for VIS-004)
-        run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr
-      - name: Python deps (locked)
-        run: pip install -r requirements.lock || pip install -r requirements.txt
-      - name: Unit / integration / regression tests
+      - name: System tools (tesseract OCR, poppler second renderer)
+        run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr poppler-utils
+      - name: Python deps (exact lock, no resolver, no fallback)
+        run: pip install --no-deps -r requirements.lock && pip check
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cache cadcraft-cli (pinned commit)
+        id: cc
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/cadcraft-cli
+          key: cadcraft-cli-${{ env.CADCRAFT_REV }}-${{ runner.os }}
+      - name: Build cadcraft-cli (DWG<->DXF)
+        if: steps.cc.outputs.cache-hit != 'true'
+        run: |
+          git clone https://github.com/storytold/cadcraft /tmp/cadcraft
+          git -C /tmp/cadcraft checkout "$CADCRAFT_REV"
+          cargo install --locked --path /tmp/cadcraft/apps/cadcraft-cli
+      - run: cadcraft-cli --version
+      - name: Unit / integration / regression / adversarial tests
         run: python -m pytest -q
-      - name: Rebuild all sheets from source (DWG skipped without cadcraft-cli; recorded in BUILD_MANIFEST.json)
+      - name: Rebuild all 26 sheets + DWG + 3D from source
         run: python -m pkscad.drawset specs/gudang2_pks.yaml ci_out
-      - name: QA gate (exit 2 = FAIL blocks the job)
-        run: python -m icsqa.CAD_DELIVERY_GATE ci_out/PKS2-SET-REV00.dxf --pdf ci_out/PKS2-SET-REV00.pdf --out ci_out/qa
+      - name: QA gate, target IFA (exit 2 = FAIL blocks the job)
+        run: python -m icsqa.CAD_DELIVERY_GATE ci_out/PKS2-SET-REV00.dxf --pdf ci_out/PKS2-SET-REV00.pdf --out ci_out/qa --target IFA
+      - name: IFC must stay blocked without signed human approvals
+        run: |
+          python -m icsqa.CAD_DELIVERY_GATE ci_out/PKS2-SET-REV00.dxf --pdf ci_out/PKS2-SET-REV00.pdf --out ci_out/qa_ifc --target IFC || true
+          python -c "import json,sys; r=json.load(open('ci_out/qa_ifc/CAD_QA_RESULT.json')); sys.exit(0 if r['release']=='BLOCKED' else 1)"
+      - name: Evidence manifest verifies
+        run: python -m icsqa.verify_evidence ci_out/qa
       - uses: actions/upload-artifact@v4
         if: always()
         with:

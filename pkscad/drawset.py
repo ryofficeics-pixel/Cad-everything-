@@ -153,10 +153,16 @@ def main(argv):
     import ezdxf as _ez                          # plot the file as saved, so the PDF matches the delivered DXF
     render_pdf(_ez.readfile(dxf), names, pdf, out)
     print(pdf)
-    dwg_note = "cadcraft-cli not installed: DWG not produced in this run"
-    if shutil.which("cadcraft-cli") and not only:
+    dwg_note = "not requested (--no-dwg or partial build)"
+    if not only and "--no-dwg" not in argv:
+        if not shutil.which("cadcraft-cli"):     # no silent skip: a full build must deliver the DWG
+            sys.exit("ERROR: cadcraft-cli not on PATH; DWG cannot be produced. Install it (tools/install.sh) "
+                     "or pass --no-dwg explicitly (recorded in BUILD_MANIFEST.json).")
         r = subprocess.run(["cadcraft-cli", "convert", str(dxf), str(dwg)], check=False)
-        dwg_note = f"cadcraft-cli exit {r.returncode}"
+        if r.returncode != 0 or not dwg.is_file():
+            sys.exit(f"ERROR: cadcraft-cli convert failed (exit {r.returncode}); DWG not produced")
+        v = subprocess.run(["cadcraft-cli", "--version"], capture_output=True, text=True).stdout.strip()
+        dwg_note = f"produced by {v} (DXF->DWG; not verified in a native CAD application)"
     outs = [dxf, pdf, dwg]
     if not only:                                 # 3D massing (A-601 source) rebuilt in the same run
         from pkscad import model3d as D
@@ -166,7 +172,7 @@ def main(argv):
         outs += m3
     from pkscad.manifest import write_build_manifest
     write_build_manifest(out / "BUILD_MANIFEST.json", spec_path, outs, names, doc.pkscad_cleanup,
-                         dict(cleanup=cleanup, only=sorted(only) if only else None, dwg=dwg_note,
+                         dict(revision=str(spec['project'].get('rev', '00')), cleanup=cleanup, only=sorted(only) if only else None, dwg=dwg_note,
                               seconds=round(time.time() - t0, 1)))
 
 

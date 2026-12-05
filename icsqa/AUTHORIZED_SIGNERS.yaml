@@ -1,0 +1,28 @@
+# Controlled registry of people who may sign approvals (icsqa/approvals.py).
+# Changes to this file must be reviewed by the project's QA lead; the gate records its sha256 in every result and
+# refuses IFC/ASB when this file differs from the committed version (git HEAD).
+#
+# No signer is registered: no approval can be accepted, so IFR/IFA/IFC/ASB release stays BLOCKED until the
+# project adds real, named signers with their OpenSSH public keys. Never add a signer on someone's behalf.
+#
+# signers:
+#   - id: S01                       # stable id used as the ssh-keygen principal
+#     name: "<full name>"
+#     roles: [Checker]              # roles this person holds
+#     rules: [HUM-002, HUM-004]     # rules this person may sign ("*" = any rule allowed by policy for the role)
+#     public_key: "ssh-ed25519 AAAA..."
+#     valid_until: 2027-12-31
+signers: []
+
+policy:
+  max_age_days: 30                  # approvals older than this are expired
+  rule_roles:                       # which roles may sign which rule
+    HUM-001: [Structural Engineer]
+    HUM-002: [Checker, QC Lead]
+    HUM-003: [Approver]
+    HUM-004: [Checker, QC Lead, Approver]
+    CRD-002: [Discipline Coordinator]
+    AI-001: [Checker, QC Lead]      # human disposition of the AI advisory list
+    AI-002: [Checker, QC Lead]
+    NAT-001: [CAD Manager, Checker] # native AutoCAD/BricsCAD plot check done by a person
+    GEO-006: [Checker, CAD Manager] # cross-layer coincident geometry reviewed

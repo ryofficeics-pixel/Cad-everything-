@@ -142,19 +142,6 @@ def test_source_files_untouched(fx, tmp_path):
     assert sha256(p) == h
 
 
-def test_human_approval_only_from_file(fx, tmp_path):
-    ap = tmp_path / "approvals.yaml"
-    ap.write_text(yaml.safe_dump({"approvals": [
-        {"rule": r, "name": "Agung", "role": "Approver", "date": "2026-12-05", "decision": "APPROVED"}
-        for r in ("HUM-001", "HUM-002", "HUM-003", "HUM-004")]}))
-    res = CAD_DELIVERY_GATE.run(fx / "clean.dxf", fx / "clean.pdf", tmp_path / "q", "IFC", ap)
-    hum = {c["rule"]: c["status"] for c in res["checks"] if c["rule"].startswith("HUM-")}
-    assert set(hum.values()) == {"PASS"}
-    # IFC still blocked while any automated check is NOT_CHECKED (e.g. VIS-004 without PDF text layer)
-    if res["verdict"] != "PASS":
-        assert res["ifc_release"] == "BLOCKED"
-
-
 def test_ai_findings_capped_and_never_pass(fx, tmp_path):
     ai = tmp_path / "ai.json"
     ai.write_text(json.dumps({"findings": [

@@ -302,6 +302,63 @@ def text_checks(d: Drawing, R: Rules):
                          f"approved: {P['approved_fonts']}"))
     yield c.done(out, note="only styles referenced by printed text")
 
+    # TXT-006: the font the renderer really uses (substitution) and glyph coverage of every printed character
+    c = R.check("TXT-006", M)
+    out = []
+    try:
+        from ezdxf.fonts import fonts
+        fm = fonts.font_manager
+        chars = {}
+        for t in d.texts:
+            chars.setdefault(t.style, set()).update(ch for ch in t.text if not ch.isspace() and ch != "|")
+        metric_ok = {"arial": "liberation sans", "helvetica": "liberation sans", "times": "liberation serif",
+                     "timesnewroman": "liberation serif", "couriernew": "liberation mono"}
+        for st in d.doc.styles:
+            name = st.dxf.name
+            if name not in chars:
+                continue
+            fname = st.dxf.get("font", "") or "txt"
+            stem = Path(fname).stem.lower().replace(" ", "").replace("-regular", "")
+            if Path(fname).suffix.lower() in ("", ".shx"):
+                out.append(F(R, "TXT-006", f"style '{name}' uses SHX/shape font '{fname}': not verifiable here",
+                             "SHX fonts need native CAD (NAT-001)", severity="INFO"))
+                continue
+            face = fm.get_font_face(fname)
+            fam = (face.family or "").lower()
+            if not fm.has_font(fname) or (stem.split("-")[0] not in fam.replace(" ", "") and
+                                          metric_ok.get(stem.split("-")[0]) != fam):
+                out.append(F(R, "TXT-006", f"style '{name}': font '{fname}' not available, renderer substitutes "
+                             f"'{face.family}' (different metrics)", f"ezdxf font manager -> {face.filename}",
+                             severity="MEDIUM"))
+            elif metric_ok.get(stem.split("-")[0]) == fam:
+                out.append(F(R, "TXT-006", f"style '{name}': '{fname}' rendered with metric-compatible '{face.family}'",
+                             "same advance widths; glyph shapes differ slightly", severity="INFO"))
+            cmap = fm.get_ttf_font(face.filename).getBestCmap()
+            miss = sorted(ch for ch in chars[name] if ord(ch) not in cmap)
+            if miss:
+                out.append(F(R, "TXT-006", f"style '{name}': glyphs missing in '{face.family}': {''.join(miss)[:40]}",
+                             f"cmap of {face.filename} lacks U+{', U+'.join('%04X' % ord(ch) for ch in miss[:8])}",
+                             severity="HIGH"))
+        yield c.done(out, note=f"{len(chars)} styles, {sum(len(v) for v in chars.values())} distinct characters")
+    except Exception as ex:  # noqa: BLE001
+        yield c.skip(f"font inspection failed: {ex}")
+
+    # XSH-001: title-block texts shared by >= 80 % of sheets must be on every sheet (rev, status, names, project)
+    c = R.check("XSH-001", M)
+    out = []
+    names = [lay.name for lay in d.layouts]
+    tb = {n: {t.text.strip() for t in d.texts if t.layout == n and t.space == "paper"} for n in names}
+    if len(names) >= 3:
+        from collections import Counter as _C
+        cnt = _C(x for v in tb.values() for x in v)
+        common = {x for x, k in cnt.items() if k >= 0.8 * len(names) and k < len(names)}
+        for n in names:
+            miss = sorted(x for x in common if x not in tb[n])
+            if miss:
+                out.append(F(R, "XSH-001", f"{len(miss)} set-wide title-block entries missing: {miss[:4]}",
+                             f"present on >= 80 % of {len(names)} sheets", layout=n, space="paper"))
+    yield c.done(out, note=f"{len(names)} sheets compared")
+
     c = R.check("TXT-003", M)
     out = []
     by = {}

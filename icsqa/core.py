@@ -196,8 +196,34 @@ def text_width(text: str, h: float, font: str = "arial.ttf") -> float:
         return 0.6 * h * len(text)
 
 
-def text_box(text: str, h: float, x: float, y: float, align: str, rot: float):
-    w = text_width(text, h)
+def mtext_size(lines: list[str], h: float, wrap_w: float = 0.0, spacing: float = 1.0, wf: float = 1.0):
+    """(width, height) of MTEXT: explicit lines, word-wrapped to the MTEXT column width when one is set,
+    line pitch 5/3 * h * spacing factor (AutoCAD default)."""
+    rows = []
+    for ln in lines or [""]:
+        if wrap_w > 0 and text_width(ln, h) * wf > wrap_w:
+            cur = ""
+            for w in ln.split(" "):
+                cand = (cur + " " + w).strip()
+                if cur and text_width(cand, h) * wf > wrap_w:
+                    rows.append(cur)
+                    cur = w
+                else:
+                    cur = cand
+            rows.append(cur)
+        else:
+            rows.append(ln)
+    width = max(text_width(r, h) * wf for r in rows) if rows else 0.0
+    n = len(rows)
+    return width, h + (n - 1) * h * 5 / 3 * spacing, n
+
+
+def text_box(text: str, h: float, x: float, y: float, align: str, rot: float, wf: float = 1.0,
+             size: tuple | None = None):
+    """Paper box of a text. `wf` = width factor; `size` = (width, height) override (MTEXT multi-line)."""
+    w = text_width(text, h) * wf
+    if size is not None:
+        w, h = size
     horiz = align.split("_")[-1]
     ax = {"LEFT": 0.0, "CENTER": 0.5, "MIDDLE": 0.5, "RIGHT": 1.0}.get(horiz, 0.0)
     ay = 0.0 if ("BOTTOM" in align or align in ("LEFT", "CENTER", "RIGHT", "ALIGNED", "FIT")) else (

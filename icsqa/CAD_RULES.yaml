@@ -79,6 +79,8 @@ rules:
   - {id: TXT-002, title: "Text styles use approved fonts", severity: MEDIUM, method: deterministic}
   - {id: TXT-003, title: "No overlapping text (printed)", severity: HIGH, method: deterministic}
   - {id: TXT-004, title: "Model text not visible in any viewport", severity: INFO, method: deterministic}
+  - {id: TXT-006, title: "Printed fonts available (no substitution with other metrics) and every glyph present", severity: HIGH, method: deterministic}
+  - {id: XSH-001, title: "Title-block entries common to the set present on every sheet (cross-sheet consistency)", severity: MEDIUM, method: deterministic}
   - {id: TXT-005, title: "No stretched text (width factor 1.0)", severity: LOW, method: deterministic}
   # ---------------------------------------------------------------- dimensions
   - {id: DIM-001, title: "Dimension override text equals measured geometry", severity: HIGH, method: deterministic}
@@ -94,6 +96,7 @@ rules:
   - {id: GEO-002, title: "No collinear overlapping segments", severity: LOW, method: deterministic}
   - {id: GEO-003, title: "No zero-length geometry", severity: LOW, method: deterministic}
   - {id: GEO-004, title: "Hatch pattern prints with spacing >= 0.8 mm", severity: MEDIUM, method: deterministic}
+  - {id: GEO-006, title: "Coincident segments on different layer/linetype/colour (possible intentional overlap) reviewed", severity: INFO, method: deterministic}
   - {id: GEO-005, title: "Cross-discipline clash candidates (needs human confirmation)", severity: HIGH, method: deterministic, category: engineering}
   # ---------------------------------------------------------------- visual (PDF)
   - {id: VIS-001, title: "PDF page count and page size match layouts", severity: HIGH, method: visual}
@@ -101,6 +104,7 @@ rules:
   - {id: VIS-003, title: "No solid-black blobs from dense hatch", severity: MEDIUM, method: visual}
   - {id: VIS-004, title: "PDF pages carry the drawing numbers of the source layouts, in order (OCR of the title-block number)", severity: MEDIUM, method: visual}
   - {id: VIS-006, title: "Plotted stroke widths >= min_plot_lw_mm and >= 3 lineweight classes per sheet (PDF vectors)", severity: MEDIUM, method: visual}
+  - {id: VIS-007, title: "Independent renderer (poppler) shows the same ink as PyMuPDF (no renderer-dependent content)", severity: MEDIUM, method: visual}
   - {id: VIS-005, title: "Every printed DXF text (incl. dimension text) has ink at its place in the PDF", severity: HIGH, method: visual}
   # ---------------------------------------------------------------- HARDCORE VISUAL AUDIT (A2: release blocker)
   - {id: HVA-001, title: "Leader line does not cross any text except its own", severity: HIGH, method: deterministic}
@@ -121,6 +125,7 @@ rules:
   - {id: AI-001, title: "Construction detail completeness review", severity: MEDIUM, method: ai, category: engineering}
   - {id: AI-002, title: "Missing annotation / callout plausibility review", severity: LOW, method: ai}
   # ---------------------------------------------------------------- human approval (never automated)
+  - {id: NAT-001, title: "Native AutoCAD/BricsCAD plot of the DWG (CTB/STB, SHX fonts) matches the PDF", severity: HIGH, method: native}
   - {id: HUM-001, title: "Structural design & calculations approved by licensed engineer", severity: CRITICAL, method: human, category: engineering}
   - {id: HUM-002, title: "Level 2 technical QC signed (§23)", severity: HIGH, method: human, category: engineering}
   - {id: HUM-003, title: "Level 3 final approval / IFC release authorised (§23)", severity: CRITICAL, method: human, category: engineering}

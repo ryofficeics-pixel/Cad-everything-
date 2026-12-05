@@ -39,7 +39,7 @@ def _is_leader_layer(layer, pats):
 
 
 def _segs_of(e):
-    """Yield ((x1, y1), (x2, y2)) of an entity's straight linework (LINE, LWPOLYLINE, LEADER, ARC approx)."""
+    """Yield ((x1, y1), (x2, y2)) of an entity's linework: LINE, LWPOLYLINE, LEADER, ARC, CIRCLE, ELLIPSE, SPLINE, POLYLINE."""
     t = e.dxftype()
     if t == "LINE":
         yield (e.dxf.start.x, e.dxf.start.y), (e.dxf.end.x, e.dxf.end.y)
@@ -51,6 +51,13 @@ def _segs_of(e):
     elif t == "LEADER":
         pts = [(v.x, v.y) for v in e.vertices]
         yield from zip(pts, pts[1:])
+    elif t in ("SPLINE", "ELLIPSE", "POLYLINE", "CIRCLE"):
+        try:                                    # curves flattened to <= 5 drawing units chord error
+            from ezdxf import path as _path
+            pts = [(v.x, v.y) for v in _path.make_path(e).flattening(5.0)]
+            yield from zip(pts, pts[1:])
+        except Exception:  # noqa: BLE001
+            return
     elif t == "ARC":
         c, r = e.dxf.center, e.dxf.radius
         a0, a1 = math.radians(e.dxf.start_angle), math.radians(e.dxf.end_angle)
@@ -81,18 +88,18 @@ def collect_paper_segments(d: Drawing, R: Rules):
         elif t == "INSERT":
             try:
                 for v in flat_insert(e):
-                    if v.dxftype() in ("LINE", "LWPOLYLINE", "ARC"):
+                    if v.dxftype() in ("LINE", "LWPOLYLINE", "ARC", "SPLINE", "ELLIPSE", "POLYLINE", "CIRCLE"):
                         cls = "line"            # block content (symbols, base drawing, stair arrows) is linework
                         for a, b in _segs_of(v):
                             model.append((cls, e.dxf.handle, (a, b)))
             except Exception:  # noqa: BLE001
                 pass
-        elif t in ("LINE", "LWPOLYLINE", "ARC", "LEADER"):
+        elif t == "CIRCLE" and _is_leader_layer(e.dxf.layer, lpats) and e.dxf.radius < 100:
+            dots.append((e.dxf.handle, (e.dxf.center.x, e.dxf.center.y)))     # leader start dot, not linework
+        elif t in ("LINE", "LWPOLYLINE", "ARC", "LEADER", "SPLINE", "ELLIPSE", "POLYLINE", "CIRCLE"):
             cls = "leader" if (t == "LEADER" or _is_leader_layer(e.dxf.layer, lpats)) else "line"
             for a, b in _segs_of(e):
                 model.append((cls, e.dxf.handle, (a, b)))
-        elif t == "CIRCLE" and _is_leader_layer(e.dxf.layer, lpats) and e.dxf.radius < 100:
-            dots.append((e.dxf.handle, (e.dxf.center.x, e.dxf.center.y)))
     out = defaultdict(list)
     geoms = [LineString(s) for _, _, s in model]
     tree = STRtree(geoms) if geoms else None
@@ -114,7 +121,7 @@ def collect_paper_segments(d: Drawing, R: Rules):
     for ps in d.layouts:
         for e in ps:
             t = e.dxftype()
-            if t in ("LINE", "LWPOLYLINE", "ARC", "LEADER"):
+            if t in ("LINE", "LWPOLYLINE", "ARC", "LEADER", "SPLINE", "ELLIPSE", "POLYLINE", "CIRCLE"):
                 cls = "leader" if (t == "LEADER" or _is_leader_layer(e.dxf.layer, lpats)) else "line"
                 if e.dxf.layer in P.get("hva_ignore_layers", []):
                     continue
@@ -287,6 +294,9 @@ def run(d: Drawing, R: Rules) -> list[Check]:
         tb = [box(*_shrink(t.box, inset)) for t in T]
         ttree = STRtree(tb) if tb else None
         seen = set()
+        ent_len = defaultdict(float)                     # printed length per entity (curves come as many chords)
+        for _, h, g in S:
+            ent_len[h] += g.length
         # --- segments vs text
         if ttree is not None:
             for cls, h, g in S:
@@ -298,8 +308,8 @@ def run(d: Drawing, R: Rules) -> list[Check]:
                     a, z = Point(g.coords[0]), Point(g.coords[-1])
                     if cls == "leader" and (a.distance(b) <= attach or z.distance(b) <= attach):
                         continue                        # leader attached to this text
-                    if cls == "line" and t.kind in ("text", "mtext", "attrib") and g.length < 1.0:
-                        continue                        # tiny symbol strokes (tick, dot) under a tag
+                    if cls == "line" and t.kind in ("text", "mtext", "attrib") and ent_len[h] < 1.0:
+                        continue                        # tiny symbol (tick, dot) under a tag: whole entity < 1 mm
                     rid = {"leader": "HVA-001", "dim": "HVA-003", "line": "HVA-005"}[cls]
                     if cls != "leader" and masks.get(lay) and masked(lay, h, t):
                         continue                        # hidden behind the text's WIPEOUT mask

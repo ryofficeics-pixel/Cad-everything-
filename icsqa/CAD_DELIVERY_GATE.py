@@ -139,11 +139,15 @@ def per_sheet(d, findings) -> dict:
     res = {n: {s: 0 for s in SEVERITIES} for n in names}
     other = {s: 0 for s in SEVERITIES}
     for f in findings:
-        (res[f.layout] if f.layout in res else other)[f.severity] += 1
+        lays = [f.layout] if f.layout in res else []
+        if not lays and f.space == "model" and f.xy and d:          # map model-space findings through viewports
+            lays = sorted({v.layout for v in d.vps if v.contains(*f.xy)})
+        for lay in lays or [None]:
+            (res[lay] if lay in res else other)[f.severity] += 1
     for n, c in res.items():
         c["auto_status"] = "FAIL" if (c["CRITICAL"] or c["HIGH"]) else ("CONDITIONAL" if c["MEDIUM"] else "PASS")
         c["human_visual_review"] = "MANUAL_REVIEW"
-    res["(model space / not mapped to a sheet)"] = other
+    res["(model space, outside every viewport)"] = other
     return res
 
 

@@ -111,9 +111,9 @@ def fix_owner_dims(s: Sheet, idx: int, ents):
             e.dxf.defpoint = Vec3(d.x + 2209, d.y, d.z)
             rerender_dim(e, 1)
         elif idx == 1 and abs(e.get_measurement() - 1000) < 2 and x1n < lx < x1n + 1500:
-            ov = e.override()                            # landing "1000": text below its dimension, clear of
-            p = e.dxf.defpoint3                          # the 5000-chain extension line
-            ov.set_location((e.dxf.defpoint.x, min(e.dxf.defpoint2.y, p.y) - 450), leader=False)
+            ov = e.override()                            # landing "1000": text left of its dimension line, between
+            p = e.dxf.defpoint3                          # the ticks (below would sit on the collinear 3300 dim)
+            ov.set_location((e.dxf.defpoint.x - 230, (e.dxf.defpoint2.y + p.y) / 2), leader=False)
             ov.render()
 
 

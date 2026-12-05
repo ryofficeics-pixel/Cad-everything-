@@ -139,8 +139,7 @@ def floor_plan(s: Sheet):
         pattern(v, box, 600, 600)
     room_labels(v)
     grid_dims(v)
-    # finish & outlet notes are sheet notes 7/8: no room for leaders east of the dimension chain
-    v.label("Plint keramik h=10 cm (ASUMSI)", (17240, 3000), (20000, 2000), h=170)
+    # finish, outlet & plint notes are sheet notes 7-9: no room for leaders east of the dimension chain
 
 
 def ceiling_plan(s: Sheet):
@@ -157,7 +156,6 @@ def ceiling_plan(s: Sheet):
         v.line((x - 300, y - 300), (x + 300, y + 300), "V-SEEN")
     room_labels(v, "plafon FFL+3.80 (+8.00)", "FFL+3.20 (+7.40)")
     grid_dims(v)
-    v.label("Manhole 60x60 (ASUMSI)", (14300, 2000), (20000, 1500), h=170)
     lx, ly = max(LAMPS[:-1], key=lambda p: (round(p[0], -2), -abs(p[1] - 9000)))
     v.label("Lampu & smoke det.: ME-101", (lx + 600, ly), (20000, 9000), h=170)
 

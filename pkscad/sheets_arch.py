@@ -177,7 +177,7 @@ def elev_west(s: Sheet, gy):
     grid_x(v)
     v.label("Atap uPVC 2 layer, rangka CNP200 (E.34/35)", (6000, M.roof_top(6000) + 60), (3000, 10800))
     v.label("Lisplang + talang galvalum (E.36)", (14000, M.roof_top(14000) - 100), (15700, 9600))
-    v.label("Sopi-sopi hebel + kolom praktis/ring (E.25)", (9000, M.RING_TOP + 300), (11500, 10700))
+    v.label("Sopi-sopi hebel + kolom praktis/ring (E.25)", (12000, M.rafter_bot(12000) - 150), (13500, 10700))
     v.label("Dinding hebel 10, plester-aci, cat eks. Mowilex Weathercoat", (8000, 6500), (11500, 7300))
     v.label("Kolom K1 35x35 skimcoat + cat", (5800, 2000), (8500, 2600))
     v.label("Tangga darurat baja (E.59)", (-450, 3000), (-2000, 2600))

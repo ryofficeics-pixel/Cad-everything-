@@ -313,7 +313,7 @@ def footing_slab_details(s: Sheet):
     v.label("Footplat t=20, D13-150 dua arah, selimut 50", (300, M.FP_BOT + 100), (1100, -1100))
     v.label("Lantai kerja 5 cm", (-300, M.LK_BOT + 25), (-1100, -1800))
     v.label("Urugan kembali dipadatkan (E.09)", (-700, -900), (-1100, -600))
-    v.text("POTONGAN FOOTPLAT FP1", 0, -2050, h=260)
+    v.text("POTONGAN FOOTPLAT FP1", 0, -1850, h=260)
     # plat lantai section
     v = View(s, 15000, 3600, k)                 # keeps its viewport clear of the FP1 section title
     L = 2000

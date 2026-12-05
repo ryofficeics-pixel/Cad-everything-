@@ -129,7 +129,7 @@ class Field:
                         n += 1
                 v += (100 + n) if n > 3 else 3 * n
         if self.tt is not None:
-            for j in self.tt.query(grown, predicate="intersects").tolist():
+            for j in self.tt.query(tbox.buffer(CLEAR + INSET + 0.15, join_style=2), predicate="intersects").tolist():
                 t = self.texts[j]
                 if t.handle not in own and t.handle not in self.dead:
                     v += 100

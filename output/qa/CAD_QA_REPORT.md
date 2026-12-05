@@ -2,24 +2,28 @@
 
 Date 2026-12-05 · target status **IFA** · engine icsqa (ICS-ENG-CAD-STD-001 Rev00 + A1)
 
-## VERDICT: **CONDITIONAL PASS**  ·  Score 93/100  ·  IFC release: **BLOCKED**
+## VERDICT: **FAIL**  ·  Score 24/100  ·  IFC release: **BLOCKED**
+
+## HARDCORE VISUAL AUDIT (A2): **FAIL**  ·  RELEASE (any issue): **BLOCKED**
+
+> A2: no sheet may be released (IFR/IFA/IFC) until every HVA rule has zero findings AND HUM-004 (human visual audit of each sheet at print size, 156 zoom tiles in `tiles/`) is recorded.
 
 > PASS does not equal engineering approval. IFC release requires authorized human technical approval (ICS-ENG-CAD-STD-001 §23 Level 2 + Level 3).
 
 | CRITICAL | HIGH | MEDIUM | LOW | INFO |
 |---:|---:|---:|---:|---:|
-| 0 | 0 | 87 | 345 | 1 |
+| 0 | 160 | 174 | 345 | 1 |
 
-Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 8.3 s.
+Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 30.0 s.
 
 ## Coverage (automated vs manual)
 
 | Method | PASS | FAIL | NOT_CHECKED | MANUAL |
 |---|---:|---:|---:|---:|
-| deterministic | 32 | 5 | 0 | 0 |
+| deterministic | 33 | 14 | 0 | 0 |
 | visual | 3 | 0 | 1 | 0 |
 | ai | 0 | 0 | 2 | 0 |
-| human | 0 | 0 | 0 | 4 |
+| human | 0 | 0 | 0 | 5 |
 
 ## Checks
 
@@ -50,6 +54,7 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | TXT-004 | PASS | 0 | Model text not visible in any viewport |  |
 | TXT-005 | PASS | 0 | No stretched text (width factor 1.0) |  |
 | DIM-003 | PASS | 0 | One approved dimension style in use | 195 dimensions |
+| DIM-008 | PASS | 0 | Dimension, extension, leader and annotation lines plot at 0.00 mm (STD A3) |  |
 | CRD-001 | PASS | 0 | Sheet references in callouts/notes point to sheets in the set |  |
 | GEO-003 | FAIL | 10 | No zero-length geometry | 4985 segments scanned |
 | GEO-001 | FAIL | 87 | No exact duplicate geometry | 87 duplicate groups (tol 1.0 mm) |
@@ -62,6 +67,15 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | DIM-005 | PASS | 0 | Dimension lines do not cross each other |  |
 | DIM-006 | PASS | 0 | No duplicate dimensions |  |
 | DIM-007 | PASS | 0 | Plan/section/detail views carry dimensions | keyword heuristic on view titles; detail completeness itself is AI-001/human |
+| HVA-001 | FAIL | 14 | Leader line does not cross any text except its own |  |
+| HVA-002 | FAIL | 7 | Leaders do not cross each other |  |
+| HVA-003 | FAIL | 8 | Dimension/extension lines do not cross text |  |
+| HVA-004 | FAIL | 28 | Leaders do not cross dimension/extension lines |  |
+| HVA-005 | FAIL | 102 | Linework does not cross text |  |
+| HVA-006 | FAIL | 6 | Text clearance >= 1.0 mm printed |  |
+| HVA-007 | FAIL | 31 | Leader start points at drawn geometry |  |
+| HVA-008 | FAIL | 1 | No text clipped by a viewport edge |  |
+| HVA-009 | FAIL | 50 | Leader does not cut through more than 3 drawing lines |  |
 | VIS-001 | PASS | 0 | PDF page count and page size match layouts | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
 | VIS-002 | PASS | 0 | No ink in margin band / page edge (clipping) | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
 | VIS-003 | PASS | 0 | No solid-black blobs from dense hatch | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
@@ -71,11 +85,98 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | HUM-001 | MANUAL | 0 | Structural design & calculations approved by licensed engineer | no human approval recorded (no approvals file given) |
 | HUM-002 | MANUAL | 0 | Level 2 technical QC signed (§23) | no human approval recorded (no approvals file given) |
 | HUM-003 | MANUAL | 0 | Level 3 final approval / IFC release authorised (§23) | no human approval recorded (no approvals file given) |
+| HUM-004 | MANUAL | 0 | Human visual audit of every sheet at print size signed (A2) | no human approval recorded (no approvals file given) |
 | CRD-002 | MANUAL | 0 | Levels / grids consistent across disciplines | levels/grids cross-discipline consistency: discipline coordinator review |
 
 ## Drafting findings
 
-### MEDIUM (87)
+### HIGH (160)
+
+| # | Rule | Location | Finding | Evidence | Action |
+|---:|---|---|---|---|---|
+| 1 | HVA-001 | PKS2-A-101 #D48 model(1023700.0, 7500.0) | leader crosses text 'A-203' | leader #D48 through text box (310.8, 157.1, 317.8, 158.9) (paper mm) [img PKS2-A-101.png #5] |  |
+| 2 | HVA-001 | PKS2-A-101 #D4B model(995000.0, 7500.0) | leader crosses text 'A-204' | leader #D4B through text box (23.8, 157.1, 30.8, 158.9) (paper mm) [img PKS2-A-101.png #6] |  |
+| 3 | HVA-001 | PKS2-A-102 #10C1 model(2023700.0, 7500.0) | leader crosses text 'A-203' | leader #10C1 through text box (310.8, 157.1, 317.8, 158.9) (paper mm) [img PKS2-A-102.png #3] |  |
+| 4 | HVA-001 | PKS2-A-102 #10C4 model(1995000.0, 7500.0) | leader crosses text 'A-204' | leader #10C4 through text box (23.8, 157.1, 30.8, 158.9) (paper mm) [img PKS2-A-102.png #4] |  |
+| 5 | HVA-001 | PKS2-A-103 #11B8 model(2998500.0, -4600.0) | leader crosses text 'RWP Ø3" (5 titik) ASUMSI' | leader #11B8 through text box (64.0, 36.1, 94.6, 37.9) (paper mm) [img PKS2-A-103.png #3] |  |
+| 6 | HVA-001 | PKS2-A-104 #1274 model(4006600.0, -1300.0) | leader crosses text 'SHAFT' | leader #1274 through text box (144.1, 65.7, 145.9, 74.3) (paper mm) [img PKS2-A-104.png #1] |  |
+| 7 | HVA-001 | PKS2-A-105 #13A5 model(5006600.0, -1300.0) | leader crosses text 'SHAFT' | leader #13A5 through text box (144.1, 65.7, 145.9, 74.3) (paper mm) [img PKS2-A-105.png #1] |  |
+| 8 | HVA-001 | PKS2-A-301 #1B3A model(10012820.0, 7550.0) | leader crosses text 'Ring balok 15x20, 4D10 Ø8-200' | leader #1B3A through text box (148.8, 167.6, 186.2, 169.4) (paper mm) [img PKS2-A-301.png #7] |  |
+| 9 | HVA-001 | PKS2-A-501 #1F49 model(13006150.0, -731.2) | leader crosses text '1000' | leader #1F49 through text box (120.4, 144.0, 128.5, 146.5) (paper mm) [img PKS2-A-501.png #8] |  |
+| 10 | HVA-001 | PKS2-A-502 #20DD model(14002775.0, 160.0) | leader crosses text '±0.00' | leader #20DD through text box (122.5, 66.7, 129.8, 68.7) (paper mm) [img PKS2-A-502.png #8] |  |
+| 11 | HVA-001 | PKS2-A-502 #20B5 model(14002775.0, 8360.0) | leader crosses text '+8.20 RING' | leader #20B5 through text box (122.5, 230.7, 137.9, 232.7) (paper mm) [img PKS2-A-502.png #9] |  |
+| 12 | HVA-001 | PKS2-S-502 #2ACB model(20241436.0, -650.0) | leader crosses text 'Plat t=12 cm, D10-250 bawah dua ara' | leader #2ACB through text box (221.8, 21.0, 267.4, 22.8) (paper mm) [img PKS2-S-502.png #4] |  |
+| 13 | HVA-001 | PKS2-S-502 #2AC3 model(20241164.0, 300.0) | leader crosses text 'Tulangan atas Ø8-250 dua arah (E.20' | leader #2AC3 through text box (163.3, 68.5, 208.2, 70.3) (paper mm) [img PKS2-S-502.png #5] |  |
+| 14 | HVA-001 | PKS2-ME-101 #2DC5 model(23006600.0, -1300.0) | leader crosses text 'SHAFT' | leader #2DC5 through text box (144.1, 65.7, 145.9, 74.3) (paper mm) [img PKS2-ME-101.png #1] |  |
+| 15 | HVA-002 | PKS2-A-102 #E50 paper(143.5, 70.2) | leaders cross each other | #E50 x #E51 at paper (143.5,70.2) [img PKS2-A-102.png #5] |  |
+| 16 | HVA-002 | PKS2-A-104 #135C paper(258.4, 160.4) | leaders cross each other | #135C x #1274 at paper (258.4,160.4) [img PKS2-A-104.png #2] |  |
+| 17 | HVA-002 | PKS2-A-104 #1274 paper(258.4, 213.4) | leaders cross each other | #1274 x #1354 at paper (258.4,213.4) [img PKS2-A-104.png #3] |  |
+| 18 | HVA-002 | PKS2-A-105 #13A5 paper(258.4, 176.7) | leaders cross each other | #13A5 x #14B6 at paper (258.4,176.7) [img PKS2-A-105.png #2] |  |
+| 19 | HVA-002 | PKS2-A-105 #13A5 paper(258.4, 213.4) | leaders cross each other | #13A5 x #14AE at paper (258.4,213.4) [img PKS2-A-105.png #3] |  |
+| 20 | HVA-002 | PKS2-S-503 #2C63 paper(271.1, 120.9) | leaders cross each other | #2C63 x #2C5F at paper (271.1,120.9) [img PKS2-S-503.png #2] |  |
+| 21 | HVA-002 | PKS2-ME-501 #2FF3 paper(134.7, 125.8) | leaders cross each other | #2FF3 x #2FF7 at paper (134.7,125.8) [img PKS2-ME-501.png #1] |  |
+| 22 | HVA-003 | PKS2-A-101 #7AB model(1017910.0, 5829.0) | dim crosses text 'NAIK' | dim #7AB through text box (253.0, 140.3, 259.8, 142.3) (paper mm) [img PKS2-A-101.png #7] |  |
+| 23 | HVA-003 | PKS2-A-102 #E55 model(2019693.5, 9930.0) | dim crosses text '1000' | dim #E55 through text box (273.0, 178.3, 275.5, 186.3) (paper mm) [img PKS2-A-102.png #6] |  |
+| 24 | HVA-003 | PKS2-A-102 #E54 model(2019693.5, 9930.0) | dim crosses text '1000' | dim #E54 through text box (273.0, 178.3, 275.5, 186.3) (paper mm) [img PKS2-A-102.png #7] |  |
+| 25 | HVA-003 | PKS2-A-103 #11D3 model(3008000.0, 16700.0) | dim crosses text 'Penangkal petir (E.57): splitzen di' | dim #11D3 through text box (112.5, 249.1, 205.5, 250.9) (paper mm) [img PKS2-A-103.png #4] |  |
+| 26 | HVA-003 | PKS2-A-103 #11C4 model(3008000.0, 16700.0) | dim crosses text 'Penangkal petir (E.57): splitzen di' | dim #11C4 through text box (112.5, 249.1, 205.5, 250.9) (paper mm) [img PKS2-A-103.png #5] |  |
+| 27 | HVA-003 | PKS2-A-301 #1AA4 model(10017380.0, 900.0) | dim crosses text 'Aspal (E.60) + sirtu 15 cm' | dim #1AA4 through text box (231.8, 101.1, 262.0, 102.9) (paper mm) [img PKS2-A-301.png #8] |  |
+| 28 | HVA-003 | PKS2-A-302 #1C3E model(10985820.0, 3300.0) | dim crosses text 'Anak balok B2 15x25 (E.19)' | dim #1C3E through text box (27.6, 125.1, 60.2, 126.9) (paper mm) [img PKS2-A-302.png #10] |  |
+| 29 | HVA-003 | PKS2-S-502 #2A3B model(20120675.0, -1525.0) | dim crosses text '50' | dim #2A3B through text box (162.5, 99.2, 165.0, 103.2) (paper mm) [img PKS2-S-502.png #6] |  |
+| 30 | HVA-004 | PKS2-A-103 #11BC paper(275.0, 180.1) | leader crosses dimension/extension line | leader #11BC x dim #11F1 at paper (275.0,180.1) [img PKS2-A-103.png #6] |  |
+| 31 | HVA-004 | PKS2-A-103 #11B0 paper(275.0, 221.5) | leader crosses dimension/extension line | leader #11B0 x dim #11F1 at paper (275.0,221.5) [img PKS2-A-103.png #7] |  |
+| 32 | HVA-004 | PKS2-A-104 #1274 paper(258.4, 183.0) | leader crosses dimension/extension line | leader #1274 x dim #1336 at paper (258.4,183.0) [img PKS2-A-104.png #4] |  |
+| 33 | HVA-004 | PKS2-A-104 #1274 paper(258.4, 183.0) | leader crosses dimension/extension line | leader #1274 x dim #1327 at paper (258.4,183.0) [img PKS2-A-104.png #5] |  |
+| 34 | HVA-004 | PKS2-A-105 #13A5 paper(258.4, 183.0) | leader crosses dimension/extension line | leader #13A5 x dim #1490 at paper (258.4,183.0) [img PKS2-A-105.png #4] |  |
+| 35 | HVA-004 | PKS2-A-105 #13A5 paper(258.4, 183.0) | leader crosses dimension/extension line | leader #13A5 x dim #1481 at paper (258.4,183.0) [img PKS2-A-105.png #5] |  |
+| 36 | HVA-004 | PKS2-A-301 #1B62 paper(176.5, 68.5) | leader crosses dimension/extension line | leader #1B62 x dim #1B0D at paper (176.5,68.5) [img PKS2-A-301.png #9] |  |
+| 37 | HVA-004 | PKS2-A-301 #1B62 paper(173.0, 72.3) | leader crosses dimension/extension line | leader #1B62 x dim #1AFE at paper (173.0,72.3) [img PKS2-A-301.png #10] |  |
+| 38 | HVA-004 | PKS2-A-301 #1B62 paper(173.0, 72.3) | leader crosses dimension/extension line | leader #1B62 x dim #1B0D at paper (173.0,72.3) [img PKS2-A-301.png #11] |  |
+| 39 | HVA-004 | PKS2-A-301 #1B5E paper(123.6, 68.5) | leader crosses dimension/extension line | leader #1B5E x dim #1AFE at paper (123.6,68.5) [img PKS2-A-301.png #12] |  |
+| 40 | HVA-004 | PKS2-A-301 #1B56 paper(73.7, 68.5) | leader crosses dimension/extension line | leader #1B56 x dim #1AEF at paper (73.7,68.5) [img PKS2-A-301.png #13] |  |
+| 41 | HVA-004 | PKS2-A-501 #1F3D paper(84.0, 136.0) | leader crosses dimension/extension line | leader #1F3D x dim #1F07 at paper (84.0,136.0) [img PKS2-A-501.png #9] |  |
+| 42 | HVA-004 | PKS2-A-501 #1F3D paper(80.5, 143.0) | leader crosses dimension/extension line | leader #1F3D x dim #1ECB at paper (80.5,143.0) [img PKS2-A-501.png #10] |  |
+| 43 | HVA-004 | PKS2-A-501 #1F49 paper(132.2, 136.0) | leader crosses dimension/extension line | leader #1F49 x dim #1F07 at paper (132.2,136.0) [img PKS2-A-501.png #11] |  |
+| 44 | HVA-004 | PKS2-A-501 #1F49 paper(126.0, 143.0) | leader crosses dimension/extension line | leader #1F49 x dim #1EDA at paper (126.0,143.0) [img PKS2-A-501.png #12] |  |
+| 45 | HVA-004 | PKS2-A-501 #1F49 paper(117.8, 152.2) | leader crosses dimension/extension line | leader #1F49 x dim #1ECB at paper (117.8,152.2) [img PKS2-A-501.png #13] |  |
+| 46 | HVA-004 | PKS2-A-501 #1F49 paper(117.8, 152.2) | leader crosses dimension/extension line | leader #1F49 x dim #1EDA at paper (117.8,152.2) [img PKS2-A-501.png #14] |  |
+| 47 | HVA-004 | PKS2-S-502 #2A6B paper(105.0, 97.8) | leader crosses dimension/extension line | leader #2A6B x dim #2A1D at paper (105.0,97.8) [img PKS2-S-502.png #7] |  |
+| 48 | HVA-004 | PKS2-S-502 #2A67 paper(167.5, 115.9) | leader crosses dimension/extension line | leader #2A67 x dim #2A4A at paper (167.5,115.9) [img PKS2-S-502.png #8] |  |
+| 49 | HVA-004 | PKS2-S-502 #2A5F paper(167.5, 157.7) | leader crosses dimension/extension line | leader #2A5F x dim #2A4A at paper (167.5,157.7) [img PKS2-S-502.png #9] |  |
+| 50 | HVA-004 | PKS2-S-502 #2A63 paper(167.5, 167.9) | leader crosses dimension/extension line | leader #2A63 x dim #2A4A at paper (167.5,167.9) [img PKS2-S-502.png #10] |  |
+| 51 | HVA-004 | PKS2-S-502 #2ACB paper(246.7, 24.4) | leader crosses dimension/extension line | leader #2ACB x dim #2A9D at paper (246.7,24.4) [img PKS2-S-502.png #11] |  |
+| 52 | HVA-004 | PKS2-S-502 #2AC7 paper(147.8, 24.4) | leader crosses dimension/extension line | leader #2AC7 x dim #2A9D at paper (147.8,24.4) [img PKS2-S-502.png #12] |  |
+| 53 | HVA-004 | PKS2-S-502 #2ABB paper(213.6, 24.4) | leader crosses dimension/extension line | leader #2ABB x dim #2A9D at paper (213.6,24.4) [img PKS2-S-502.png #13] |  |
+| 54 | HVA-004 | PKS2-S-503 #2BFD paper(60.7, 93.8) | leader crosses dimension/extension line | leader #2BFD x dim #2C10 at paper (60.7,93.8) [img PKS2-S-503.png #3] |  |
+| 55 | HVA-004 | PKS2-S-503 #2BFD paper(57.4, 94.5) | leader crosses dimension/extension line | leader #2BFD x dim #2C01 at paper (57.4,94.5) [img PKS2-S-503.png #4] |  |
+| 56 | HVA-004 | PKS2-S-503 #2BF9 paper(60.7, 99.8) | leader crosses dimension/extension line | leader #2BF9 x dim #2C10 at paper (60.7,99.8) [img PKS2-S-503.png #5] |  |
+| 57 | HVA-004 | PKS2-S-503 #2C2B paper(177.7, 125.5) | leader crosses dimension/extension line | leader #2C2B x dim #2C46 at paper (177.7,125.5) [img PKS2-S-503.png #6] |  |
+| 58 | HVA-005 | PKS2-A-101 #D67 model(1018227.2, 7720.3) | line crosses text '5000' | line #D67 through text box (258.3, 156.2, 260.8, 164.3) (paper mm) [img PKS2-A-101.png #8] |  |
+| 59 | HVA-005 | PKS2-A-101 #D68 model(1018227.2, 7720.3) | line crosses text '5000' | line #D68 through text box (258.3, 156.2, 260.8, 164.3) (paper mm) [img PKS2-A-101.png #9] |  |
+| 60 | HVA-005 | PKS2-A-102 #10AB model(2008725.1, -4141.6) | line crosses text '2800' | line #10AB through text box (160.5, 40.3, 168.6, 42.8) (paper mm) [img PKS2-A-102.png #8] |  |
+| 61 | HVA-005 | PKS2-A-102 #107C model(2008600.0, 7180.0) | line crosses text '258 m²   plafon FFL+3.80' | line #107C through text box (134.7, 153.1, 191.9, 156.6) (paper mm) [img PKS2-A-102.png #9] |  |
+| 62 | HVA-005 | PKS2-A-102 #108B model(1999303.5, 9957.5) | line crosses text 'DN' | line #108B through text box (70.3, 181.1, 76.6, 184.1) (paper mm) [img PKS2-A-102.png #10] |  |
+| 63 | HVA-005 | PKS2-A-102 #E25 model(1999303.5, 9957.5) | line crosses text 'DN' | line #E25 through text box (70.3, 181.1, 76.6, 184.1) (paper mm) [img PKS2-A-102.png #11] |  |
+| 64 | HVA-005 | PKS2-A-102 #E28 model(2000900.0, 10960.0) | line crosses text 'D01' | line #E28 through text box (83.9, 191.7, 88.7, 193.5) (paper mm) [img PKS2-A-102.png #12] |  |
+| 65 | HVA-005 | PKS2-A-102 #E66 model(2017663.5, 13736.2) | line crosses text 'DN' | line #E66 through text box (253.9, 218.9, 260.2, 221.9) (paper mm) [img PKS2-A-102.png #13] |  |
+| 66 | HVA-005 | PKS2-A-102 #E65 model(2017663.5, 13736.2) | line crosses text 'DN' | line #E65 through text box (253.9, 218.9, 260.2, 221.9) (paper mm) [img PKS2-A-102.png #14] |  |
+| 67 | HVA-005 | PKS2-A-103 #1162 model(3013180.0, 9000.0) | line crosses text 'Nok / bubungan' | line #1162 through text box (210.8, 172.1, 229.3, 173.9) (paper mm) [img PKS2-A-103.png #8] |  |
+| 68 | HVA-005 | PKS2-A-103 #11AF model(3001500.0, 15250.0) | line crosses text 'KK1' | line #11AF through text box (91.5, 234.6, 96.5, 236.4) (paper mm) [img PKS2-A-103.png #9] |  |
+| 69 | HVA-005 | PKS2-A-104 #12CD model(4008700.0, -1400.0) | line crosses text 'RUANG 2' | line #12CD through text box (157.9, 67.8, 174.1, 70.3) (paper mm) [img PKS2-A-104.png #6] |  |
+| 70 | HVA-005 | PKS2-A-104 #12CE model(4008700.0, -1400.0) | line crosses text 'RUANG 2' | line #12CE through text box (157.9, 67.8, 174.1, 70.3) (paper mm) [img PKS2-A-104.png #7] |  |
+| 71 | HVA-005 | PKS2-A-104 #12CF model(4008700.0, -1400.0) | line crosses text 'RUANG 2' | line #12CF through text box (157.9, 67.8, 174.1, 70.3) (paper mm) [img PKS2-A-104.png #8] |  |
+| 72 | HVA-005 | PKS2-A-104 #12C5 model(4002400.0, -900.0) | line crosses text 'RUANG 1' | line #12C5 through text box (94.9, 72.8, 111.1, 75.3) (paper mm) [img PKS2-A-104.png #9] |  |
+| 73 | HVA-005 | PKS2-A-104 #12C4 model(4002400.0, -900.0) | line crosses text 'RUANG 1' | line #12C4 through text box (94.9, 72.8, 111.1, 75.3) (paper mm) [img PKS2-A-104.png #10] |  |
+| 74 | HVA-005 | PKS2-A-104 #12CB model(4002400.0, -900.0) | line crosses text 'RUANG 1' | line #12CB through text box (94.9, 72.8, 111.1, 75.3) (paper mm) [img PKS2-A-104.png #11] |  |
+| 75 | HVA-005 | PKS2-A-104 #1299 model(4006900.0, 8600.0) | line crosses text 'HALL' | line #1299 through text box (141.6, 167.2, 154.4, 170.8) (paper mm) [img PKS2-A-104.png #12] |  |
+| 76 | HVA-005 | PKS2-A-104 #1298 model(4006900.0, 8000.0) | line crosses text '+4.20' | line #1298 through text box (143.4, 161.8, 152.6, 164.2) (paper mm) [img PKS2-A-104.png #13] |  |
+| 77 | HVA-005 | PKS2-A-104 #1298 model(4006900.0, 8600.0) | line crosses text 'HALL' | line #1298 through text box (141.6, 167.2, 154.4, 170.8) (paper mm) [img PKS2-A-104.png #14] |  |
+| 78 | HVA-005 | PKS2-A-104 #12B7 model(4006900.0, 8600.0) | line crosses text 'HALL' | line #12B7 through text box (141.6, 167.2, 154.4, 170.8) (paper mm) [img PKS2-A-104.png #15] |  |
+| 79 | HVA-005 | PKS2-A-105 #13F0 model(5008700.0, -1850.0) | line crosses text 'FFL+3.20 (+7.40)' | line #13F0 through text box (155.8, 63.6, 176.2, 65.4) (paper mm) [img PKS2-A-105.png #6] |  |
+| 80 | HVA-005 | PKS2-A-105 #13EC model(5008700.0, -1850.0) | line crosses text 'FFL+3.20 (+7.40)' | line #13EC through text box (155.8, 63.6, 176.2, 65.4) (paper mm) [img PKS2-A-105.png #7] |  |
+| … | | | 80 more in CAD_QA_RESULT.json | | |
+
+### MEDIUM (174)
 
 | # | Rule | Location | Finding | Evidence | Action |
 |---:|---|---|---|---|---|
@@ -159,14 +260,14 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | 78 | GEO-001 | PKS2-S-103 #25F1 model(18010050.0, 154.0) | 2x duplicate segment (A-CUT) | handles ['25F1', '2601'] endpoints (18010050,154)-(18010200,154) [img PKS2-S-103.png #5] | Delete the duplicate (OVERKILL on a copy, then inspect). |
 | 79 | GEO-001 | PKS2-S-103 #25F1 model(18010200.0, 154.0) | 2x duplicate segment (A-CUT) | handles ['25F1', '2601'] endpoints (18010200,154)-(18010200,304) [img PKS2-S-103.png #6] | Delete the duplicate (OVERKILL on a copy, then inspect). |
 | 80 | GEO-001 | PKS2-S-103 #25F1 model(18010050.0, 304.0) | 2x duplicate segment (A-CUT) | handles ['25F1', '2601'] endpoints (18010050,304)-(18010200,304) [img PKS2-S-103.png #7] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| … | | | 7 more in CAD_QA_RESULT.json | | |
+| … | | | 94 more in CAD_QA_RESULT.json | | |
 
 ### LOW (345)
 
 | # | Rule | Location | Finding | Evidence | Action |
 |---:|---|---|---|---|---|
-| 1 | LAY-004 | Model #7A3 | 41 entities with explicit lineweight in Model | first #7A3 DIMENSION lineweight=9 | Set colour/lineweight/linetype to ByLayer. |
-| 2 | LAY-004 | Model #7A3 | 45 entities with explicit linetype in Model | first #7A3 DIMENSION linetype=Continuous | Set colour/lineweight/linetype to ByLayer. |
+| 1 | LAY-004 | Model #7A3 | 45 entities with explicit linetype in Model | first #7A3 DIMENSION linetype=Continuous | Set colour/lineweight/linetype to ByLayer. |
+| 2 | LAY-004 | Model #7AD | 28 entities with explicit lineweight in Model | first #7AD INSERT lineweight=9 | Set colour/lineweight/linetype to ByLayer. |
 | 3 | LAY-004 | Model #117F | 137 entities with explicit color in Model | first #117F HATCH color=7 | Set colour/lineweight/linetype to ByLayer. |
 | 4 | GEO-003 | Model #7CE model(1009249.7, 229.4) | zero-length segment on A-WALL-CUT | start=end=(1009249.7,229.4) | Delete zero-length geometry. |
 | 5 | GEO-003 | Model #17E6 model(8009429.0, 2100.0) | zero-length segment on A-VIS | start=end=(8009429.0,2100.0) | Delete zero-length geometry. |
@@ -276,6 +377,12 @@ None.
 - PKS2-S-502: `evidence/PKS2-S-502.png`
 - PKS2-S-503: `evidence/PKS2-S-503.png`
 - PKS2-S-504: `evidence/PKS2-S-504.png`
+- PKS2-A-104: `evidence/PKS2-A-104.png`
+- PKS2-A-105: `evidence/PKS2-A-105.png`
+- PKS2-ME-101: `evidence/PKS2-ME-101.png`
+- PKS2-ME-501: `evidence/PKS2-ME-501.png`
+- PKS2-S-102: `evidence/PKS2-S-102.png`
+- PKS2-ME-102: `evidence/PKS2-ME-102.png`
 
 ## Not checked automatically / requires a human
 
@@ -285,6 +392,7 @@ None.
 - **HUM-001** Structural design & calculations approved by licensed engineer — MANUAL: no human approval recorded (no approvals file given)
 - **HUM-002** Level 2 technical QC signed (§23) — MANUAL: no human approval recorded (no approvals file given)
 - **HUM-003** Level 3 final approval / IFC release authorised (§23) — MANUAL: no human approval recorded (no approvals file given)
+- **HUM-004** Human visual audit of every sheet at print size signed (A2) — MANUAL: no human approval recorded (no approvals file given)
 - **CRD-002** Levels / grids consistent across disciplines — MANUAL: levels/grids cross-discipline consistency: discipline coordinator review
 
 ## Release conditions

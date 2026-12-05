@@ -3,22 +3,25 @@
  "pdf": "output/PKS2-SET-REV00.pdf",
  "date": "2026-12-05",
  "target": "IFA",
- "verdict": "CONDITIONAL PASS",
+ "verdict": "FAIL",
+ "hardcore_visual_audit": "FAIL",
+ "release": "BLOCKED",
+ "review_tiles": 156,
  "ifc_release": "BLOCKED",
- "score": 93,
+ "score": 24,
  "severity_counts": {
   "CRITICAL": 0,
-  "HIGH": 0,
-  "MEDIUM": 87,
+  "HIGH": 160,
+  "MEDIUM": 174,
   "LOW": 345,
   "INFO": 1
  },
  "source_hashes": {
-  "output/PKS2-SET-REV00.dxf": "4f2a731577f854290623e000dc25c432fbd5f87d9e07593d6200c7474159e68f",
-  "output/PKS2-SET-REV00.pdf": "55407e78d336ddb1c81968dd341ba47ca3fab95b719a423f55ba6b1198e04db5"
+  "output/PKS2-SET-REV00.dxf": "34b5fa31365167cba5de00e92dbf6eba994710ae73745afb319c83e173aebfbb",
+  "output/PKS2-SET-REV00.pdf": "40c3c15f7dc6545eb6b5b76bccdba4664aed704ca83aa0dfd71372532163013e"
  },
  "source_unchanged": true,
- "seconds": 8.3,
+ "seconds": 30.0,
  "evidence_images": {
   "PKS2-A-101": "output/qa/evidence/PKS2-A-101.png",
   "PKS2-A-103": "output/qa/evidence/PKS2-A-103.png",
@@ -36,7 +39,13 @@
   "PKS2-S-103": "output/qa/evidence/PKS2-S-103.png",
   "PKS2-S-502": "output/qa/evidence/PKS2-S-502.png",
   "PKS2-S-503": "output/qa/evidence/PKS2-S-503.png",
-  "PKS2-S-504": "output/qa/evidence/PKS2-S-504.png"
+  "PKS2-S-504": "output/qa/evidence/PKS2-S-504.png",
+  "PKS2-A-104": "output/qa/evidence/PKS2-A-104.png",
+  "PKS2-A-105": "output/qa/evidence/PKS2-A-105.png",
+  "PKS2-ME-101": "output/qa/evidence/PKS2-ME-101.png",
+  "PKS2-ME-501": "output/qa/evidence/PKS2-ME-501.png",
+  "PKS2-S-102": "output/qa/evidence/PKS2-S-102.png",
+  "PKS2-ME-102": "output/qa/evidence/PKS2-ME-102.png"
  },
  "disclaimer": "PASS does not equal engineering approval. IFC release requires authorized human technical approval (ICS-ENG-CAD-STD-001 \u00a723 Level 2 + Level 3).",
  "checks": [
@@ -195,8 +204,8 @@
     {
      "rule": "LAY-004",
      "severity": "LOW",
-     "message": "41 entities with explicit lineweight in Model",
-     "evidence": "first #7A3 DIMENSION lineweight=9",
+     "message": "45 entities with explicit linetype in Model",
+     "evidence": "first #7A3 DIMENSION linetype=Continuous",
      "layout": "Model",
      "handle": "7A3",
      "xy": null,
@@ -209,10 +218,10 @@
     {
      "rule": "LAY-004",
      "severity": "LOW",
-     "message": "45 entities with explicit linetype in Model",
-     "evidence": "first #7A3 DIMENSION linetype=Continuous",
+     "message": "28 entities with explicit lineweight in Model",
+     "evidence": "first #7AD INSERT lineweight=9",
      "layout": "Model",
-     "handle": "7A3",
+     "handle": "7AD",
      "xy": null,
      "space": "model",
      "bbox": null,
@@ -321,6 +330,15 @@
    "method": "deterministic",
    "status": "PASS",
    "note": "195 dimensions",
+   "findings": []
+  },
+  {
+   "rule": "DIM-008",
+   "title": "Dimension, extension, leader and annotation lines plot at 0.00 mm (STD A3)",
+   "module": "CAD_LINT",
+   "method": "deterministic",
+   "status": "PASS",
+   "note": "",
    "findings": []
   },
   {
@@ -7729,6 +7747,5530 @@
    "findings": []
   },
   {
+   "rule": "HVA-001",
+   "title": "Leader line does not cross any text except its own",
+   "module": "CAD_VISUAL_HARD",
+   "method": "deterministic",
+   "status": "FAIL",
+   "note": "",
+   "findings": [
+    {
+     "rule": "HVA-001",
+     "severity": "HIGH",
+     "message": "leader crosses text 'A-203'",
+     "evidence": "leader #D48 through text box (310.8, 157.1, 317.8, 158.9) (paper mm) [img PKS2-A-101.png #5]",
+     "layout": "PKS2-A-101",
+     "handle": "D48",
+     "xy": [
+      1023700.0,
+      7500.0
+     ],
+     "space": "model",
+     "bbox": [
+      310.81,
+      157.1,
+      317.79,
+      158.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-001",
+     "severity": "HIGH",
+     "message": "leader crosses text 'A-204'",
+     "evidence": "leader #D4B through text box (23.8, 157.1, 30.8, 158.9) (paper mm) [img PKS2-A-101.png #6]",
+     "layout": "PKS2-A-101",
+     "handle": "D4B",
+     "xy": [
+      995000.0,
+      7500.0
+     ],
+     "space": "model",
+     "bbox": [
+      23.81,
+      157.1,
+      30.79,
+      158.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-001",
+     "severity": "HIGH",
+     "message": "leader crosses text 'A-203'",
+     "evidence": "leader #10C1 through text box (310.8, 157.1, 317.8, 158.9) (paper mm) [img PKS2-A-102.png #3]",
+     "layout": "PKS2-A-102",
+     "handle": "10C1",
+     "xy": [
+      2023700.0,
+      7500.0
+     ],
+     "space": "model",
+     "bbox": [
+      310.81,
+      157.1,
+      317.79,
+      158.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-001",
+     "severity": "HIGH",
+     "message": "leader crosses text 'A-204'",
+     "evidence": "leader #10C4 through text box (23.8, 157.1, 30.8, 158.9) (paper mm) [img PKS2-A-102.png #4]",
+     "layout": "PKS2-A-102",
+     "handle": "10C4",
+     "xy": [
+      1995000.0,
+      7500.0
+     ],
+     "space": "model",
+     "bbox": [
+      23.81,
+      157.1,
+      30.79,
+      158.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-001",
+     "severity": "HIGH",
+     "message": "leader crosses text 'RWP \u00d83\" (5 titik) ASUMSI'",
+     "evidence": "leader #11B8 through text box (64.0, 36.1, 94.6, 37.9) (paper mm) [img PKS2-A-103.png #3]",
+     "layout": "PKS2-A-103",
+     "handle": "11B8",
+     "xy": [
+      2998500.0,
+      -4600.0
+     ],
+     "space": "model",
+     "bbox": [
+      64.0,
+      36.1,
+      94.58,
+      37.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-001",
+     "severity": "HIGH",
+     "message": "leader crosses text 'SHAFT'",
+     "evidence": "leader #1274 through text box (144.1, 65.7, 145.9, 74.3) (paper mm) [img PKS2-A-104.png #1]",
+     "layout": "PKS2-A-104",
+     "handle": "1274",
+     "xy": [
+      4006600.0,
+      -1300.0
+     ],
+     "space": "model",
+     "bbox": [
+      144.1,
+      65.71,
+      145.9,
+      74.29
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-001",
+     "severity": "HIGH",
+     "message": "leader crosses text 'SHAFT'",
+     "evidence": "leader #13A5 through text box (144.1, 65.7, 145.9, 74.3) (paper mm) [img PKS2-A-105.png #1]",
+     "layout": "PKS2-A-105",
+     "handle": "13A5",
+     "xy": [
+      5006600.0,
+      -1300.0
+     ],
+     "space": "model",
+     "bbox": [
+      144.1,
+      65.71,
+      145.9,
+      74.29
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-001",
+     "severity": "HIGH",
+     "message": "leader crosses text 'Ring balok 15x20, 4D10 \u00d88-200'",
+     "evidence": "leader #1B3A through text box (148.8, 167.6, 186.2, 169.4) (paper mm) [img PKS2-A-301.png #7]",
+     "layout": "PKS2-A-301",
+     "handle": "1B3A",
+     "xy": [
+      10012820.0,
+      7550.0
+     ],
+     "space": "model",
+     "bbox": [
+      148.82,
+      167.6,
+      186.2,
+      169.4
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-001",
+     "severity": "HIGH",
+     "message": "leader crosses text '1000'",
+     "evidence": "leader #1F49 through text box (120.4, 144.0, 128.5, 146.5) (paper mm) [img PKS2-A-501.png #8]",
+     "layout": "PKS2-A-501",
+     "handle": "1F49",
+     "xy": [
+      13006150.0,
+      -731.2
+     ],
+     "space": "model",
+     "bbox": [
+      120.43,
+      144.0,
+      128.52,
+      146.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-001",
+     "severity": "HIGH",
+     "message": "leader crosses text '\u00b10.00'",
+     "evidence": "leader #20DD through text box (122.5, 66.7, 129.8, 68.7) (paper mm) [img PKS2-A-502.png #8]",
+     "layout": "PKS2-A-502",
+     "handle": "20DD",
+     "xy": [
+      14002775.0,
+      160.0
+     ],
+     "space": "model",
+     "bbox": [
+      122.5,
+      66.7,
+      129.75,
+      68.7
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-001",
+     "severity": "HIGH",
+     "message": "leader crosses text '+8.20 RING'",
+     "evidence": "leader #20B5 through text box (122.5, 230.7, 137.9, 232.7) (paper mm) [img PKS2-A-502.png #9]",
+     "layout": "PKS2-A-502",
+     "handle": "20B5",
+     "xy": [
+      14002775.0,
+      8360.0
+     ],
+     "space": "model",
+     "bbox": [
+      122.5,
+      230.7,
+      137.93,
+      232.7
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-001",
+     "severity": "HIGH",
+     "message": "leader crosses text 'Plat t=12 cm, D10-250 bawah dua ara'",
+     "evidence": "leader #2ACB through text box (221.8, 21.0, 267.4, 22.8) (paper mm) [img PKS2-S-502.png #4]",
+     "layout": "PKS2-S-502",
+     "handle": "2ACB",
+     "xy": [
+      20241436.0,
+      -650.0
+     ],
+     "space": "model",
+     "bbox": [
+      221.8,
+      21.04,
+      267.4,
+      22.84
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-001",
+     "severity": "HIGH",
+     "message": "leader crosses text 'Tulangan atas \u00d88-250 dua arah (E.20'",
+     "evidence": "leader #2AC3 through text box (163.3, 68.5, 208.2, 70.3) (paper mm) [img PKS2-S-502.png #5]",
+     "layout": "PKS2-S-502",
+     "handle": "2AC3",
+     "xy": [
+      20241164.0,
+      300.0
+     ],
+     "space": "model",
+     "bbox": [
+      163.26,
+      68.54,
+      208.2,
+      70.34
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-001",
+     "severity": "HIGH",
+     "message": "leader crosses text 'SHAFT'",
+     "evidence": "leader #2DC5 through text box (144.1, 65.7, 145.9, 74.3) (paper mm) [img PKS2-ME-101.png #1]",
+     "layout": "PKS2-ME-101",
+     "handle": "2DC5",
+     "xy": [
+      23006600.0,
+      -1300.0
+     ],
+     "space": "model",
+     "bbox": [
+      144.1,
+      65.71,
+      145.9,
+      74.29
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    }
+   ]
+  },
+  {
+   "rule": "HVA-002",
+   "title": "Leaders do not cross each other",
+   "module": "CAD_VISUAL_HARD",
+   "method": "deterministic",
+   "status": "FAIL",
+   "note": "",
+   "findings": [
+    {
+     "rule": "HVA-002",
+     "severity": "HIGH",
+     "message": "leaders cross each other",
+     "evidence": "#E50 x #E51 at paper (143.5,70.2) [img PKS2-A-102.png #5]",
+     "layout": "PKS2-A-102",
+     "handle": "E50",
+     "xy": [
+      143.5,
+      70.2
+     ],
+     "space": "paper",
+     "bbox": [
+      141.5,
+      68.16,
+      145.5,
+      72.16
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-002",
+     "severity": "HIGH",
+     "message": "leaders cross each other",
+     "evidence": "#135C x #1274 at paper (258.4,160.4) [img PKS2-A-104.png #2]",
+     "layout": "PKS2-A-104",
+     "handle": "135C",
+     "xy": [
+      258.4,
+      160.4
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      158.42,
+      260.37,
+      162.42
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-002",
+     "severity": "HIGH",
+     "message": "leaders cross each other",
+     "evidence": "#1274 x #1354 at paper (258.4,213.4) [img PKS2-A-104.png #3]",
+     "layout": "PKS2-A-104",
+     "handle": "1274",
+     "xy": [
+      258.4,
+      213.4
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      211.42,
+      260.37,
+      215.42
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-002",
+     "severity": "HIGH",
+     "message": "leaders cross each other",
+     "evidence": "#13A5 x #14B6 at paper (258.4,176.7) [img PKS2-A-105.png #2]",
+     "layout": "PKS2-A-105",
+     "handle": "13A5",
+     "xy": [
+      258.4,
+      176.7
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      174.65,
+      260.37,
+      178.65
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-002",
+     "severity": "HIGH",
+     "message": "leaders cross each other",
+     "evidence": "#13A5 x #14AE at paper (258.4,213.4) [img PKS2-A-105.png #3]",
+     "layout": "PKS2-A-105",
+     "handle": "13A5",
+     "xy": [
+      258.4,
+      213.4
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      211.42,
+      260.37,
+      215.42
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-002",
+     "severity": "HIGH",
+     "message": "leaders cross each other",
+     "evidence": "#2C63 x #2C5F at paper (271.1,120.9) [img PKS2-S-503.png #2]",
+     "layout": "PKS2-S-503",
+     "handle": "2C63",
+     "xy": [
+      271.1,
+      120.9
+     ],
+     "space": "paper",
+     "bbox": [
+      269.09,
+      118.89,
+      273.09,
+      122.89
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-002",
+     "severity": "HIGH",
+     "message": "leaders cross each other",
+     "evidence": "#2FF3 x #2FF7 at paper (134.7,125.8) [img PKS2-ME-501.png #1]",
+     "layout": "PKS2-ME-501",
+     "handle": "2FF3",
+     "xy": [
+      134.7,
+      125.8
+     ],
+     "space": "paper",
+     "bbox": [
+      132.72,
+      123.85,
+      136.72,
+      127.85
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    }
+   ]
+  },
+  {
+   "rule": "HVA-003",
+   "title": "Dimension/extension lines do not cross text",
+   "module": "CAD_VISUAL_HARD",
+   "method": "deterministic",
+   "status": "FAIL",
+   "note": "",
+   "findings": [
+    {
+     "rule": "HVA-003",
+     "severity": "HIGH",
+     "message": "dim crosses text 'NAIK'",
+     "evidence": "dim #7AB through text box (253.0, 140.3, 259.8, 142.3) (paper mm) [img PKS2-A-101.png #7]",
+     "layout": "PKS2-A-101",
+     "handle": "7AB",
+     "xy": [
+      1017910.0,
+      5829.0
+     ],
+     "space": "model",
+     "bbox": [
+      253.01,
+      140.29,
+      259.8,
+      142.29
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-003",
+     "severity": "HIGH",
+     "message": "dim crosses text '1000'",
+     "evidence": "dim #E55 through text box (273.0, 178.3, 275.5, 186.3) (paper mm) [img PKS2-A-102.png #6]",
+     "layout": "PKS2-A-102",
+     "handle": "E55",
+     "xy": [
+      2019693.5,
+      9930.0
+     ],
+     "space": "model",
+     "bbox": [
+      272.99,
+      178.26,
+      275.49,
+      186.34
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-003",
+     "severity": "HIGH",
+     "message": "dim crosses text '1000'",
+     "evidence": "dim #E54 through text box (273.0, 178.3, 275.5, 186.3) (paper mm) [img PKS2-A-102.png #7]",
+     "layout": "PKS2-A-102",
+     "handle": "E54",
+     "xy": [
+      2019693.5,
+      9930.0
+     ],
+     "space": "model",
+     "bbox": [
+      272.99,
+      178.26,
+      275.49,
+      186.34
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-003",
+     "severity": "HIGH",
+     "message": "dim crosses text 'Penangkal petir (E.57): splitzen di'",
+     "evidence": "dim #11D3 through text box (112.5, 249.1, 205.5, 250.9) (paper mm) [img PKS2-A-103.png #4]",
+     "layout": "PKS2-A-103",
+     "handle": "11D3",
+     "xy": [
+      3008000.0,
+      16700.0
+     ],
+     "space": "model",
+     "bbox": [
+      112.46,
+      249.1,
+      205.54,
+      250.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-003",
+     "severity": "HIGH",
+     "message": "dim crosses text 'Penangkal petir (E.57): splitzen di'",
+     "evidence": "dim #11C4 through text box (112.5, 249.1, 205.5, 250.9) (paper mm) [img PKS2-A-103.png #5]",
+     "layout": "PKS2-A-103",
+     "handle": "11C4",
+     "xy": [
+      3008000.0,
+      16700.0
+     ],
+     "space": "model",
+     "bbox": [
+      112.46,
+      249.1,
+      205.54,
+      250.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-003",
+     "severity": "HIGH",
+     "message": "dim crosses text 'Aspal (E.60) + sirtu 15 cm'",
+     "evidence": "dim #1AA4 through text box (231.8, 101.1, 262.0, 102.9) (paper mm) [img PKS2-A-301.png #8]",
+     "layout": "PKS2-A-301",
+     "handle": "1AA4",
+     "xy": [
+      10017380.0,
+      900.0
+     ],
+     "space": "model",
+     "bbox": [
+      231.8,
+      101.1,
+      261.97,
+      102.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-003",
+     "severity": "HIGH",
+     "message": "dim crosses text 'Anak balok B2 15x25 (E.19)'",
+     "evidence": "dim #1C3E through text box (27.6, 125.1, 60.2, 126.9) (paper mm) [img PKS2-A-302.png #10]",
+     "layout": "PKS2-A-302",
+     "handle": "1C3E",
+     "xy": [
+      10985820.0,
+      3300.0
+     ],
+     "space": "model",
+     "bbox": [
+      27.62,
+      125.1,
+      60.2,
+      126.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-003",
+     "severity": "HIGH",
+     "message": "dim crosses text '50'",
+     "evidence": "dim #2A3B through text box (162.5, 99.2, 165.0, 103.2) (paper mm) [img PKS2-S-502.png #6]",
+     "layout": "PKS2-S-502",
+     "handle": "2A3B",
+     "xy": [
+      20120675.0,
+      -1525.0
+     ],
+     "space": "model",
+     "bbox": [
+      162.5,
+      99.17,
+      165.0,
+      103.21
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    }
+   ]
+  },
+  {
+   "rule": "HVA-004",
+   "title": "Leaders do not cross dimension/extension lines",
+   "module": "CAD_VISUAL_HARD",
+   "method": "deterministic",
+   "status": "FAIL",
+   "note": "",
+   "findings": [
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #11BC x dim #11F1 at paper (275.0,180.1) [img PKS2-A-103.png #6]",
+     "layout": "PKS2-A-103",
+     "handle": "11BC",
+     "xy": [
+      275.0,
+      180.1
+     ],
+     "space": "paper",
+     "bbox": [
+      273.0,
+      178.14,
+      277.0,
+      182.14
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #11B0 x dim #11F1 at paper (275.0,221.5) [img PKS2-A-103.png #7]",
+     "layout": "PKS2-A-103",
+     "handle": "11B0",
+     "xy": [
+      275.0,
+      221.5
+     ],
+     "space": "paper",
+     "bbox": [
+      273.0,
+      219.52,
+      277.0,
+      223.52
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #1274 x dim #1336 at paper (258.4,183.0) [img PKS2-A-104.png #4]",
+     "layout": "PKS2-A-104",
+     "handle": "1274",
+     "xy": [
+      258.4,
+      183.0
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      181.0,
+      260.37,
+      185.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #1274 x dim #1327 at paper (258.4,183.0) [img PKS2-A-104.png #5]",
+     "layout": "PKS2-A-104",
+     "handle": "1274",
+     "xy": [
+      258.4,
+      183.0
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      181.0,
+      260.37,
+      185.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #13A5 x dim #1490 at paper (258.4,183.0) [img PKS2-A-105.png #4]",
+     "layout": "PKS2-A-105",
+     "handle": "13A5",
+     "xy": [
+      258.4,
+      183.0
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      181.0,
+      260.37,
+      185.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #13A5 x dim #1481 at paper (258.4,183.0) [img PKS2-A-105.png #5]",
+     "layout": "PKS2-A-105",
+     "handle": "13A5",
+     "xy": [
+      258.4,
+      183.0
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      181.0,
+      260.37,
+      185.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #1B62 x dim #1B0D at paper (176.5,68.5) [img PKS2-A-301.png #9]",
+     "layout": "PKS2-A-301",
+     "handle": "1B62",
+     "xy": [
+      176.5,
+      68.5
+     ],
+     "space": "paper",
+     "bbox": [
+      174.49,
+      66.5,
+      178.49,
+      70.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #1B62 x dim #1AFE at paper (173.0,72.3) [img PKS2-A-301.png #10]",
+     "layout": "PKS2-A-301",
+     "handle": "1B62",
+     "xy": [
+      173.0,
+      72.3
+     ],
+     "space": "paper",
+     "bbox": [
+      171.0,
+      70.3,
+      175.0,
+      74.3
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #1B62 x dim #1B0D at paper (173.0,72.3) [img PKS2-A-301.png #11]",
+     "layout": "PKS2-A-301",
+     "handle": "1B62",
+     "xy": [
+      173.0,
+      72.3
+     ],
+     "space": "paper",
+     "bbox": [
+      171.0,
+      70.3,
+      175.0,
+      74.3
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #1B5E x dim #1AFE at paper (123.6,68.5) [img PKS2-A-301.png #12]",
+     "layout": "PKS2-A-301",
+     "handle": "1B5E",
+     "xy": [
+      123.6,
+      68.5
+     ],
+     "space": "paper",
+     "bbox": [
+      121.64,
+      66.5,
+      125.64,
+      70.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #1B56 x dim #1AEF at paper (73.7,68.5) [img PKS2-A-301.png #13]",
+     "layout": "PKS2-A-301",
+     "handle": "1B56",
+     "xy": [
+      73.7,
+      68.5
+     ],
+     "space": "paper",
+     "bbox": [
+      71.71,
+      66.5,
+      75.71,
+      70.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #1F3D x dim #1F07 at paper (84.0,136.0) [img PKS2-A-501.png #9]",
+     "layout": "PKS2-A-501",
+     "handle": "1F3D",
+     "xy": [
+      84.0,
+      136.0
+     ],
+     "space": "paper",
+     "bbox": [
+      82.0,
+      134.0,
+      86.0,
+      138.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #1F3D x dim #1ECB at paper (80.5,143.0) [img PKS2-A-501.png #10]",
+     "layout": "PKS2-A-501",
+     "handle": "1F3D",
+     "xy": [
+      80.5,
+      143.0
+     ],
+     "space": "paper",
+     "bbox": [
+      78.51,
+      141.0,
+      82.51,
+      145.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #1F49 x dim #1F07 at paper (132.2,136.0) [img PKS2-A-501.png #11]",
+     "layout": "PKS2-A-501",
+     "handle": "1F49",
+     "xy": [
+      132.2,
+      136.0
+     ],
+     "space": "paper",
+     "bbox": [
+      130.25,
+      134.0,
+      134.25,
+      138.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #1F49 x dim #1EDA at paper (126.0,143.0) [img PKS2-A-501.png #12]",
+     "layout": "PKS2-A-501",
+     "handle": "1F49",
+     "xy": [
+      126.0,
+      143.0
+     ],
+     "space": "paper",
+     "bbox": [
+      124.0,
+      141.0,
+      128.0,
+      145.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #1F49 x dim #1ECB at paper (117.8,152.2) [img PKS2-A-501.png #13]",
+     "layout": "PKS2-A-501",
+     "handle": "1F49",
+     "xy": [
+      117.8,
+      152.2
+     ],
+     "space": "paper",
+     "bbox": [
+      115.81,
+      150.17,
+      119.81,
+      154.17
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #1F49 x dim #1EDA at paper (117.8,152.2) [img PKS2-A-501.png #14]",
+     "layout": "PKS2-A-501",
+     "handle": "1F49",
+     "xy": [
+      117.8,
+      152.2
+     ],
+     "space": "paper",
+     "bbox": [
+      115.81,
+      150.17,
+      119.81,
+      154.17
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #2A6B x dim #2A1D at paper (105.0,97.8) [img PKS2-S-502.png #7]",
+     "layout": "PKS2-S-502",
+     "handle": "2A6B",
+     "xy": [
+      105.0,
+      97.8
+     ],
+     "space": "paper",
+     "bbox": [
+      103.0,
+      95.75,
+      107.0,
+      99.75
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #2A67 x dim #2A4A at paper (167.5,115.9) [img PKS2-S-502.png #8]",
+     "layout": "PKS2-S-502",
+     "handle": "2A67",
+     "xy": [
+      167.5,
+      115.9
+     ],
+     "space": "paper",
+     "bbox": [
+      165.5,
+      113.88,
+      169.5,
+      117.88
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #2A5F x dim #2A4A at paper (167.5,157.7) [img PKS2-S-502.png #9]",
+     "layout": "PKS2-S-502",
+     "handle": "2A5F",
+     "xy": [
+      167.5,
+      157.7
+     ],
+     "space": "paper",
+     "bbox": [
+      165.5,
+      155.67,
+      169.5,
+      159.67
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #2A63 x dim #2A4A at paper (167.5,167.9) [img PKS2-S-502.png #10]",
+     "layout": "PKS2-S-502",
+     "handle": "2A63",
+     "xy": [
+      167.5,
+      167.9
+     ],
+     "space": "paper",
+     "bbox": [
+      165.5,
+      165.86,
+      169.5,
+      169.86
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #2ACB x dim #2A9D at paper (246.7,24.4) [img PKS2-S-502.png #11]",
+     "layout": "PKS2-S-502",
+     "handle": "2ACB",
+     "xy": [
+      246.7,
+      24.4
+     ],
+     "space": "paper",
+     "bbox": [
+      244.67,
+      22.44,
+      248.67,
+      26.44
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #2AC7 x dim #2A9D at paper (147.8,24.4) [img PKS2-S-502.png #12]",
+     "layout": "PKS2-S-502",
+     "handle": "2AC7",
+     "xy": [
+      147.8,
+      24.4
+     ],
+     "space": "paper",
+     "bbox": [
+      145.75,
+      22.44,
+      149.75,
+      26.44
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #2ABB x dim #2A9D at paper (213.6,24.4) [img PKS2-S-502.png #13]",
+     "layout": "PKS2-S-502",
+     "handle": "2ABB",
+     "xy": [
+      213.6,
+      24.4
+     ],
+     "space": "paper",
+     "bbox": [
+      211.65,
+      22.44,
+      215.65,
+      26.44
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #2BFD x dim #2C10 at paper (60.7,93.8) [img PKS2-S-503.png #3]",
+     "layout": "PKS2-S-503",
+     "handle": "2BFD",
+     "xy": [
+      60.7,
+      93.8
+     ],
+     "space": "paper",
+     "bbox": [
+      58.66,
+      91.82,
+      62.66,
+      95.82
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #2BFD x dim #2C01 at paper (57.4,94.5) [img PKS2-S-503.png #4]",
+     "layout": "PKS2-S-503",
+     "handle": "2BFD",
+     "xy": [
+      57.4,
+      94.5
+     ],
+     "space": "paper",
+     "bbox": [
+      55.41,
+      92.52,
+      59.41,
+      96.52
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #2BF9 x dim #2C10 at paper (60.7,99.8) [img PKS2-S-503.png #5]",
+     "layout": "PKS2-S-503",
+     "handle": "2BF9",
+     "xy": [
+      60.7,
+      99.8
+     ],
+     "space": "paper",
+     "bbox": [
+      58.66,
+      97.75,
+      62.66,
+      101.75
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-004",
+     "severity": "HIGH",
+     "message": "leader crosses dimension/extension line",
+     "evidence": "leader #2C2B x dim #2C46 at paper (177.7,125.5) [img PKS2-S-503.png #6]",
+     "layout": "PKS2-S-503",
+     "handle": "2C2B",
+     "xy": [
+      177.7,
+      125.5
+     ],
+     "space": "paper",
+     "bbox": [
+      175.66,
+      123.55,
+      179.66,
+      127.55
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    }
+   ]
+  },
+  {
+   "rule": "HVA-005",
+   "title": "Linework does not cross text",
+   "module": "CAD_VISUAL_HARD",
+   "method": "deterministic",
+   "status": "FAIL",
+   "note": "",
+   "findings": [
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text '5000'",
+     "evidence": "line #D67 through text box (258.3, 156.2, 260.8, 164.3) (paper mm) [img PKS2-A-101.png #8]",
+     "layout": "PKS2-A-101",
+     "handle": "D67",
+     "xy": [
+      1018227.2,
+      7720.3
+     ],
+     "space": "model",
+     "bbox": [
+      258.3,
+      156.15,
+      260.85,
+      164.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text '5000'",
+     "evidence": "line #D68 through text box (258.3, 156.2, 260.8, 164.3) (paper mm) [img PKS2-A-101.png #9]",
+     "layout": "PKS2-A-101",
+     "handle": "D68",
+     "xy": [
+      1018227.2,
+      7720.3
+     ],
+     "space": "model",
+     "bbox": [
+      258.3,
+      156.15,
+      260.85,
+      164.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text '2800'",
+     "evidence": "line #10AB through text box (160.5, 40.3, 168.6, 42.8) (paper mm) [img PKS2-A-102.png #8]",
+     "layout": "PKS2-A-102",
+     "handle": "10AB",
+     "xy": [
+      2008725.1,
+      -4141.6
+     ],
+     "space": "model",
+     "bbox": [
+      160.51,
+      40.33,
+      168.6,
+      42.83
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text '258 m\u00b2   plafon FFL+3.80'",
+     "evidence": "line #107C through text box (134.7, 153.1, 191.9, 156.6) (paper mm) [img PKS2-A-102.png #9]",
+     "layout": "PKS2-A-102",
+     "handle": "107C",
+     "xy": [
+      2008600.0,
+      7180.0
+     ],
+     "space": "model",
+     "bbox": [
+      134.67,
+      153.05,
+      191.94,
+      156.55
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'DN'",
+     "evidence": "line #108B through text box (70.3, 181.1, 76.6, 184.1) (paper mm) [img PKS2-A-102.png #10]",
+     "layout": "PKS2-A-102",
+     "handle": "108B",
+     "xy": [
+      1999303.5,
+      9957.5
+     ],
+     "space": "model",
+     "bbox": [
+      70.34,
+      181.07,
+      76.64,
+      184.07
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'DN'",
+     "evidence": "line #E25 through text box (70.3, 181.1, 76.6, 184.1) (paper mm) [img PKS2-A-102.png #11]",
+     "layout": "PKS2-A-102",
+     "handle": "E25",
+     "xy": [
+      1999303.5,
+      9957.5
+     ],
+     "space": "model",
+     "bbox": [
+      70.34,
+      181.07,
+      76.64,
+      184.07
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'D01'",
+     "evidence": "line #E28 through text box (83.9, 191.7, 88.7, 193.5) (paper mm) [img PKS2-A-102.png #12]",
+     "layout": "PKS2-A-102",
+     "handle": "E28",
+     "xy": [
+      2000900.0,
+      10960.0
+     ],
+     "space": "model",
+     "bbox": [
+      83.9,
+      191.7,
+      88.7,
+      193.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'DN'",
+     "evidence": "line #E66 through text box (253.9, 218.9, 260.2, 221.9) (paper mm) [img PKS2-A-102.png #13]",
+     "layout": "PKS2-A-102",
+     "handle": "E66",
+     "xy": [
+      2017663.5,
+      13736.2
+     ],
+     "space": "model",
+     "bbox": [
+      253.94,
+      218.86,
+      260.24,
+      221.86
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'DN'",
+     "evidence": "line #E65 through text box (253.9, 218.9, 260.2, 221.9) (paper mm) [img PKS2-A-102.png #14]",
+     "layout": "PKS2-A-102",
+     "handle": "E65",
+     "xy": [
+      2017663.5,
+      13736.2
+     ],
+     "space": "model",
+     "bbox": [
+      253.94,
+      218.86,
+      260.24,
+      221.86
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Nok / bubungan'",
+     "evidence": "line #1162 through text box (210.8, 172.1, 229.3, 173.9) (paper mm) [img PKS2-A-103.png #8]",
+     "layout": "PKS2-A-103",
+     "handle": "1162",
+     "xy": [
+      3013180.0,
+      9000.0
+     ],
+     "space": "model",
+     "bbox": [
+      210.8,
+      172.1,
+      229.27,
+      173.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'KK1'",
+     "evidence": "line #11AF through text box (91.5, 234.6, 96.5, 236.4) (paper mm) [img PKS2-A-103.png #9]",
+     "layout": "PKS2-A-103",
+     "handle": "11AF",
+     "xy": [
+      3001500.0,
+      15250.0
+     ],
+     "space": "model",
+     "bbox": [
+      91.53,
+      234.6,
+      96.47,
+      236.4
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'RUANG 2'",
+     "evidence": "line #12CD through text box (157.9, 67.8, 174.1, 70.3) (paper mm) [img PKS2-A-104.png #6]",
+     "layout": "PKS2-A-104",
+     "handle": "12CD",
+     "xy": [
+      4008700.0,
+      -1400.0
+     ],
+     "space": "model",
+     "bbox": [
+      157.92,
+      67.75,
+      174.08,
+      70.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'RUANG 2'",
+     "evidence": "line #12CE through text box (157.9, 67.8, 174.1, 70.3) (paper mm) [img PKS2-A-104.png #7]",
+     "layout": "PKS2-A-104",
+     "handle": "12CE",
+     "xy": [
+      4008700.0,
+      -1400.0
+     ],
+     "space": "model",
+     "bbox": [
+      157.92,
+      67.75,
+      174.08,
+      70.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'RUANG 2'",
+     "evidence": "line #12CF through text box (157.9, 67.8, 174.1, 70.3) (paper mm) [img PKS2-A-104.png #8]",
+     "layout": "PKS2-A-104",
+     "handle": "12CF",
+     "xy": [
+      4008700.0,
+      -1400.0
+     ],
+     "space": "model",
+     "bbox": [
+      157.92,
+      67.75,
+      174.08,
+      70.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'RUANG 1'",
+     "evidence": "line #12C5 through text box (94.9, 72.8, 111.1, 75.3) (paper mm) [img PKS2-A-104.png #9]",
+     "layout": "PKS2-A-104",
+     "handle": "12C5",
+     "xy": [
+      4002400.0,
+      -900.0
+     ],
+     "space": "model",
+     "bbox": [
+      94.92,
+      72.75,
+      111.08,
+      75.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'RUANG 1'",
+     "evidence": "line #12C4 through text box (94.9, 72.8, 111.1, 75.3) (paper mm) [img PKS2-A-104.png #10]",
+     "layout": "PKS2-A-104",
+     "handle": "12C4",
+     "xy": [
+      4002400.0,
+      -900.0
+     ],
+     "space": "model",
+     "bbox": [
+      94.92,
+      72.75,
+      111.08,
+      75.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'RUANG 1'",
+     "evidence": "line #12CB through text box (94.9, 72.8, 111.1, 75.3) (paper mm) [img PKS2-A-104.png #11]",
+     "layout": "PKS2-A-104",
+     "handle": "12CB",
+     "xy": [
+      4002400.0,
+      -900.0
+     ],
+     "space": "model",
+     "bbox": [
+      94.92,
+      72.75,
+      111.08,
+      75.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'HALL'",
+     "evidence": "line #1299 through text box (141.6, 167.2, 154.4, 170.8) (paper mm) [img PKS2-A-104.png #12]",
+     "layout": "PKS2-A-104",
+     "handle": "1299",
+     "xy": [
+      4006900.0,
+      8600.0
+     ],
+     "space": "model",
+     "bbox": [
+      141.64,
+      167.25,
+      154.36,
+      170.75
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text '+4.20'",
+     "evidence": "line #1298 through text box (143.4, 161.8, 152.6, 164.2) (paper mm) [img PKS2-A-104.png #13]",
+     "layout": "PKS2-A-104",
+     "handle": "1298",
+     "xy": [
+      4006900.0,
+      8000.0
+     ],
+     "space": "model",
+     "bbox": [
+      143.4,
+      161.75,
+      152.6,
+      164.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'HALL'",
+     "evidence": "line #1298 through text box (141.6, 167.2, 154.4, 170.8) (paper mm) [img PKS2-A-104.png #14]",
+     "layout": "PKS2-A-104",
+     "handle": "1298",
+     "xy": [
+      4006900.0,
+      8600.0
+     ],
+     "space": "model",
+     "bbox": [
+      141.64,
+      167.25,
+      154.36,
+      170.75
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'HALL'",
+     "evidence": "line #12B7 through text box (141.6, 167.2, 154.4, 170.8) (paper mm) [img PKS2-A-104.png #15]",
+     "layout": "PKS2-A-104",
+     "handle": "12B7",
+     "xy": [
+      4006900.0,
+      8600.0
+     ],
+     "space": "model",
+     "bbox": [
+      141.64,
+      167.25,
+      154.36,
+      170.75
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'FFL+3.20 (+7.40)'",
+     "evidence": "line #13F0 through text box (155.8, 63.6, 176.2, 65.4) (paper mm) [img PKS2-A-105.png #6]",
+     "layout": "PKS2-A-105",
+     "handle": "13F0",
+     "xy": [
+      5008700.0,
+      -1850.0
+     ],
+     "space": "model",
+     "bbox": [
+      155.82,
+      63.6,
+      176.18,
+      65.4
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'FFL+3.20 (+7.40)'",
+     "evidence": "line #13EC through text box (155.8, 63.6, 176.2, 65.4) (paper mm) [img PKS2-A-105.png #7]",
+     "layout": "PKS2-A-105",
+     "handle": "13EC",
+     "xy": [
+      5008700.0,
+      -1850.0
+     ],
+     "space": "model",
+     "bbox": [
+      155.82,
+      63.6,
+      176.18,
+      65.4
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'RUANG 2'",
+     "evidence": "line #13EC through text box (157.9, 67.8, 174.1, 70.3) (paper mm) [img PKS2-A-105.png #8]",
+     "layout": "PKS2-A-105",
+     "handle": "13EC",
+     "xy": [
+      5008700.0,
+      -1400.0
+     ],
+     "space": "model",
+     "bbox": [
+      157.92,
+      67.75,
+      174.08,
+      70.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'FFL+3.20 (+7.40)'",
+     "evidence": "line #141E through text box (92.8, 68.6, 113.2, 70.4) (paper mm) [img PKS2-A-105.png #9]",
+     "layout": "PKS2-A-105",
+     "handle": "141E",
+     "xy": [
+      5002400.0,
+      -1350.0
+     ],
+     "space": "model",
+     "bbox": [
+      92.82,
+      68.6,
+      113.18,
+      70.4
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'FFL+3.20 (+7.40)'",
+     "evidence": "line #141F through text box (92.8, 68.6, 113.2, 70.4) (paper mm) [img PKS2-A-105.png #10]",
+     "layout": "PKS2-A-105",
+     "handle": "141F",
+     "xy": [
+      5002400.0,
+      -1350.0
+     ],
+     "space": "model",
+     "bbox": [
+      92.82,
+      68.6,
+      113.18,
+      70.4
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'FFL+3.20 (+7.40)'",
+     "evidence": "line #13E6 through text box (92.8, 68.6, 113.2, 70.4) (paper mm) [img PKS2-A-105.png #11]",
+     "layout": "PKS2-A-105",
+     "handle": "13E6",
+     "xy": [
+      5002400.0,
+      -1350.0
+     ],
+     "space": "model",
+     "bbox": [
+      92.82,
+      68.6,
+      113.18,
+      70.4
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'RUANG 1'",
+     "evidence": "line #13E6 through text box (94.9, 72.8, 111.1, 75.3) (paper mm) [img PKS2-A-105.png #12]",
+     "layout": "PKS2-A-105",
+     "handle": "13E6",
+     "xy": [
+      5002400.0,
+      -900.0
+     ],
+     "space": "model",
+     "bbox": [
+      94.92,
+      72.75,
+      111.08,
+      75.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'RUANG 1'",
+     "evidence": "line #13EA through text box (94.9, 72.8, 111.1, 75.3) (paper mm) [img PKS2-A-105.png #13]",
+     "layout": "PKS2-A-105",
+     "handle": "13EA",
+     "xy": [
+      5002400.0,
+      -900.0
+     ],
+     "space": "model",
+     "bbox": [
+      94.92,
+      72.75,
+      111.08,
+      75.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'plafon FFL+3.80 (+8.00)'",
+     "evidence": "line #13C3 through text box (128.4, 161.8, 167.6, 164.2) (paper mm) [img PKS2-A-105.png #14]",
+     "layout": "PKS2-A-105",
+     "handle": "13C3",
+     "xy": [
+      5006900.0,
+      8000.0
+     ],
+     "space": "model",
+     "bbox": [
+      128.41,
+      161.75,
+      167.59,
+      164.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'plafon FFL+3.80 (+8.00)'",
+     "evidence": "line #13C4 through text box (128.4, 161.8, 167.6, 164.2) (paper mm) [img PKS2-A-105.png #15]",
+     "layout": "PKS2-A-105",
+     "handle": "13C4",
+     "xy": [
+      5006900.0,
+      8000.0
+     ],
+     "space": "model",
+     "bbox": [
+      128.41,
+      161.75,
+      167.59,
+      164.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'HALL'",
+     "evidence": "line #13C4 through text box (141.6, 167.2, 154.4, 170.8) (paper mm) [img PKS2-A-105.png #16]",
+     "layout": "PKS2-A-105",
+     "handle": "13C4",
+     "xy": [
+      5006900.0,
+      8600.0
+     ],
+     "space": "model",
+     "bbox": [
+      141.64,
+      167.25,
+      154.36,
+      170.75
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'plafon FFL+3.80 (+8.00)'",
+     "evidence": "line #13C2 through text box (128.4, 161.8, 167.6, 164.2) (paper mm) [img PKS2-A-105.png #17]",
+     "layout": "PKS2-A-105",
+     "handle": "13C2",
+     "xy": [
+      5006900.0,
+      8000.0
+     ],
+     "space": "model",
+     "bbox": [
+      128.41,
+      161.75,
+      167.59,
+      164.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'plafon FFL+3.80 (+8.00)'",
+     "evidence": "line #13C5 through text box (128.4, 161.8, 167.6, 164.2) (paper mm) [img PKS2-A-105.png #18]",
+     "layout": "PKS2-A-105",
+     "handle": "13C5",
+     "xy": [
+      5006900.0,
+      8000.0
+     ],
+     "space": "model",
+     "bbox": [
+      128.41,
+      161.75,
+      167.59,
+      164.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'HALL'",
+     "evidence": "line #13DA through text box (141.6, 167.2, 154.4, 170.8) (paper mm) [img PKS2-A-105.png #19]",
+     "layout": "PKS2-A-105",
+     "handle": "13DA",
+     "xy": [
+      5006900.0,
+      8600.0
+     ],
+     "space": "model",
+     "bbox": [
+      141.64,
+      167.25,
+      154.36,
+      170.75
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'plafon FFL+3.80 (+8.00)'",
+     "evidence": "line #13AA through text box (128.4, 161.8, 167.6, 164.2) (paper mm) [img PKS2-A-105.png #20]",
+     "layout": "PKS2-A-105",
+     "handle": "13AA",
+     "xy": [
+      5006900.0,
+      8000.0
+     ],
+     "space": "model",
+     "bbox": [
+      128.41,
+      161.75,
+      167.59,
+      164.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Kolom K1 35x35 skimcoat + cat'",
+     "evidence": "line #153B through text box (103.5, 115.1, 140.2, 116.9) (paper mm) [img PKS2-A-201.png #3]",
+     "layout": "PKS2-A-201",
+     "handle": "153B",
+     "xy": [
+      5990820.0,
+      2600.0
+     ],
+     "space": "model",
+     "bbox": [
+      103.48,
+      115.1,
+      140.2,
+      116.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Dinding hebel 10, plester-aci, cat '",
+     "evidence": "line #1578 through text box (40.8, 162.1, 110.2, 163.9) (paper mm) [img PKS2-A-201.png #4]",
+     "layout": "PKS2-A-201",
+     "handle": "1578",
+     "xy": [
+      5987820.0,
+      7300.0
+     ],
+     "space": "model",
+     "bbox": [
+      40.83,
+      162.1,
+      110.2,
+      163.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Annex tumpu bangunan lama - S-102'",
+     "evidence": "line #167F through text box (99.8, 113.1, 143.3, 114.9) (paper mm) [img PKS2-A-202.png #9]",
+     "layout": "PKS2-A-202",
+     "handle": "167F",
+     "xy": [
+      7004180.0,
+      2400.0
+     ],
+     "space": "model",
+     "bbox": [
+      99.8,
+      113.1,
+      143.29,
+      114.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Ruang 2 (annex)'",
+     "evidence": "line #1696 through text box (189.8, 187.1, 209.3, 188.9) (paper mm) [img PKS2-A-202.png #10]",
+     "layout": "PKS2-A-202",
+     "handle": "1696",
+     "xy": [
+      7013180.0,
+      9800.0
+     ],
+     "space": "model",
+     "bbox": [
+      189.8,
+      187.1,
+      209.29,
+      188.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Tangga darurat baja + bordes, raili'",
+     "evidence": "line #17B8 through text box (113.6, 111.1, 166.1, 112.9) (paper mm) [img PKS2-A-203.png #5]",
+     "layout": "PKS2-A-203",
+     "handle": "17B8",
+     "xy": [
+      8007320.0,
+      2200.0
+     ],
+     "space": "model",
+     "bbox": [
+      113.57,
+      111.1,
+      166.08,
+      112.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Tangga darurat baja + bordes 1000'",
+     "evidence": "line #18E1 through text box (44.6, 112.1, 85.7, 113.9) (paper mm) [img PKS2-A-204.png #6]",
+     "layout": "PKS2-A-204",
+     "handle": "18E1",
+     "xy": [
+      8988320.0,
+      2300.0
+     ],
+     "space": "model",
+     "bbox": [
+      44.61,
+      112.1,
+      85.7,
+      113.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'D01 pintu darurat'",
+     "evidence": "line #18F9 through text box (45.5, 153.1, 65.7, 154.9) (paper mm) [img PKS2-A-204.png #7]",
+     "layout": "PKS2-A-204",
+     "handle": "18F9",
+     "xy": [
+      8986320.0,
+      6400.0
+     ],
+     "space": "model",
+     "bbox": [
+      45.48,
+      153.1,
+      65.7,
+      154.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'D01 pintu darurat'",
+     "evidence": "line #18FA through text box (45.5, 153.1, 65.7, 154.9) (paper mm) [img PKS2-A-204.png #8]",
+     "layout": "PKS2-A-204",
+     "handle": "18FA",
+     "xy": [
+      8986320.0,
+      6400.0
+     ],
+     "space": "model",
+     "bbox": [
+      45.48,
+      153.1,
+      65.7,
+      154.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'D01 pintu darurat'",
+     "evidence": "line #18FB through text box (45.5, 153.1, 65.7, 154.9) (paper mm) [img PKS2-A-204.png #9]",
+     "layout": "PKS2-A-204",
+     "handle": "18FB",
+     "xy": [
+      8986320.0,
+      6400.0
+     ],
+     "space": "model",
+     "bbox": [
+      45.48,
+      153.1,
+      65.7,
+      154.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'D01 pintu darurat'",
+     "evidence": "line #18FC through text box (45.5, 153.1, 65.7, 154.9) (paper mm) [img PKS2-A-204.png #10]",
+     "layout": "PKS2-A-204",
+     "handle": "18FC",
+     "xy": [
+      8986320.0,
+      6400.0
+     ],
+     "space": "model",
+     "bbox": [
+      45.48,
+      153.1,
+      65.7,
+      154.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'D01 pintu darurat'",
+     "evidence": "line #18E5 through text box (45.5, 153.1, 65.7, 154.9) (paper mm) [img PKS2-A-204.png #11]",
+     "layout": "PKS2-A-204",
+     "handle": "18E5",
+     "xy": [
+      8986320.0,
+      6400.0
+     ],
+     "space": "model",
+     "bbox": [
+      45.48,
+      153.1,
+      65.7,
+      154.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Ruang 1 (annex)'",
+     "evidence": "line #1901 through text box (239.3, 187.1, 258.8, 188.9) (paper mm) [img PKS2-A-204.png #12]",
+     "layout": "PKS2-A-204",
+     "handle": "1901",
+     "xy": [
+      9003680.0,
+      9800.0
+     ],
+     "space": "model",
+     "bbox": [
+      239.3,
+      187.1,
+      258.79,
+      188.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Footplat 100x100x20 D13-150 (E.12)'",
+     "evidence": "line #1B22 through text box (134.8, 61.6, 177.9, 63.4) (paper mm) [img PKS2-A-301.png #14]",
+     "layout": "PKS2-A-301",
+     "handle": "1B22",
+     "xy": [
+      10007680.0,
+      -3050.0
+     ],
+     "space": "model",
+     "bbox": [
+      134.8,
+      61.6,
+      177.85,
+      63.4
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Sloof tarik S2 15x20 (E.14)'",
+     "evidence": "line #1B1C through text box (31.9, 61.6, 63.2, 63.4) (paper mm) [img PKS2-A-301.png #15]",
+     "layout": "PKS2-A-301",
+     "handle": "1B1C",
+     "xy": [
+      10000520.0,
+      -3050.0
+     ],
+     "space": "model",
+     "bbox": [
+      31.93,
+      61.6,
+      63.2,
+      63.4
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Aspal (E.60) + sirtu 15 cm'",
+     "evidence": "line #1A73 through text box (231.8, 101.1, 262.0, 102.9) (paper mm) [img PKS2-A-301.png #16]",
+     "layout": "PKS2-A-301",
+     "handle": "1A73",
+     "xy": [
+      10017380.0,
+      900.0
+     ],
+     "space": "model",
+     "bbox": [
+      231.8,
+      101.1,
+      261.97,
+      102.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Kolom K1 35x35, 12D13 (E.15)'",
+     "evidence": "line #19FB through text box (202.8, 111.1, 239.0, 112.9) (paper mm) [img PKS2-A-301.png #17]",
+     "layout": "PKS2-A-301",
+     "handle": "19FB",
+     "xy": [
+      10014480.0,
+      1900.0
+     ],
+     "space": "model",
+     "bbox": [
+      202.8,
+      111.1,
+      239.01,
+      112.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Plat t=12 cm D10-250 / \u00d88-250 (E.20'",
+     "evidence": "line #19E9 through text box (52.1, 121.1, 96.2, 122.9) (paper mm) [img PKS2-A-301.png #18]",
+     "layout": "PKS2-A-301",
+     "handle": "19E9",
+     "xy": [
+      10003820.0,
+      2900.0
+     ],
+     "space": "model",
+     "bbox": [
+      52.06,
+      121.1,
+      96.2,
+      122.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Tangga darurat baja (E.59)'",
+     "evidence": "line #1A03 through text box (79.8, 129.1, 111.2, 130.9) (paper mm) [img PKS2-A-301.png #19]",
+     "layout": "PKS2-A-301",
+     "handle": "1A03",
+     "xy": [
+      10002180.0,
+      3700.0
+     ],
+     "space": "model",
+     "bbox": [
+      79.8,
+      129.1,
+      111.22,
+      130.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'HALL  +4.20'",
+     "evidence": "line #1A18 through text box (132.3, 151.5, 156.7, 154.5) (paper mm) [img PKS2-A-301.png #20]",
+     "layout": "PKS2-A-301",
+     "handle": "1A18",
+     "xy": [
+      10008650.0,
+      6000.0
+     ],
+     "space": "model",
+     "bbox": [
+      132.32,
+      151.5,
+      156.68,
+      154.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'HALL  +4.20'",
+     "evidence": "line #1A16 through text box (132.3, 151.5, 156.7, 154.5) (paper mm) [img PKS2-A-301.png #21]",
+     "layout": "PKS2-A-301",
+     "handle": "1A16",
+     "xy": [
+      10008650.0,
+      6000.0
+     ],
+     "space": "model",
+     "bbox": [
+      132.32,
+      151.5,
+      156.68,
+      154.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'HALL  +4.20'",
+     "evidence": "line #1A17 through text box (132.3, 151.5, 156.7, 154.5) (paper mm) [img PKS2-A-301.png #22]",
+     "layout": "PKS2-A-301",
+     "handle": "1A17",
+     "xy": [
+      10008650.0,
+      6000.0
+     ],
+     "space": "model",
+     "bbox": [
+      132.32,
+      151.5,
+      156.68,
+      154.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'HALL  +4.20'",
+     "evidence": "line #1A19 through text box (132.3, 151.5, 156.7, 154.5) (paper mm) [img PKS2-A-301.png #23]",
+     "layout": "PKS2-A-301",
+     "handle": "1A19",
+     "xy": [
+      10008650.0,
+      6000.0
+     ],
+     "space": "model",
+     "bbox": [
+      132.32,
+      151.5,
+      156.68,
+      154.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Plafon akustik 60x120 FFL+3.80 (E.3'",
+     "evidence": "line #1A0A through text box (194.8, 164.6, 240.2, 166.4) (paper mm) [img PKS2-A-301.png #24]",
+     "layout": "PKS2-A-301",
+     "handle": "1A0A",
+     "xy": [
+      10013680.0,
+      7250.0
+     ],
+     "space": "model",
+     "bbox": [
+      194.8,
+      164.6,
+      240.25,
+      166.4
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Plafon akustik 60x120 FFL+3.80 (E.3'",
+     "evidence": "line #1A0D through text box (194.8, 164.6, 240.2, 166.4) (paper mm) [img PKS2-A-301.png #25]",
+     "layout": "PKS2-A-301",
+     "handle": "1A0D",
+     "xy": [
+      10013680.0,
+      7250.0
+     ],
+     "space": "model",
+     "bbox": [
+      194.8,
+      164.6,
+      240.25,
+      166.4
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Kolom K1 as 3 (di belakang)'",
+     "evidence": "line #1BC3 through text box (42.3, 112.1, 75.2, 113.9) (paper mm) [img PKS2-A-302.png #11]",
+     "layout": "PKS2-A-302",
+     "handle": "1BC3",
+     "xy": [
+      10987320.0,
+      2000.0
+     ],
+     "space": "model",
+     "bbox": [
+      42.33,
+      112.1,
+      75.2,
+      113.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Anak balok B2 15x25 (E.19)'",
+     "evidence": "line #1BC3 through text box (27.6, 125.1, 60.2, 126.9) (paper mm) [img PKS2-A-302.png #12]",
+     "layout": "PKS2-A-302",
+     "handle": "1BC3",
+     "xy": [
+      10985820.0,
+      3300.0
+     ],
+     "space": "model",
+     "bbox": [
+      27.62,
+      125.1,
+      60.2,
+      126.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Ruang 2 annex: balok tumpu bangunan'",
+     "evidence": "line #1C05 through text box (238.8, 105.1, 308.3, 106.9) (paper mm) [img PKS2-A-302.png #13]",
+     "layout": "PKS2-A-302",
+     "handle": "1C05",
+     "xy": [
+      11003680.0,
+      1300.0
+     ],
+     "space": "model",
+     "bbox": [
+      238.8,
+      105.1,
+      308.32,
+      106.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Dinding R2 s/d nok'",
+     "evidence": "line #1C05 through text box (233.8, 165.1, 255.9, 166.9) (paper mm) [img PKS2-A-302.png #14]",
+     "layout": "PKS2-A-302",
+     "handle": "1C05",
+     "xy": [
+      11003180.0,
+      7300.0
+     ],
+     "space": "model",
+     "bbox": [
+      233.8,
+      165.1,
+      255.91,
+      166.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text '\u00b10.00  LT.1'",
+     "evidence": "line #1C05 through text box (259.5, 95.2, 274.2, 97.2) (paper mm) [img PKS2-A-302.png #15]",
+     "layout": "PKS2-A-302",
+     "handle": "1C05",
+     "xy": [
+      11005750.0,
+      320.0
+     ],
+     "space": "model",
+     "bbox": [
+      259.5,
+      95.2,
+      274.19,
+      97.2
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Balok tepi B4 15x30  ASUMSI'",
+     "evidence": "line #1C05 through text box (254.8, 125.1, 289.6, 126.9) (paper mm) [img PKS2-A-302.png #16]",
+     "layout": "PKS2-A-302",
+     "handle": "1C05",
+     "xy": [
+      11005280.0,
+      3300.0
+     ],
+     "space": "model",
+     "bbox": [
+      254.8,
+      125.1,
+      289.56,
+      126.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text '+4.20  LT.2'",
+     "evidence": "line #1C05 through text box (259.5, 137.2, 274.3, 139.2) (paper mm) [img PKS2-A-302.png #17]",
+     "layout": "PKS2-A-302",
+     "handle": "1C05",
+     "xy": [
+      11005750.0,
+      4520.0
+     ],
+     "space": "model",
+     "bbox": [
+      259.5,
+      137.2,
+      274.29,
+      139.2
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Dinding R2 s/d nok'",
+     "evidence": "line #1BE5 through text box (233.8, 165.1, 255.9, 166.9) (paper mm) [img PKS2-A-302.png #18]",
+     "layout": "PKS2-A-302",
+     "handle": "1BE5",
+     "xy": [
+      11003180.0,
+      7300.0
+     ],
+     "space": "model",
+     "bbox": [
+      233.8,
+      165.1,
+      255.91,
+      166.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Dinding R2 s/d nok'",
+     "evidence": "line #1C02 through text box (233.8, 165.1, 255.9, 166.9) (paper mm) [img PKS2-A-302.png #19]",
+     "layout": "PKS2-A-302",
+     "handle": "1C02",
+     "xy": [
+      11003180.0,
+      7300.0
+     ],
+     "space": "model",
+     "bbox": [
+      233.8,
+      165.1,
+      255.91,
+      166.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'Sopi-sopi + ring miring'",
+     "evidence": "line #1C19 through text box (83.8, 194.1, 109.9, 195.9) (paper mm) [img PKS2-A-302.png #20]",
+     "layout": "PKS2-A-302",
+     "handle": "1C19",
+     "xy": [
+      10988180.0,
+      10200.0
+     ],
+     "space": "model",
+     "bbox": [
+      83.8,
+      194.1,
+      109.9,
+      195.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'BORDES +2.10'",
+     "evidence": "line #1F72 through text box (115.3, 56.4, 133.7, 58.2) (paper mm) [img PKS2-A-501.png #15]",
+     "layout": "PKS2-A-501",
+     "handle": "1F72",
+     "xy": [
+      13126150.0,
+      -200.0
+     ],
+     "space": "model",
+     "bbox": [
+      115.28,
+      56.43,
+      133.67,
+      58.23
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'BORDES +2.10'",
+     "evidence": "line #1F65 through text box (115.3, 56.4, 133.7, 58.2) (paper mm) [img PKS2-A-501.png #16]",
+     "layout": "PKS2-A-501",
+     "handle": "1F65",
+     "xy": [
+      13126150.0,
+      -200.0
+     ],
+     "space": "model",
+     "bbox": [
+      115.28,
+      56.43,
+      133.67,
+      58.23
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'BORDES +2.10'",
+     "evidence": "line #1F64 through text box (115.3, 56.4, 133.7, 58.2) (paper mm) [img PKS2-A-501.png #17]",
+     "layout": "PKS2-A-501",
+     "handle": "1F64",
+     "xy": [
+      13126150.0,
+      -200.0
+     ],
+     "space": "model",
+     "bbox": [
+      115.28,
+      56.43,
+      133.67,
+      58.23
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'BORDES +2.10'",
+     "evidence": "line #1F71 through text box (115.3, 56.4, 133.7, 58.2) (paper mm) [img PKS2-A-501.png #18]",
+     "layout": "PKS2-A-501",
+     "handle": "1F71",
+     "xy": [
+      13126150.0,
+      -200.0
+     ],
+     "space": "model",
+     "bbox": [
+      115.28,
+      56.43,
+      133.67,
+      58.23
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'NAIK'",
+     "evidence": "line #1F5C through text box (82.8, 61.8, 88.9, 63.6) (paper mm) [img PKS2-A-501.png #19]",
+     "layout": "PKS2-A-501",
+     "handle": "1F5C",
+     "xy": [
+      13123250.0,
+      200.0
+     ],
+     "space": "model",
+     "bbox": [
+      82.75,
+      61.77,
+      88.86,
+      63.57
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'VOID'",
+     "evidence": "line #24A4 through text box (130.4, 65.8, 132.2, 72.2) (paper mm) [img PKS2-S-102.png #1]",
+     "layout": "PKS2-S-102",
+     "handle": "24A4",
+     "xy": [
+      17005262.5,
+      -1400.0
+     ],
+     "space": "model",
+     "bbox": [
+      130.42,
+      65.8,
+      132.22,
+      72.2
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'VOID'",
+     "evidence": "line #24A5 through text box (130.4, 65.8, 132.2, 72.2) (paper mm) [img PKS2-S-102.png #2]",
+     "layout": "PKS2-S-102",
+     "handle": "24A5",
+     "xy": [
+      17005262.5,
+      -1400.0
+     ],
+     "space": "model",
+     "bbox": [
+      130.42,
+      65.8,
+      132.22,
+      72.2
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'SHAFT'",
+     "evidence": "line #24A7 through text box (144.0, 65.7, 145.8, 74.3) (paper mm) [img PKS2-S-102.png #3]",
+     "layout": "PKS2-S-102",
+     "handle": "24A7",
+     "xy": [
+      17006625.0,
+      -1300.0
+     ],
+     "space": "model",
+     "bbox": [
+      144.05,
+      65.71,
+      145.85,
+      74.29
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'SHAFT'",
+     "evidence": "line #24A8 through text box (144.0, 65.7, 145.8, 74.3) (paper mm) [img PKS2-S-102.png #4]",
+     "layout": "PKS2-S-102",
+     "handle": "24A8",
+     "xy": [
+      17006625.0,
+      -1300.0
+     ],
+     "space": "model",
+     "bbox": [
+      144.05,
+      65.71,
+      145.85,
+      74.29
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'KK1'",
+     "evidence": "line #259D through text box (234.5, 85.1, 239.5, 86.9) (paper mm) [img PKS2-S-103.png #9]",
+     "layout": "PKS2-S-103",
+     "handle": "259D",
+     "xy": [
+      18015800.0,
+      300.0
+     ],
+     "space": "model",
+     "bbox": [
+      234.53,
+      85.1,
+      239.47,
+      86.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'KK1'",
+     "evidence": "line #259B through text box (234.5, 235.1, 239.5, 236.9) (paper mm) [img PKS2-S-103.png #10]",
+     "layout": "PKS2-S-103",
+     "handle": "259B",
+     "xy": [
+      18015800.0,
+      15300.0
+     ],
+     "space": "model",
+     "bbox": [
+      234.53,
+      235.1,
+      239.47,
+      236.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text '1300'",
+     "evidence": "line #29FF through text box (164.0, 140.9, 166.5, 149.0) (paper mm) [img PKS2-S-502.png #14]",
+     "layout": "PKS2-S-502",
+     "handle": "29FF",
+     "xy": [
+      20120705.0,
+      -650.0
+     ],
+     "space": "model",
+     "bbox": [
+      164.0,
+      140.9,
+      166.5,
+      148.98
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'SDP'",
+     "evidence": "line #2EC5 through text box (142.8, 90.6, 148.2, 92.4) (paper mm) [img PKS2-ME-101.png #2]",
+     "layout": "PKS2-ME-101",
+     "handle": "2EC5",
+     "xy": [
+      23006650.0,
+      850.0
+     ],
+     "space": "model",
+     "bbox": [
+      142.81,
+      90.6,
+      148.19,
+      92.4
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'AC 2PK'",
+     "evidence": "line #2DC5 through text box (78.3, 112.1, 87.7, 113.9) (paper mm) [img PKS2-ME-101.png #3]",
+     "layout": "PKS2-ME-101",
+     "handle": "2DC5",
+     "xy": [
+      23000400.0,
+      3000.0
+     ],
+     "space": "model",
+     "bbox": [
+      78.35,
+      112.1,
+      87.65,
+      113.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'AC 2PK'",
+     "evidence": "line #2E95 through text box (78.3, 112.1, 87.7, 113.9) (paper mm) [img PKS2-ME-101.png #4]",
+     "layout": "PKS2-ME-101",
+     "handle": "2E95",
+     "xy": [
+      23000400.0,
+      3000.0
+     ],
+     "space": "model",
+     "bbox": [
+      78.35,
+      112.1,
+      87.65,
+      113.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'AC 2PK'",
+     "evidence": "line #2E96 through text box (78.3, 112.1, 87.7, 113.9) (paper mm) [img PKS2-ME-101.png #5]",
+     "layout": "PKS2-ME-101",
+     "handle": "2E96",
+     "xy": [
+      23000400.0,
+      3000.0
+     ],
+     "space": "model",
+     "bbox": [
+      78.35,
+      112.1,
+      87.65,
+      113.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'AC 2PK'",
+     "evidence": "line #2E9B through text box (243.8, 137.1, 253.2, 138.9) (paper mm) [img PKS2-ME-101.png #6]",
+     "layout": "PKS2-ME-101",
+     "handle": "2E9B",
+     "xy": [
+      23016950.0,
+      5500.0
+     ],
+     "space": "model",
+     "bbox": [
+      243.85,
+      137.1,
+      253.15,
+      138.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'AC 2PK'",
+     "evidence": "line #2E9C through text box (243.8, 137.1, 253.2, 138.9) (paper mm) [img PKS2-ME-101.png #7]",
+     "layout": "PKS2-ME-101",
+     "handle": "2E9C",
+     "xy": [
+      23016950.0,
+      5500.0
+     ],
+     "space": "model",
+     "bbox": [
+      243.85,
+      137.1,
+      253.15,
+      138.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'MCP'",
+     "evidence": "line #2EC3 through text box (85.1, 184.1, 90.9, 185.9) (paper mm) [img PKS2-ME-101.png #8]",
+     "layout": "PKS2-ME-101",
+     "handle": "2EC3",
+     "xy": [
+      23000900.0,
+      10200.0
+     ],
+     "space": "model",
+     "bbox": [
+      85.09,
+      184.1,
+      90.91,
+      185.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'AC 2PK'",
+     "evidence": "line #2DD0 through text box (243.8, 137.1, 253.2, 138.9) (paper mm) [img PKS2-ME-101.png #9]",
+     "layout": "PKS2-ME-101",
+     "handle": "2DD0",
+     "xy": [
+      23016950.0,
+      5500.0
+     ],
+     "space": "model",
+     "bbox": [
+      243.85,
+      137.1,
+      253.15,
+      138.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'AC 2PK'",
+     "evidence": "line #2DD0 through text box (243.8, 187.1, 253.2, 188.9) (paper mm) [img PKS2-ME-101.png #10]",
+     "layout": "PKS2-ME-101",
+     "handle": "2DD0",
+     "xy": [
+      23016950.0,
+      10500.0
+     ],
+     "space": "model",
+     "bbox": [
+      243.85,
+      187.1,
+      253.15,
+      188.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'MCP'",
+     "evidence": "line #2DD0 through text box (250.1, 212.1, 255.9, 213.9) (paper mm) [img PKS2-ME-101.png #11]",
+     "layout": "PKS2-ME-101",
+     "handle": "2DD0",
+     "xy": [
+      23017400.0,
+      13000.0
+     ],
+     "space": "model",
+     "bbox": [
+      250.09,
+      212.1,
+      255.91,
+      213.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'AC 2PK'",
+     "evidence": "line #2E9F through text box (243.8, 187.1, 253.2, 188.9) (paper mm) [img PKS2-ME-101.png #12]",
+     "layout": "PKS2-ME-101",
+     "handle": "2E9F",
+     "xy": [
+      23016950.0,
+      10500.0
+     ],
+     "space": "model",
+     "bbox": [
+      243.85,
+      187.1,
+      253.15,
+      188.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'AC 2PK'",
+     "evidence": "line #2E9E through text box (243.8, 187.1, 253.2, 188.9) (paper mm) [img PKS2-ME-101.png #13]",
+     "layout": "PKS2-ME-101",
+     "handle": "2E9E",
+     "xy": [
+      23016950.0,
+      10500.0
+     ],
+     "space": "model",
+     "bbox": [
+      243.85,
+      187.1,
+      253.15,
+      188.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'S'",
+     "evidence": "line #2EC4 through text box (164.1, 107.1, 165.9, 108.9) (paper mm) [img PKS2-ME-101.png #14]",
+     "layout": "PKS2-ME-101",
+     "handle": "2EC4",
+     "xy": [
+      23008600.0,
+      2500.0
+     ],
+     "space": "model",
+     "bbox": [
+      164.13,
+      107.1,
+      165.87,
+      108.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'S'",
+     "evidence": "line #2EC4 through text box (164.1, 157.1, 165.9, 158.9) (paper mm) [img PKS2-ME-101.png #15]",
+     "layout": "PKS2-ME-101",
+     "handle": "2EC4",
+     "xy": [
+      23008600.0,
+      7500.0
+     ],
+     "space": "model",
+     "bbox": [
+      164.13,
+      157.1,
+      165.87,
+      158.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'S'",
+     "evidence": "line #2EC4 through text box (164.1, 207.1, 165.9, 208.9) (paper mm) [img PKS2-ME-101.png #16]",
+     "layout": "PKS2-ME-101",
+     "handle": "2EC4",
+     "xy": [
+      23008600.0,
+      12500.0
+     ],
+     "space": "model",
+     "bbox": [
+      164.13,
+      207.1,
+      165.87,
+      208.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'AC 2PK'",
+     "evidence": "line #2E98 through text box (78.3, 162.1, 87.7, 163.9) (paper mm) [img PKS2-ME-101.png #17]",
+     "layout": "PKS2-ME-101",
+     "handle": "2E98",
+     "xy": [
+      23000400.0,
+      8000.0
+     ],
+     "space": "model",
+     "bbox": [
+      78.35,
+      162.1,
+      87.65,
+      163.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'AC 2PK'",
+     "evidence": "line #2E99 through text box (78.3, 162.1, 87.7, 163.9) (paper mm) [img PKS2-ME-101.png #18]",
+     "layout": "PKS2-ME-101",
+     "handle": "2E99",
+     "xy": [
+      23000400.0,
+      8000.0
+     ],
+     "space": "model",
+     "bbox": [
+      78.35,
+      162.1,
+      87.65,
+      163.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'AC 2PK'",
+     "evidence": "line #2DC7 through text box (78.3, 112.1, 87.7, 113.9) (paper mm) [img PKS2-ME-101.png #19]",
+     "layout": "PKS2-ME-101",
+     "handle": "2DC7",
+     "xy": [
+      23000400.0,
+      3000.0
+     ],
+     "space": "model",
+     "bbox": [
+      78.35,
+      112.1,
+      87.65,
+      113.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'AC 2PK'",
+     "evidence": "line #2DC7 through text box (78.3, 162.1, 87.7, 163.9) (paper mm) [img PKS2-ME-101.png #20]",
+     "layout": "PKS2-ME-101",
+     "handle": "2DC7",
+     "xy": [
+      23000400.0,
+      8000.0
+     ],
+     "space": "model",
+     "bbox": [
+      78.35,
+      162.1,
+      87.65,
+      163.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-005",
+     "severity": "HIGH",
+     "message": "line crosses text 'riser kabel ke SDP Lt2 (via shaft)'",
+     "evidence": "line #2F30 through text box (148.0, 67.1, 186.2, 68.9) (paper mm) [img PKS2-ME-102.png #1]",
+     "layout": "PKS2-ME-102",
+     "handle": "2F30",
+     "xy": [
+      24006900.0,
+      -1500.0
+     ],
+     "space": "model",
+     "bbox": [
+      148.0,
+      67.1,
+      186.24,
+      68.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    }
+   ]
+  },
+  {
+   "rule": "HVA-006",
+   "title": "Text clearance >= 1.0 mm printed",
+   "module": "CAD_VISUAL_HARD",
+   "method": "deterministic",
+   "status": "FAIL",
+   "note": "",
+   "findings": [
+    {
+     "rule": "HVA-006",
+     "severity": "MEDIUM",
+     "message": "text clearance 0.95 mm: 'RUANG 1' / '+4.20'",
+     "evidence": "min 1.0 mm [img PKS2-A-102.png #15]",
+     "layout": "PKS2-A-102",
+     "handle": "1094",
+     "xy": [
+      2002250.0,
+      -1000.0
+     ],
+     "space": "model",
+     "bbox": [
+      91.73,
+      68.8,
+      107.88,
+      74.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-006",
+     "severity": "MEDIUM",
+     "message": "text clearance 0.95 mm: 'RUANG 2' / '+4.20'",
+     "evidence": "min 1.0 mm [img PKS2-A-102.png #16]",
+     "layout": "PKS2-A-102",
+     "handle": "1097",
+     "xy": [
+      2008600.0,
+      -1500.0
+     ],
+     "space": "model",
+     "bbox": [
+      155.23,
+      63.8,
+      171.38,
+      69.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-006",
+     "severity": "MEDIUM",
+     "message": "text clearance 0.80 mm: '15000' / 'Stop kontak lantai: lihat'",
+     "evidence": "min 1.0 mm [img PKS2-A-104.png #16]",
+     "layout": "PKS2-A-104",
+     "handle": "1345",
+     "xy": [
+      4020475.0,
+      7500.0
+     ],
+     "space": "model",
+     "bbox": [
+      282.5,
+      152.95,
+      322.74,
+      163.9
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-006",
+     "severity": "MEDIUM",
+     "message": "text clearance 0.68 mm: '250' / '1300'",
+     "evidence": "min 1.0 mm [img PKS2-A-301.png #26]",
+     "layout": "PKS2-A-301",
+     "handle": "1A86",
+     "xy": [
+      10019325.0,
+      -1425.0
+     ],
+     "space": "model",
+     "bbox": [
+      250.0,
+      75.72,
+      254.0,
+      90.54
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-006",
+     "severity": "MEDIUM",
+     "message": "text clearance 0.75 mm: 'SKALA 1 : 125' / 'Massa sederhana: kolom Lt'",
+     "evidence": "min 1.0 mm [img PKS2-A-601.png #5]",
+     "layout": "PKS2-A-601",
+     "handle": "22B7",
+     "xy": [
+      160.0,
+      20.0
+     ],
+     "space": "paper",
+     "bbox": [
+      91.24,
+      16.0,
+      228.76,
+      21.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-006",
+     "severity": "MEDIUM",
+     "message": "text clearance 0.80 mm: 'POTONGAN FOOTPLAT FP1' / 'Keramik 60x60 + spesi (fi'",
+     "evidence": "min 1.0 mm [img PKS2-S-502.png #15]",
+     "layout": "PKS2-S-502",
+     "handle": "2A73",
+     "xy": [
+      20120000.0,
+      -2050.0
+     ],
+     "space": "model",
+     "bbox": [
+      104.7,
+      71.04,
+      158.2,
+      76.24
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    }
+   ]
+  },
+  {
+   "rule": "HVA-007",
+   "title": "Leader start points at drawn geometry",
+   "module": "CAD_VISUAL_HARD",
+   "method": "deterministic",
+   "status": "FAIL",
+   "note": "",
+   "findings": [
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #1355 [img PKS2-A-104.png #17]",
+     "layout": "PKS2-A-104",
+     "handle": "1355",
+     "xy": [
+      4015500.0,
+      12500.0
+     ],
+     "space": "model",
+     "bbox": [
+      232.0,
+      206.0,
+      236.0,
+      210.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #14AF [img PKS2-A-105.png #21]",
+     "layout": "PKS2-A-105",
+     "handle": "14AF",
+     "xy": [
+      5015500.0,
+      12500.0
+     ],
+     "space": "model",
+     "bbox": [
+      232.0,
+      206.0,
+      236.0,
+      210.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #15EE [img PKS2-A-201.png #5]",
+     "layout": "PKS2-A-201",
+     "handle": "15EE",
+     "xy": [
+      5991000.0,
+      9200.0
+     ],
+     "space": "model",
+     "bbox": [
+      140.0,
+      180.0,
+      144.0,
+      184.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #15F2 [img PKS2-A-201.png #6]",
+     "layout": "PKS2-A-201",
+     "handle": "15F2",
+     "xy": [
+      5992000.0,
+      6500.0
+     ],
+     "space": "model",
+     "bbox": [
+      150.0,
+      153.0,
+      154.0,
+      157.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #15F6 [img PKS2-A-201.png #7]",
+     "layout": "PKS2-A-201",
+     "handle": "15F6",
+     "xy": [
+      5994200.0,
+      2000.0
+     ],
+     "space": "model",
+     "bbox": [
+      172.0,
+      108.0,
+      176.0,
+      112.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #1728 [img PKS2-A-202.png #11]",
+     "layout": "PKS2-A-202",
+     "handle": "1728",
+     "xy": [
+      7002300.0,
+      6500.0
+     ],
+     "space": "model",
+     "bbox": [
+      79.0,
+      153.0,
+      83.0,
+      157.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #172C [img PKS2-A-202.png #12]",
+     "layout": "PKS2-A-202",
+     "handle": "172C",
+     "xy": [
+      7006600.0,
+      6500.0
+     ],
+     "space": "model",
+     "bbox": [
+      122.0,
+      153.0,
+      126.0,
+      157.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #1730 [img PKS2-A-202.png #13]",
+     "layout": "PKS2-A-202",
+     "handle": "1730",
+     "xy": [
+      7008700.0,
+      6000.0
+     ],
+     "space": "model",
+     "bbox": [
+      143.0,
+      148.0,
+      147.0,
+      152.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #1734 [img PKS2-A-202.png #14]",
+     "layout": "PKS2-A-202",
+     "handle": "1734",
+     "xy": [
+      7003000.0,
+      3900.0
+     ],
+     "space": "model",
+     "bbox": [
+      86.0,
+      127.0,
+      90.0,
+      131.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #185C [img PKS2-A-203.png #6]",
+     "layout": "PKS2-A-203",
+     "handle": "185C",
+     "xy": [
+      7997000.0,
+      7000.0
+     ],
+     "space": "model",
+     "bbox": [
+      60.88,
+      158.0,
+      64.88,
+      162.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #1988 [img PKS2-A-204.png #13]",
+     "layout": "PKS2-A-204",
+     "handle": "1988",
+     "xy": [
+      9001400.0,
+      6500.0
+     ],
+     "space": "model",
+     "bbox": [
+      214.5,
+      153.0,
+      218.5,
+      157.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #1990 [img PKS2-A-204.png #14]",
+     "layout": "PKS2-A-204",
+     "handle": "1990",
+     "xy": [
+      8989040.0,
+      5500.0
+     ],
+     "space": "model",
+     "bbox": [
+      90.9,
+      143.0,
+      94.9,
+      147.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #1B33 [img PKS2-A-301.png #27]",
+     "layout": "PKS2-A-301",
+     "handle": "1B33",
+     "xy": [
+      10007000.0,
+      9300.0
+     ],
+     "space": "model",
+     "bbox": [
+      126.0,
+      184.0,
+      130.0,
+      188.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #1CFA [img PKS2-A-302.png #21]",
+     "layout": "PKS2-A-302",
+     "handle": "1CFA",
+     "xy": [
+      11001500.0,
+      9500.0
+     ],
+     "space": "model",
+     "bbox": [
+      215.0,
+      186.0,
+      219.0,
+      190.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #1CFE [img PKS2-A-302.png #22]",
+     "layout": "PKS2-A-302",
+     "handle": "1CFE",
+     "xy": [
+      10990000.0,
+      2400.0
+     ],
+     "space": "model",
+     "bbox": [
+      100.0,
+      115.0,
+      104.0,
+      119.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #1F52 [img PKS2-A-501.png #20]",
+     "layout": "PKS2-A-501",
+     "handle": "1F52",
+     "xy": [
+      13008000.0,
+      4700.0
+     ],
+     "space": "model",
+     "bbox": [
+      147.14,
+      215.67,
+      151.14,
+      219.67
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #20BA [img PKS2-A-502.png #10]",
+     "layout": "PKS2-A-502",
+     "handle": "20BA",
+     "xy": [
+      14001200.0,
+      8300.0
+     ],
+     "space": "model",
+     "bbox": [
+      89.0,
+      228.5,
+      93.0,
+      232.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #210A [img PKS2-A-502.png #11]",
+     "layout": "PKS2-A-502",
+     "handle": "210A",
+     "xy": [
+      14120200.0,
+      300.0
+     ],
+     "space": "model",
+     "bbox": [
+      253.0,
+      215.5,
+      257.0,
+      219.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #2A70 [img PKS2-S-502.png #16]",
+     "layout": "PKS2-S-502",
+     "handle": "2A70",
+     "xy": [
+      20119300.0,
+      -900.0
+     ],
+     "space": "model",
+     "bbox": [
+      93.0,
+      130.44,
+      97.0,
+      134.44
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #2BC7 [img PKS2-S-503.png #7]",
+     "layout": "PKS2-S-503",
+     "handle": "2BC7",
+     "xy": [
+      21003000.0,
+      9110.9
+     ],
+     "space": "model",
+     "bbox": [
+      93.49,
+      210.15,
+      97.49,
+      214.15
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #2BCB [img PKS2-S-503.png #8]",
+     "layout": "PKS2-S-503",
+     "handle": "2BCB",
+     "xy": [
+      21012500.0,
+      8300.0
+     ],
+     "space": "model",
+     "bbox": [
+      220.16,
+      199.33,
+      224.16,
+      203.33
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #2BCF [img PKS2-S-503.png #9]",
+     "layout": "PKS2-S-503",
+     "handle": "2BCF",
+     "xy": [
+      21007900.0,
+      8900.0
+     ],
+     "space": "model",
+     "bbox": [
+      158.83,
+      207.33,
+      162.83,
+      211.33
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #2BF2 [img PKS2-S-503.png #10]",
+     "layout": "PKS2-S-503",
+     "handle": "2BF2",
+     "xy": [
+      21120220.0,
+      110.0
+     ],
+     "space": "model",
+     "bbox": [
+      64.16,
+      113.5,
+      68.16,
+      117.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #2C30 [img PKS2-S-503.png #11]",
+     "layout": "PKS2-S-503",
+     "handle": "2C30",
+     "xy": [
+      21240120.0,
+      -600.0
+     ],
+     "space": "model",
+     "bbox": [
+      169.16,
+      88.0,
+      173.16,
+      92.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #2C68 [img PKS2-S-503.png #12]",
+     "layout": "PKS2-S-503",
+     "handle": "2C68",
+     "xy": [
+      21359930.0,
+      230.0
+     ],
+     "space": "model",
+     "bbox": [
+      254.66,
+      114.5,
+      258.66,
+      118.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #2C6C [img PKS2-S-503.png #13]",
+     "layout": "PKS2-S-503",
+     "handle": "2C6C",
+     "xy": [
+      21359700.0,
+      100.0
+     ],
+     "space": "model",
+     "bbox": [
+      243.16,
+      108.0,
+      247.16,
+      112.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #2FEC [img PKS2-ME-501.png #2]",
+     "layout": "PKS2-ME-501",
+     "handle": "2FEC",
+     "xy": [
+      25000600.0,
+      -350.0
+     ],
+     "space": "model",
+     "bbox": [
+      113.0,
+      150.5,
+      117.0,
+      154.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #2FF0 [img PKS2-ME-501.png #3]",
+     "layout": "PKS2-ME-501",
+     "handle": "2FF0",
+     "xy": [
+      25000650.0,
+      -725.0
+     ],
+     "space": "model",
+     "bbox": [
+      115.5,
+      131.75,
+      119.5,
+      135.75
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #2FF4 [img PKS2-ME-501.png #4]",
+     "layout": "PKS2-ME-501",
+     "handle": "2FF4",
+     "xy": [
+      25000300.0,
+      -1100.0
+     ],
+     "space": "model",
+     "bbox": [
+      98.0,
+      113.0,
+      102.0,
+      117.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #300D [img PKS2-ME-501.png #5]",
+     "layout": "PKS2-ME-501",
+     "handle": "300D",
+     "xy": [
+      25119850.0,
+      -100.0
+     ],
+     "space": "model",
+     "bbox": [
+      260.5,
+      208.0,
+      264.5,
+      212.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-007",
+     "severity": "MEDIUM",
+     "message": "leader points at empty space",
+     "evidence": "no geometry within 1.0 mm (printed) of leader start #3011 [img PKS2-ME-501.png #6]",
+     "layout": "PKS2-ME-501",
+     "handle": "3011",
+     "xy": [
+      25120000.0,
+      -800.0
+     ],
+     "space": "model",
+     "bbox": [
+      268.0,
+      173.0,
+      272.0,
+      177.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    }
+   ]
+  },
+  {
+   "rule": "HVA-008",
+   "title": "No text clipped by a viewport edge",
+   "module": "CAD_VISUAL_HARD",
+   "method": "deterministic",
+   "status": "FAIL",
+   "note": "",
+   "findings": [
+    {
+     "rule": "HVA-008",
+     "severity": "HIGH",
+     "message": "text clipped by viewport edge: 'Keramik 60x60 + spesi (finishing +4'",
+     "evidence": "text box (112.2, 71.0, 158.2, 72.8) vs viewport (25.8, 71.4, 256.2, 193.9) [img PKS2-S-502.png #17]",
+     "layout": "PKS2-S-502",
+     "handle": "2AC6",
+     "xy": [
+      20240164.0,
+      350.0
+     ],
+     "space": "model",
+     "bbox": [
+      112.24,
+      71.04,
+      158.2,
+      72.84
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    }
+   ]
+  },
+  {
+   "rule": "HVA-009",
+   "title": "Leader does not cut through more than 3 drawing lines",
+   "module": "CAD_VISUAL_HARD",
+   "method": "deterministic",
+   "status": "FAIL",
+   "note": "",
+   "findings": [
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 8 drawing lines",
+     "evidence": "leader #E57 crosses 8 linework segments (max 3) [img PKS2-A-102.png #17]",
+     "layout": "PKS2-A-102",
+     "handle": "E57",
+     "xy": [
+      73.1,
+      143.8
+     ],
+     "space": "paper",
+     "bbox": [
+      71.07,
+      141.85,
+      75.07,
+      145.85
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #E57 crosses 4 linework segments (max 3) [img PKS2-A-102.png #18]",
+     "layout": "PKS2-A-102",
+     "handle": "E57",
+     "xy": [
+      73.1,
+      166.8
+     ],
+     "space": "paper",
+     "bbox": [
+      71.07,
+      164.79,
+      75.07,
+      168.79
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #E57 crosses 4 linework segments (max 3) [img PKS2-A-102.png #19]",
+     "layout": "PKS2-A-102",
+     "handle": "E57",
+     "xy": [
+      73.1,
+      178.3
+     ],
+     "space": "paper",
+     "bbox": [
+      71.07,
+      176.27,
+      75.07,
+      180.27
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 7 drawing lines",
+     "evidence": "leader #E88 crosses 7 linework segments (max 3) [img PKS2-A-102.png #20]",
+     "layout": "PKS2-A-102",
+     "handle": "E88",
+     "xy": [
+      256.7,
+      181.6
+     ],
+     "space": "paper",
+     "bbox": [
+      254.67,
+      179.64,
+      258.67,
+      183.64
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #E88 crosses 4 linework segments (max 3) [img PKS2-A-102.png #21]",
+     "layout": "PKS2-A-102",
+     "handle": "E88",
+     "xy": [
+      256.7,
+      204.6
+     ],
+     "space": "paper",
+     "bbox": [
+      254.67,
+      202.58,
+      258.67,
+      206.58
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #E88 crosses 4 linework segments (max 3) [img PKS2-A-102.png #22]",
+     "layout": "PKS2-A-102",
+     "handle": "E88",
+     "xy": [
+      256.7,
+      216.1
+     ],
+     "space": "paper",
+     "bbox": [
+      254.67,
+      214.05,
+      258.67,
+      218.05
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 10 drawing lines",
+     "evidence": "leader #11B4 crosses 10 linework segments (max 3) [img PKS2-A-103.png #10]",
+     "layout": "PKS2-A-103",
+     "handle": "11B4",
+     "xy": [
+      145.0,
+      69.0
+     ],
+     "space": "paper",
+     "bbox": [
+      143.0,
+      67.0,
+      147.0,
+      71.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 8 drawing lines",
+     "evidence": "leader #1274 crosses 8 linework segments (max 3) [img PKS2-A-104.png #18]",
+     "layout": "PKS2-A-104",
+     "handle": "1274",
+     "xy": [
+      74.8,
+      143.8
+     ],
+     "space": "paper",
+     "bbox": [
+      72.77,
+      141.85,
+      76.77,
+      145.85
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 5 drawing lines",
+     "evidence": "leader #135C crosses 5 linework segments (max 3) [img PKS2-A-104.png #19]",
+     "layout": "PKS2-A-104",
+     "handle": "135C",
+     "xy": [
+      239.0,
+      158.0
+     ],
+     "space": "paper",
+     "bbox": [
+      237.0,
+      156.0,
+      241.0,
+      160.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #1274 crosses 4 linework segments (max 3) [img PKS2-A-104.png #20]",
+     "layout": "PKS2-A-104",
+     "handle": "1274",
+     "xy": [
+      74.8,
+      166.8
+     ],
+     "space": "paper",
+     "bbox": [
+      72.77,
+      164.79,
+      76.77,
+      168.79
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 7 drawing lines",
+     "evidence": "leader #1274 crosses 7 linework segments (max 3) [img PKS2-A-104.png #21]",
+     "layout": "PKS2-A-104",
+     "handle": "1274",
+     "xy": [
+      258.4,
+      181.6
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      179.64,
+      260.37,
+      183.64
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #1274 crosses 4 linework segments (max 3) [img PKS2-A-104.png #22]",
+     "layout": "PKS2-A-104",
+     "handle": "1274",
+     "xy": [
+      74.8,
+      178.3
+     ],
+     "space": "paper",
+     "bbox": [
+      72.77,
+      176.27,
+      76.77,
+      180.27
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #1274 crosses 4 linework segments (max 3) [img PKS2-A-104.png #23]",
+     "layout": "PKS2-A-104",
+     "handle": "1274",
+     "xy": [
+      258.4,
+      204.6
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      202.58,
+      260.37,
+      206.58
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #1274 crosses 4 linework segments (max 3) [img PKS2-A-104.png #24]",
+     "layout": "PKS2-A-104",
+     "handle": "1274",
+     "xy": [
+      258.4,
+      216.1
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      214.05,
+      260.37,
+      218.05
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 7 drawing lines",
+     "evidence": "leader #1354 crosses 7 linework segments (max 3) [img PKS2-A-104.png #25]",
+     "layout": "PKS2-A-104",
+     "handle": "1354",
+     "xy": [
+      234.0,
+      208.0
+     ],
+     "space": "paper",
+     "bbox": [
+      232.0,
+      206.0,
+      236.0,
+      210.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 5 drawing lines",
+     "evidence": "leader #14B2 crosses 5 linework segments (max 3) [img PKS2-A-105.png #22]",
+     "layout": "PKS2-A-105",
+     "handle": "14B2",
+     "xy": [
+      222.0,
+      103.0
+     ],
+     "space": "paper",
+     "bbox": [
+      220.0,
+      101.0,
+      224.0,
+      105.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 8 drawing lines",
+     "evidence": "leader #13A5 crosses 8 linework segments (max 3) [img PKS2-A-105.png #23]",
+     "layout": "PKS2-A-105",
+     "handle": "13A5",
+     "xy": [
+      74.8,
+      143.8
+     ],
+     "space": "paper",
+     "bbox": [
+      72.77,
+      141.85,
+      76.77,
+      145.85
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #13A5 crosses 4 linework segments (max 3) [img PKS2-A-105.png #24]",
+     "layout": "PKS2-A-105",
+     "handle": "13A5",
+     "xy": [
+      74.8,
+      166.8
+     ],
+     "space": "paper",
+     "bbox": [
+      72.77,
+      164.79,
+      76.77,
+      168.79
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 7 drawing lines",
+     "evidence": "leader #13A5 crosses 7 linework segments (max 3) [img PKS2-A-105.png #25]",
+     "layout": "PKS2-A-105",
+     "handle": "13A5",
+     "xy": [
+      258.4,
+      181.6
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      179.64,
+      260.37,
+      183.64
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #13A5 crosses 4 linework segments (max 3) [img PKS2-A-105.png #26]",
+     "layout": "PKS2-A-105",
+     "handle": "13A5",
+     "xy": [
+      74.8,
+      178.3
+     ],
+     "space": "paper",
+     "bbox": [
+      72.77,
+      176.27,
+      76.77,
+      180.27
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 5 drawing lines",
+     "evidence": "leader #14B6 crosses 5 linework segments (max 3) [img PKS2-A-105.png #27]",
+     "layout": "PKS2-A-105",
+     "handle": "14B6",
+     "xy": [
+      242.7,
+      179.4
+     ],
+     "space": "paper",
+     "bbox": [
+      240.67,
+      177.43,
+      244.67,
+      181.43
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #13A5 crosses 4 linework segments (max 3) [img PKS2-A-105.png #28]",
+     "layout": "PKS2-A-105",
+     "handle": "13A5",
+     "xy": [
+      258.4,
+      204.6
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      202.58,
+      260.37,
+      206.58
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #13A5 crosses 4 linework segments (max 3) [img PKS2-A-105.png #29]",
+     "layout": "PKS2-A-105",
+     "handle": "13A5",
+     "xy": [
+      258.4,
+      216.1
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      214.05,
+      260.37,
+      218.05
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 6 drawing lines",
+     "evidence": "leader #14AE crosses 6 linework segments (max 3) [img PKS2-A-105.png #30]",
+     "layout": "PKS2-A-105",
+     "handle": "14AE",
+     "xy": [
+      234.0,
+      208.0
+     ],
+     "space": "paper",
+     "bbox": [
+      232.0,
+      206.0,
+      236.0,
+      210.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #15ED crosses 4 linework segments (max 3) [img PKS2-A-201.png #8]",
+     "layout": "PKS2-A-201",
+     "handle": "15ED",
+     "xy": [
+      142.0,
+      182.0
+     ],
+     "space": "paper",
+     "bbox": [
+      140.0,
+      180.0,
+      144.0,
+      184.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 6 drawing lines",
+     "evidence": "leader #1727 crosses 6 linework segments (max 3) [img PKS2-A-202.png #15]",
+     "layout": "PKS2-A-202",
+     "handle": "1727",
+     "xy": [
+      81.0,
+      155.0
+     ],
+     "space": "paper",
+     "bbox": [
+      79.0,
+      153.0,
+      83.0,
+      157.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 6 drawing lines",
+     "evidence": "leader #172B crosses 6 linework segments (max 3) [img PKS2-A-202.png #16]",
+     "layout": "PKS2-A-202",
+     "handle": "172B",
+     "xy": [
+      124.0,
+      155.0
+     ],
+     "space": "paper",
+     "bbox": [
+      122.0,
+      153.0,
+      126.0,
+      157.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #172F crosses 4 linework segments (max 3) [img PKS2-A-202.png #17]",
+     "layout": "PKS2-A-202",
+     "handle": "172F",
+     "xy": [
+      145.0,
+      150.0
+     ],
+     "space": "paper",
+     "bbox": [
+      143.0,
+      148.0,
+      147.0,
+      152.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 8 drawing lines",
+     "evidence": "leader #1853 crosses 8 linework segments (max 3) [img PKS2-A-203.png #7]",
+     "layout": "PKS2-A-203",
+     "handle": "1853",
+     "xy": [
+      207.9,
+      128.0
+     ],
+     "space": "paper",
+     "bbox": [
+      205.88,
+      126.0,
+      209.88,
+      130.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 7 drawing lines",
+     "evidence": "leader #1857 crosses 7 linework segments (max 3) [img PKS2-A-203.png #8]",
+     "layout": "PKS2-A-203",
+     "handle": "1857",
+     "xy": [
+      212.9,
+      185.0
+     ],
+     "space": "paper",
+     "bbox": [
+      210.88,
+      183.0,
+      214.88,
+      187.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #198B crosses 4 linework segments (max 3) [img PKS2-A-204.png #15]",
+     "layout": "PKS2-A-204",
+     "handle": "198B",
+     "xy": [
+      127.5,
+      118.0
+     ],
+     "space": "paper",
+     "bbox": [
+      125.5,
+      116.0,
+      129.5,
+      120.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #1987 crosses 4 linework segments (max 3) [img PKS2-A-204.png #16]",
+     "layout": "PKS2-A-204",
+     "handle": "1987",
+     "xy": [
+      216.5,
+      155.0
+     ],
+     "space": "paper",
+     "bbox": [
+      214.5,
+      153.0,
+      218.5,
+      157.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #1993 crosses 4 linework segments (max 3) [img PKS2-A-204.png #17]",
+     "layout": "PKS2-A-204",
+     "handle": "1993",
+     "xy": [
+      142.5,
+      190.0
+     ],
+     "space": "paper",
+     "bbox": [
+      140.5,
+      188.0,
+      144.5,
+      192.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 6 drawing lines",
+     "evidence": "leader #1B5A crosses 6 linework segments (max 3) [img PKS2-A-301.png #28]",
+     "layout": "PKS2-A-301",
+     "handle": "1B5A",
+     "xy": [
+      230.0,
+      88.5
+     ],
+     "space": "paper",
+     "bbox": [
+      228.0,
+      86.5,
+      232.0,
+      90.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #1B36 crosses 4 linework segments (max 3) [img PKS2-A-301.png #29]",
+     "layout": "PKS2-A-301",
+     "handle": "1B36",
+     "xy": [
+      231.2,
+      174.0
+     ],
+     "space": "paper",
+     "bbox": [
+      229.25,
+      172.0,
+      233.25,
+      176.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 6 drawing lines",
+     "evidence": "leader #1B32 crosses 6 linework segments (max 3) [img PKS2-A-301.png #30]",
+     "layout": "PKS2-A-301",
+     "handle": "1B32",
+     "xy": [
+      128.0,
+      186.0
+     ],
+     "space": "paper",
+     "bbox": [
+      126.0,
+      184.0,
+      130.0,
+      188.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 24 drawing lines",
+     "evidence": "leader #1F77 crosses 24 linework segments (max 3) [img PKS2-A-501.png #21]",
+     "layout": "PKS2-A-501",
+     "handle": "1F77",
+     "xy": [
+      75.8,
+      60.0
+     ],
+     "space": "paper",
+     "bbox": [
+      73.81,
+      58.0,
+      77.81,
+      62.0
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #20BD crosses 4 linework segments (max 3) [img PKS2-A-502.png #12]",
+     "layout": "PKS2-A-502",
+     "handle": "20BD",
+     "xy": [
+      69.5,
+      226.5
+     ],
+     "space": "paper",
+     "bbox": [
+      67.5,
+      224.5,
+      71.5,
+      228.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 5 drawing lines",
+     "evidence": "leader #20B9 crosses 5 linework segments (max 3) [img PKS2-A-502.png #13]",
+     "layout": "PKS2-A-502",
+     "handle": "20B9",
+     "xy": [
+      91.0,
+      230.5
+     ],
+     "space": "paper",
+     "bbox": [
+      89.0,
+      228.5,
+      93.0,
+      232.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 5 drawing lines",
+     "evidence": "leader #20B5 crosses 5 linework segments (max 3) [img PKS2-A-502.png #14]",
+     "layout": "PKS2-A-502",
+     "handle": "20B5",
+     "xy": [
+      55.0,
+      229.4
+     ],
+     "space": "paper",
+     "bbox": [
+      53.0,
+      227.43,
+      57.0,
+      231.43
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #2A5F crosses 4 linework segments (max 3) [img PKS2-S-502.png #18]",
+     "layout": "PKS2-S-502",
+     "handle": "2A5F",
+     "xy": [
+      130.0,
+      147.4
+     ],
+     "space": "paper",
+     "bbox": [
+      128.0,
+      145.44,
+      132.0,
+      149.44
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 7 drawing lines",
+     "evidence": "leader #2BCE crosses 7 linework segments (max 3) [img PKS2-S-503.png #14]",
+     "layout": "PKS2-S-503",
+     "handle": "2BCE",
+     "xy": [
+      160.8,
+      209.3
+     ],
+     "space": "paper",
+     "bbox": [
+      158.83,
+      207.33,
+      162.83,
+      211.33
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 5 drawing lines",
+     "evidence": "leader #2BF5 crosses 5 linework segments (max 3) [img PKS2-S-503.png #15]",
+     "layout": "PKS2-S-503",
+     "handle": "2BF5",
+     "xy": [
+      60.2,
+      110.2
+     ],
+     "space": "paper",
+     "bbox": [
+      58.16,
+      108.25,
+      62.16,
+      112.25
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 8 drawing lines",
+     "evidence": "leader #2C67 crosses 8 linework segments (max 3) [img PKS2-S-503.png #16]",
+     "layout": "PKS2-S-503",
+     "handle": "2C67",
+     "xy": [
+      256.7,
+      116.5
+     ],
+     "space": "paper",
+     "bbox": [
+      254.66,
+      114.5,
+      258.66,
+      118.5
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 8 drawing lines",
+     "evidence": "leader #2DC5 crosses 8 linework segments (max 3) [img PKS2-ME-101.png #21]",
+     "layout": "PKS2-ME-101",
+     "handle": "2DC5",
+     "xy": [
+      74.8,
+      143.8
+     ],
+     "space": "paper",
+     "bbox": [
+      72.77,
+      141.85,
+      76.77,
+      145.85
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #2DC5 crosses 4 linework segments (max 3) [img PKS2-ME-101.png #22]",
+     "layout": "PKS2-ME-101",
+     "handle": "2DC5",
+     "xy": [
+      74.8,
+      166.8
+     ],
+     "space": "paper",
+     "bbox": [
+      72.77,
+      164.79,
+      76.77,
+      168.79
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 7 drawing lines",
+     "evidence": "leader #2DC5 crosses 7 linework segments (max 3) [img PKS2-ME-101.png #23]",
+     "layout": "PKS2-ME-101",
+     "handle": "2DC5",
+     "xy": [
+      258.4,
+      181.6
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      179.64,
+      260.37,
+      183.64
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #2DC5 crosses 4 linework segments (max 3) [img PKS2-ME-101.png #24]",
+     "layout": "PKS2-ME-101",
+     "handle": "2DC5",
+     "xy": [
+      74.8,
+      178.3
+     ],
+     "space": "paper",
+     "bbox": [
+      72.77,
+      176.27,
+      76.77,
+      180.27
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #2DC5 crosses 4 linework segments (max 3) [img PKS2-ME-101.png #25]",
+     "layout": "PKS2-ME-101",
+     "handle": "2DC5",
+     "xy": [
+      258.4,
+      204.6
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      202.58,
+      260.37,
+      206.58
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "HVA-009",
+     "severity": "MEDIUM",
+     "message": "leader cuts through 4 drawing lines",
+     "evidence": "leader #2DC5 crosses 4 linework segments (max 3) [img PKS2-ME-101.png #26]",
+     "layout": "PKS2-ME-101",
+     "handle": "2DC5",
+     "xy": [
+      258.4,
+      216.1
+     ],
+     "space": "paper",
+     "bbox": [
+      256.37,
+      214.05,
+      260.37,
+      218.05
+     ],
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    }
+   ]
+  },
+  {
    "rule": "VIS-001",
    "title": "PDF page count and page size match layouts",
    "module": "CAD_VISUAL_QA",
@@ -7803,6 +13345,15 @@
   {
    "rule": "HUM-003",
    "title": "Level 3 final approval / IFC release authorised (\u00a723)",
+   "module": "CAD_DELIVERY_GATE",
+   "method": "human",
+   "status": "MANUAL",
+   "note": "no human approval recorded (no approvals file given)",
+   "findings": []
+  },
+  {
+   "rule": "HUM-004",
+   "title": "Human visual audit of every sheet at print size signed (A2)",
    "module": "CAD_DELIVERY_GATE",
    "method": "human",
    "status": "MANUAL",

@@ -41,7 +41,7 @@ def cover(s: Sheet):
     s.line((3000, 24600), (28500, 24600), "V-CUT")
     s.text("DAFTAR GAMBAR", 2600, 23900, h=350, align=L)
     rows = [(no, t, "A3") for no, t in s.sheet_rows]
-    table(s, 2600, 23400, [("NO. GAMBAR", 2900), ("JUDUL", 7000), ("KERTAS", 1300)], rows, rh=440, h=200)
+    table(s, 2600, 23400, [("NO. GAMBAR", 2900), ("JUDUL", 6700), ("KERTAS", 1600)], rows, rh=440, h=200)
     x2 = 15200
     s.text("SPESIFIKASI UMUM (RAB Q-STK-020X26 rev 6)", x2, 23900, h=350, align=L)
     spec = [
@@ -135,7 +135,8 @@ def stair_detail(s: Sheet):
     v.line(P(st["f1"][0] + 150, xc), P(st["f2"][1] - 150, xc), "V-SYMB")
     v.poly([P(st["f2"][1] - 400, xc - 150), P(st["f2"][1] - 150, xc), P(st["f2"][1] - 400, xc + 150)], "V-SYMB")
     v.text("NAIK", st["f1"][0] + 900, 200, h=180)
-    v.text("BORDES +2.10", sum(st["land"]) / 2, -200, h=180)
+    v.text("BORDES", sum(st["land"]) / 2, 150, h=150)
+    v.text("+2.10", sum(st["land"]) / 2, -150, h=150)
     v.text("BORDES +4.20", sum(st["bordes"]) / 2, 0, h=200)
     v.dim(P(y0, x0), P(y0, x1), -500, vertical=True)
     v.dim_chain([P(st["f1"][0], x0), P(st["f1"][1], x0), P(st["land"][1], x0), P(st["f2"][1], x0), P(y1, x0)],

@@ -98,6 +98,7 @@ rules:
   - {id: VIS-002, title: "No ink in margin band / page edge (clipping)", severity: HIGH, method: visual}
   - {id: VIS-003, title: "No solid-black blobs from dense hatch", severity: MEDIUM, method: visual}
   - {id: VIS-004, title: "PDF pages carry the drawing numbers of the source layouts, in order", severity: MEDIUM, method: visual}
+  - {id: VIS-005, title: "Every printed DXF text (incl. dimension text) has ink at its place in the PDF", severity: HIGH, method: visual}
   # ---------------------------------------------------------------- HARDCORE VISUAL AUDIT (A2: release blocker)
   - {id: HVA-001, title: "Leader line does not cross any text except its own", severity: HIGH, method: deterministic}
   - {id: HVA-002, title: "Leaders do not cross each other", severity: HIGH, method: deterministic}

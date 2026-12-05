@@ -270,7 +270,7 @@ def rebar_details(s: Sheet):
 def footing_slab_details(s: Sheet):
     k = 5
     # footplat plan
-    v = View(s, 5500, 20500, k)
+    v = View(s, 5500, 23000, k)                 # clear of the FP1 section (column + backfill hatch)
     v.rect(-550, -550, 550, 550, "V-HIDDEN")
     v.rect(-500, -500, 500, 500, "V-CUT")
     for i in range(7):
@@ -347,8 +347,8 @@ def footing_slab_details(s: Sheet):
     v.text("DETAIL KP - DINDING HEBEL (denah)", 0, -400, h=220)
     v.text("Angkur Ø8 L=40 cm tiap 3 lapis hebel", 0, -470, h=170)
     v.text("Hebel 10 cm + plester/aci 2x25 mm", 0, -530, h=170)
-    s.text("CATATAN STRUKTUR", 21000, 26900, h=240, align=TA.MIDDLE_LEFT)
+    s.text("CATATAN STRUKTUR", 21000, 26300, h=240, align=TA.MIDDLE_LEFT)
     for i, t in enumerate([f"Beton: K300 (fc' 25 MPa); kolom praktis K250", f"Besi: {M.SPEC['besi']}", f"Selimut: {M.SPEC['selimut']}",
                            "Bekisting dibongkar setelah beton cukup umur;", "obat beton percepatan (E.26) sesuai pabrik.",
                            "Galian 1.5 m, uji/cek daya dukung tanah", "sebelum pengecoran footplat (ASUMSI)."]):
-        s.text(t, 21000, 26400 - i * 420, h=165, align=TA.MIDDLE_LEFT)
+        s.text(t, 21000, 25800 - i * 420, h=165, align=TA.MIDDLE_LEFT)

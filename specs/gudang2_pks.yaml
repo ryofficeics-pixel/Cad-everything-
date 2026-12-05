@@ -57,7 +57,7 @@ sheets:
     frame: [-7900, -8300]
     north_at: [23700, 17000]
     labels:
-      - {at: [8600, 8300], h: 350, lines: ["HALL", "+4.20", "258 m²   plafon FFL+3.80"]}
+      - {at: [8600, 8300], h: 350, lines: ["HALL", "+4.20", "258 m²", "plafon FFL+3.80"]}
       - {at: [2250, -1000], h: 200, lines: ["RUANG 1", "+4.20", "13,5 m²"]}
       - {at: [8600, -1500], h: 200, lines: ["RUANG 2", "+4.20", "11,2 m²"]}
     notes:

@@ -83,7 +83,7 @@ AC_2PK = [(2900, 14950, 0), (8600, 14950, 0), (14300, 14950, 0), (400, 3000, 90)
           (16950, 5500, 270), (16950, 10500, 270)]                                            # 7 (E.53)
 AC_1PK = [(2300, -2550, 180), (8700, -3550, 180)]                                              # 2 (E.52)
 SMOKE = [(x, y) for x in (2867, 8600, 14333) for y in (2500, 7500, 12500)]                     # 9 (E.58)
-MCP = [(450, 10200), (16950, 13000)]
+MCP = [(450, 9600), (16950, 13000)]             # clear of grid B
 SDP = (6650, 500)
 FACP = (10700, 500)
 PARK_LAMPS = [(x, y) for x in (2900, 8650, 14350) for y in (2500, 7500, 12500)]                # 9 (E.55)
@@ -113,7 +113,15 @@ def sym_ac(v, x, y, rot, label):
     w, d = (1000, 250) if rot in (0, 180) else (250, 1000)
     v.rect(x - w / 2, y - d / 2, x + w / 2, y + d / 2, "M-HVAC")
     v.line((x - w / 2, y - d / 2), (x + w / 2, y + d / 2), "M-HVAC")
-    v.text(label, x, y + (d / 2 + 200 if rot in (0, 180) else 0), h=130)
+    if not label:
+        return
+    if rot == 0:                       # unit on the north wall -> label on the room side (south)
+        v.text(label, x, y - d / 2 - 200, h=130)
+    elif rot == 180:                   # unit on a south wall -> label north
+        v.text(label, x, y + d / 2 + 200, h=130)
+    else:                              # side walls: label toward the room centre
+        v.text(label, x + (w / 2 + 120 if x < 8600 else -(w / 2 + 120)), y, h=130,
+               align=TA.MIDDLE_LEFT if x < 8600 else TA.MIDDLE_RIGHT)
 
 
 def sym_smoke(v, x, y):
@@ -151,7 +159,7 @@ def ceiling_plan(s: Sheet):
         v.rect(x - 600, y - 75, x + 600, y + 75, "V-THIN")
     for x, y in SMOKE:
         v.circle(x, y, 180, "V-THIN")
-    for x, y in ((3000, 13000), (14300, 2000)):
+    for x, y in ((5733, 12857), (11467, 2143)):           # between lamp rows, clear of smoke detectors
         v.rect(x - 300, y - 300, x + 300, y + 300, "V-SEEN")
         v.line((x - 300, y - 300), (x + 300, y + 300), "V-SEEN")
     room_labels(v, "plafon FFL+3.80 (+8.00)", "FFL+3.20 (+7.40)")
@@ -224,9 +232,11 @@ def me_lt1(s: Sheet):
     v.text("riser kabel ke SDP Lt2 (via shaft)", 6900, -1500, h=150, align=TA.MIDDLE_LEFT)
     v.text("PARKIR ±0.00", 8650, 8300, h=300)
     rows = [
-        (lambda v, x, y: v.circle(x, y, 200, "M-ELEC"), "Lampu parkir LED 50W E27 - 9 unit (E.55)"),
+        (lambda v, x, y: (v.circle(x, y, 200, "M-ELEC"), v.line((x - 140, y - 140), (x + 140, y + 140), "M-ELEC"),
+                          v.line((x - 140, y + 140), (x + 140, y - 140), "M-ELEC")),
+         "Lampu parkir LED 50W E27 - 9 unit (E.55)"),
         (lambda v, x, y: sym_switch(v, x, y), "Saklar lampu parkir - 2 titik (E.54)"),
-        (lambda v, x, y: v.rect(x - 450, y - 175, x + 450, y + 175, "M-HVAC"),
+        (lambda v, x, y: (v.rect(x - 450, y - 175, x + 450, y + 175, "M-HVAC"), v.circle(x, y, 120, "M-HVAC")),
          "ODU AC 9 unit digantung bawah dak (E.52/53)"),
         (lambda v, x, y: v.cut_rect(x - 200, y - 200, x + 200, y + 200, "SOLID", outline="M-ELEC"),
          "Bak kontrol grounding + uji megger (E.56)"),

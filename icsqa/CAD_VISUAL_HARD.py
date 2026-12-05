@@ -80,7 +80,7 @@ def collect_paper_segments(d: Drawing, R: Rules):
                 pass
         elif t == "INSERT":
             try:
-                for v in e.virtual_entities():
+                for v in flat_insert(e):
                     if v.dxftype() in ("LINE", "LWPOLYLINE", "ARC"):
                         cls = "line"            # block content (symbols, base drawing, stair arrows) is linework
                         for a, b in _segs_of(v):
@@ -172,6 +172,18 @@ def collect_masks(d: Drawing):
     return out
 
 
+def flat_insert(e, depth=0):
+    """Virtual entities of an INSERT with nested INSERTs exploded (owner base plans nest walls in blocks)."""
+    for v in e.virtual_entities():
+        if v.dxftype() == "INSERT" and depth < 6:
+            try:
+                yield from flat_insert(v, depth + 1)
+            except Exception:  # noqa: BLE001
+                continue
+        else:
+            yield v
+
+
 def collect_hatches(d: Drawing, R: Rules):
     """Pattern (non-solid) hatch areas per layout in paper mm: [(polygon, handle, space)]."""
     from ezdxf import path as _path
@@ -194,7 +206,19 @@ def collect_hatches(d: Drawing, R: Rules):
             g = r if g is None else (g.difference(r) if g.contains(r) else unary_union([g, r]))
         return g
 
-    for e in d.doc.modelspace().query("HATCH"):
+    def all_hatches():
+        msp = d.doc.modelspace()
+        yield from msp.query("HATCH")
+        for ins in msp.query("INSERT"):
+            try:
+                for v in flat_insert(ins):
+                    if v.dxftype() == "HATCH":
+                        v.dxf.handle = ins.dxf.handle          # virtual: report against its INSERT
+                        yield v
+            except Exception:  # noqa: BLE001
+                continue
+
+    for e in all_hatches():
         if e.dxf.solid_fill or e.dxf.layer in ign:
             continue
         g = polys(e)
@@ -439,6 +463,14 @@ def run(d: Drawing, R: Rules) -> list[Check]:
                                       f"text box {tuple(round(a, 1) for a in t.box)} vs viewport {tuple(round(a, 1) for a in pb)}",
                                       layout=t.layout, handle=t.handle, xy=t.xy, space="model", bbox=t.box))
                 break
+    # --- text crossing / outside the sheet border (frame_mm, 1 mm inside)
+    fx0, fy0, fx1, fy1 = R.rules["params"]["frame_mm"]
+    for t in d.texts:
+        b = t.box
+        if b[0] < fx0 + 1 or b[1] < fy0 + 1 or b[2] > fx1 - 1 or b[3] > fy1 - 1:
+            o["HVA-008"].append(F(R, "HVA-008", f"text on/outside the sheet border: '{t.text[:35]}'",
+                                  f"text box {tuple(round(a, 1) for a in b)} vs border {(fx0, fy0, fx1, fy1)} (1 mm inside)",
+                                  layout=t.layout, handle=t.handle, xy=t.xy, space=t.space, bbox=b))
     return [c.done(o[r]) for r, c in cs.items()]
 
 

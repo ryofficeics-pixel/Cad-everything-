@@ -49,7 +49,7 @@ def _solid_boxes(d: Drawing, layout: str):
 
 
 def run(d: Drawing, R: Rules, pdf: Path | None, dpi: int = 50) -> list[Check]:
-    checks = [R.check(r, M) for r in ("VIS-001", "VIS-002", "VIS-003", "VIS-004")]
+    checks = [R.check(r, M) for r in ("VIS-001", "VIS-002", "VIS-003", "VIS-004", "VIS-005")]
     if pdf is None or not Path(pdf).is_file():
         return [c.skip("no PDF supplied/found; visual checks not executed") for c in checks]
     try:
@@ -63,7 +63,7 @@ def run(d: Drawing, R: Rules, pdf: Path | None, dpi: int = 50) -> list[Check]:
     band = P["edge_band_mm"]
     doc = pymupdf.open(pdf)
     names = [lay.name for lay in d.layouts]
-    o = {k: [] for k in range(1, 5)}
+    o = {k: [] for k in range(1, 6)}
     if doc.page_count != len(names):
         o[1].append(F(R, "VIS-001", f"PDF has {doc.page_count} pages, DXF has {len(names)} layouts",
                       f"{Path(pdf).name} page_count", space="pdf"))
@@ -120,7 +120,27 @@ def run(d: Drawing, R: Rules, pdf: Path | None, dpi: int = 50) -> list[Check]:
                     o[3].append(F(R, "VIS-003", f"{w.mean() * 100:.0f}% ink in 10 mm cell (not a solid fill)",
                                   f"raster {dpi} dpi; cell ({cx},{cy})", layout=lay, space="paper",
                                   xy=(cx, cy), bbox=(cx, cy, cx + cell, cy + cell)))
-    for kk, c in zip(range(1, 5), checks):
+        # VIS-005: the PDF must actually show every text of its layout (a renderer can drop text silently)
+        if i < len(names):
+            k2 = 100 / 25.4
+            pix2 = page.get_pixmap(dpi=100, colorspace=pymupdf.csGRAY)
+            a2 = np.frombuffer(pix2.samples, dtype=np.uint8).reshape(pix2.height, pix2.width) < 200
+            miss = []
+            for t in (t for t in d.texts if t.layout == lay and t.text.strip()):
+                x0, y0, x1, y1 = t.box
+                r0, r1 = int((ph - y1) * k2), int((ph - y0) * k2) + 1
+                c0, c1 = int(x0 * k2), int(x1 * k2) + 1
+                w = a2[max(r0, 0):max(r1, 0), max(c0, 0):max(c1, 0)]
+                if w.size and w.mean() < 0.01:
+                    miss.append(t)
+            for t in miss[:25]:
+                o[5].append(F(R, "VIS-005", f"text missing in PDF: '{t.text[:40]}' ({t.kind})",
+                              f"no ink @100 dpi in its paper box {tuple(round(v, 1) for v in t.box)}",
+                              layout=lay, handle=t.handle, space="paper", xy=t.box[:2], bbox=t.box))
+            if len(miss) > 25:
+                o[5].append(F(R, "VIS-005", f"{len(miss) - 25} more texts missing in PDF", "see above",
+                              layout=lay, space="paper"))
+    for kk, c in zip(range(1, 6), checks):
         c.done(o[kk], note=f"{Path(pdf).name}, {doc.page_count} pages @ {dpi} dpi")
     if not has_text:
         checks[3].skip("PDF has no text layer (text drawn as vectors) and no OCR engine; page numbers not verified")

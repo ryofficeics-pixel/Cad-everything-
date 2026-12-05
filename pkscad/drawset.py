@@ -109,6 +109,9 @@ def build(spec: dict, root: Path, only=None):
         s.no, s.title = no, title
         s.sheet_rows = [(doc_no(spec, n), t) for n, t, *_ in sheets]
         fn(s)
+        if (fx, fy) == PLAN_FRAME and getattr(fn, "__name__", "") != "draw":     # owner plans title themselves
+            from pkscad.views import view_title
+            view_title(s, 2300, PLAN_FRAME[1] + 2300, title, "1 : 100", w=8000)
         s.make_viewports()
         paper.fit_sheet(s)
         disc = DISC.get(no.split("-")[0], "")

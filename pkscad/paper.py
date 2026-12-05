@@ -39,7 +39,7 @@ LAYER_MAP = {
     "V-THIN": ("A-VIS-FINE", 1, "CONTINUOUS", 18), "V-HIDDEN": ("A-HID", 2, "DASHED", 25),
     "V-HATCH": ("A-HATCH", 8, "CONTINUOUS", 13), "V-GROUND": ("A-GRND", 5, "CONTINUOUS", 70),
     "V-GLASS": ("A-GLAZ", 4, "CONTINUOUS", 25), "V-ROOF": ("A-ROOF", 3, "CONTINUOUS", 35),
-    "V-ANNO": ("A-ANNO", 2, "CONTINUOUS", 0), "S-BEAM": ("S-BEAM-HID", 2, "DASHED", 35),
+    "V-ANNO": ("A-ANNO", 2, "CONTINUOUS", 0), "V-SYMB": ("A-SYMB", 2, "CONTINUOUS", 0), "V-PPL": ("A-FURN-PPL", 8, "CONTINUOUS", 18), "S-BEAM": ("S-BEAM-HID", 2, "DASHED", 35),
     "S-REBAR": ("S-REBAR", 6, "CONTINUOUS", 35), "S-FOUND": ("S-FOUND", 3, "CONTINUOUS", 35),
     "S-STEEL": ("S-STEEL", 5, "CONTINUOUS", 50), "M-ELEC": ("E-POWER", 2, "CONTINUOUS", 25),
     "M-HVAC": ("M-HVAC", 2, "CONTINUOUS", 25), "M-FIRE": ("FP-DEVICE", 2, "CONTINUOUS", 25),
@@ -122,13 +122,15 @@ def normalize_owner_layers(doc):
         for sp in spaces:
             for e in sp:
                 if e.dxf.layer == old:
-                    e.dxf.layer = new
+                    # owner "text & dimension" layer: its linework is arrows/walking lines = symbols, not leaders
+                    e.dxf.layer = "A-SYMB" if new == "A-ANNO" and e.dxftype() in ("LINE", "LWPOLYLINE",
+                                                                                   "POLYLINE", "ARC", "CIRCLE") else new
         doc.layers.remove(old)
     for e in doc.modelspace():
         if e.dxf.layer == "0":
             e.dxf.layer = "X-BASE"
     # STD A3: annotation plots at 0.00 mm -> drop per-entity lineweight overrides carried in from the owner DWG
-    anno = ("A-DIMS", "A-TEXT", "A-ANNO")
+    anno = ("A-DIMS", "A-TEXT", "A-ANNO", "A-SYMB")
     for sp in spaces:
         for e in sp:
             if (e.dxftype() in ("DIMENSION", "LEADER", "MULTILEADER") or e.dxf.layer in anno) \

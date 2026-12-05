@@ -78,4 +78,4 @@ def axonometric(s: Sheet):
             v.poly(ln, lay[kind])
     view_title(s, 16000, 2600, "AKSONOMETRI (ISOMETRI) - DILIHAT DARI BARAT DAYA", "1:125", w=14000)
     s.text("Massa sederhana: kolom Lt1, plat Lt2, dinding Lt2, atap, tangga baja. Model 3D: PKS2-3D-REV00.dae/.obj",
-           16000, 1700, h=200)
+           16000, 1550, h=200)

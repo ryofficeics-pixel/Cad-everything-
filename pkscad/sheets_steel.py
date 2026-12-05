@@ -49,11 +49,12 @@ def truss_details(s: Sheet):
     v.dim((M.GX[-1] + 900, M.RING_TOP), (M.GX[-1] + 900, M.RIDGE_TOP), 900, vertical=True)
     for x, lab in ((M.GX[0], "A"), (M.RIDGE_X, "B"), (6000, "C")):
         z = M.roof_top(x) if lab != "A" else M.RING_TOP + 100
-        v.circle(x, z, 450, "V-ANNO")
+        v.circle(x, z, 450, "V-SYMB")
         v.text(lab, x + 600, z + 500, h=250)
     v.label("Top chord CNP200x75x20x2.3 (E.34)", (3000, M.roof_top(3000) - 100), (3500, M.RIDGE_TOP + 900), h=H)
     v.label("Bottom chord CNP200", (12500, M.RING_TOP + 100), (13000, M.RING_TOP - 600), h=H)
-    v.label("Diagonal / vertikal CNP100 (ASUMSI)", (7900, M.RING_TOP + 700), (11500, M.RIDGE_TOP + 900), h=H)
+    xn = M.truss_nodes()[3]
+    v.label("Diagonal / vertikal CNP100 (ASUMSI)", (xn, M.RING_TOP + M.CHORD + 400), (11500, M.RIDGE_TOP + 900), h=H)
     v.label("Gording C75 @1000 (E.35)", (14500, M.roof_top(14500) + 80), (16500, M.RIDGE_TOP + 300), h=H)
     view_title(s, 16000, 16300, "KUDA-KUDA KK1 BENTANG 17.2 m (TIPIKAL AS D, C, B, A)", "1:75", w=14000)
 
@@ -81,8 +82,9 @@ def truss_details(s: Sheet):
     v.label("Base plate 220x150x10", (100, 5), (700, 50), h=H)
     v.label("Angkur 2 M12 L=300", (45, -200), (700, -250), h=H)
     v.label("Ring balok 15x20", (0, -300), (700, -450), h=H)
-    v.dim((-45, 0), (45, 0), -650)                                   # anchor spacing (icsqa DIM-007)
-    v.dim((-110, 0), (110, 0), -850)                                 # base plate width
+    # dimensions above the plate: below it their extension lines would cut every leader to the ring/anchors
+    v.dim((-45, 10), (45, 10), 750)                                  # anchor spacing (icsqa DIM-007)
+    v.dim((-110, 10), (110, 10), 950)                                # base plate width
     view_title(s, 4500, 6300, "DETAIL A - TUMPUAN KK1", "1:20", w=6500)
 
     # --- detail B: puncak (1:20)
@@ -133,8 +135,8 @@ def keynotes(s: Sheet, v: View, items, x, y):
     for n, (at, tag, txt) in enumerate(items, 1):
         v.line(at, tag, "V-ANNO")
         a = v.P(*tag)
-        s.circle(a[0], a[1], 220, "A-ANNO")
-        s.text(str(n), a[0], a[1], h=200, layer="A-ANNO")
+        s.circle(a[0], a[1], 220, "A-SYMB")
+        s.text(str(n), a[0], a[1], h=200, layer="A-SYMB")
         s.text(f"{n}  {txt}", x, y - (n - 1) * 330, h=200, align=L)
 
 

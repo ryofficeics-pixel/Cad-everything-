@@ -107,8 +107,12 @@ def stair_detail(s: Sheet):
             (st["land"][0] + 2800, 1000))
     v.label("Tumpuan atas - detail 3/S-504", (y1 - 50, M.FFL2 - 100), (y1 - 2500, 2600))
     v.label("Ibu tangga CNP150 x2 (ASUMSI)", (4300, 1300), (6800, -1500))
-    v.label("Anak tangga plat 3 mm + siku 40x40", (3200, 900), (4500, 5600))
-    v.label("Railing Ø1.5\" h=1000 - detail 4/S-504", (8000, 3700 + M.RAIL_H), (9500, 6300))
+    f1, f2 = st["f1"], st["f2"]
+    ya = f1[0] + 9 * M.TREAD + 150                                   # 10th tread, on its walking surface
+    v.label("Anak tangga plat 3 mm + siku 40x40", (ya, 10 * M.RISER), (ya - 1500, 4600))
+    yr = 8000                                                         # handrail of flight 2 at y=8000
+    zr = M.LANDING_Z + (yr - f2[0]) / (f2[1] - f2[0]) * M.N_RISER * M.RISER + M.RAIL_H
+    v.label("Railing Ø1.5\" h=1000 - detail 4/S-504", (yr, zr), (9500, 6300))
     view_title(s, cx, 9800, "POTONGAN MEMANJANG TANGGA BAJA (TIPIKAL 2 UNIT)", "1:75", w=14000)
 
     # ---- plan 1:75 (stair runs left->right on sheet)
@@ -128,8 +132,8 @@ def stair_detail(s: Sheet):
         v.line(P(y, x0), P(y, x1), "V-SEEN")
     v.line(P(y0, x0 - 50), P(y1, x0 - 50), "V-CUT")
     v.cut_rect(*P(y0 - 300, x1 + 50), *P(y1, x1 + 250), "ANSI31")       # dinding / balok tepi
-    v.line(P(st["f1"][0] + 150, xc), P(st["f2"][1] - 150, xc), "V-ANNO")
-    v.poly([P(st["f2"][1] - 400, xc - 150), P(st["f2"][1] - 150, xc), P(st["f2"][1] - 400, xc + 150)], "V-ANNO")
+    v.line(P(st["f1"][0] + 150, xc), P(st["f2"][1] - 150, xc), "V-SYMB")
+    v.poly([P(st["f2"][1] - 400, xc - 150), P(st["f2"][1] - 150, xc), P(st["f2"][1] - 400, xc + 150)], "V-SYMB")
     v.text("NAIK", st["f1"][0] + 900, 200, h=180)
     v.text("BORDES +2.10", sum(st["land"]) / 2, -200, h=180)
     v.text("BORDES +4.20", sum(st["bordes"]) / 2, 0, h=200)
@@ -288,10 +292,10 @@ def wall_detail(s: Sheet):
         ((wa, M.SILL + M.WIN_H + 75), M.SILL + M.WIN_H + 200, "Balok latei 10x15, 2D10"),
         (((wa + wb) / 2, M.SILL + 700), M.SILL + 700, "Jendela W01 kusen alum. 4\", kaca 5 mm"),
         ((wa, M.SILL - 400), M.SILL - 500, "Hebel 10 cm, plester+aci, cat (E.27-E.29)"),
-        ((1200, M.FFL2), M.FFL2 + 150, "Keramik 60x60 + spesi (E.38)"),
+        ((1200, M.FFL2), M.FFL2 + 260, "Keramik 60x60 + spesi (E.38)"),
         ((1200, M.SLAB_TOP - 60), M.SLAB_TOP - 400, "Plat t=12 cm, D10-250 / Ø8-250"),
         ((0, M.B1_BOT + 200), M.B1_BOT - 500, "Balok B1 20x45"),
-        ((1200, -25), 400, "Aspal hotmix 5 cm (E.60)"),
+        ((1200, -25), 520, "Aspal hotmix 5 cm (E.60)"),
         ((1200, -120), -400, "Base sirtu/agregat 15 cm, dipadatkan"),
         ((0, M.S1_TOP - 200), -1000, "Sloof S1 15x40"),
         ((300, M.FP_TOP - 100), M.FP_TOP - 300, "Footplat FP1 100x100x20"),

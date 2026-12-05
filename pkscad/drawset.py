@@ -42,7 +42,8 @@ def sheet_list(spec=None, root=None):
         ("A-103", "DENAH RENCANA ATAP", PLAN_FRAME, SA.roof_plan,
          ["7. Kemiringan Selatan 15°, Utara 20°", "   (DWG owner). Nok ±+11.14.",
           "8. Talang galvalum, RWP PVC 3\"."]),
-        ("A-104", "RENCANA LANTAI LT.2", PLAN_FRAME, SM.floor_plan, ["7. Keramik 60x60 ex Platinum (E.38)."]),
+        ("A-104", "RENCANA LANTAI LT.2", PLAN_FRAME, SM.floor_plan, ["7. Keramik 60x60 ex Platinum (E.38).",
+                                                                     "8. Stop kontak lantai: lihat ME-101."]),
         ("A-105", "RENCANA PLAFON LT.2", PLAN_FRAME, SM.ceiling_plan,
          ["7. Plafon akustik 60x120 (E.37):", "   hall FFL+3.80, ruang 1&2 FFL+3.20."]),
         ("A-201", "TAMPAK BARAT", (0, 0), lambda s: SA.elev_west(s, 9000), []),
@@ -113,6 +114,8 @@ def build(spec: dict, root: Path, only=None):
         names.append(name)
     paper.finalize_layers(doc)
     paper.normalize_owner_layers(doc)
+    from pkscad.declutter import declutter
+    declutter(doc)                               # STD-001 A2: leader notes off collisions, text masks
     for n in [ly.name for ly in doc.layouts if ly.name not in names and ly.name != "Model"]:
         doc.layouts.delete(n)
     return doc, names

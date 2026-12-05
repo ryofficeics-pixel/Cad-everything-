@@ -201,7 +201,7 @@ def f_text_touch(d, m, p):
 
 
 def f_leader_void(d, m, p):
-    _leader(m, (5000, 4500), (7000, 5000), "MENUNJUK RUANG KOSONG")   # start dot in empty room
+    _leader(m, (13000, 4500), (11000, 7000), "MENUNJUK RUANG KOSONG")  # start dot in open space east of the room
 
 
 def f_thick_dims(d, m, p):

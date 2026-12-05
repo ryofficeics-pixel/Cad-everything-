@@ -45,8 +45,13 @@ def load(path) -> Drawing:
     except ezdxf.DXFStructureError:
         from ezdxf import recover
         doc, aud = recover.readfile(path)
+    return from_doc(doc, path, aud)
+
+
+def from_doc(doc, path=None, aud=None) -> Drawing:
+    """Drawing view of an in-memory document (generator use; the document is not audited or changed)."""
     lays = [lay for lay in doc.layouts if lay.name != "Model"]
-    d = Drawing(path, doc, viewports(doc), lays, audit=aud)
+    d = Drawing(Path(path or "<memory>"), doc, viewports(doc), lays, audit=aud)
     _collect_texts(d)
     return d
 

@@ -44,6 +44,9 @@ params:
   hva_text_clearance_mm: 1.0
   hva_leader_target_mm: 1.0
   hva_leader_max_crossings: 3
+  hva_hatch_overlap_mm2: 0.5
+  hva_object_max_mm: 20          # dot inside a closed outline whose smaller side prints <= 20 mm = on that member
+  hva_face_reach_mm: 50
   bylayer_exempt_layers: [G-LOGO]   # documented exception: brand logo keeps true colours (LAY-004)
 rules:
   # ---------------------------------------------------------------- parser
@@ -104,6 +107,7 @@ rules:
   - {id: HVA-007, title: "Leader start points at drawn geometry", severity: MEDIUM, method: deterministic}
   - {id: HVA-008, title: "No text clipped by a viewport edge", severity: HIGH, method: deterministic}
   - {id: HVA-009, title: "Leader does not cut through more than 3 drawing lines", severity: MEDIUM, method: deterministic}
+  - {id: HVA-010, title: "Text not placed on a hatch pattern (pattern lines through glyphs) unless masked", severity: HIGH, method: deterministic, category: drafting}
   - {id: HUM-004, title: "Human visual audit of every sheet at print size signed (A2)", severity: CRITICAL, method: human}
   # ---------------------------------------------------------------- coordination
   - {id: CRD-001, title: "Sheet references in callouts/notes point to sheets in the set", severity: HIGH, method: deterministic, category: engineering}

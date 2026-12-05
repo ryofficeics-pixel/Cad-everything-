@@ -123,7 +123,7 @@ def sym_smoke(v, x, y):
 
 def legend(v: View, x, y, rows, title, per_col=5, col_w=7000):
     v.text(title, x, y, h=230, align=TA.MIDDLE_LEFT)
-    v.line((x, y - 250), (x + 2 * col_w - 400, y - 250), "V-ANNO")
+    v.line((x, y - 250), (x + 2 * col_w - 400, y - 250), "V-SYMB")
     for i, (draw, txt) in enumerate(rows):
         cx = x + (i // per_col) * col_w
         yy = y - 700 - (i % per_col) * 650
@@ -139,9 +139,8 @@ def floor_plan(s: Sheet):
         pattern(v, box, 600, 600)
     room_labels(v)
     grid_dims(v)
-    v.label("Keramik 60x60 ex Platinum (E.38)", (15500, 12500), (20000, 13500), h=170)
+    # finish & outlet notes are sheet notes 7/8: no room for leaders east of the dimension chain
     v.label("Plint keramik h=10 cm (ASUMSI)", (17240, 3000), (20000, 2000), h=170)
-    v.label("Stop kontak lantai: lihat ME-101", (16000, 7500), (20000, 8000), h=170)
 
 
 def ceiling_plan(s: Sheet):
@@ -158,7 +157,6 @@ def ceiling_plan(s: Sheet):
         v.line((x - 300, y - 300), (x + 300, y + 300), "V-SEEN")
     room_labels(v, "plafon FFL+3.80 (+8.00)", "FFL+3.20 (+7.40)")
     grid_dims(v)
-    v.label("Plafon akustik 60x120 (E.37)", (15500, 12500), (20000, 13500), h=170)
     v.label("Manhole 60x60 (ASUMSI)", (14300, 2000), (20000, 1500), h=170)
     lx, ly = max(LAMPS[:-1], key=lambda p: (round(p[0], -2), -abs(p[1] - 9000)))
     v.label("Lampu & smoke det.: ME-101", (lx + 600, ly), (20000, 9000), h=170)

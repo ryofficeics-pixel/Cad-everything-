@@ -1,13 +1,15 @@
 """CAD_VISUAL_HARD - "hardcore visual audit": collisions in PRINTED space (paper mm, per sheet).
 
 Every model segment is clipped to each viewport window and transformed to paper; paper-space linework is used as is.
-Classes: leader (layers in leader_layers + LEADER/MULTILEADER), dimension line/extension (DIMENSION virtual LINEs),
+Classes: leader (top-level entities on leader_layers + LEADER/MULTILEADER; block content is linework), dimension line/extension (DIMENSION virtual LINEs),
 linework (everything else except hatch fills), text boxes (font metrics, all printed text incl. dimension text).
 
 HVA-001 leader crosses text (not its own)          HVA-002 leaders cross each other
 HVA-003 dimension/extension line crosses text       HVA-004 leader crosses dimension/extension line
 HVA-005 linework crosses text                       HVA-006 text clearance < min (touching)
-HVA-007 leader start points at empty space          HVA-008 text clipped by viewport edge
+HVA-007 leader start in empty space (not on a line, hatch or face closed within 50 mm on 4 sides)
+                                                             HVA-008 text clipped by viewport edge
+HVA-009 leader through > N lines                    HVA-010 text on a hatch pattern (unless WIPEOUT-masked)
 Usage: python -m icsqa.CAD_VISUAL_HARD file.dxf
 """
 from __future__ import annotations
@@ -17,7 +19,7 @@ import math
 import sys
 from collections import defaultdict
 
-from shapely import LineString, Point, box
+from shapely import LineString, Point, Polygon, box
 from shapely.strtree import STRtree
 
 from icsqa.collect import Drawing, load
@@ -80,7 +82,7 @@ def collect_paper_segments(d: Drawing, R: Rules):
             try:
                 for v in e.virtual_entities():
                     if v.dxftype() in ("LINE", "LWPOLYLINE", "ARC"):
-                        cls = "leader" if _is_leader_layer(v.dxf.layer, lpats) else "line"
+                        cls = "line"            # block content (symbols, base drawing, stair arrows) is linework
                         for a, b in _segs_of(v):
                             model.append((cls, e.dxf.handle, (a, b)))
             except Exception:  # noqa: BLE001
@@ -125,6 +127,98 @@ def collect_paper_segments(d: Drawing, R: Rules):
     return out, dots, model
 
 
+class _Order:
+    """Draw order of one space: storage position (what viewport regen uses) AND SORTENTSTABLE / handle order
+    (what AutoCAD uses when draw order is set). A mask counts only if both orders agree."""
+
+    def __init__(self, space):
+        self.m = {h: int(sh, 16) for h, sh in space.get_redraw_order()}
+        self.pos = {e.dxf.handle: i for i, e in enumerate(space)}
+
+    def __call__(self, h):
+        return _Key(self.pos.get(h, -1), self.m.get(h, int(h, 16)))
+
+
+class _Key(tuple):
+    def __new__(cls, pos, srt):
+        return super().__new__(cls, (pos, srt))
+
+    def __lt__(self, o):
+        return self[0] < o[0] and self[1] < o[1]
+
+    def __gt__(self, o):
+        return self[0] > o[0] and self[1] > o[1]
+
+
+def draw_order(space):
+    return _Order(space)
+
+
+def collect_masks(d: Drawing):
+    """WIPEOUT text masks per layout: [(polygon paper, regen order, space)]."""
+    out = defaultdict(list)
+    msp = d.doc.modelspace()
+    om = draw_order(msp)
+    for e in msp.query("WIPEOUT"):
+        pts = [(v.x, v.y) for v in e.boundary_path_wcs()]
+        cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        for v in d.vps:
+            if v.contains(cx, cy):
+                out[v.layout].append((Polygon([v.to_paper(*p) for p in pts]), om(e.dxf.handle), "model"))
+    for ps in d.layouts:
+        op = draw_order(ps)
+        for e in ps.query("WIPEOUT"):
+            out[ps.name].append((Polygon([(v.x, v.y) for v in e.boundary_path_wcs()]), op(e.dxf.handle), "paper"))
+    return out
+
+
+def collect_hatches(d: Drawing, R: Rules):
+    """Pattern (non-solid) hatch areas per layout in paper mm: [(polygon, handle, space)]."""
+    from ezdxf import path as _path
+    from shapely import Polygon as _P, make_valid
+    from shapely.ops import unary_union
+    ign = set(R.param("hva_ignore_layers", []) or []) | {"G-LOGO"}
+    out = defaultdict(list)
+
+    def polys(e):
+        rings = []
+        for p in _path.from_hatch(e):
+            pts = [(v.x, v.y) for v in p.flattening(1.0)]
+            if len(pts) >= 3:
+                rings.append(_P(pts))
+        if not rings:
+            return None
+        g = None
+        for r in sorted(rings, key=lambda r: -abs(r.area)):     # even-odd: holes inside outer rings
+            r = make_valid(r)
+            g = r if g is None else (g.difference(r) if g.contains(r) else unary_union([g, r]))
+        return g
+
+    for e in d.doc.modelspace().query("HATCH"):
+        if e.dxf.solid_fill or e.dxf.layer in ign:
+            continue
+        g = polys(e)
+        if g is None or g.is_empty:
+            continue
+        for v in d.vps:
+            mb = box(*v.model_box())
+            if not g.intersects(mb):
+                continue
+            gi = g.intersection(mb)
+            from shapely import affinity
+            gp = affinity.affine_transform(gi, [v.scale, 0, 0, v.scale, v.cx - v.vcx * v.scale,
+                                                v.cy - v.vcy * v.scale])
+            out[v.layout].append((gp, e.dxf.handle, "model"))
+    for ps in d.layouts:
+        for e in ps.query("HATCH"):
+            if e.dxf.solid_fill or e.dxf.layer in ign:
+                continue
+            g = polys(e)
+            if g is not None and not g.is_empty:
+                out[ps.name].append((g, e.dxf.handle, "paper"))
+    return out
+
+
 def _shrink(b, m):
     return (b[0] + m, b[1] + m, b[2] - m, b[3] - m)
 
@@ -132,9 +226,31 @@ def _shrink(b, m):
 def run(d: Drawing, R: Rules) -> list[Check]:
     P = R.rules["params"]
     cs = {r: R.check(r, M) for r in ("HVA-001", "HVA-002", "HVA-003", "HVA-004", "HVA-005", "HVA-006", "HVA-007",
-                                     "HVA-008", "HVA-009")}
+                                     "HVA-008", "HVA-009", "HVA-010")}
     o = defaultdict(list)
     segs, dots, model = collect_paper_segments(d, R)
+    masks = collect_masks(d)
+    hatches = collect_hatches(d, R)
+    model_h = {h for _, h, _ in model}
+    om = draw_order(d.doc.modelspace())
+    pom = {ps.name: draw_order(ps) for ps in d.layouts}
+
+    def masked(lay, seg_h, t, seg_model=None):
+        """True if a WIPEOUT drawn after the segment and before the text covers the text box (line hidden)."""
+        tb = box(*_shrink(t.box, inset))
+        seg_model = (seg_h in model_h) if seg_model is None else seg_model
+        for poly, mo, msp_ in masks.get(lay, ()):
+            if not poly.contains(tb):
+                continue
+            t_after = (t.space == "paper" and msp_ == "model") or \
+                (t.space == msp_ and (om if msp_ == "model" else pom[lay])(t.handle) > mo)
+            if not t_after:
+                continue
+            if msp_ == "paper" and seg_model:
+                return True
+            if (msp_ == "model") == seg_model and (om if seg_model else pom[lay])(seg_h) < mo:
+                return True
+        return False
     inset = P.get("hva_text_inset_mm", 0.25)        # tolerance: graze of glyph box edges is not a crossing
     attach = P.get("hva_attach_mm", 1.5)            # leader end this close to a text box = its own text
     clear = P.get("hva_text_clearance_mm", 1.0)
@@ -161,6 +277,8 @@ def run(d: Drawing, R: Rules) -> list[Check]:
                     if cls == "line" and t.kind in ("text", "mtext", "attrib") and g.length < 1.0:
                         continue                        # tiny symbol strokes (tick, dot) under a tag
                     rid = {"leader": "HVA-001", "dim": "HVA-003", "line": "HVA-005"}[cls]
+                    if cls != "leader" and masks.get(lay) and masked(lay, h, t):
+                        continue                        # hidden behind the text's WIPEOUT mask
                     key = (rid, h, t.handle, round(t.box[0]), round(t.box[1]))
                     if key in seen:
                         continue
@@ -168,6 +286,17 @@ def run(d: Drawing, R: Rules) -> list[Check]:
                     o[rid].append(F(R, rid, f"{cls} crosses text '{t.text[:35]}'",
                                     f"{cls} #{h} through text box {tuple(round(v, 1) for v in t.box)} (paper mm)",
                                     layout=lay, handle=h, xy=t.xy, space=t.space, bbox=t.box))
+        # --- text on a hatch pattern (pattern lines run through the glyphs) unless masked
+        hmin = P.get("hva_hatch_overlap_mm2", 0.5)
+        for hg, hh_, hsp in hatches.get(lay, ()):
+            for j in (ttree.query(hg, predicate="intersects").tolist() if ttree is not None else []):
+                t = T[j]
+                ov = hg.intersection(box(*_shrink(t.box, inset))).area
+                if ov < hmin or (masks.get(lay) and masked(lay, hh_, t, hsp == "model")):
+                    continue
+                o["HVA-010"].append(F(R, "HVA-010", f"text on hatch pattern: '{t.text[:35]}'",
+                                      f"hatch #{hh_} under {ov:.1f} mm² of text box {tuple(round(v, 1) for v in t.box)}",
+                                      layout=lay, handle=t.handle, xy=t.xy, space=t.space, bbox=t.box))
         # --- leader vs leader, leader vs dim
         L = [(h, g) for cls, h, g in S if cls == "leader"]
         D = [(h, g) for cls, h, g in S if cls == "dim"]
@@ -203,15 +332,17 @@ def run(d: Drawing, R: Rules) -> list[Check]:
         W = [g for cls, _, g in S if cls == "line"]
         if L and W:
             wtree = STRtree(W)
-            for h, g in L:
+            per, first = defaultdict(int), {}
+            for h, g in L:                              # one leader may be several segments (polyline)
                 start = Point(g.coords[0])
-                n = 0
+                first.setdefault(h, g.coords[0])
                 for j in wtree.query(g, predicate="crosses").tolist():
                     p = g.intersection(W[j])
                     if p.geom_type == "Point" and p.distance(start) > 1.0:
-                        n += 1
+                        per[h] += 1
+            for h, n in per.items():
                 if n > maxc:
-                    a = g.coords[0]
+                    a = first[h]
                     o["HVA-009"].append(F(R, "HVA-009", f"leader cuts through {n} drawing lines",
                                           f"leader #{h} crosses {n} linework segments (max {maxc})", layout=lay,
                                           handle=h, xy=a, space="paper", bbox=(a[0] - 2, a[1] - 2, a[0] + 2, a[1] + 2)))
@@ -248,19 +379,51 @@ def run(d: Drawing, R: Rules) -> list[Check]:
                 geo.append(box(b.extmin.x, b.extmin.y, b.extmax.x, b.extmax.y))
         except Exception:  # noqa: BLE001
             pass
+    objs = []                                           # closed outlines thin in one direction (members, plates)
+    lp = P.get("leader_layers", ["*-ANNO*"])
+    for e in d.doc.modelspace().query("LWPOLYLINE CIRCLE"):
+        if _is_leader_layer(e.dxf.layer, lp):
+            continue                                    # the leader's own dot is not a target
+        try:
+            if e.dxftype() == "CIRCLE":
+                objs.append(Point(e.dxf.center.x, e.dxf.center.y).buffer(e.dxf.radius))
+            elif len(e) >= 3 and (e.closed or e[0][:2] == e[-1][:2]):
+                objs.append(Polygon([(p[0], p[1]) for p in e.get_points("xy")]))
+        except Exception:  # noqa: BLE001
+            pass
+    otree = STRtree(objs) if objs else None
     gtree = STRtree(geo) if geo else None
+    face_trees = {}
+    reach = P.get("hva_face_reach_mm", 50)
+    def _on_object(v, x, y):
+        if gtree is not None and len(gtree.query(Point(x, y).buffer(tol_print / v.scale), predicate="intersects")):
+            return True
+        if otree is not None:
+            lim = P.get("hva_object_max_mm", 60) / v.scale
+            if any(min(objs[j].bounds[2] - objs[j].bounds[0], objs[j].bounds[3] - objs[j].bounds[1]) <= lim
+                   for j in otree.query(Point(x, y), predicate="within").tolist()):
+                return True
+        px, py = v.to_paper(x, y)                       # on a face: inside a hatch, or linework on all 4 sides
+        if any(g.contains(Point(px, py)) for g, _, _ in hatches.get(v.layout, ())):
+            return True
+        if v.layout not in face_trees:
+            W_ = [g for cls, _, g in segs.get(v.layout, []) if cls == "line"]
+            face_trees[v.layout] = STRtree(W_) if W_ else None
+        ft = face_trees[v.layout]
+        return ft is not None and all(
+            len(ft.query(LineString([(px, py), (px + dx * reach, py + dy * reach)]), predicate="intersects"))
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+
     for h, (x, y) in dots:
         vps = [v for v in d.vps if v.contains(x, y)]
-        if not vps or gtree is None:
+        if not vps or any(_on_object(v, x, y) for v in vps):
             continue
-        tol = tol_print / vps[0].scale
-        near = gtree.query(Point(x, y).buffer(tol), predicate="intersects")
-        if len(near) == 0:
-            px, py = vps[0].to_paper(x, y)
-            o["HVA-007"].append(F(R, "HVA-007", "leader points at empty space",
-                                  f"no geometry within {tol_print} mm (printed) of leader start #{h}",
-                                  layout=vps[0].layout, handle=h, xy=(x, y), space="model",
-                                  bbox=(px - 2, py - 2, px + 2, py + 2)))
+        v = vps[0]
+        px, py = v.to_paper(x, y)
+        o["HVA-007"].append(F(R, "HVA-007", "leader points at empty space",
+                              f"leader start #{h}: no line within {tol_print} mm, not in a hatch or a face closed "
+                              f"within {reach} mm on 4 sides (printed)", layout=v.layout, handle=h, xy=(x, y),
+                              space="model", bbox=(px - 2, py - 2, px + 2, py + 2)))
     # --- text clipped by viewport edge
     for t in d.texts:
         if t.space != "model":

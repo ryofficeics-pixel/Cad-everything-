@@ -5,6 +5,7 @@ from ezdxf.enums import TextEntityAlignment as TA
 
 from pkscad import model as M
 from pkscad.paper import Sheet
+from pkscad.people import place_person
 from pkscad.views import View, view_title
 
 CX = 14500          # horizontal centre of the drawing area on a sheet (local units)
@@ -176,7 +177,7 @@ def elev_west(s: Sheet, gy):
     grid_x(v)
     v.label("Atap uPVC 2 layer, rangka CNP200 (E.34/35)", (6000, M.roof_top(6000) + 60), (3000, 10800))
     v.label("Lisplang + talang galvalum (E.36)", (14000, M.roof_top(14000) - 100), (15700, 9600))
-    v.label("Sopi-sopi hebel + kolom praktis/ring (E.25)", (9000, 9200), (11500, 10700))
+    v.label("Sopi-sopi hebel + kolom praktis/ring (E.25)", (9000, M.RING_TOP + 300), (11500, 10700))
     v.label("Dinding hebel 10, plester-aci, cat eks. Mowilex Weathercoat", (8000, 6500), (11500, 7300))
     v.label("Kolom K1 35x35 skimcoat + cat", (5800, 2000), (8500, 2600))
     v.label("Tangga darurat baja (E.59)", (-450, 3000), (-2000, 2600))
@@ -330,18 +331,22 @@ def sec_AA(s: Sheet):
     lv = [(M.FP_BOT, "DASAR PONDASI"), (0, "LT.1"), (M.B1_BOT, "BAWAH BALOK"), (M.FFL2, "LT.2"),
           (M.RING_TOP, "RING BALOK"), (M.RIDGE_TOP + M.ROOFING, "NOK")]
     levels(v, 20300, lv)
-    v.dim_chain([(19700, z) for z in (M.LK_BOT, M.FP_TOP, 0, M.B1_BOT, M.SLAB_TOP, M.PLAFON, M.RING_TOP,
+    v.dim_chain([(19700, z) for z in (M.FP_TOP, 0, M.B1_BOT, M.SLAB_TOP, M.PLAFON, M.RING_TOP,
                                        M.RIDGE_TOP + M.ROOFING)], 0, vertical=True, total=False)
     v.dim_chain([(x, M.LK_BOT) for x in M.GX], -900, total=False)
     for x, lab in zip(M.GX, M.GX_LAB):
         v.line((x, M.LK_BOT - 300), (x, M.LK_BOT - 2100), "A-GRID")
         v.bubble(lab, x, M.LK_BOT - 2500)
     v.text("PARKIR  ±0.00", 8650, 1700, h=260)
-    v.text("HALL  +4.20", 8650, 6000, h=300)
+    v.text("HALL  +4.20", 8650, M.SILL + M.WIN_H + 550, h=300)      # above W01 heads
+    lt1 = [(a + 500, b - 500) for a, b in zip(M.GX, M.GX[1:])]          # clear of columns K1
+    place_person(v, s.no, {0: lt1, M.FFL2: [(M.WALL_S[1] + 300, M.WALL_N[0] - 300)]},
+                 avoid=[(7000, 1300, 10300, 2100)])                     # "PARKIR" label
     L = v.label
     L("Atap uPVC 2 layer (E.35)", (3000, M.roof_top(3000) + 60), (1500, 11600))
     L("Gording CNP @±1000", (4300, M.roof_top(4300) + 100), (5000, 11900))
-    L("Kuda-kuda rangka CNP200 (E.34)  ASUMSI profil", (7000, 9300), (11500, 11800))
+    L("Kuda-kuda rangka CNP200 (E.34)  ASUMSI profil", (M.truss_nodes()[3], M.RING_TOP + M.CHORD + 400),
+      (11500, 11800))
     L("Ring balok 15x20, 4D10 Ø8-200", (17325, 8100), (13500, 7550))
     L("Plafon akustik 60x120 FFL+3.80 (E.37)", (12000, M.PLAFON), (13000, 7250))
     L("Dinding hebel 10 + plester-aci (E.28/29)", (125, 6500), (2500, 7000))
@@ -350,7 +355,7 @@ def sec_AA(s: Sheet):
     L("Balok B1 20x45 (E.18)", (10500, 3900), (12500, 2800))
     L("Kolom K1 35x35, 12D13 (E.15)", (11500, 2200), (13800, 1900))
     L("Aspal (E.60) + sirtu 15 cm", (16000, -30), (16700, 900))
-    L("Sloof tarik S2 15x20 (E.14)", (2900, -300), (1200, -3050))
+    L("Sloof tarik S2 15x20 (E.14)", (2900, -300), (3600, -950))     # stays above the dimension line
     L("Sloof S1 15x40 (E.13)", (17200, -450), (18200, -3050))
     L("Footplat 100x100x20 D13-150 (E.12)", (5800, -1400), (7000, -3050))
     L("Lantai kerja 5 cm (E.10)", (11000, -1525), (12400, -3050))
@@ -413,10 +418,13 @@ def sec_BB(s: Sheet):
         v.line((y, M.LK_BOT - 300), (y, M.LK_BOT - 2100), "A-GRID")
         v.bubble(lab, y, M.LK_BOT - 2500)
     v.text("PARKIR  ±0.00", 7500, 1700, h=260)
-    v.text("HALL  +4.20", 7500, 6000, h=300)
+    v.text("HALL  +4.20", 7500, M.SILL + M.WIN_H + 550, h=300)
     v.text("RUANG 2", -1800, 6000, h=220)
     v.text("plafon FFL+3.80", 7500, M.PLAFON - 300, h=180)
     v.text("plafon FFL+3.20", -1800, M.PLAFON_R - 300, h=180)
+    lt1 = [(a + 500, b - 500) for a, b in zip(M.GY, M.GY[1:])]
+    place_person(v, s.no, {0: lt1, M.FFL2: [(600, M.GY[-1] - 300), (-3700, -300)]},
+                 avoid=[(5900, 1300, 9100, 2100), (-2700, 5800, -900, 6200), (-200, 4200, 700, 8000)])
     L = v.label
     L("Ruang 2 annex: balok tumpu bangunan lama (angkur kimia)", (-2000, 4090), (-3000, 1300))
     L("Balok tepi B4 15x30  ASUMSI", (-3770, 3900), (-4600, 3300))
@@ -446,11 +454,11 @@ def roof_plan(s: Sheet):
         v.line((x, M.ROOF_Y_E_SOUTH if x < 0 else 0), (x, M.ROOF_Y_W), "V-SEEN")      # talang
     sk = M.ROOF_SKYLIGHT
     v.cut_rect(sk["x"][0], sk["y"][0], sk["x"][1], sk["y"][1], "NET", outline="V-SEEN")
-    for yy in (-2000, 4000, 11000):
-        v.s.arrow(v.P(6500, yy), v.P(2500, yy), "V-ANNO", size=350)
+    for yy in (-2800, 4000, 11000):
+        v.s.arrow(v.P(6500, yy), v.P(2500, yy), "V-SYMB", size=350)
         v.text("i = 15°", 4500, yy + 400, h=220)
     for yy in (4000, 11000):
-        v.s.arrow(v.P(12500, yy), v.P(16000, yy), "V-ANNO", size=350)
+        v.s.arrow(v.P(12500, yy), v.P(16000, yy), "V-SYMB", size=350)
         v.text("i = 20°", 14200, yy + 400, h=220)
     for p in [(-450, -3800), (-450, 5800), (-450, 15400), (17650, 200), (17650, 15400)]:
         v.circle(*p, 120, "V-SEEN")
@@ -459,7 +467,7 @@ def roof_plan(s: Sheet):
         v.circle(*p, 150, "M-ELEC", fill=True)
     v.poly([(M.RIDGE_X, 15300), (M.RIDGE_X, 15600), (17800, 15600)], "M-TRAY")
     v.text("Penangkal petir (E.57): splitzen di nok, kabel turun ke grounding sisi Utara-Barat",
-           8000, 16700, h=170)
+           -1500, -5300, h=170, align=TA.MIDDLE_LEFT)
     for y in M.KK1_Y:
         v.line((0, y), (17200, y), "S-BEAM")
         v.text("KK1", 1500, y + 250, h=170)

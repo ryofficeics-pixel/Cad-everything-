@@ -12,6 +12,7 @@ classes:
   - {match: '*-DIMS*',           lw: [0],          lt: [CONTINUOUS]}
   - {match: '*-TEXT*',           lw: [0],          lt: [CONTINUOUS]}
   - {match: '*-ANNO*',           lw: [0],          lt: [CONTINUOUS]}
+  - {match: '*-SYMB*',           lw: [0],          lt: [CONTINUOUS]}
   - {match: '*-LDR*',            lw: [0],          lt: [CONTINUOUS]}
   - {match: '*-LEADER*',         lw: [0],          lt: [CONTINUOUS]}
   - {match: '*-WALL-CUT*',       lw: [50, 70],     lt: [CONTINUOUS]}

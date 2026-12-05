@@ -291,6 +291,11 @@ def footing_slab_details(s: Sheet):
     v.cut_rect(-175, M.FP_TOP, 175, 300, "AR-CONC")
     v.cut_rect(175, M.S1_BOT, 900, M.S1_TOP, "AR-CONC")
     v.cut_rect(-900, -50, -175, 0, "SOLID")
+    for pts in ([(-1000, M.LK_BOT), (-550, M.LK_BOT), (-550, M.FP_BOT), (-500, M.FP_BOT), (-500, M.FP_TOP),
+                 (-175, M.FP_TOP), (-175, -50), (-1000, -50)],
+                [(1000, M.LK_BOT), (550, M.LK_BOT), (550, M.FP_BOT), (500, M.FP_BOT), (500, M.FP_TOP),
+                 (175, M.FP_TOP), (175, M.S1_BOT), (1000, M.S1_BOT)]):
+        v.hatch(pts, "EARTH", scale=12)                              # urugan kembali (backfill)
     v.line((-450, M.FP_BOT + 50), (450, M.FP_BOT + 50), "S-REBAR")
     for i in range(7):
         v.circle(-450 + i * 150, M.FP_BOT + 50 + 13, 6.5, "S-REBAR", fill=True)
@@ -299,7 +304,6 @@ def footing_slab_details(s: Sheet):
     for z in range(int(M.FP_TOP) + 100, 300, 150):
         v.line((-135, z), (135, z), "S-REBAR")
     v.dim((-500, M.FP_BOT), (500, M.FP_BOT), -200)
-    v.dim((600, M.LK_BOT), (600, M.FP_BOT), 150, vertical=True)
     v.dim((600, M.FP_BOT), (600, M.FP_TOP), 150, vertical=True)
     v.dim((600, M.FP_TOP), (600, 0), 150, vertical=True)
     v.level(-1000, 0, "±0.00", side=-1)
@@ -311,7 +315,7 @@ def footing_slab_details(s: Sheet):
     v.label("Urugan kembali dipadatkan (E.09)", (-700, -900), (-1100, -600))
     v.text("POTONGAN FOOTPLAT FP1", 0, -2050, h=260)
     # plat lantai section
-    v = View(s, 15000, 4200, k)
+    v = View(s, 15000, 3600, k)                 # keeps its viewport clear of the FP1 section title
     L = 2000
     v.cut_rect(-100, -450, 100, 0, "AR-CONC")
     v.cut_rect(L - 75, -250, L + 75, 0, "AR-CONC")
@@ -325,8 +329,8 @@ def footing_slab_details(s: Sheet):
     v.dim((-100, -450), (L + 75, -450), -150)
     v.dim((L + 75, -120), (L + 75, 0), 150, vertical=True)
     v.label("Plat t=12 cm, D10-250 bawah dua arah", (1000, -95), (1300, -650))
-    v.label("Tulangan atas Ø8-250 dua arah (E.20)", (1500, -25), (1300, 300))
-    v.label("Keramik 60x60 + spesi (finishing +4.20)", (600, 50), (300, 350))
+    v.label("Tulangan atas Ø8-250 dua arah (E.20)", (1500, -25), (2350, 200))
+    v.label("Keramik 60x60 + spesi (finishing +4.20)", (600, 50), (2350, 500))
     v.label("Balok B1 20x45", (0, -300), (-60, -700))
     v.label("Anak balok B2 15x25", (L, -200), (L - 100, -800))
     s.text("POTONGAN PLAT LANTAI (tipikal) - 1:20", 9000, 2000, h=260)

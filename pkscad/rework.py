@@ -96,6 +96,27 @@ def north_arrow(s: Sheet, x, y, angle_deg):
     s.text("U", tx, ty, h=350)
 
 
+def fix_owner_dims(s: Sheet, idx: int, ents):
+    """Owner dimensions that collide with the new stairs (our copy only; the owner DWG is not touched)."""
+    from ezdxf.math import Vec3
+    from pkscad import model as M
+    x0n, x1n = M.STAIRS["N"]["x"]
+    ox = s.p(0, 0)[0]
+    for e in ents:
+        if e.dxftype() != "DIMENSION" or abs(e.dxf.get("angle", 0) % 180 - 90) > 1:
+            continue
+        lx = e.dxf.defpoint.x - ox                       # dimension line x in plan coordinates
+        if idx == 0 and lx > x0n - 200:                  # Lt1: east chain runs over stair N -> same x as Lt2
+            d = e.dxf.defpoint
+            e.dxf.defpoint = Vec3(d.x + 2209, d.y, d.z)
+            rerender_dim(e, 1)
+        elif idx == 1 and abs(e.get_measurement() - 1000) < 2 and x1n < lx < x1n + 1500:
+            ov = e.override()                            # landing "1000": text below its dimension, clear of
+            p = e.dxf.defpoint3                          # the 5000-chain extension line
+            ov.set_location((e.dxf.defpoint.x, min(e.dxf.defpoint2.y, p.y) - 450), leader=False)
+            ov.render()
+
+
 def owner_plan(spec: dict, root: Path, idx: int, extra=None):
     """Sheet function: owner's DWG plan (region of sheet idx) at 1:1 in model space + grid, labels, title."""
     sh = spec["sheets"][idx]
@@ -119,13 +140,14 @@ def owner_plan(spec: dict, root: Path, idx: int, extra=None):
                 e.dxf.dimstyle = "ICS"
                 e.discard_xdata("ACAD")
                 rerender_dim(e, 1)
+        fix_owner_dims(s, idx, new)
         b = bbox.extents(new)
         s.cur.grow(b.extmin.x, b.extmin.y)
         s.cur.grow(b.extmax.x, b.extmax.y)
         grid_bubbles(s, spec["grid"])
         for lab in sh.get("labels", []):
             for k, line in enumerate(lab["lines"]):
-                s.text(line, lab["at"][0], lab["at"][1] - k * lab.get("h", 300) * 1.6,
+                s.text(line, lab["at"][0], lab["at"][1] - k * lab.get("h", 300) * 1.75,
                        h=lab.get("h", 300) * (1.25 if k == 0 else 1.0))
         north_arrow(s, *sh["north_at"], spec["north_angle"])
         if extra:
@@ -145,15 +167,15 @@ def section_mark(s: Sheet, x, y, letter, ref, direction):
     """Section end symbol: circle (letter / sheet), arrow toward the viewing direction (dx, dy)."""
     r = 450
     dx, dy = direction
-    s.circle(x, y, r, "A-ANNO")
-    s.line((x - r, y), (x + r, y), "A-ANNO")
-    s.text(letter, x, y + 210, h=250, layer="A-ANNO")
-    s.text(ref, x, y - 200, h=180, layer="A-ANNO")
+    s.circle(x, y, r, "A-SYMB")
+    s.line((x - r, y), (x + r, y), "A-SYMB")
+    s.text(letter, x, y + 210, h=250, layer="A-SYMB")
+    s.text(ref, x, y - 200, h=180, layer="A-SYMB")
     tip = (x + dx * (r + 450), y + dy * (r + 450))
     b1 = (x + dx * r - dy * 300, y + dy * r + dx * 300)
     b2 = (x + dx * r + dy * 300, y + dy * r - dx * 300)
-    s.poly([tip, b1, b2], "A-ANNO", closed=True)
-    s.hatch([tip, b1, b2], "SOLID", "A-ANNO")
+    s.poly([tip, b1, b2], "A-SYMB", closed=True)
+    s.hatch([tip, b1, b2], "SOLID", "A-SYMB")
 
 
 def callouts(s: Sheet):
@@ -162,17 +184,18 @@ def callouts(s: Sheet):
         s.line((x - 700 if x > 0 else x + 700, 9300), (x + 1500 if x < 0 else x - 1500, 9300), "V-CUT", )
         section_mark(s, x, 9300 + 0, "A", "A-301", (0, 1))
     # potongan B-B: x=8650, pandang ke Utara (kanan)
-    for y in (-5500, 19300):
-        s.line((8650, y + 700 if y < 0 else y - 700), (8650, y + 1500 if y < 0 else y - 1500), "V-CUT")
+    for y in (-6000, 19300):                    # south mark clear of the owner's 2800 dimension
+        s.line((8650, y + 550 if y < 0 else y - 700), (8650, y + 1000 if y < 0 else y - 1500), "V-CUT")
         section_mark(s, 8650, y, "B", "A-302", (1, 0))
     # tampak
     for (x, y), ref, d in (((14350, 19300), "A-201", (0, -1)), ((14350, -2600), "A-202", (0, 1)),
                            ((23700, 7500), "A-203", (-1, 0)), ((-5000, 7500), "A-204", (1, 0))):
         r = 450
-        s.circle(x, y, r, "A-ANNO")
-        s.text(ref, x, y, h=180, layer="A-ANNO")
-        tip = (x + d[0] * (r + 400), y + d[1] * (r + 400))
-        s.poly([tip, (x - d[1] * r, y + d[0] * r), (x + d[1] * r, y - d[0] * r)], "A-ANNO", closed=True)
+        s.circle(x, y, r, "A-SYMB")
+        s.text(ref, x, y, h=180, layer="A-SYMB")
+        tip = (x + d[0] * (r + 400), y + d[1] * (r + 400))       # arrow outside the circle: ref text stays clear
+        s.poly([tip, (x + d[0] * r - d[1] * 300, y + d[1] * r + d[0] * 300),
+                (x + d[0] * r + d[1] * 300, y + d[1] * r - d[0] * 300)], "A-SYMB", closed=True)
 
 
 def lt1_extra(s: Sheet):
@@ -201,10 +224,10 @@ def lt2_extra(s: Sheet):
         pos = {"S": (900, m), "N": (16200, m), "W": (m, 14100), "R1N": (4000, m),
                "R1": (m, -350), "R2": (m, -350)}[wall]
         if kind.startswith("W"):
-            s.rect(pos[0] - 420, pos[1] - 180, pos[0] + 420, pos[1] + 180, "A-ANNO")
+            s.rect(pos[0] - 420, pos[1] - 180, pos[0] + 420, pos[1] + 180, "A-SYMB")
         else:
-            s.circle(pos[0], pos[1], 330, "A-ANNO")
-        s.text(kind, pos[0], pos[1], h=180, layer="A-ANNO")
+            s.circle(pos[0], pos[1], 330, "A-SYMB")
+        s.text(kind, pos[0], pos[1], h=180, layer="A-SYMB")
     for wall, a, c in M.NEW_OPENINGS:          # usulan tambahan: kusen digambar di atas dinding
         if wall == "W":
             s.rect(a, 15154, c, 15304, "A-WIND")

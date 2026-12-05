@@ -35,7 +35,7 @@ def render_pdf(doc, names, pdf_path, img_dir):
         for n in names:
             be, page = _backend(doc, doc.layouts.get(n))
             out.insert_pdf(pymupdf.open("pdf", be.get_pdf_bytes(page)))
-    out.save(str(pdf_path))
+    out.save(str(pdf_path), garbage=4, deflate=True, deflate_images=True)  # logo raster was stored raw (5.6 MB/page)
 
 
 def render_png(doc, name, png_path, img_dir, dpi=100):

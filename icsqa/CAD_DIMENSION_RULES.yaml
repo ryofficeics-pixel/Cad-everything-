@@ -1,0 +1,19 @@
+# Dimension rules (ICS-ENG-CAD-STD-001 §8). Printed values in mm.
+approved_dimstyles: [ICS]          # one approved style (§8.2); others flagged by DIM-003
+printed:
+  text_height: 2.5
+  arrow: 2.5
+  ext_offset: 1.0
+  ext_overshoot: 1.5
+  text_gap: 1.0
+spacing:
+  object_to_first: 10
+  between_parallel: 7
+  text_clearance: 2
+precision:
+  architectural: 0                 # whole mm
+  levels: 2                        # 0.00 m
+missing_dims:
+  # a viewport whose view title / sheet title contains one of these words must show >= 1 dimension
+  require_words: [DENAH, PLAN, POTONGAN, SECTION, DETAIL, DETAIL]
+  exempt_words: [ISOMETRI, AXONOMETRI, 3D, PERSPEKTIF, SKEMA, DIAGRAM, NTS]

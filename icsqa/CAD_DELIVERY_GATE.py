@@ -1,0 +1,249 @@
+"""CAD_DELIVERY_GATE - orchestrates the QA run and decides PASS / CONDITIONAL PASS / FAIL.
+
+    python -m icsqa.CAD_DELIVERY_GATE SET.dxf [--pdf SET.pdf] [--out DIR] [--target IFA|IFC]
+                                      [--approvals approvals.yaml] [--ai-findings ai.json]
+
+Guarantees:
+- Source files are hashed, copied to a work dir and only the copies are read; hashes are re-checked at the end.
+  No automated fixes are applied (none implemented), so nothing is ever written back.
+- Checks that did not run are NOT_CHECKED and cap the verdict at CONDITIONAL PASS.
+- CRITICAL/HIGH findings => FAIL (blocks IFC). MEDIUM => CONDITIONAL PASS.
+- Human-approval rules (HUM-*) are satisfied only by a human-written approvals file; the engine and any AI never
+  write it. IFC release additionally needs all HUM-* recorded.
+- AI findings (optional JSON from a reviewer following CAD_REVIEWER.md) are advisory: severity capped at MEDIUM,
+  they can add findings but can never turn a check into PASS.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sys
+import tempfile
+import time
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+import yaml
+
+from icsqa import CAD_GEOMETRY_QA, CAD_LINT, CAD_VISUAL_QA
+from icsqa.collect import load
+from icsqa.core import SEV_WEIGHT, SEVERITIES, Check, Finding, Rules, sha256
+
+DISCLAIMER = ("PASS does not equal engineering approval. IFC release requires authorized human technical approval "
+              "(ICS-ENG-CAD-STD-001 §23 Level 2 + Level 3).")
+
+
+def human_checks(R: Rules, approvals: Path | None) -> list[Check]:
+    rec = {}
+    if approvals and approvals.is_file():
+        data = yaml.safe_load(approvals.read_text()) or {}
+        for a in data.get("approvals", []):
+            if all(a.get(k) for k in ("rule", "name", "role", "date")) and str(a.get("decision", "")).upper() == "APPROVED":
+                rec[a["rule"]] = a
+    out = []
+    for rid in ("HUM-001", "HUM-002", "HUM-003"):
+        c = R.check(rid, "CAD_DELIVERY_GATE")
+        a = rec.get(rid)
+        if a:
+            c.status, c.note = "PASS", f"human record: {a['name']} ({a['role']}) {a['date']}"
+        else:
+            c.manual("no human approval recorded" + ("" if approvals else " (no approvals file given)"))
+        out.append(c)
+    c = R.check("CRD-002", "CAD_DELIVERY_GATE")
+    out.append(c.manual("levels/grids cross-discipline consistency: discipline coordinator review"))
+    return out
+
+
+def ai_checks(R: Rules, ai_json: Path | None) -> list[Check]:
+    out = []
+    data = json.loads(ai_json.read_text()) if ai_json and ai_json.is_file() else None
+    for rid in ("AI-001", "AI-002"):
+        c = R.check(rid, "AI_REVIEWER")
+        if data is None:
+            out.append(c.skip("no AI review supplied (see CAD_REVIEWER.md); not executed"))
+            continue
+        fs = []
+        for f in data.get("findings", []):
+            if f.get("rule") != rid:
+                continue
+            sev = f.get("severity", "LOW").upper()
+            sev = sev if sev in ("MEDIUM", "LOW", "INFO") else "MEDIUM"      # cap: AI cannot raise HIGH/CRITICAL
+            if not f.get("evidence"):
+                continue                                                     # no evidence -> discarded
+            fs.append(Finding(rid, sev, f"[AI advisory] {f.get('message', '')}", f["evidence"],
+                              layout=f.get("layout", "Model"), category=R.cat(rid), method="ai"))
+        c.findings = fs
+        c.status = "MANUAL"          # AI never passes a check; a human confirms the advisory list
+        c.note = f"{len(fs)} advisory findings; human confirmation required"
+        out.append(c)
+    return out
+
+
+def score(checks: list[Check]) -> int:
+    """100 minus, per failing check, the weight of its worst finding (C25/H10/M3/L1/I0).
+    Counted per rule, not per instance, so one noisy rule cannot zero the score; counts are in the tables."""
+    pen = 0
+    for c in checks:
+        if c.findings:
+            pen += max(SEV_WEIGHT[f.severity] for f in c.findings)
+    return max(0, 100 - pen)
+
+
+def verdict(checks: list[Check], target: str):
+    allf = [f for c in checks for f in c.findings]
+    sev = Counter(f.severity for f in allf)
+    not_checked = [c for c in checks if c.status == "NOT_CHECKED" and c.method in ("deterministic", "visual")]
+    if sev["CRITICAL"] or sev["HIGH"]:
+        v = "FAIL"
+    elif sev["MEDIUM"] or not_checked:
+        v = "CONDITIONAL PASS"
+    else:
+        v = "PASS"
+    hum = [c for c in checks if c.rule.startswith("HUM-")]
+    ifc_ok = v == "PASS" and all(c.status == "PASS" for c in hum)
+    return v, sev, not_checked, ifc_ok
+
+
+def run(dxf: Path, pdf: Path | None, out: Path, target: str = "IFA", approvals: Path | None = None,
+        ai_json: Path | None = None, R: Rules | None = None):
+    R = R or Rules()
+    out.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    src = [p for p in (dxf, pdf) if p and p.is_file()]
+    h0 = {str(p): sha256(p) for p in src}
+    work = Path(tempfile.mkdtemp(prefix="icsqa_"))
+    wdxf = work / dxf.name
+    shutil.copy2(dxf, wdxf)
+    wpdf = None
+    if pdf and pdf.is_file():
+        wpdf = work / pdf.name
+        shutil.copy2(pdf, wpdf)
+    checks: list[Check] = []
+    try:
+        d = load(wdxf)
+    except Exception as ex:  # noqa: BLE001
+        c = R.check("PAR-001", "CAD_PARSER")
+        c.done([Finding("PAR-001", "CRITICAL", f"file could not be parsed: {ex}", repr(ex))])
+        checks = [c] + [R.check(r["id"], "-").skip("parser failed") for r in R.rules["rules"] if r["id"] != "PAR-001"]
+        d = None
+    if d is not None:
+        checks += CAD_LINT.run(d, R)
+        checks += CAD_GEOMETRY_QA.run(d, R)
+        checks += CAD_VISUAL_QA.run(d, R, wpdf)
+        checks += ai_checks(R, ai_json)
+        checks += human_checks(R, approvals)
+    # never PASS a disabled rule silently
+    for c in checks:
+        if not R.enabled(c.rule):
+            c.skip("rule disabled in CAD_RULES.yaml")
+    imgs = CAD_VISUAL_QA.evidence(wpdf, d, [f for c in checks for f in c.findings], out / "evidence") if d else {}
+    h1 = {p: sha256(Path(p)) for p in h0}
+    intact = h0 == h1
+    shutil.rmtree(work, ignore_errors=True)
+    v, sev, nc, ifc_ok = verdict(checks, target)
+    res = dict(file=str(dxf), pdf=str(pdf) if pdf else None, date=str(date.today()), target=target, verdict=v,
+               ifc_release="AUTHORISED (human records present)" if ifc_ok else "BLOCKED",
+               score=score(checks), severity_counts={s: sev.get(s, 0) for s in SEVERITIES},
+               source_hashes=h0, source_unchanged=intact, seconds=round(time.time() - t0, 1),
+               evidence_images=imgs, disclaimer=DISCLAIMER,
+               checks=[dict(rule=c.rule, title=c.title, module=c.module, method=c.method, status=c.status,
+                            note=c.note, findings=[f.as_dict() for f in c.findings]) for c in checks])
+    (out / "CAD_QA_RESULT.json").write_text(json.dumps(res, indent=1, default=str))
+    (out / "CAD_QA_REPORT.md").write_text(report_md(res, checks))
+    return res
+
+
+ACTION = {
+    "SHT-002": "Move/resize the viewport or text inside the frame (fit_sheet).",
+    "TXT-003": "Relocate one of the labels / leaders; never shrink below 1.8 mm.",
+    "LAY-001": "Map legacy layers to the ICS layer table (CAD_LAYER_STANDARD.yaml).",
+    "LAY-003": "Set layer lineweight to the class value in CAD_LAYER_STANDARD.yaml.",
+    "LAY-002": "Move entities from layer 0 to their discipline layer.",
+    "LAY-004": "Set colour/lineweight/linetype to ByLayer.",
+    "GEO-001": "Delete the duplicate (OVERKILL on a copy, then inspect).",
+    "GEO-002": "Merge/trim overlapping collinear segments.",
+    "GEO-003": "Delete zero-length geometry.",
+    "GEO-004": "Increase hatch scale so printed spacing >= 0.8 mm or use a solid/other pattern.",
+    "GEO-005": "Discipline coordinator to confirm/resolve the clash; engineering decision.",
+    "DIM-001": "Remove text override and correct geometry; written value must equal geometry.",
+    "DIM-002": "Re-snap the dimension to the construction reference point.",
+    "DIM-007": "Add the governing dimensions to the view.",
+    "VIS-002": "Content clipped/outside margin: fix layout, re-plot.",
+}
+
+
+def report_md(res, checks: list[Check]) -> str:
+    L = [f"# CAD QA REPORT — {Path(res['file']).name}", "",
+         f"Date {res['date']} · target status **{res['target']}** · engine icsqa (ICS-ENG-CAD-STD-001 Rev00 + A1)", "",
+         f"## VERDICT: **{res['verdict']}**  ·  Score {res['score']}/100  ·  IFC release: **{res['ifc_release']}**", "",
+         f"> {res['disclaimer']}", "",
+         "| CRITICAL | HIGH | MEDIUM | LOW | INFO |", "|---:|---:|---:|---:|---:|",
+         "| " + " | ".join(str(res["severity_counts"][s]) for s in SEVERITIES) + " |", "",
+         f"Source files unchanged after run: **{'YES' if res['source_unchanged'] else 'NO — INVESTIGATE'}** "
+         f"(sha256 before/after; engine works on copies; no automated fixes applied). Run time {res['seconds']} s.", ""]
+    # coverage
+    st = Counter((c.method, c.status) for c in checks)
+    meth = ["deterministic", "visual", "ai", "human"]
+    L += ["## Coverage (automated vs manual)", "", "| Method | PASS | FAIL | NOT_CHECKED | MANUAL |", "|---|---:|---:|---:|---:|"]
+    for m in meth:
+        L.append(f"| {m} | " + " | ".join(str(st.get((m, s), 0)) for s in ("PASS", "FAIL", "NOT_CHECKED", "MANUAL")) + " |")
+    L.append("")
+    # check table
+    L += ["## Checks", "", "| Rule | Status | # | Title | Note |", "|---|---|---:|---|---|"]
+    for c in checks:
+        L.append(f"| {c.rule} | {c.status} | {len(c.findings)} | {c.title} | {c.note} |")
+    L.append("")
+    allf = [f for c in checks for f in c.findings]
+    for cat, head in (("drafting", "Drafting findings"), ("engineering", "Engineering / coordination findings (qualified human decides)")):
+        fs = [f for f in allf if f.category == cat]
+        L += [f"## {head}", ""]
+        if not fs:
+            L += ["None.", ""]
+            continue
+        for s in SEVERITIES:
+            grp = [f for f in fs if f.severity == s]
+            if not grp:
+                continue
+            L += [f"### {s} ({len(grp)})", "", "| # | Rule | Location | Finding | Evidence | Action |", "|---:|---|---|---|---|---|"]
+            for i, f in enumerate(grp[:80], 1):
+                act = f.fix or ACTION.get(f.rule, "")
+                L.append(f"| {i} | {f.rule} | {f.location()} | {f.message.replace('|', '/')} | "
+                         f"{f.evidence.replace('|', '/')[:160]} | {act} |")
+            if len(grp) > 80:
+                L.append(f"| … | | | {len(grp) - 80} more in CAD_QA_RESULT.json | | |")
+            L.append("")
+    if res["evidence_images"]:
+        L += ["## Annotated visual evidence", ""]
+        for lay, p in res["evidence_images"].items():
+            L.append(f"- {lay}: `evidence/{Path(p).name}`")
+        L.append("")
+    nc = [c for c in checks if c.status in ("NOT_CHECKED", "MANUAL")]
+    L += ["## Not checked automatically / requires a human", ""]
+    L += [f"- **{c.rule}** {c.title} — {c.status}: {c.note}" for c in nc] or ["- none"]
+    L += ["", "## Release conditions", "",
+          "- CRITICAL/HIGH = 0 required for IFC. MEDIUM must be corrected or formally accepted.",
+          "- HUM-001/002/003 must be recorded by authorised persons in an approvals file; this engine and AI never record them.",
+          f"- {res['disclaimer']}", ""]
+    return "\n".join(L)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("dxf", type=Path)
+    ap.add_argument("--pdf", type=Path)
+    ap.add_argument("--out", type=Path, default=Path("qa_out"))
+    ap.add_argument("--target", default="IFA", choices=["WIP", "IFR", "IFA", "IFC", "ASB"])
+    ap.add_argument("--approvals", type=Path)
+    ap.add_argument("--ai-findings", type=Path)
+    a = ap.parse_args(argv)
+    res = run(a.dxf, a.pdf, a.out, a.target, a.approvals, a.ai_findings)
+    print(f"VERDICT {res['verdict']}  score {res['score']}  IFC {res['ifc_release']}  {res['severity_counts']}  "
+          f"source_unchanged={res['source_unchanged']}  -> {a.out / 'CAD_QA_REPORT.md'}")
+    print(DISCLAIMER)
+    return 0 if res["verdict"] != "FAIL" else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

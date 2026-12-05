@@ -1,0 +1,97 @@
+# ICS CAD anti-slop engine - rule catalogue (ICS-ENG-CAD-STD-001 Rev00 + Amendment A1).
+# method:   deterministic | visual | ai | human
+# category: drafting (CAD/graphics error) | engineering (design/coordination; needs a qualified human)
+# Severity: CRITICAL, HIGH block IFC; MEDIUM requires correction; LOW; INFO.
+# A rule whose check cannot run is reported NOT_CHECKED, never PASS.
+version: 1
+params:
+  paper_mm: [420, 297]            # A1: all sheets A3
+  frame_mm: [20, 10, 410, 287]    # inside border: binding 20, others 10 (§3.2)
+  min_text_mm: 1.8                # §7.2
+  preferred_scales: [1, 2, 5, 10, 20, 25, 50, 75, 100, 125, 150, 200, 500]   # §4.1 + A1
+  scale_tol: 0.005
+  number_regex: '^[A-Z0-9]+-(A|S|C|M|E|P|FP|L|G|X|ME)-\d{3}$'   # §18.1
+  statuses: [WIP, IFR, IFA, IFC, ASB]                             # §18.4
+  revision_regex: '^(REV\s*)?\d{2}$|^[A-Z]$|^P\d+$'
+  title_labels:                   # exact label text (case-insensitive) -> field; value = nearest text below/right
+    number: [NO. GAMBAR, DRAWING NO, DRAWING NO., DWG NO]
+    title: [JUDUL GAMBAR, DRAWING TITLE, TITLE]
+    project: [PROYEK, PROJECT]
+    client: [PEMILIK / KLIEN, CLIENT, OWNER]
+    discipline: [DISIPLIN, DISCIPLINE]
+    scale: [SKALA, SCALE]
+    paper: [KERTAS, SHEET SIZE, PAPER]
+    date: [TANGGAL, DATE]
+    revision: [REVISI, REV, REVISION]
+    status: [STATUS]
+    drawn: [DIGAMBAR, DRAWN, DRAWN BY]
+    checked: [DIPERIKSA, CHECKED, CHECKED BY]
+    approved: [DISETUJUI, APPROVED, APPROVED BY]
+    sheet: [LEMBAR, SHEET]
+  approved_fonts: [arial, isocp, isoct, liberationsans, txt, simplex, romans]
+  text_overlap_tol_mm: 0.15
+  hatch_min_spacing_mm: 0.8
+  dup_tol: 1.0                    # model units (mm)
+  dim_value_tol: 0.5              # mm, override vs measured
+  dim_defpoint_tol: 5.0           # mm, defpoint to nearest geometry vertex
+  clash_pairs: [[S, M], [S, E], [S, P], [S, FP], [M, E], [M, P]]
+  blob_dark_ratio: 0.55           # visual: fraction of dark pixels in a 10x10 mm cell
+  edge_band_mm: 3.0
+rules:
+  # ---------------------------------------------------------------- parser
+  - {id: PAR-001, title: "DXF structure audit (ezdxf auditor)", severity: HIGH, method: deterministic}
+  - {id: PAR-002, title: "Drawing units = millimetres ($INSUNITS 4)", severity: HIGH, method: deterministic}
+  - {id: PAR-003, title: "No proxy objects", severity: MEDIUM, method: deterministic}
+  - {id: PAR-004, title: "XREF paths resolve", severity: HIGH, method: deterministic}
+  - {id: PAR-005, title: "Every INSERT references a defined block", severity: CRITICAL, method: deterministic}
+  # ---------------------------------------------------------------- sheet / title block / scale
+  - {id: SHT-001, title: "Paper size A3 on every layout", severity: HIGH, method: deterministic}
+  - {id: SHT-002, title: "Text and viewports inside the drawing border", severity: HIGH, method: deterministic}
+  - {id: SHT-003, title: "Title block complete (number, status, revision, drawn/checked/approved, scale, sheet n/N)", severity: HIGH, method: deterministic}
+  - {id: SHT-004, title: "Drawing number format PROJECT-DISC-NNN, unique, equals layout name", severity: MEDIUM, method: deterministic}
+  - {id: SHT-005, title: "Sheet n / N consistent across the set", severity: MEDIUM, method: deterministic}
+  - {id: SHT-006, title: "Drawing status and revision valid", severity: HIGH, method: deterministic}
+  - {id: SHT-007, title: "Viewport scale is a preferred standard scale", severity: HIGH, method: deterministic}
+  - {id: SHT-008, title: "Each viewport scale stated on sheet; mixed scales => AS SHOWN", severity: MEDIUM, method: deterministic}
+  # ---------------------------------------------------------------- layers / lineweight / linetype / colour
+  - {id: LAY-001, title: "Layer names follow DISCIPLINE-ELEMENT (§15)", severity: MEDIUM, method: deterministic}
+  - {id: LAY-002, title: "No drawing entities on layer 0", severity: MEDIUM, method: deterministic}
+  - {id: LAY-003, title: "Layer lineweight in ISO office palette and matches element class (§5)", severity: MEDIUM, method: deterministic}
+  - {id: LAY-004, title: "Entity colour/lineweight/linetype ByLayer", severity: LOW, method: deterministic}
+  - {id: LAY-005, title: "Linetype matches layer class (hidden=dashed, grid=center)", severity: MEDIUM, method: deterministic}
+  - {id: LAY-006, title: "Unused layers", severity: INFO, method: deterministic}
+  # ---------------------------------------------------------------- text
+  - {id: TXT-001, title: "Printed text height >= 1.8 mm (incl. dimension text)", severity: HIGH, method: deterministic}
+  - {id: TXT-002, title: "Text styles use approved fonts", severity: MEDIUM, method: deterministic}
+  - {id: TXT-003, title: "No overlapping text (printed)", severity: HIGH, method: deterministic}
+  - {id: TXT-004, title: "Model text not visible in any viewport", severity: INFO, method: deterministic}
+  - {id: TXT-005, title: "No stretched text (width factor 1.0)", severity: LOW, method: deterministic}
+  # ---------------------------------------------------------------- dimensions
+  - {id: DIM-001, title: "Dimension override text equals measured geometry", severity: HIGH, method: deterministic}
+  - {id: DIM-002, title: "Dimension defpoints lie on drawn geometry", severity: LOW, method: deterministic}
+  - {id: DIM-003, title: "One approved dimension style in use", severity: MEDIUM, method: deterministic}
+  - {id: DIM-004, title: "Dimension text clear of other text/dimension text", severity: HIGH, method: deterministic}
+  - {id: DIM-005, title: "Dimension lines do not cross each other", severity: MEDIUM, method: deterministic}
+  - {id: DIM-006, title: "No duplicate dimensions", severity: MEDIUM, method: deterministic}
+  - {id: DIM-007, title: "Plan/section/detail views carry dimensions", severity: MEDIUM, method: deterministic}
+  # ---------------------------------------------------------------- geometry
+  - {id: GEO-001, title: "No exact duplicate geometry", severity: MEDIUM, method: deterministic}
+  - {id: GEO-002, title: "No collinear overlapping segments", severity: LOW, method: deterministic}
+  - {id: GEO-003, title: "No zero-length geometry", severity: LOW, method: deterministic}
+  - {id: GEO-004, title: "Hatch pattern prints with spacing >= 0.8 mm", severity: MEDIUM, method: deterministic}
+  - {id: GEO-005, title: "Cross-discipline clash candidates (needs human confirmation)", severity: HIGH, method: deterministic, category: engineering}
+  # ---------------------------------------------------------------- visual (PDF)
+  - {id: VIS-001, title: "PDF page count and page size match layouts", severity: HIGH, method: visual}
+  - {id: VIS-002, title: "No ink in margin band / page edge (clipping)", severity: HIGH, method: visual}
+  - {id: VIS-003, title: "No solid-black blobs from dense hatch", severity: MEDIUM, method: visual}
+  - {id: VIS-004, title: "PDF pages carry the drawing numbers of the source layouts, in order", severity: MEDIUM, method: visual}
+  # ---------------------------------------------------------------- coordination
+  - {id: CRD-001, title: "Sheet references in callouts/notes point to sheets in the set", severity: HIGH, method: deterministic, category: engineering}
+  - {id: CRD-002, title: "Levels / grids consistent across disciplines", severity: MEDIUM, method: human, category: engineering}
+  # ---------------------------------------------------------------- AI-assisted (advisory only, never approves)
+  - {id: AI-001, title: "Construction detail completeness review", severity: MEDIUM, method: ai, category: engineering}
+  - {id: AI-002, title: "Missing annotation / callout plausibility review", severity: LOW, method: ai}
+  # ---------------------------------------------------------------- human approval (never automated)
+  - {id: HUM-001, title: "Structural design & calculations approved by licensed engineer", severity: CRITICAL, method: human, category: engineering}
+  - {id: HUM-002, title: "Level 2 technical QC signed (§23)", severity: HIGH, method: human, category: engineering}
+  - {id: HUM-003, title: "Level 3 final approval / IFC release authorised (§23)", severity: CRITICAL, method: human, category: engineering}

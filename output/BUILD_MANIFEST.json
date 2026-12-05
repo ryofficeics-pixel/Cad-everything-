@@ -1,8 +1,8 @@
 {
- "build_id": "B-20261205T173131Z-cfca68",
- "created_utc": "2026-12-05T17:31:31+00:00",
+ "build_id": "B-20261205T173822Z-47c62a",
+ "created_utc": "2026-12-05T17:38:22+00:00",
  "git": {
-  "commit": "219a80d998317adb71c552435b4da2b97eacd99b",
+  "commit": "765b6e21d68743e73037616f136596ffcceacb41",
   "branch": "ccr-4e6ea193-bsn1p4",
   "source_dirty": false,
   "dirty_files": []
@@ -38,18 +38,18 @@
   "pkscad/sheets_arch.py": "f6676b22409458a4d800d64ceb8a04310cc345e51b5655f369cfb0f2ffde5cf2",
   "pkscad/sheets_axo.py": "45dd8a8a28225a6ee410488e6c8b6989d4e278f9324bbadf20bb1689939284d9",
   "pkscad/sheets_detail.py": "9a361f0800d529d2fa411145b4f1705b06f52e5cff6841e651052f97bd935868",
-  "pkscad/sheets_me.py": "8b02e85d88a6043688c4f2b12346d05f50b306145fb9241a131a4f4ceafd3c72",
+  "pkscad/sheets_me.py": "ef9822807d863257dc851e4d191b3963fb0f239243ebfd5295e248acce686095",
   "pkscad/sheets_steel.py": "20396175f4d9fc4a4effd101e975119bcb8a7c8f052facbecac6782130843882",
   "pkscad/sheets_struct.py": "e50ce1f3aa3700979ff456190d8d2c0ab88b6181adb6879f6a8c3a7d09a4ce13",
   "pkscad/views.py": "dbeabd0b5955b01bb82220384e01f0fed0510215235898c106310ee10fd8abc4"
  },
  "outputs_sha256": {
-  "output/PKS2-SET-REV00.dxf": "c76711acd65eccde22241b7ed48ea8fdcd7ab0ef971456cc4cf958c18dc4e41e",
-  "output/PKS2-SET-REV00.pdf": "8442662a80a14aa1c439c61f633bbd6d223907baa5dd13a7b8cd5ac6bae9ea39",
-  "output/PKS2-SET-REV00.dwg": "80b940a44835127595688678dc44ef9b47bc3ec2ce11358f2ae96701c2409535",
+  "output/PKS2-SET-REV00.dxf": "8e8933b50d6d43c63b99919d0d8212d1ca721a0f9b608e8d54348c97313dc603",
+  "output/PKS2-SET-REV00.pdf": "6bc8b790e31cdf1cfb32cdc17237c1ce1f4d7d68f5c54c0e9fa286cd7565d0c8",
+  "output/PKS2-SET-REV00.dwg": "0f1a66a4e812bd75d3642678a115079dbf3b739b70a493f7163e5c61c2452662",
   "output/PKS2-3D-REV00.obj": "f7cb932b03d9c1f14089ef79395d1af5b9ff8fd95dcd9eba65deab35d8c9d12d",
   "output/PKS2-3D-REV00.dae": "1075da1c1a06eb0d7ca8573d61d356a4e8c47a218229ab088127732666afce01",
-  "output/PKS2-3D-REV00.dxf": "2d198175cfa7aa4c55c6b517b5a146bb10ebe722ba8a19c5d23d117f9f502d34"
+  "output/PKS2-3D-REV00.dxf": "0d1a970511700856b080ae8ec102ab03ff7e9a1bb969de621f4a15fe14301d7b"
  },
  "sheets": [
   "PKS2-G-001",
@@ -1537,5 +1537,5 @@
  "cleanup": true,
  "only": null,
  "dwg": "cadcraft-cli exit 0",
- "seconds": 165.3
+ "seconds": 165.1
 }

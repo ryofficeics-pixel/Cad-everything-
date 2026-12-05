@@ -1,8 +1,8 @@
 {
- "run_id": "QA-20261205T173258-06f844",
- "started_utc": "2026-12-05T17:32:58+00:00",
+ "run_id": "QA-20261205T174102-f17ffb",
+ "started_utc": "2026-12-05T17:41:02+00:00",
  "git": {
-  "commit": "5714a61adb480ef1456ebd17b77193a00ce765b4",
+  "commit": "85711d1559e7dab6146977fc8910ad257038a053",
   "branch": "ccr-4e6ea193-bsn1p4",
   "source_dirty": false,
   "dirty_files": []
@@ -22,7 +22,7 @@
   "CAD_LAYER_STANDARD.yaml": "03ef35c37d951e2fd9211049eaf992bdf0e91715d2fd95af091b985ddda10a01",
   "CAD_DIMENSION_RULES.yaml": "76e2b73daef26f898b92fa39afd8c4ee03090ac58bc09f93269d8173c09bdb4d"
  },
- "build_id": "B-20261205T173131Z-cfca68",
+ "build_id": "B-20261205T173822Z-47c62a",
  "build_link": "PASS (files under test are the build's outputs)",
  "coverage": {
   "checks_total": 62,
@@ -73,7 +73,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 6,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -82,7 +82,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 19,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -91,7 +91,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 12,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -100,7 +100,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 4,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -109,7 +109,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 4,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -118,7 +118,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 13,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -127,7 +127,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 15,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -136,7 +136,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 17,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -145,7 +145,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 20,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -154,7 +154,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 32,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -163,7 +163,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 38,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -172,7 +172,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 9,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -181,7 +181,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 12,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -190,7 +190,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 25,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -199,7 +199,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 5,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -208,7 +208,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 4,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -217,7 +217,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 6,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -226,7 +226,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 39,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -235,7 +235,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 4,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -244,7 +244,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 12,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -253,7 +253,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 12,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -262,7 +262,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 19,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -271,7 +271,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 2,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
@@ -289,16 +289,16 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 0,
+   "LOW": 6,
    "INFO": 0,
    "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
   },
-  "(model space / not mapped to a sheet)": {
+  "(model space, outside every viewport)": {
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 338,
+   "LOW": 3,
    "INFO": 1
   }
  },
@@ -321,11 +321,11 @@
   "INFO": 1
  },
  "source_hashes": {
-  "output/PKS2-SET-REV00.dxf": "c76711acd65eccde22241b7ed48ea8fdcd7ab0ef971456cc4cf958c18dc4e41e",
-  "output/PKS2-SET-REV00.pdf": "8442662a80a14aa1c439c61f633bbd6d223907baa5dd13a7b8cd5ac6bae9ea39"
+  "output/PKS2-SET-REV00.dxf": "8e8933b50d6d43c63b99919d0d8212d1ca721a0f9b608e8d54348c97313dc603",
+  "output/PKS2-SET-REV00.pdf": "6bc8b790e31cdf1cfb32cdc17237c1ce1f4d7d68f5c54c0e9fa286cd7565d0c8"
  },
  "source_unchanged": true,
- "seconds": 25.2,
+ "seconds": 25.5,
  "evidence_images": {},
  "disclaimer": "PASS does not equal engineering approval. IFC release requires authorized human technical approval (ICS-ENG-CAD-STD-001 \u00a723 Level 2 + Level 3).",
  "checks": [
@@ -6646,5 +6646,5 @@
  ],
  "previews": 26,
  "crops": 0,
- "finished_utc": "2026-12-05T17:33:23+00:00"
+ "finished_utc": "2026-12-05T17:41:27+00:00"
 }

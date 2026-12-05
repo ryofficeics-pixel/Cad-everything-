@@ -145,7 +145,8 @@ def per_sheet(d, findings) -> dict:
         for lay in lays or [None]:
             (res[lay] if lay in res else other)[f.severity] += 1
     for n, c in res.items():
-        c["auto_status"] = "FAIL" if (c["CRITICAL"] or c["HIGH"]) else ("CONDITIONAL" if c["MEDIUM"] else "PASS")
+        c["auto_status"] = "FAIL" if (c["CRITICAL"] or c["HIGH"]) else (
+            "CONDITIONAL" if c["MEDIUM"] else ("PASS, LOW open" if c["LOW"] else "PASS"))
         c["human_visual_review"] = "MANUAL_REVIEW"
     res["(model space, outside every viewport)"] = other
     return res

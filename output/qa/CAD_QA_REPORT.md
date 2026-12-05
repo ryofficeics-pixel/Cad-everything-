@@ -14,13 +14,13 @@ Date 2026-12-05 · target status **IFA** · engine icsqa (ICS-ENG-CAD-STD-001 Re
 |---:|---:|---:|---:|---:|
 | 0 | 0 | 0 | 338 | 1 |
 
-Run **QA-20261205T173258-06f844** · build **B-20261205T173131Z-cfca68** (PASS (files under test are the build's outputs)) · commit `5714a61adb48` · started 2026-12-05T17:32:58+00:00
+Run **QA-20261205T174102-f17ffb** · build **B-20261205T173822Z-47c62a** (PASS (files under test are the build's outputs)) · commit `85711d1559e7` · started 2026-12-05T17:41:02+00:00
 
 Findings: **339** · checks executed 55/62 (88.7%) · sheets auto-inspected 26/26 · sheets human-signed-off 0/26 · previews 26 · finding crops 0
 
 > Score = quality index (all findings counted, capped per rule; CRITICAL caps it at 49, HIGH at 69, MEDIUM at 89). It is not an approval and never overrides the counts above.
 
-Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 25.2 s.
+Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 25.5 s.
 
 ## Coverage (automated vs manual)
 
@@ -36,32 +36,32 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | Sheet | CRIT | HIGH | MED | LOW | INFO | Auto | Human |
 |---|---:|---:|---:|---:|---:|---|---|
 | PKS2-G-001 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-101 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-102 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-103 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-104 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-105 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-201 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-202 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-203 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-204 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-301 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-302 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-401 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-501 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-502 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-601 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-S-101 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-S-102 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-S-103 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-S-501 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-S-502 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-S-503 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-S-504 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-ME-101 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-101 | 0 | 0 | 0 | 6 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-102 | 0 | 0 | 0 | 19 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-103 | 0 | 0 | 0 | 12 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-104 | 0 | 0 | 0 | 4 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-105 | 0 | 0 | 0 | 4 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-201 | 0 | 0 | 0 | 13 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-202 | 0 | 0 | 0 | 15 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-203 | 0 | 0 | 0 | 17 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-204 | 0 | 0 | 0 | 20 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-301 | 0 | 0 | 0 | 32 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-302 | 0 | 0 | 0 | 38 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-401 | 0 | 0 | 0 | 9 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-501 | 0 | 0 | 0 | 12 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-502 | 0 | 0 | 0 | 25 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-A-601 | 0 | 0 | 0 | 5 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-S-101 | 0 | 0 | 0 | 4 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-S-102 | 0 | 0 | 0 | 6 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-S-103 | 0 | 0 | 0 | 39 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-S-501 | 0 | 0 | 0 | 4 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-S-502 | 0 | 0 | 0 | 12 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-S-503 | 0 | 0 | 0 | 12 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-S-504 | 0 | 0 | 0 | 19 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-ME-101 | 0 | 0 | 0 | 2 | 0 | PASS | MANUAL_REVIEW |
 | PKS2-ME-102 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-ME-501 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| (model space / not mapped to a sheet) | 0 | 0 | 0 | 338 | 1 | - | - |
+| PKS2-ME-501 | 0 | 0 | 0 | 6 | 0 | PASS | MANUAL_REVIEW |
+| (model space, outside every viewport) | 0 | 0 | 0 | 3 | 1 | - | - |
 
 ## Checks
 

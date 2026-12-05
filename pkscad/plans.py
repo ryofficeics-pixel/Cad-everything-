@@ -198,7 +198,7 @@ def draw_frame(s: Sheet, p, title, sheet_no, notes, x0, y0):
         (yb + 7500, [("JUDUL GAMBAR", 180), (title, 400)]),
         (yb + 5000, [("SKALA / KERTAS", 180), ("1 : 100  /  A3", 300)]),
         (yb + 3200, [("TANGGAL", 180), (p["date"], 250)]),
-        (yb + 1600, [("NO. GAMBAR", 180), (sheet_no, 350)]),
+        (yb + 1900, [("NO. GAMBAR", 180), (sheet_no, 350)]),
     ]
     for ytop, items in rows:
         s.line((tbx0, ytop), (tbx1, ytop), "A-FRAME")
@@ -206,7 +206,19 @@ def draw_frame(s: Sheet, p, title, sheet_no, notes, x0, y0):
         for txt, hh in items:
             s.text(txt, tbx0 + 250, yy, h=hh, align=TA.TOP_LEFT)
             yy -= hh * 1.75
-    s.text(p["status"], (tbx0 + tbx1) / 2, yb + 500, h=230)
+    s.text(p["status"], tbx1 - 250, yb + 400, h=200, align=TA.BOTTOM_RIGHT)
+    if p.get("logo"):                      # company logo in the top slot of the title block
+        logo = Path(p["logo"])
+        w_img, h_img = p.get("logo_px", (2688, 694))
+        lw = 5800
+        lh = lw * h_img / w_img
+        doc = s.msp.doc
+        doc.set_raster_variables(frame=0)
+        idef = doc.add_image_def(filename=logo.name, size_in_pixel=(w_img, h_img))  # beside the DXF
+        s.msp.add_image(idef, insert=s.p((tbx0 + tbx1 - lw) / 2, yt - 900 - lh / 2), size_in_units=(lw, lh),
+                        dxfattribs={"layer": "A-FRAME"})
+    if p.get("contractor"):
+        s.text(p["contractor"], (tbx0 + tbx1) / 2, yt - 1950, h=180)
     s.text("Ref: " + p["ref"], tbx0 + 250, yt - 5000, h=170, align=TA.TOP_LEFT)
 
 

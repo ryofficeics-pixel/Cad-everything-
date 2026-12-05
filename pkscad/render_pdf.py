@@ -21,13 +21,25 @@ from pkscad.plans import frames  # noqa: E402
 MM = 1 / 25.4
 
 
-def render(dxf_path: str, pdf_path: str):
+def render(dxf_path: str, pdf_path: str, frame_list=None):
+    import os
+    from pathlib import Path
+    dxf_path, pdf_path = str(Path(dxf_path).resolve()), str(Path(pdf_path).resolve())
+    cwd = os.getcwd()
+    os.chdir(Path(dxf_path).parent)        # raster images are referenced beside the DXF
+    try:
+        _render(dxf_path, pdf_path, frame_list)
+    finally:
+        os.chdir(cwd)
+
+
+def _render(dxf_path, pdf_path, frame_list):
     doc = ezdxf.readfile(dxf_path)
     msp = doc.modelspace()
     cfg = Configuration(background_policy=BackgroundPolicy.WHITE, color_policy=ColorPolicy.BLACK,
                         line_policy=LinePolicy.ACCURATE, min_lineweight=0.18)
     with PdfPages(pdf_path) as pdf:
-        for x0, y0, x1, y1 in frames():
+        for x0, y0, x1, y1 in (frame_list or frames()):
             fig = plt.figure(figsize=(420 * MM, 297 * MM))
             ax = fig.add_axes((0, 0, 1, 1))
             ctx = RenderContext(doc)

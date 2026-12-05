@@ -1,0 +1,61 @@
+# Gudang 2 PKS — denah dari DWG owner (23-11-2026), elevasi mengikuti kesepakatan chat:
+# Lt1 ±0.00, Lt2 +4.20, plafon +8.00, ring balok +8.20.
+# Frame gambar = orientasi owner: kanan = Utara, atas = Barat. (0,0) = as 1/D (sudut Selatan-Timur).
+source: "source/DENAH PKS GUDANG 2.dwg"
+output: denah_gudang2
+north_angle: -90
+project:
+  name: "GUDANG 2 PKS - PERLUASAN (ADD 1)"
+  owner: "PT Perintis Karya Sentosa (KIC)"
+  ref: "DWG owner 23-11-2026 + RAB Q-STK-020X26 rev 6"
+  date: "05-12-2026"
+  status: "DRAFT REV A - UNTUK APPROVAL"
+  contractor: "PT. Solusi Teknologi Konstruksi"
+  logo: "assets/logo/stk.png"
+  logo_px: [2688, 694]
+skip_layers: [KOP, "KOP LUAR"]
+skip_texts: ["FFL"]
+grid:
+  x: {labels: ["1", "2", "3", "4"], pos: [0, 5800, 11500, 17200]}   # Selatan -> Utara
+  y: {labels: ["D", "C", "B", "A"], pos: [0, 5000, 10000, 15000]}   # Timur -> Barat
+notes:
+  - "1. Geometri sesuai DWG owner;"
+  - "   satuan mm, ukuran as ke as."
+  - "2. Elevasi: Lt1 ±0.00, Lt2 +4.20,"
+  - "   plafon +8.00, ring balok +8.20"
+  - "   (DWG owner: FFL +4.00 -> diubah)."
+  - "3. Tangga: 2 x 12 tanjakan 175 mm,"
+  - "   antrede 300 mm, bordes 1000."
+  - "4. Kolom Lt1 sesuai RAB E.15 (beton"
+  - "   35x35); DWG owner simbol baja WF"
+  - "   -> perlu konfirmasi."
+  - "5. Atap pelana, bubungan pada as"
+  - "   x=10000; Selatan 15°, Utara 20°."
+sheets:
+  - sheet_no: A-101
+    title: "DENAH LANTAI 1 - PARKIR"
+    origin: [5893, 20297]
+    region: [1000, 8500, 30500, 40000]
+    frame: [-7900, -8300]
+    north_at: [23700, 17000]
+    labels:
+      - {at: [8650, 8300], h: 300, lines: ["PARKIRAN GEDUNG 2", "±0.00", "258 m²  -  12 SRP"]}
+    notes:
+      - "6. Area luar sisi Timur (5000 x 5800"
+      - "   + 2000 x 3125) sesuai DWG owner;"
+      - "   fungsi/akses kendaraan: TBD."
+  - sheet_no: A-102
+    title: "DENAH LANTAI 2"
+    origin: [37813, 19931]
+    region: [32500, 8500, 62000, 40000]
+    frame: [-7900, -8300]
+    north_at: [23700, 17000]
+    labels:
+      - {at: [8600, 8300], h: 350, lines: ["HALL", "+4.20", "258 m²   plafon +8.00"]}
+      - {at: [2250, -1000], h: 220, lines: ["RUANG 1", "+4.20", "13,5 m²"]}
+      - {at: [8600, -1500], h: 180, lines: ["RUANG 2", "+4.20", "11,2 m²"]}
+    notes:
+      - "6. Lt2 tanpa kolom tengah (kolom"
+      - "   hanya di keliling, sesuai DWG)."
+      - "7. Bukaan 1300 antara Ruang 1 &"
+      - "   shaft: fungsi TBD."

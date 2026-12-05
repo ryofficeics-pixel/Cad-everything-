@@ -254,8 +254,11 @@ def layer_checks(d: Drawing, R: Rules):
 
     c = R.check("LAY-004", M)
     cnt, first = Counter(), {}
+    exempt = set(R.param("bylayer_exempt_layers", []) or [])
     for lay in doc.layouts:
         for e in lay.query(DRAW_TYPES):
+            if e.dxf.layer in exempt:
+                continue
             for prop, dflt in (("color", 256), ("lineweight", -1), ("linetype", "BYLAYER")):
                 v = e.dxf.get(prop, dflt)
                 if (v.upper() if isinstance(v, str) else v) != dflt:

@@ -9,7 +9,16 @@ from ezdxf.addons.drawing import Frontend, RenderContext, layout
 from ezdxf.addons.drawing.config import ColorPolicy, Configuration, LineweightPolicy
 from ezdxf.addons.drawing.pymupdf import PyMuPdfBackend
 
-CFG = Configuration(color_policy=ColorPolicy.BLACK, lineweight_policy=LineweightPolicy.ABSOLUTE)
+# monochrome plot (everything black) except the vector logo on G-LOGO, which keeps its true colours
+CFG = Configuration(color_policy=ColorPolicy.COLOR, lineweight_policy=LineweightPolicy.ABSOLUTE)
+COLOR_LAYERS = {"G-LOGO"}
+
+
+def _mono_except_logo(entity, props):
+    if entity.dxf.layer in COLOR_LAYERS and getattr(entity, "rgb", None):
+        props.color = "#%02x%02x%02x" % tuple(entity.rgb)
+    else:
+        props.color = "#000000"
 
 
 @contextmanager
@@ -24,7 +33,9 @@ def cwd(path):
 
 def _backend(doc, ps):
     be = PyMuPdfBackend()
-    Frontend(RenderContext(doc), be, config=CFG).draw_layout(ps, finalize=True)
+    fe = Frontend(RenderContext(doc), be, config=CFG)
+    fe.push_property_override_function(_mono_except_logo)
+    fe.draw_layout(ps, finalize=True)
     return be, layout.Page.from_dxf_layout(ps)
 
 

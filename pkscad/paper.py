@@ -329,6 +329,25 @@ def scale_label(sheet: Sheet):
     return "AS SHOWN"
 
 
+def draw_vector_logo(space, png: Path, x0: float, y0: float, width: float):
+    """Logo as solid true-colour HATCHes (traced once, cached JSON; see logo_vector), defined once as block
+    LOGO-<name> in unit width and inserted on layer G-LOGO with scale = width."""
+    from pkscad.logo_vector import load_or_trace
+    doc = space.doc
+    if "G-LOGO" not in doc.layers:
+        doc.layers.add("G-LOGO", color=7, lineweight=13)
+    name = "LOGO-" + png.stem.upper()
+    if name not in doc.blocks:
+        blk = doc.blocks.new(name)
+        for sh in load_or_trace(png)["shapes"]:
+            h = blk.add_hatch(color=256, dxfattribs={"layer": "G-LOGO"})
+            h.rgb = tuple(sh["rgb"])
+            h.paths.add_polyline_path([tuple(q) for q in sh["outer"]], is_closed=True, flags=1)
+            for hole in sh["holes"]:
+                h.paths.add_polyline_path([tuple(q) for q in hole], is_closed=True, flags=0)
+    space.add_blockref(name, (x0, y0), dxfattribs={"layer": "G-LOGO", "xscale": width, "yscale": width})
+
+
 def draw_frame(s: Sheet, p: dict, title: str, sheet_no: str, notes, n: int, total: int, discipline: str):
     """A3 border (binding 20 mm, others 10 mm) + title block per §3.4 / ISO 7200."""
     with s.paper():
@@ -353,14 +372,18 @@ def draw_frame(s: Sheet, p: dict, title: str, sheet_no: str, notes, n: int, tota
         y = by1
         # logo + contractor
         if p.get("logo"):
-            logo = Path(p["logo"])
+            logo = Path(p.get("logo_root", ".")) / p["logo"]
             wi, hi = p.get("logo_px", (2688, 694))
             lw = 5600
             lh = lw * hi / wi
-            s.doc.set_raster_variables(frame=0)
-            idef = s.doc.add_image_def(filename=logo.name, size_in_pixel=(wi, hi))
-            s.ps.add_image(idef, insert=s.p((t0 + t1 - lw) / 2, y - 250 - lh), size_in_units=(lw / 100, lh / 100),
-                           dxfattribs={"layer": "G-TITLE"})
+            x0, y0 = s.p((t0 + t1 - lw) / 2, y - 250 - lh)
+            if p.get("logo_mode", "vector") == "vector":
+                draw_vector_logo(s.ps, logo, x0, y0, lw / 100)
+            else:                                  # raster IMAGE = external file reference
+                s.doc.set_raster_variables(frame=0)
+                idef = s.doc.add_image_def(filename=logo.name, size_in_pixel=(wi, hi))
+                s.ps.add_image(idef, insert=(x0, y0), size_in_units=(lw / 100, lh / 100),
+                               dxfattribs={"layer": "G-TITLE"})
             y -= 250 + lh
         s.text(p.get("contractor", ""), (t0 + t1) / 2, y - 300, h=180, layer="G-TITLE")
         y -= 600

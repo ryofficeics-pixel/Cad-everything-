@@ -124,9 +124,7 @@ def main(argv):
     out.mkdir(parents=True, exist_ok=True)
     spec = yaml.safe_load(spec_path.read_text())
     root = spec_path.parent.parent
-    logo = spec["project"].get("logo")
-    if logo:
-        shutil.copy(root / logo, out / Path(logo).name)
+    spec["project"]["logo_root"] = str(root)     # logo is vectorised into the DXF; no PNG to ship
     doc, names = build(spec, root, only)
     stem = f"{spec['project'].get('code', 'PKS2')}-SET-REV{spec['project'].get('rev', '00')}"
     if only:

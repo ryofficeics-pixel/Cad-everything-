@@ -37,6 +37,7 @@ params:
   clash_pairs: [[S, M], [S, E], [S, P], [S, FP], [M, E], [M, P]]
   blob_dark_ratio: 0.55           # visual: fraction of dark pixels in a 10x10 mm cell
   edge_band_mm: 3.0
+  bylayer_exempt_layers: [G-LOGO]   # documented exception: brand logo keeps true colours (LAY-004)
 rules:
   # ---------------------------------------------------------------- parser
   - {id: PAR-001, title: "DXF structure audit (ezdxf auditor)", severity: HIGH, method: deterministic}

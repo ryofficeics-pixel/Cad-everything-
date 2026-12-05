@@ -192,7 +192,7 @@ def me_lt2(s: Sheet):
         v.cut_rect(x - 300, y - 100, x + 300, y + 100, "SOLID", outline="M-ELEC")
         v.text(t, x, y + 350, h=170)
     v.poly([(1000, 1300), (16200, 1300), (16200, 14150), (1000, 14150)], "M-TRAY", closed=True)
-    v.line((8600, 1300), (8600, 14150), "M-TRAY")
+    v.line((10000, 1300), (10000, 14150), "M-TRAY")     # between lamp columns: clear of SD / outlet symbols
     v.line((6650, 600), (6650, 1300), "M-TRAY")
     room_labels(v)
     rows = [

@@ -8,6 +8,8 @@ params:
   paper_mm: [420, 297]            # A1: all sheets A3
   frame_mm: [20, 10, 410, 287]    # inside border: binding 20, others 10 (§3.2)
   min_text_mm: 1.8                # §7.2
+  min_plot_lw_mm: 0.13            # ISO 128 thinnest plotted line (VIS-006)
+  min_lw_classes: 3               # visible lineweight hierarchy per sheet (VIS-006)
   preferred_scales: [1, 2, 5, 10, 20, 25, 50, 75, 100, 125, 150, 200, 500]   # §4.1 + A1
   scale_tol: 0.005
   number_regex: '^[A-Z0-9]+-(A|S|C|M|E|P|FP|L|G|X|ME)-\d{3}$'   # §18.1
@@ -97,7 +99,8 @@ rules:
   - {id: VIS-001, title: "PDF page count and page size match layouts", severity: HIGH, method: visual}
   - {id: VIS-002, title: "No ink in margin band / page edge (clipping)", severity: HIGH, method: visual}
   - {id: VIS-003, title: "No solid-black blobs from dense hatch", severity: MEDIUM, method: visual}
-  - {id: VIS-004, title: "PDF pages carry the drawing numbers of the source layouts, in order", severity: MEDIUM, method: visual}
+  - {id: VIS-004, title: "PDF pages carry the drawing numbers of the source layouts, in order (OCR of the title-block number)", severity: MEDIUM, method: visual}
+  - {id: VIS-006, title: "Plotted stroke widths >= min_plot_lw_mm and >= 3 lineweight classes per sheet (PDF vectors)", severity: MEDIUM, method: visual}
   - {id: VIS-005, title: "Every printed DXF text (incl. dimension text) has ink at its place in the PDF", severity: HIGH, method: visual}
   # ---------------------------------------------------------------- HARDCORE VISUAL AUDIT (A2: release blocker)
   - {id: HVA-001, title: "Leader line does not cross any text except its own", severity: HIGH, method: deterministic}

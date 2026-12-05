@@ -10,7 +10,9 @@ from ezdxf.addons.drawing.config import ColorPolicy, Configuration, LineweightPo
 from ezdxf.addons.drawing.pymupdf import PyMuPdfBackend
 
 # monochrome plot (everything black) except the vector logo on G-LOGO, which keeps its true colours
-CFG = Configuration(color_policy=ColorPolicy.COLOR, lineweight_policy=LineweightPolicy.ABSOLUTE)
+MIN_LW_MM = 0.13                       # ISO 128 thinnest plotted line; checked on the PDF by VIS-006
+CFG = Configuration(color_policy=ColorPolicy.COLOR, lineweight_policy=LineweightPolicy.ABSOLUTE,
+                    min_lineweight=MIN_LW_MM * 300 / 25.4)   # ezdxf unit: 1/300 inch
 COLOR_LAYERS = {"G-LOGO"}
 
 

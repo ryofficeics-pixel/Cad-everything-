@@ -68,7 +68,8 @@ def base(number="TST-A-101", title="DENAH", vp_scale=100, dims=True, scale_text=
     return doc, msp, ps
 
 
-def render_pdf(doc, pdf: Path):
+def render_pdf(doc, pdf: Path, min_lw_mm: float | None = 0.13):
+    """Same plot settings as production (pkscad.render_layouts: min plotted line 0.13 mm) unless min_lw_mm=None."""
     import pymupdf
     from ezdxf.addons.drawing import Frontend, RenderContext, layout
     from ezdxf.addons.drawing.config import ColorPolicy, Configuration, LineweightPolicy
@@ -78,7 +79,8 @@ def render_pdf(doc, pdf: Path):
         if ps.name == "Model":
             continue
         be = PyMuPdfBackend()
-        cfg = Configuration(color_policy=ColorPolicy.BLACK, lineweight_policy=LineweightPolicy.ABSOLUTE)
+        cfg = Configuration(color_policy=ColorPolicy.BLACK, lineweight_policy=LineweightPolicy.ABSOLUTE,
+                            min_lineweight=min_lw_mm * 300 / 25.4 if min_lw_mm else None)
         Frontend(RenderContext(doc), be, config=cfg).draw_layout(ps, finalize=True)
         from ezdxf.math import BoundingBox2d
         page = layout.Page(420, 297, layout.Units.mm, margins=layout.Margins.all(0))
@@ -242,6 +244,7 @@ FIXTURES = {
     "leader_void": (f_leader_void, {}),
     "thick_dims": (f_thick_dims, {}),
     "large": (f_large, {}),
+    "thin_lines": (f_clean, {}),          # clean sheet plotted without the 0.13 mm minimum -> VIS-006
 }
 
 
@@ -256,7 +259,7 @@ def build(out: Path, names=None, pdf=True):
         p = out / f"{n}.dxf"
         doc.saveas(p)
         if pdf and n not in ("large", "missing_refs"):
-            render_pdf(doc, out / f"{n}.pdf")
+            render_pdf(doc, out / f"{n}.pdf", None if n == "thin_lines" else 0.13)
         made[n] = p
     return made
 

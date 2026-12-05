@@ -1,0 +1,1554 @@
+{
+ "build_id": "B-20261205T172646Z-2cb213",
+ "created_utc": "2026-12-05T17:26:46+00:00",
+ "git": {
+  "commit": "dac743568d33d5c7bea01176462437317f8ce4f9",
+  "branch": "ccr-4e6ea193-bsn1p4",
+  "source_dirty": true,
+  "dirty_files": [
+   "M icsqa/CAD_DELIVERY_GATE.py",
+   " M icsqa/CAD_RULES.yaml",
+   " M icsqa/CAD_VISUAL_QA.py",
+   " M icsqa/core.py",
+   " M icsqa/tests/make_fixtures.py",
+   " M icsqa/tests/test_engine.py",
+   " M pkscad/cleanup.py",
+   " M pkscad/drawset.py",
+   " M pkscad/render_layouts.py",
+   " M pkscad/sheets_detail.py",
+   " M pkscad/sheets_me.py",
+   " M pkscad/sheets_struct.py"
+  ]
+ },
+ "tools": {
+  "python": "3.13.18",
+  "ezdxf": "1.4.5",
+  "pymupdf": "2.2",
+  "shapely": "2.2.0",
+  "numpy": "2.5.3",
+  "matplotlib": "3.11.2",
+  "yaml": "6.0.3",
+  "tesseract": "tesseract 5.3.4"
+ },
+ "inputs_sha256": {
+  "specs/gudang2_pks.yaml": "04caca36eba8c8de726773407dbf229045bfb4a7018060eb255faca1c98d227e",
+  "source/DENAH PKS GUDANG 2.dwg": "7820f32bb202756f2bac282753953c0280db0ac7ce4333f6ae2e15034e8ffc8b",
+  "pkscad/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pkscad/cleanup.py": "8e57abed2af53ec7379d142d6c7e089ee19dcbb6d18cb2515b0441b9c62652d8",
+  "pkscad/declutter.py": "55cc239a561c2c77487a491b3c0dc81e88ca9f42c4d83036d318613eb3cbbed3",
+  "pkscad/drawset.py": "7eabf8686741670ea4ef11443483863da9410a7ffa885d969c1990dfbced93e2",
+  "pkscad/logo_vector.py": "ef074a7f854b08dfa75ee091cd1ebd8646323f8c7468bf72600099c156faedf2",
+  "pkscad/manifest.py": "14e16fd1226370ca07f0dad07d5e84a8a50993727df7e84354b007bc0dd711de",
+  "pkscad/model.py": "25e1bd47c587f7143f9e5c0bedb133ea862400c442204ca6adde4faf9373457b",
+  "pkscad/model3d.py": "0daf1a77c1c280c22dd11bff484acd44f691131a945bcc1c43e2ac123eb125d3",
+  "pkscad/paper.py": "8be7524458bc9cc1c28addf01985e943394bf1352b2f2df51e695dde53a07fd5",
+  "pkscad/people.py": "88a1bd59ee08b2802874f8bfba05042b7d43c16103d700a4d17d98444e731d6c",
+  "pkscad/plans.py": "5904da22dc7b0882c668db2b7fc1369f38d86beb2148518074e824c3af5f23d7",
+  "pkscad/qc.py": "c2bd06172ebf0922dbc72773ba122ae65eed7a0be84e52170c02e02ff1cb8aef",
+  "pkscad/render_layouts.py": "d90686dcbd8af52841f359488d3e4acde584c2cbd547ea081f04be1336d7b582",
+  "pkscad/render_pdf.py": "63c7b400b8c3e481819c960f5fc71e99ad8dd97bcd6b314cfa2909fe53898075",
+  "pkscad/rework.py": "7b6fb5bc3774514a054f52b7b41cc1ea882d803aa2aaab112972e11263776914",
+  "pkscad/sheets_arch.py": "f6676b22409458a4d800d64ceb8a04310cc345e51b5655f369cfb0f2ffde5cf2",
+  "pkscad/sheets_axo.py": "45dd8a8a28225a6ee410488e6c8b6989d4e278f9324bbadf20bb1689939284d9",
+  "pkscad/sheets_detail.py": "9a361f0800d529d2fa411145b4f1705b06f52e5cff6841e651052f97bd935868",
+  "pkscad/sheets_me.py": "8b02e85d88a6043688c4f2b12346d05f50b306145fb9241a131a4f4ceafd3c72",
+  "pkscad/sheets_steel.py": "20396175f4d9fc4a4effd101e975119bcb8a7c8f052facbecac6782130843882",
+  "pkscad/sheets_struct.py": "e50ce1f3aa3700979ff456190d8d2c0ab88b6181adb6879f6a8c3a7d09a4ce13",
+  "pkscad/views.py": "dbeabd0b5955b01bb82220384e01f0fed0510215235898c106310ee10fd8abc4"
+ },
+ "outputs_sha256": {
+  "output/PKS2-SET-REV00.dxf": "bdce88233f65c32ab436ce24a878e3e4c5756982b431bf6fb76fc42d97a1b315",
+  "output/PKS2-SET-REV00.pdf": "338d2c7fb222c9ff52e2c4dd8f88499b9ac0684fb54f6cf462cc81bc3004b03f",
+  "output/PKS2-SET-REV00.dwg": "535bfb4e1b5d729bec502e75df792963771bdae7b8215131d3d872cd854f9dd3",
+  "output/PKS2-3D-REV00.obj": "f7cb932b03d9c1f14089ef79395d1af5b9ff8fd95dcd9eba65deab35d8c9d12d",
+  "output/PKS2-3D-REV00.dae": "1075da1c1a06eb0d7ca8573d61d356a4e8c47a218229ab088127732666afce01",
+  "output/PKS2-3D-REV00.dxf": "ebcea095160d289f6f3adca5918b55c6d8b37fbf491a3cdf59a6b50bef21ce18"
+ },
+ "sheets": [
+  "PKS2-G-001",
+  "PKS2-A-101",
+  "PKS2-A-102",
+  "PKS2-A-103",
+  "PKS2-A-104",
+  "PKS2-A-105",
+  "PKS2-A-201",
+  "PKS2-A-202",
+  "PKS2-A-203",
+  "PKS2-A-204",
+  "PKS2-A-301",
+  "PKS2-A-302",
+  "PKS2-A-401",
+  "PKS2-A-501",
+  "PKS2-A-502",
+  "PKS2-A-601",
+  "PKS2-S-101",
+  "PKS2-S-102",
+  "PKS2-S-103",
+  "PKS2-S-501",
+  "PKS2-S-502",
+  "PKS2-S-503",
+  "PKS2-S-504",
+  "PKS2-ME-101",
+  "PKS2-ME-102",
+  "PKS2-ME-501"
+ ],
+ "sheet_count": 26,
+ "automated_corrections": {
+  "count": 134,
+  "reversible_by": "rebuild with --no-cleanup",
+  "log": [
+   {
+    "action": "explode_polyline",
+    "handle": "11EA",
+    "layer": "E-CABLE",
+    "segments": 2
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "16E2",
+    "layer": "A-VIS",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "16E6",
+    "layer": "A-VIS",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "16EA",
+    "layer": "A-VIS",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "16ED",
+    "layer": "A-VIS",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "16F0",
+    "layer": "A-HID",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1942",
+    "layer": "A-VIS-FINE",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1A41",
+    "layer": "A-VIS-FINE",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1A66",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1A6A",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1C08",
+    "layer": "A-VIS-FINE",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1C30",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1C32",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1C34",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1C38",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1C3A",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1C3C",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1DD8",
+    "layer": "A-VIS-FINE",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1DFF",
+    "layer": "A-VIS-FINE",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1E00",
+    "layer": "A-VIS-FINE",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1E27",
+    "layer": "A-VIS-FINE",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "1E87",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "2085",
+    "layer": "A-VIS-FINE",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "2098",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "209B",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "209D",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "209F",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "2157",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "2161",
+    "layer": "A-VIS",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "217D",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "21F4",
+    "layer": "A-VIS",
+    "segments": 1
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "2215",
+    "layer": "A-VIS",
+    "segments": 1
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "222F",
+    "layer": "A-VIS",
+    "segments": 1
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "2666",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "2674",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "2AE3",
+    "layer": "A-VIS",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "2B3E",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "2C45",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "2D28",
+    "layer": "A-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "2D68",
+    "layer": "A-VIS",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "E94",
+    "layer": "A-WALL-CUT",
+    "segments": 4
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "EC1",
+    "layer": "A-WALL-CUT",
+    "segments": 4
+   },
+   {
+    "action": "delete_line",
+    "handle": "117F",
+    "layer": "A-CUT",
+    "start": [
+     3010000.0,
+     -4000.0
+    ],
+    "end": [
+     3010000.0,
+     15600.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "15A7",
+    "layer": "A-VIS-FINE",
+    "start": [
+     6000950.0,
+     2100.0
+    ],
+    "end": [
+     5999950.0,
+     2100.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "15C4",
+    "layer": "A-VIS-FINE",
+    "start": [
+     5982590.0,
+     2100.0
+    ],
+    "end": [
+     5981590.0,
+     2100.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1702",
+    "layer": "A-VIS-FINE",
+    "start": [
+     6999050.0,
+     2100.0
+    ],
+    "end": [
+     7000050.0,
+     2100.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "171F",
+    "layer": "A-VIS-FINE",
+    "start": [
+     7017410.0,
+     2100.0
+    ],
+    "end": [
+     7018410.0,
+     2100.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1831",
+    "layer": "A-ROOF",
+    "start": [
+     8000000.0,
+     11136.5
+    ],
+    "end": [
+     8015600.0,
+     11136.5
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1856",
+    "layer": "A-VIS-FINE",
+    "start": [
+     8009429.0,
+     2100.0
+    ],
+    "end": [
+     8009429.0,
+     3100.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1857",
+    "layer": "A-VIS-FINE",
+    "start": [
+     8010429.0,
+     2100.0
+    ],
+    "end": [
+     8010429.0,
+     3100.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "185A",
+    "layer": "A-VIS-FINE",
+    "start": [
+     8013729.0,
+     4200.0
+    ],
+    "end": [
+     8013729.0,
+     5200.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "195E",
+    "layer": "A-ROOF",
+    "start": [
+     9004000.0,
+     11136.5
+    ],
+    "end": [
+     8984400.0,
+     11136.5
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1987",
+    "layer": "A-VIS-FINE",
+    "start": [
+     8994350.0,
+     2100.0
+    ],
+    "end": [
+     8994350.0,
+     3100.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1988",
+    "layer": "A-VIS-FINE",
+    "start": [
+     8993350.0,
+     2100.0
+    ],
+    "end": [
+     8993350.0,
+     3100.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "198B",
+    "layer": "A-VIS-FINE",
+    "start": [
+     8990050.0,
+     4200.0
+    ],
+    "end": [
+     8990050.0,
+     5200.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1A62",
+    "layer": "A-VIS",
+    "start": [
+     10000200.0,
+     4200.0
+    ],
+    "end": [
+     10017250.0,
+     4200.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1A6C",
+    "layer": "A-VIS-FINE",
+    "start": [
+     10000200.0,
+     8000.0
+    ],
+    "end": [
+     10017250.0,
+     8000.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1A6D",
+    "layer": "A-VIS-FINE",
+    "start": [
+     10000200.0,
+     4200.0
+    ],
+    "end": [
+     10017250.0,
+     4200.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1A80",
+    "layer": "A-VIS",
+    "start": [
+     10000200.0,
+     8000.0
+    ],
+    "end": [
+     10017250.0,
+     8000.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1ACE",
+    "layer": "A-VIS-FINE",
+    "start": [
+     10017410.0,
+     4200.0
+    ],
+    "end": [
+     10018410.0,
+     4200.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1C40",
+    "layer": "A-VIS-FINE",
+    "start": [
+     10999696.0,
+     8000.0
+    ],
+    "end": [
+     10984846.0,
+     8000.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1C41",
+    "layer": "A-VIS-FINE",
+    "start": [
+     10999696.0,
+     4200.0
+    ],
+    "end": [
+     10984846.0,
+     4200.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1C54",
+    "layer": "A-VIS",
+    "start": [
+     10999696.0,
+     8000.0
+    ],
+    "end": [
+     10984846.0,
+     8000.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1EF7",
+    "layer": "A-VIS-FINE",
+    "start": [
+     13005650.0,
+     2100.0
+    ],
+    "end": [
+     13005650.0,
+     3100.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1EF8",
+    "layer": "A-VIS-FINE",
+    "start": [
+     13006650.0,
+     2100.0
+    ],
+    "end": [
+     13006650.0,
+     3100.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1EFB",
+    "layer": "A-VIS-FINE",
+    "start": [
+     13009950.0,
+     4200.0
+    ],
+    "end": [
+     13009950.0,
+     5200.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1FB8",
+    "layer": "A-VIS-FINE",
+    "start": [
+     13122350.0,
+     -500.0
+    ],
+    "end": [
+     13122350.0,
+     500.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1FC3",
+    "layer": "A-VIS-FINE",
+    "start": [
+     13125650.0,
+     -500.0
+    ],
+    "end": [
+     13125650.0,
+     500.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1FC4",
+    "layer": "A-VIS-FINE",
+    "start": [
+     13126650.0,
+     -500.0
+    ],
+    "end": [
+     13126650.0,
+     500.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "1FCF",
+    "layer": "A-VIS-FINE",
+    "start": [
+     13129950.0,
+     -500.0
+    ],
+    "end": [
+     13129950.0,
+     500.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "30D2",
+    "layer": "E-CABLE",
+    "start": [
+     3010000.0,
+     15600.0
+    ],
+    "end": [
+     3017800.0,
+     15600.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "30D3",
+    "layer": "A-VIS",
+    "start": [
+     7000050.0,
+     4150.0
+    ],
+    "end": [
+     7004675.0,
+     4150.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "30D7",
+    "layer": "A-VIS",
+    "start": [
+     7005850.0,
+     4150.0
+    ],
+    "end": [
+     7007400.0,
+     4150.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "30DB",
+    "layer": "A-VIS",
+    "start": [
+     7007250.0,
+     4150.0
+    ],
+    "end": [
+     7010200.0,
+     4150.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "30E2",
+    "layer": "A-VIS",
+    "start": [
+     7010200.0,
+     8200.0
+    ],
+    "end": [
+     7010200.0,
+     4150.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "30E4",
+    "layer": "A-HID",
+    "start": [
+     7005850.0,
+     4150.0
+    ],
+    "end": [
+     7005850.0,
+     8200.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "30E6",
+    "layer": "A-HID",
+    "start": [
+     7004675.0,
+     8200.0
+    ],
+    "end": [
+     7004675.0,
+     4150.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "30E8",
+    "layer": "A-VIS-FINE",
+    "start": [
+     9002846.0,
+     4150.0
+    ],
+    "end": [
+     9002846.0,
+     8200.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "30ED",
+    "layer": "A-VIS-FINE",
+    "start": [
+     10017375.0,
+     -50.0
+    ],
+    "end": [
+     9999825.0,
+     -50.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "30EF",
+    "layer": "A-CUT",
+    "start": [
+     10000050.0,
+     8000.0
+    ],
+    "end": [
+     10000200.0,
+     8000.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "30F3",
+    "layer": "A-CUT",
+    "start": [
+     10017250.0,
+     8000.0
+    ],
+    "end": [
+     10017400.0,
+     8000.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "30F9",
+    "layer": "A-VIS-FINE",
+    "start": [
+     10984825.0,
+     -50.0
+    ],
+    "end": [
+     11000175.0,
+     -50.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "30FB",
+    "layer": "A-CUT",
+    "start": [
+     10984846.0,
+     8000.0
+    ],
+    "end": [
+     10984696.0,
+     8000.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "30FF",
+    "layer": "A-CUT",
+    "start": [
+     10984846.0,
+     8200.0
+    ],
+    "end": [
+     10984696.0,
+     8200.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3103",
+    "layer": "A-CUT",
+    "start": [
+     10984846.0,
+     10367.8
+    ],
+    "end": [
+     10984696.0,
+     10367.8
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3107",
+    "layer": "A-CUT",
+    "start": [
+     11003846.0,
+     8000.0
+    ],
+    "end": [
+     11003696.0,
+     8000.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "310B",
+    "layer": "A-CUT",
+    "start": [
+     11003846.0,
+     8200.0
+    ],
+    "end": [
+     11003696.0,
+     8200.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "310F",
+    "layer": "A-CUT",
+    "start": [
+     11003846.0,
+     10367.8
+    ],
+    "end": [
+     11003696.0,
+     10367.8
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3113",
+    "layer": "A-VIS-FINE",
+    "start": [
+     12240030.0,
+     0.0
+    ],
+    "end": [
+     12240970.0,
+     0.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3114",
+    "layer": "A-VIS-FINE",
+    "start": [
+     12240970.0,
+     0.0
+    ],
+    "end": [
+     12240970.0,
+     2270.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3115",
+    "layer": "A-VIS-FINE",
+    "start": [
+     12240970.0,
+     2270.0
+    ],
+    "end": [
+     12240030.0,
+     2270.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3116",
+    "layer": "A-VIS-FINE",
+    "start": [
+     12240030.0,
+     2270.0
+    ],
+    "end": [
+     12240030.0,
+     0.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "311A",
+    "layer": "A-VIS-FINE",
+    "start": [
+     12360030.0,
+     2270.0
+    ],
+    "end": [
+     12360030.0,
+     0.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "311C",
+    "layer": "A-VIS-FINE",
+    "start": [
+     12361177.0,
+     0.0
+    ],
+    "end": [
+     12361177.0,
+     2270.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "311E",
+    "layer": "A-VIS-FINE",
+    "start": [
+     12360798.5,
+     2270.0
+    ],
+    "end": [
+     12360798.5,
+     0.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "311F",
+    "layer": "A-VIS-FINE",
+    "start": [
+     12480030.0,
+     0.0
+    ],
+    "end": [
+     12480870.0,
+     0.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3120",
+    "layer": "A-VIS-FINE",
+    "start": [
+     12480870.0,
+     0.0
+    ],
+    "end": [
+     12480870.0,
+     2270.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3121",
+    "layer": "A-VIS-FINE",
+    "start": [
+     12480870.0,
+     2270.0
+    ],
+    "end": [
+     12480030.0,
+     2270.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3122",
+    "layer": "A-VIS-FINE",
+    "start": [
+     12480030.0,
+     2270.0
+    ],
+    "end": [
+     12480030.0,
+     0.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3123",
+    "layer": "A-CUT",
+    "start": [
+     12600000.0,
+     150.0
+    ],
+    "end": [
+     12600100.0,
+     150.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3125",
+    "layer": "A-CUT",
+    "start": [
+     12600100.0,
+     250.0
+    ],
+    "end": [
+     12600000.0,
+     250.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3129",
+    "layer": "A-VIS-FINE",
+    "start": [
+     14002300.0,
+     -50.0
+    ],
+    "end": [
+     14000175.0,
+     -50.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "312B",
+    "layer": "A-CUT",
+    "start": [
+     14000050.0,
+     5100.0
+    ],
+    "end": [
+     14000200.0,
+     5100.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "312F",
+    "layer": "A-CUT",
+    "start": [
+     14000050.0,
+     6600.0
+    ],
+    "end": [
+     14000200.0,
+     6600.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3133",
+    "layer": "A-CUT",
+    "start": [
+     14000050.0,
+     6600.0
+    ],
+    "end": [
+     14000200.0,
+     6600.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3137",
+    "layer": "A-CUT",
+    "start": [
+     14000050.0,
+     8000.0
+    ],
+    "end": [
+     14000200.0,
+     8000.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "313B",
+    "layer": "A-CUT",
+    "start": [
+     14120000.0,
+     0.0
+    ],
+    "end": [
+     14120150.0,
+     0.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "313F",
+    "layer": "A-VIS",
+    "start": [
+     14119980.0,
+     210.0
+    ],
+    "end": [
+     14120300.0,
+     210.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3145",
+    "layer": "A-CUT",
+    "start": [
+     14240300.0,
+     0.0
+    ],
+    "end": [
+     14239900.0,
+     0.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3147",
+    "layer": "A-VIS",
+    "start": [
+     14989640.9,
+     -830.1
+    ],
+    "end": [
+     14989502.1,
+     -888.8
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3148",
+    "layer": "A-VIS",
+    "start": [
+     14993698.1,
+     258.2
+    ],
+    "end": [
+     14993848.2,
+     194.7
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3149",
+    "layer": "A-VIS",
+    "start": [
+     14994122.3,
+     120.3
+    ],
+    "end": [
+     14994272.4,
+     56.8
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "314A",
+    "layer": "A-CUT",
+    "start": [
+     18000050.0,
+     -2846.0
+    ],
+    "end": [
+     18000200.0,
+     -2846.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "314B",
+    "layer": "A-CUT",
+    "start": [
+     18000200.0,
+     -2846.0
+    ],
+    "end": [
+     18000200.0,
+     -2696.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "314C",
+    "layer": "A-CUT",
+    "start": [
+     18000200.0,
+     -2696.0
+    ],
+    "end": [
+     18000050.0,
+     -2696.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "314D",
+    "layer": "A-CUT",
+    "start": [
+     18000050.0,
+     -2696.0
+    ],
+    "end": [
+     18000050.0,
+     -2846.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "314E",
+    "layer": "A-CUT",
+    "start": [
+     18010050.0,
+     154.0
+    ],
+    "end": [
+     18010200.0,
+     154.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "314F",
+    "layer": "A-CUT",
+    "start": [
+     18010200.0,
+     154.0
+    ],
+    "end": [
+     18010200.0,
+     304.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3150",
+    "layer": "A-CUT",
+    "start": [
+     18010200.0,
+     304.0
+    ],
+    "end": [
+     18010050.0,
+     304.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3151",
+    "layer": "A-CUT",
+    "start": [
+     18010050.0,
+     304.0
+    ],
+    "end": [
+     18010050.0,
+     154.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3152",
+    "layer": "A-VIS",
+    "start": [
+     20239900.0,
+     0.0
+    ],
+    "end": [
+     20242075.0,
+     0.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3157",
+    "layer": "A-CUT",
+    "start": [
+     20360075.0,
+     -75.0
+    ],
+    "end": [
+     20360075.0,
+     75.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3159",
+    "layer": "A-CUT",
+    "start": [
+     20359925.0,
+     75.0
+    ],
+    "end": [
+     20359925.0,
+     -75.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "315C",
+    "layer": "A-CUT",
+    "start": [
+     21120075.0,
+     -400.0
+    ],
+    "end": [
+     21119925.0,
+     -400.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "315E",
+    "layer": "A-CUT",
+    "start": [
+     21999700.0,
+     -50.0
+    ],
+    "end": [
+     22000600.0,
+     -50.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3162",
+    "layer": "A-VIS",
+    "start": [
+     22239500.0,
+     50.0
+    ],
+    "end": [
+     22239890.0,
+     50.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "3169",
+    "layer": "A-WALL-CUT",
+    "start": [
+     2000250.1,
+     278.3
+    ],
+    "end": [
+     2000250.1,
+     228.3
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "316D",
+    "layer": "A-WALL-CUT",
+    "start": [
+     2007400.1,
+     278.3
+    ],
+    "end": [
+     2007400.1,
+     228.3
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "D86",
+    "layer": "A-STAIR",
+    "start": [
+     999050.0,
+     2350.0
+    ],
+    "end": [
+     1000050.0,
+     2350.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "D91",
+    "layer": "A-STAIR",
+    "start": [
+     999050.0,
+     5650.0
+    ],
+    "end": [
+     1000050.0,
+     5650.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "D94",
+    "layer": "A-ROOF-HID",
+    "start": [
+     999050.0,
+     5650.0
+    ],
+    "end": [
+     1000050.0,
+     5650.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "D9C",
+    "layer": "A-STAIR",
+    "start": [
+     1017410.0,
+     6129.0
+    ],
+    "end": [
+     1018410.0,
+     6129.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "DA7",
+    "layer": "A-STAIR",
+    "start": [
+     1017410.0,
+     9429.0
+    ],
+    "end": [
+     1018410.0,
+     9429.0
+    ]
+   },
+   {
+    "action": "delete_line",
+    "handle": "DAA",
+    "layer": "A-ROOF-HID",
+    "start": [
+     1017410.0,
+     9429.0
+    ],
+    "end": [
+     1018410.0,
+     9429.0
+    ]
+   }
+  ]
+ },
+ "cleanup": true,
+ "only": null,
+ "dwg": "cadcraft-cli exit 0",
+ "seconds": 169.7
+}

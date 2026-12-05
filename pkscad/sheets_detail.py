@@ -102,7 +102,7 @@ def stair_detail(s: Sheet):
     v.dim((y0 - 700, M.LANDING_Z), (y0 - 700, M.FFL2), -400, vertical=True)
     for z, lab in ((0, "±0.00 LT.1"), (M.LANDING_Z, "+2.10 BORDES"), (M.FFL2, "+4.20 LT.2")):
         v.level(y1 + 1100, z, lab)
-    v.label("Base plate + angkur ke lantai Lt1 - detail 1/S-504", (y0 + 50, 10), (y0 + 1200, -2300))
+    v.label("Base plate + angkur ke lantai Lt1 - detail 1/S-504", (y0 + 50, 10), (y0 + 1800, -2700))
     v.label("Bordes +2.10: bracket ke K1 - detail 2/S-504", (st["land"][0] + 500, M.LANDING_Z - 150),
             (st["land"][0] + 2800, 1000))
     v.label("Tumpuan atas - detail 3/S-504", (y1 - 50, M.FFL2 - 100), (y1 - 2500, 2600))

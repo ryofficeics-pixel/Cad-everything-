@@ -90,7 +90,7 @@ def doc_no(spec, no):
     return f"{spec['project'].get('code', 'PKS2')}-{no}"
 
 
-def build(spec: dict, root: Path, only=None):
+def build(spec: dict, root: Path, only=None, cleanup=True):
     paper.ensure_fonts()
     doc = ezdxf.new("R2018", setup=True)
     paper.setup(doc)
@@ -121,7 +121,7 @@ def build(spec: dict, root: Path, only=None):
     paper.normalize_owner_layers(doc)
     from pkscad.declutter import declutter
     from pkscad.cleanup import dedupe_lines
-    dedupe_lines(doc)                            # STD-001 §22: duplicate / zero-length LINEs
+    doc.pkscad_cleanup = dedupe_lines(doc) if cleanup else []   # STD-001 §22: duplicates / zero-length (logged)
     declutter(doc)                               # STD-001 A2: leader notes off collisions, text masks
     for n in [ly.name for ly in doc.layouts if ly.name not in names and ly.name != "Model"]:
         doc.layouts.delete(n)
@@ -129,24 +129,45 @@ def build(spec: dict, root: Path, only=None):
 
 
 def main(argv):
-    spec_path, out = Path(argv[1]), Path(argv[2])
-    only = set(argv[3].split(",")) if len(argv) > 3 else None
+    import time
+    t0 = time.time()
+    args = [a for a in argv[1:] if not a.startswith("--")]
+    cleanup = "--no-cleanup" not in argv
+    spec_path, out = Path(args[0]), Path(args[1])
+    only = set(args[2].split(",")) if len(args) > 2 else None
     out.mkdir(parents=True, exist_ok=True)
     spec = yaml.safe_load(spec_path.read_text())
     root = spec_path.parent.parent
     spec["project"]["logo_root"] = str(root)     # logo is vectorised into the DXF; no PNG to ship
-    doc, names = build(spec, root, only)
+    doc, names = build(spec, root, only, cleanup)
     stem = f"{spec['project'].get('code', 'PKS2')}-SET-REV{spec['project'].get('rev', '00')}"
     if only:
         stem += "-partial"
     dxf = out / f"{stem}.dxf"
+    pdf = out / f"{stem}.pdf"
+    dwg = out / f"{stem}.dwg"
+    for f in (dxf, pdf, dwg):                    # never leave a previous run's file beside this run's
+        f.unlink(missing_ok=True)
     doc.saveas(dxf)
     from pkscad.render_layouts import render_pdf
     import ezdxf as _ez                          # plot the file as saved, so the PDF matches the delivered DXF
-    render_pdf(_ez.readfile(dxf), names, out / f"{stem}.pdf", out)
-    print(out / f"{stem}.pdf")
+    render_pdf(_ez.readfile(dxf), names, pdf, out)
+    print(pdf)
+    dwg_note = "cadcraft-cli not installed: DWG not produced in this run"
     if shutil.which("cadcraft-cli") and not only:
-        subprocess.run(["cadcraft-cli", "convert", str(dxf), str(out / f"{stem}.dwg")], check=False)
+        r = subprocess.run(["cadcraft-cli", "convert", str(dxf), str(dwg)], check=False)
+        dwg_note = f"cadcraft-cli exit {r.returncode}"
+    outs = [dxf, pdf, dwg]
+    if not only:                                 # 3D massing (A-601 source) rebuilt in the same run
+        from pkscad import model3d as D
+        code, rev = spec["project"].get("code", "PKS2"), spec["project"].get("rev", "00")
+        m3 = [out / f"{code}-3D-REV{rev}.{e}" for e in ("obj", "dae", "dxf")]
+        D.write_obj(m3[0]); D.write_dae(m3[1]); D.write_dxf3d(m3[2])  # noqa: E702
+        outs += m3
+    from pkscad.manifest import write_build_manifest
+    write_build_manifest(out / "BUILD_MANIFEST.json", spec_path, outs, names, doc.pkscad_cleanup,
+                         dict(cleanup=cleanup, only=sorted(only) if only else None, dwg=dwg_note,
+                              seconds=round(time.time() - t0, 1)))
 
 
 if __name__ == "__main__":

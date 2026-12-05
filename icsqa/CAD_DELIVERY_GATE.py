@@ -93,20 +93,104 @@ def ai_checks(R: Rules, ai_json: Path | None) -> list[Check]:
             fs.append(Finding(rid, sev, f"[AI advisory] {f.get('message', '')}", f["evidence"],
                               layout=f.get("layout", "Model"), category=R.cat(rid), method="ai"))
         c.findings = fs
-        c.status = "MANUAL"          # AI never passes a check; a human confirms the advisory list
+        c.status = "MANUAL_REVIEW"   # AI never passes a check; a human confirms the advisory list
         c.note = f"{len(fs)} advisory findings; human confirmation required"
         out.append(c)
     return out
 
 
 def score(checks: list[Check]) -> int:
-    """100 minus, per failing check, the weight of its worst finding (C25/H10/M3/L1/I0).
-    Counted per rule, not per instance, so one noisy rule cannot zero the score; counts are in the tables."""
-    pen = 0
+    """Quality index 0-100. Every finding counts (C25/H10/M3/L1/I0); one rule's total is capped at 4x its worst
+    weight so a single noisy rule cannot zero the index. Caps: any CRITICAL -> <= 49, any HIGH -> <= 69, any
+    MEDIUM -> <= 89, so a good-looking number can never hide a blocking defect. Counts are always reported."""
+    pen, worst = 0, set()
     for c in checks:
         if c.findings:
-            pen += max(SEV_WEIGHT[f.severity] for f in c.findings)
-    return max(0, 100 - pen)
+            ws = [SEV_WEIGHT[f.severity] for f in c.findings]
+            pen += min(sum(ws), 4 * max(ws))
+            worst.update(f.severity for f in c.findings)
+    sc = max(0, 100 - pen)
+    for sev, cap in (("CRITICAL", 49), ("HIGH", 69), ("MEDIUM", 89)):
+        if sev in worst:
+            sc = min(sc, cap)
+    return sc
+
+
+def coverage(checks: list[Check], d, findings) -> dict:
+    n = len(checks)
+    ran = [c for c in checks if c.status in ("PASS", "FAIL")]
+    by = {}
+    for m in ("deterministic", "visual", "ai", "human"):
+        cs = [c for c in checks if c.method == m]
+        by[m] = {"total": len(cs), "executed": sum(c.status in ("PASS", "FAIL") for c in cs),
+                 "not_checked": sum(c.status == "NOT_CHECKED" for c in cs),
+                 "manual_review": sum(c.status == "MANUAL_REVIEW" for c in cs)}
+    sheets = [lay.name for lay in d.layouts] if d else []
+    vis = [c for c in checks if c.method == "visual" and c.status in ("PASS", "FAIL")]
+    return {"checks_total": n, "checks_executed": len(ran),
+            "checks_executed_pct": round(100 * len(ran) / n, 1) if n else 0.0,
+            "sheets_total": len(sheets), "sheets_auto_inspected": len(sheets) if vis else 0,
+            "sheets_auto_inspected_pct": 100.0 if (vis and sheets) else 0.0,
+            "sheets_human_signed_off": 0, "by_method": by}
+
+
+def per_sheet(d, findings) -> dict:
+    names = [lay.name for lay in d.layouts] if d else []
+    res = {n: {s: 0 for s in SEVERITIES} for n in names}
+    other = {s: 0 for s in SEVERITIES}
+    for f in findings:
+        (res[f.layout] if f.layout in res else other)[f.severity] += 1
+    for n, c in res.items():
+        c["auto_status"] = "FAIL" if (c["CRITICAL"] or c["HIGH"]) else ("CONDITIONAL" if c["MEDIUM"] else "PASS")
+        c["human_visual_review"] = "MANUAL_REVIEW"
+    res["(model space / not mapped to a sheet)"] = other
+    return res
+
+
+def previews_and_crops(pdf: Path | None, d, findings, out: Path) -> tuple[list[str], list[dict]]:
+    """Full-sheet previews (100 dpi) of every page, plus a 300 dpi annotated crop of every CRITICAL/HIGH/MEDIUM
+    finding that has a paper location (first 200). Images come from the PDF under test only."""
+    if not pdf or not d:
+        return [], []
+    import pymupdf
+    from icsqa.CAD_VISUAL_QA import MM_PT
+    doc = pymupdf.open(pdf)
+    names = [lay.name for lay in d.layouts]
+    (out / "previews").mkdir(parents=True, exist_ok=True)
+    prev = []
+    for i, pg in enumerate(doc):
+        p = out / "previews" / f"{i + 1:02d}_{names[i] if i < len(names) else 'page'}.png"
+        pg.get_pixmap(dpi=100).save(p)
+        prev.append(str(p))
+    crops = []
+    (out / "crops").mkdir(parents=True, exist_ok=True)
+    col = {"CRITICAL": (0.8, 0, 0.6), "HIGH": (1, 0, 0), "MEDIUM": (1, 0.5, 0)}
+    k = 0
+    for f in findings:
+        if f.severity not in col or k >= 200:
+            continue
+        box, lay = f.bbox, f.layout
+        if box is None and f.space == "model" and f.xy:
+            hits = [v for v in d.vps if v.layout == f.layout and v.contains(*f.xy)] or \
+                   [v for v in d.vps if v.contains(*f.xy)]
+            if hits:
+                px, py = hits[0].to_paper(*f.xy)
+                box, lay = (px - 2, py - 2, px + 2, py + 2), hits[0].layout
+        if not box or lay not in names or names.index(lay) >= doc.page_count:
+            continue
+        k += 1
+        one = pymupdf.open()
+        one.insert_pdf(doc, from_page=names.index(lay), to_page=names.index(lay))
+        pg = one[0]
+        H = pg.rect.height
+        r = pymupdf.Rect(box[0] * MM_PT - 2, H - box[3] * MM_PT - 2, box[2] * MM_PT + 2, H - box[1] * MM_PT + 2)
+        pg.draw_rect(r, color=col[f.severity], width=0.8)
+        clip = pymupdf.Rect(r.x0 - 40, r.y0 - 40, r.x1 + 40, r.y1 + 40) & pg.rect
+        p = out / "crops" / f"{k:03d}_{f.rule}_{lay}.png"
+        pg.get_pixmap(dpi=300, clip=clip).save(p)
+        f.evidence += f" [crop {p.name}]"
+        crops.append({"file": str(p), "rule": f.rule, "sheet": lay, "severity": f.severity, "bbox_mm": box})
+    return prev, crops
 
 
 def verdict(checks: list[Check], target: str):
@@ -131,8 +215,16 @@ def verdict(checks: list[Check], target: str):
 def run(dxf: Path, pdf: Path | None, out: Path, target: str = "IFA", approvals: Path | None = None,
         ai_json: Path | None = None, R: Rules | None = None):
     R = R or Rules()
+    from pkscad.manifest import files_hash, git_state, now, sha256 as _sha, tool_versions
+    import uuid
+    for sub in ("evidence", "tiles", "previews", "crops"):          # no stale evidence from an earlier run
+        shutil.rmtree(out / sub, ignore_errors=True)
+    for f in ("CAD_QA_RESULT.json", "CAD_QA_REPORT.md", "EVIDENCE_MANIFEST.json"):
+        (out / f).unlink(missing_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
+    started = now()
+    run_id = f"QA-{started.replace(':', '').replace('-', '')[:15]}-{uuid.uuid4().hex[:6]}"
     src = [p for p in (dxf, pdf) if p and p.is_file()]
     h0 = {str(p): sha256(p) for p in src}
     work = Path(tempfile.mkdtemp(prefix="icsqa_"))
@@ -170,7 +262,25 @@ def run(dxf: Path, pdf: Path | None, out: Path, target: str = "IFA", approvals: 
     hv4 = next((c for c in checks if c.rule == "HUM-004"), None)
     release = "ALLOWED" if hardcore and hv4 is not None and hv4.status == "PASS" and v != "FAIL" else "BLOCKED"
     tiles = make_tiles(wpdf_keep, out / "tiles") if wpdf_keep else []
-    res = dict(file=str(dxf), pdf=str(pdf) if pdf else None, date=str(date.today()), target=target, verdict=v,
+    allf = [f for c in checks for f in c.findings]
+    prev, crops = previews_and_crops(wpdf_keep, d, allf, out)
+    # link to the build that produced the files under test: hashes must match BUILD_MANIFEST.json beside the DXF
+    bm_path = dxf.parent / "BUILD_MANIFEST.json"
+    bm = json.loads(bm_path.read_text()) if bm_path.is_file() else None
+    link = "NOT_CHECKED (no BUILD_MANIFEST.json beside the DXF)"
+    if bm:
+        want = {Path(k).name: v for k, v in bm.get("outputs_sha256", {}).items()}
+        ok = all(want.get(Path(p).name) == h for p, h in h0.items())
+        link = "PASS (files under test are the build's outputs)" if ok else "FAIL (files differ from BUILD_MANIFEST)"
+        if not ok:
+            v, release, ifc_ok = "FAIL", "BLOCKED", False
+    rules_hash = {n: _sha(Path(R_dir) / n) for R_dir in [Path(__file__).parent]
+                  for n in ("CAD_RULES.yaml", "CAD_LAYER_STANDARD.yaml", "CAD_DIMENSION_RULES.yaml")}
+    cov = coverage(checks, d, allf)
+    res = dict(run_id=run_id, started_utc=started, git=git_state(), tools=tool_versions(),
+               rules_sha256=rules_hash, build_id=bm.get("build_id") if bm else None, build_link=link,
+               coverage=cov, per_sheet=per_sheet(d, allf), finding_count=len(allf),
+               file=str(dxf), pdf=str(pdf) if pdf else None, date=str(date.today()), target=target, verdict=v,
                hardcore_visual_audit="PASS" if hardcore else "FAIL", release=release, review_tiles=len(tiles),
                ifc_release="AUTHORISED (human records present)" if ifc_ok else "BLOCKED",
                score=score(checks), severity_counts={s: sev.get(s, 0) for s in SEVERITIES},
@@ -178,8 +288,16 @@ def run(dxf: Path, pdf: Path | None, out: Path, target: str = "IFA", approvals: 
                evidence_images=imgs, disclaimer=DISCLAIMER,
                checks=[dict(rule=c.rule, title=c.title, module=c.module, method=c.method, status=c.status,
                             note=c.note, findings=[f.as_dict() for f in c.findings]) for c in checks])
+    res["previews"], res["crops"] = len(prev), len(crops)
+    res["finished_utc"] = now()
     (out / "CAD_QA_RESULT.json").write_text(json.dumps(res, indent=1, default=str))
     (out / "CAD_QA_REPORT.md").write_text(report_md(res, checks))
+    ev = sorted(p for p in out.rglob("*") if p.is_file() and p.name != "EVIDENCE_MANIFEST.json")
+    (out / "EVIDENCE_MANIFEST.json").write_text(json.dumps(
+        {"run_id": run_id, "build_id": res["build_id"], "git_commit": res["git"]["commit"],
+         "source_dirty": res["git"]["source_dirty"], "created_utc": res["finished_utc"],
+         "inputs_sha256": h0, "rules_sha256": rules_hash, "file_count": len(ev),
+         "files_sha256": {str(p.relative_to(out)): _sha(p) for p in ev}}, indent=1))
     return res
 
 
@@ -212,14 +330,30 @@ def report_md(res, checks: list[Check]) -> str:
          f"> {res['disclaimer']}", "",
          "| CRITICAL | HIGH | MEDIUM | LOW | INFO |", "|---:|---:|---:|---:|---:|",
          "| " + " | ".join(str(res["severity_counts"][s]) for s in SEVERITIES) + " |", "",
+         f"Run **{res['run_id']}** · build **{res['build_id']}** ({res['build_link']}) · commit "
+         f"`{(res['git']['commit'] or '?')[:12]}`{' (+uncommitted source changes)' if res['git']['source_dirty'] else ''} · "
+         f"started {res['started_utc']}", "",
+         f"Findings: **{res['finding_count']}** · checks executed {res['coverage']['checks_executed']}/"
+         f"{res['coverage']['checks_total']} ({res['coverage']['checks_executed_pct']}%) · sheets auto-inspected "
+         f"{res['coverage']['sheets_auto_inspected']}/{res['coverage']['sheets_total']} · sheets human-signed-off "
+         f"{res['coverage']['sheets_human_signed_off']}/{res['coverage']['sheets_total']} · previews {res.get('previews', 0)}"
+         f" · finding crops {res.get('crops', 0)}", "",
+         "> Score = quality index (all findings counted, capped per rule; CRITICAL caps it at 49, HIGH at 69, MEDIUM at 89). "
+         "It is not an approval and never overrides the counts above.", "",
          f"Source files unchanged after run: **{'YES' if res['source_unchanged'] else 'NO — INVESTIGATE'}** "
          f"(sha256 before/after; engine works on copies; no automated fixes applied). Run time {res['seconds']} s.", ""]
     # coverage
     st = Counter((c.method, c.status) for c in checks)
     meth = ["deterministic", "visual", "ai", "human"]
-    L += ["## Coverage (automated vs manual)", "", "| Method | PASS | FAIL | NOT_CHECKED | MANUAL |", "|---|---:|---:|---:|---:|"]
+    L += ["## Coverage (automated vs manual)", "", "| Method | PASS | FAIL | NOT_CHECKED | MANUAL_REVIEW |", "|---|---:|---:|---:|---:|"]
     for m in meth:
-        L.append(f"| {m} | " + " | ".join(str(st.get((m, s), 0)) for s in ("PASS", "FAIL", "NOT_CHECKED", "MANUAL")) + " |")
+        L.append(f"| {m} | " + " | ".join(str(st.get((m, s), 0)) for s in ("PASS", "FAIL", "NOT_CHECKED", "MANUAL_REVIEW")) + " |")
+    L.append("")
+    L += ["## Per-sheet result (automated) — human visual review per sheet is MANUAL_REVIEW until HUM-004", "",
+          "| Sheet | CRIT | HIGH | MED | LOW | INFO | Auto | Human |", "|---|---:|---:|---:|---:|---:|---|---|"]
+    for n, c in res["per_sheet"].items():
+        L.append(f"| {n} | " + " | ".join(str(c[s]) for s in SEVERITIES) +
+                 f" | {c.get('auto_status', '-')} | {c.get('human_visual_review', '-')} |")
     L.append("")
     # check table
     L += ["## Checks", "", "| Rule | Status | # | Title | Note |", "|---|---|---:|---|---|"]
@@ -250,7 +384,7 @@ def report_md(res, checks: list[Check]) -> str:
         for lay, p in res["evidence_images"].items():
             L.append(f"- {lay}: `evidence/{Path(p).name}`")
         L.append("")
-    nc = [c for c in checks if c.status in ("NOT_CHECKED", "MANUAL")]
+    nc = [c for c in checks if c.status in ("NOT_CHECKED", "MANUAL_REVIEW")]
     L += ["## Not checked automatically / requires a human", ""]
     L += [f"- **{c.rule}** {c.title} — {c.status}: {c.note}" for c in nc] or ["- none"]
     L += ["", "## Release conditions", "",

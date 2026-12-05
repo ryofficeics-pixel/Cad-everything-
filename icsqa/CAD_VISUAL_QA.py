@@ -8,6 +8,7 @@ Without a PDF, VIS-* are NOT_CHECKED (never PASS). Usage: python -m icsqa.CAD_VI
 from __future__ import annotations
 
 import sys
+from collections import Counter
 from pathlib import Path
 
 from icsqa.collect import Drawing, load
@@ -49,7 +50,7 @@ def _solid_boxes(d: Drawing, layout: str):
 
 
 def run(d: Drawing, R: Rules, pdf: Path | None, dpi: int = 50) -> list[Check]:
-    checks = [R.check(r, M) for r in ("VIS-001", "VIS-002", "VIS-003", "VIS-004", "VIS-005")]
+    checks = [R.check(r, M) for r in ("VIS-001", "VIS-002", "VIS-003", "VIS-004", "VIS-005", "VIS-006")]
     if pdf is None or not Path(pdf).is_file():
         return [c.skip("no PDF supplied/found; visual checks not executed") for c in checks]
     try:
@@ -63,7 +64,7 @@ def run(d: Drawing, R: Rules, pdf: Path | None, dpi: int = 50) -> list[Check]:
     band = P["edge_band_mm"]
     doc = pymupdf.open(pdf)
     names = [lay.name for lay in d.layouts]
-    o = {k: [] for k in range(1, 6)}
+    o = {k: [] for k in range(1, 7)}
     if doc.page_count != len(names):
         o[1].append(F(R, "VIS-001", f"PDF has {doc.page_count} pages, DXF has {len(names)} layouts",
                       f"{Path(pdf).name} page_count", space="pdf"))
@@ -140,11 +141,77 @@ def run(d: Drawing, R: Rules, pdf: Path | None, dpi: int = 50) -> list[Check]:
             if len(miss) > 25:
                 o[5].append(F(R, "VIS-005", f"{len(miss) - 25} more texts missing in PDF", "see above",
                               layout=lay, space="paper"))
-    for kk, c in zip(range(1, 6), checks):
+        # VIS-006: actual plotted stroke widths read from the PDF vectors (not from DXF properties)
+        if i < len(names):
+            ws, thin = Counter(), None
+            for dr in page.get_drawings():
+                w = dr.get("width")
+                if dr.get("type") not in ("s", "fs") or not w:
+                    continue
+                wm = round(w / MM_PT, 2)
+                ws[wm] += 1
+                if wm < P["min_plot_lw_mm"] - 0.005 and thin is None:
+                    thin = dr["rect"]
+            n_thin = sum(n for wm, n in ws.items() if wm < P["min_plot_lw_mm"] - 0.005)
+            if n_thin:
+                bx = (thin.x0 / MM_PT, ph - thin.y1 / MM_PT, thin.x1 / MM_PT, ph - thin.y0 / MM_PT)
+                o[6].append(F(R, "VIS-006", f"{n_thin} strokes plot thinner than {P['min_plot_lw_mm']} mm",
+                              f"PDF stroke widths mm:count {sorted(ws.items())}", layout=lay, space="paper",
+                              xy=bx[:2], bbox=bx))
+            if sum(ws.values()) >= 200 and len(ws) < P["min_lw_classes"]:      # real drawings only
+                o[6].append(F(R, "VIS-006", f"only {len(ws)} plotted lineweight classes (hierarchy weak)",
+                              f"PDF stroke widths mm:count {sorted(ws.items())}", layout=lay, space="paper"))
+    for kk, c in zip(range(1, 7), checks):
         c.done(o[kk], note=f"{Path(pdf).name}, {doc.page_count} pages @ {dpi} dpi")
     if not has_text:
-        checks[3].skip("PDF has no text layer (text drawn as vectors) and no OCR engine; page numbers not verified")
+        ocr = _ocr_numbers(d, R, doc, names, ph)
+        if ocr is None:
+            checks[3].skip("PDF has no text layer (text drawn as vectors) and OCR unavailable (no tesseract or no "
+                           "drawing-number text in the DXF); page numbers not verified")
+        else:
+            checks[3].done(ocr, note=f"tesseract OCR of the title-block drawing number on {min(doc.page_count, len(names))} pages")
     return checks
+
+
+def _canon(s: str) -> str:
+    s = "".join(ch for ch in s.upper() if ch.isalnum())
+    return s.translate(str.maketrans("OIL", "011"))
+
+
+def _ocr_numbers(d: Drawing, R: Rules, doc, names, ph) -> list[Finding] | None:
+    """VIS-004 by OCR: render the box of the drawing-number text at 400 dpi and read it back with tesseract.
+    Confirms the printed number and the page order; None when tesseract is not installed."""
+    import difflib
+    import shutil
+    import subprocess
+    import pymupdf
+    if not shutil.which("tesseract"):
+        return None
+    out = []
+    if not any(t.text.strip() == t.layout for t in d.texts):
+        return None                                   # set carries no drawing-number text at all: cannot verify
+    for i, lay in enumerate(names[:doc.page_count]):
+        c = [t for t in d.texts if t.layout == lay and t.text.strip() == lay]
+        if not c:
+            out.append(F(R, "VIS-004", f"layout has no title-block text '{lay}'", "DXF text search", layout=lay,
+                         space="paper"))
+            continue
+        x0, y0, x1, y1 = c[0].box
+        clip = pymupdf.Rect((x0 - 1) * MM_PT, (ph - y1 - 1) * MM_PT, (x1 + 1) * MM_PT, (ph - y0 + 1) * MM_PT)
+        import io
+        from PIL import Image, ImageOps
+        raw = doc[i].get_pixmap(dpi=300, clip=clip, colorspace=pymupdf.csGRAY).tobytes("png")
+        buf = io.BytesIO()                            # tesseract needs a white margin round the glyphs
+        ImageOps.expand(Image.open(io.BytesIO(raw)), border=30, fill=255).save(buf, "PNG")
+        png = buf.getvalue()
+        r = subprocess.run(["tesseract", "stdin", "stdout", "--psm", "7"], input=png, capture_output=True, timeout=60)
+        got = r.stdout.decode(errors="replace").strip()
+        ratio = difflib.SequenceMatcher(None, _canon(got), _canon(lay)).ratio()
+        if ratio < 0.9:
+            out.append(F(R, "VIS-004", f"page {i + 1}: OCR reads '{got}', expected '{lay}' (match {ratio:.2f})",
+                         f"tesseract psm7 @300 dpi of paper box {tuple(round(v, 1) for v in c[0].box)}",
+                         layout=lay, space="paper", xy=(x0, y0), bbox=(x0, y0, x1, y1)))
+    return out
 
 
 def evidence(pdf: Path | None, d: Drawing, findings: list[Finding], out_dir: Path, dpi: int = 110) -> dict[str, str]:

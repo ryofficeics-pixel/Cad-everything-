@@ -1,4 +1,321 @@
 {
+ "run_id": "QA-20261205T172646-3f23ec",
+ "started_utc": "2026-12-05T17:26:46+00:00",
+ "git": {
+  "commit": "dac743568d33d5c7bea01176462437317f8ce4f9",
+  "branch": "ccr-4e6ea193-bsn1p4",
+  "source_dirty": true,
+  "dirty_files": [
+   "M icsqa/CAD_DELIVERY_GATE.py",
+   " M icsqa/CAD_RULES.yaml",
+   " M icsqa/CAD_VISUAL_QA.py",
+   " M icsqa/core.py",
+   " M icsqa/tests/make_fixtures.py",
+   " M icsqa/tests/test_engine.py",
+   " M pkscad/cleanup.py",
+   " M pkscad/drawset.py",
+   " M pkscad/render_layouts.py",
+   " M pkscad/sheets_detail.py",
+   " M pkscad/sheets_me.py",
+   " M pkscad/sheets_struct.py"
+  ]
+ },
+ "tools": {
+  "python": "3.13.18",
+  "ezdxf": "1.4.5",
+  "pymupdf": "2.2",
+  "shapely": "2.2.0",
+  "numpy": "2.5.3",
+  "matplotlib": "3.11.2",
+  "yaml": "6.0.3",
+  "tesseract": "tesseract 5.3.4"
+ },
+ "rules_sha256": {
+  "CAD_RULES.yaml": "33343662717daa6dab05d55df9cd8d9fcaa6af6eded5cee5f73cbf8e3d126f60",
+  "CAD_LAYER_STANDARD.yaml": "03ef35c37d951e2fd9211049eaf992bdf0e91715d2fd95af091b985ddda10a01",
+  "CAD_DIMENSION_RULES.yaml": "76e2b73daef26f898b92fa39afd8c4ee03090ac58bc09f93269d8173c09bdb4d"
+ },
+ "build_id": "B-20261205T172646Z-2cb213",
+ "build_link": "PASS (files under test are the build's outputs)",
+ "coverage": {
+  "checks_total": 62,
+  "checks_executed": 55,
+  "checks_executed_pct": 88.7,
+  "sheets_total": 26,
+  "sheets_auto_inspected": 26,
+  "sheets_auto_inspected_pct": 100.0,
+  "sheets_human_signed_off": 0,
+  "by_method": {
+   "deterministic": {
+    "total": 49,
+    "executed": 49,
+    "not_checked": 0,
+    "manual_review": 0
+   },
+   "visual": {
+    "total": 6,
+    "executed": 6,
+    "not_checked": 0,
+    "manual_review": 0
+   },
+   "ai": {
+    "total": 2,
+    "executed": 0,
+    "not_checked": 2,
+    "manual_review": 0
+   },
+   "human": {
+    "total": 5,
+    "executed": 0,
+    "not_checked": 0,
+    "manual_review": 5
+   }
+  }
+ },
+ "per_sheet": {
+  "PKS2-G-001": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 0,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "PASS",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-101": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-102": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-103": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-104": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-105": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-201": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-202": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-203": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-204": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-301": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-302": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-401": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-501": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-502": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-A-601": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-S-101": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-S-102": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-S-103": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-S-501": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-S-502": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-S-503": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-S-504": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-ME-101": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-ME-102": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "PKS2-ME-501": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 1,
+   "LOW": 0,
+   "INFO": 0,
+   "auto_status": "CONDITIONAL",
+   "human_visual_review": "MANUAL_REVIEW"
+  },
+  "(model space / not mapped to a sheet)": {
+   "CRITICAL": 0,
+   "HIGH": 0,
+   "MEDIUM": 0,
+   "LOW": 338,
+   "INFO": 1
+  }
+ },
+ "finding_count": 364,
  "file": "output/PKS2-SET-REV00.dxf",
  "pdf": "output/PKS2-SET-REV00.pdf",
  "date": "2026-12-05",
@@ -8,34 +325,46 @@
  "release": "BLOCKED",
  "review_tiles": 156,
  "ifc_release": "BLOCKED",
- "score": 93,
+ "score": 73,
  "severity_counts": {
   "CRITICAL": 0,
   "HIGH": 0,
-  "MEDIUM": 57,
-  "LOW": 337,
+  "MEDIUM": 25,
+  "LOW": 338,
   "INFO": 1
  },
  "source_hashes": {
-  "output/PKS2-SET-REV00.dxf": "4119ed1dbc6da65e80926bb487c2dbf626bd87cae4804aa3d1a9d499bcdb6ccc",
-  "output/PKS2-SET-REV00.pdf": "e2d91780cbc9a1c6652ea968f59f2a4fabb674b0b0cb431ca5608f6905c570f2"
+  "output/PKS2-SET-REV00.dxf": "bdce88233f65c32ab436ce24a878e3e4c5756982b431bf6fb76fc42d97a1b315",
+  "output/PKS2-SET-REV00.pdf": "338d2c7fb222c9ff52e2c4dd8f88499b9ac0684fb54f6cf462cc81bc3004b03f"
  },
  "source_unchanged": true,
- "seconds": 19.2,
+ "seconds": 30.2,
  "evidence_images": {
+  "PKS2-A-101": "output/qa/evidence/PKS2-A-101.png",
   "PKS2-A-102": "output/qa/evidence/PKS2-A-102.png",
   "PKS2-A-103": "output/qa/evidence/PKS2-A-103.png",
+  "PKS2-A-104": "output/qa/evidence/PKS2-A-104.png",
+  "PKS2-A-105": "output/qa/evidence/PKS2-A-105.png",
+  "PKS2-A-201": "output/qa/evidence/PKS2-A-201.png",
   "PKS2-A-202": "output/qa/evidence/PKS2-A-202.png",
+  "PKS2-A-203": "output/qa/evidence/PKS2-A-203.png",
   "PKS2-A-204": "output/qa/evidence/PKS2-A-204.png",
   "PKS2-A-301": "output/qa/evidence/PKS2-A-301.png",
   "PKS2-A-302": "output/qa/evidence/PKS2-A-302.png",
   "PKS2-A-401": "output/qa/evidence/PKS2-A-401.png",
+  "PKS2-A-501": "output/qa/evidence/PKS2-A-501.png",
   "PKS2-A-502": "output/qa/evidence/PKS2-A-502.png",
   "PKS2-A-601": "output/qa/evidence/PKS2-A-601.png",
+  "PKS2-S-101": "output/qa/evidence/PKS2-S-101.png",
+  "PKS2-S-102": "output/qa/evidence/PKS2-S-102.png",
   "PKS2-S-103": "output/qa/evidence/PKS2-S-103.png",
+  "PKS2-S-501": "output/qa/evidence/PKS2-S-501.png",
   "PKS2-S-502": "output/qa/evidence/PKS2-S-502.png",
   "PKS2-S-503": "output/qa/evidence/PKS2-S-503.png",
-  "PKS2-S-504": "output/qa/evidence/PKS2-S-504.png"
+  "PKS2-S-504": "output/qa/evidence/PKS2-S-504.png",
+  "PKS2-ME-101": "output/qa/evidence/PKS2-ME-101.png",
+  "PKS2-ME-102": "output/qa/evidence/PKS2-ME-102.png",
+  "PKS2-ME-501": "output/qa/evidence/PKS2-ME-501.png"
  },
  "disclaimer": "PASS does not equal engineering approval. IFC release requires authorized human technical approval (ICS-ENG-CAD-STD-001 \u00a723 Level 2 + Level 3).",
  "checks": [
@@ -355,7 +684,7 @@
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
    "status": "FAIL",
-   "note": "5046 segments scanned",
+   "note": "4988 segments scanned",
    "findings": [
     {
      "rule": "GEO-003",
@@ -517,979 +846,9 @@
    "title": "No exact duplicate geometry",
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
-   "status": "FAIL",
-   "note": "57 duplicate groups (tol 1.0 mm)",
-   "findings": [
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-WALL-CUT)",
-     "evidence": "handles ['E93', 'E94'] endpoints (2000250,228)-(2000250,278) [img PKS2-A-102.png #1]",
-     "layout": "PKS2-A-102",
-     "handle": "E93",
-     "xy": [
-      2000250.0,
-      228.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-WALL-CUT)",
-     "evidence": "handles ['EC0', 'EC1'] endpoints (2007400,228)-(2007400,278) [img PKS2-A-102.png #2]",
-     "layout": "PKS2-A-102",
-     "handle": "EC0",
-     "xy": [
-      2007400.0,
-      228.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-ROOF, E-CABLE)",
-     "evidence": "handles ['117E', '11EA'] endpoints (3010000,15600)-(3017800,15600) [img PKS2-A-103.png #1]",
-     "layout": "PKS2-A-103",
-     "handle": "117E",
-     "xy": [
-      3010000.0,
-      15600.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['16E1', '16E2'] endpoints (7000050,4150)-(7004675,4150) [img PKS2-A-202.png #1]",
-     "layout": "PKS2-A-202",
-     "handle": "16E1",
-     "xy": [
-      7000050.0,
-      4150.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-HID, A-VIS)",
-     "evidence": "handles ['16E2', '16F0'] endpoints (7004675,4150)-(7004675,8200) [img PKS2-A-202.png #2]",
-     "layout": "PKS2-A-202",
-     "handle": "16E2",
-     "xy": [
-      7004675.0,
-      4150.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['16E5', '16E6'] endpoints (7005850,4150)-(7007400,4150) [img PKS2-A-202.png #3]",
-     "layout": "PKS2-A-202",
-     "handle": "16E5",
-     "xy": [
-      7005850.0,
-      4150.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-HID, A-VIS)",
-     "evidence": "handles ['16E6', '16F0'] endpoints (7005850,4150)-(7005850,8200) [img PKS2-A-202.png #4]",
-     "layout": "PKS2-A-202",
-     "handle": "16E6",
-     "xy": [
-      7005850.0,
-      4150.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['16E9', '16EA'] endpoints (7007250,4150)-(7010200,4150) [img PKS2-A-202.png #5]",
-     "layout": "PKS2-A-202",
-     "handle": "16E9",
-     "xy": [
-      7007250.0,
-      4150.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['16EA', '16ED'] endpoints (7010200,4150)-(7010200,8200) [img PKS2-A-202.png #6]",
-     "layout": "PKS2-A-202",
-     "handle": "16EA",
-     "xy": [
-      7010200.0,
-      4150.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1942', '1943'] endpoints (9002846,4150)-(9002846,8200) [img PKS2-A-204.png #1]",
-     "layout": "PKS2-A-204",
-     "handle": "1942",
-     "xy": [
-      9002846.0,
-      4150.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1A3F', '1A41'] endpoints (9999825,-50)-(10017375,-50) [img PKS2-A-301.png #1]",
-     "layout": "PKS2-A-301",
-     "handle": "1A3F",
-     "xy": [
-      9999825.0,
-      -50.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1A64', '1A66'] endpoints (10000050,8000)-(10000200,8000) [img PKS2-A-301.png #2]",
-     "layout": "PKS2-A-301",
-     "handle": "1A64",
-     "xy": [
-      10000050.0,
-      8000.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1A68', '1A6A'] endpoints (10017250,8000)-(10017400,8000) [img PKS2-A-301.png #3]",
-     "layout": "PKS2-A-301",
-     "handle": "1A68",
-     "xy": [
-      10017250.0,
-      8000.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1C06', '1C08'] endpoints (10984825,-50)-(11000175,-50) [img PKS2-A-302.png #1]",
-     "layout": "PKS2-A-302",
-     "handle": "1C06",
-     "xy": [
-      10984825.0,
-      -50.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C2E', '1C30'] endpoints (10984696,8000)-(10984846,8000) [img PKS2-A-302.png #2]",
-     "layout": "PKS2-A-302",
-     "handle": "1C2E",
-     "xy": [
-      10984696.0,
-      8000.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C30', '1C32'] endpoints (10984696,8200)-(10984846,8200) [img PKS2-A-302.png #3]",
-     "layout": "PKS2-A-302",
-     "handle": "1C30",
-     "xy": [
-      10984696.0,
-      8200.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C32', '1C34'] endpoints (10984696,10368)-(10984846,10368) [img PKS2-A-302.png #4]",
-     "layout": "PKS2-A-302",
-     "handle": "1C32",
-     "xy": [
-      10984696.0,
-      10368.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C36', '1C38'] endpoints (11003696,8000)-(11003846,8000) [img PKS2-A-302.png #5]",
-     "layout": "PKS2-A-302",
-     "handle": "1C36",
-     "xy": [
-      11003696.0,
-      8000.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C38', '1C3A'] endpoints (11003696,8200)-(11003846,8200) [img PKS2-A-302.png #6]",
-     "layout": "PKS2-A-302",
-     "handle": "1C38",
-     "xy": [
-      11003696.0,
-      8200.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C3A', '1C3C'] endpoints (11003696,10368)-(11003846,10368) [img PKS2-A-302.png #7]",
-     "layout": "PKS2-A-302",
-     "handle": "1C3A",
-     "xy": [
-      11003696.0,
-      10368.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1DD7', '1DD8'] endpoints (12240030,0)-(12240970,0) [img PKS2-A-401.png #1]",
-     "layout": "PKS2-A-401",
-     "handle": "1DD7",
-     "xy": [
-      12240030.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1DD7', '1DD8'] endpoints (12240970,0)-(12240970,2270) [img PKS2-A-401.png #2]",
-     "layout": "PKS2-A-401",
-     "handle": "1DD7",
-     "xy": [
-      12240970.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1DD7', '1DD8'] endpoints (12240030,2270)-(12240970,2270) [img PKS2-A-401.png #3]",
-     "layout": "PKS2-A-401",
-     "handle": "1DD7",
-     "xy": [
-      12240030.0,
-      2270.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1DD7', '1DD8'] endpoints (12240030,0)-(12240030,2270) [img PKS2-A-401.png #4]",
-     "layout": "PKS2-A-401",
-     "handle": "1DD7",
-     "xy": [
-      12240030.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1DFE', '1E00'] endpoints (12361177,0)-(12361177,2270) [img PKS2-A-401.png #5]",
-     "layout": "PKS2-A-401",
-     "handle": "1DFE",
-     "xy": [
-      12361177.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1DFE', '1DFF'] endpoints (12360030,0)-(12360030,2270) [img PKS2-A-401.png #6]",
-     "layout": "PKS2-A-401",
-     "handle": "1DFE",
-     "xy": [
-      12360030.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['1DFF', '1E00'] endpoints (12360798,0)-(12360798,2270) [img PKS2-A-401.png #7]",
-     "layout": "PKS2-A-401",
-     "handle": "1DFF",
-     "xy": [
-      12360798.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1E26', '1E27'] endpoints (12480030,0)-(12480870,0) [img PKS2-A-401.png #8]",
-     "layout": "PKS2-A-401",
-     "handle": "1E26",
-     "xy": [
-      12480030.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1E26', '1E27'] endpoints (12480870,0)-(12480870,2270) [img PKS2-A-401.png #9]",
-     "layout": "PKS2-A-401",
-     "handle": "1E26",
-     "xy": [
-      12480870.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1E26', '1E27'] endpoints (12480030,2270)-(12480870,2270) [img PKS2-A-401.png #10]",
-     "layout": "PKS2-A-401",
-     "handle": "1E26",
-     "xy": [
-      12480030.0,
-      2270.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1E26', '1E27'] endpoints (12480030,0)-(12480030,2270) [img PKS2-A-401.png #11]",
-     "layout": "PKS2-A-401",
-     "handle": "1E26",
-     "xy": [
-      12480030.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1E84', '1E87'] endpoints (12600000,150)-(12600100,150) [img PKS2-A-401.png #12]",
-     "layout": "PKS2-A-401",
-     "handle": "1E84",
-     "xy": [
-      12600000.0,
-      150.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1E86', '1E87'] endpoints (12600000,250)-(12600100,250) [img PKS2-A-401.png #13]",
-     "layout": "PKS2-A-401",
-     "handle": "1E86",
-     "xy": [
-      12600000.0,
-      250.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['2083', '2085'] endpoints (14000175,-50)-(14002300,-50) [img PKS2-A-502.png #1]",
-     "layout": "PKS2-A-502",
-     "handle": "2083",
-     "xy": [
-      14000175.0,
-      -50.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2097', '2098'] endpoints (14000050,5100)-(14000200,5100) [img PKS2-A-502.png #2]",
-     "layout": "PKS2-A-502",
-     "handle": "2097",
-     "xy": [
-      14000050.0,
-      5100.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "3x duplicate segment (A-CUT)",
-     "evidence": "handles ['2098', '209B', '209D'] endpoints (14000050,6600)-(14000200,6600) [img PKS2-A-502.png #3]",
-     "layout": "PKS2-A-502",
-     "handle": "2098",
-     "xy": [
-      14000050.0,
-      6600.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['209B', '209F'] endpoints (14000050,8000)-(14000200,8000) [img PKS2-A-502.png #4]",
-     "layout": "PKS2-A-502",
-     "handle": "209B",
-     "xy": [
-      14000050.0,
-      8000.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2155', '2157'] endpoints (14120000,0)-(14120150,0) [img PKS2-A-502.png #5]",
-     "layout": "PKS2-A-502",
-     "handle": "2155",
-     "xy": [
-      14120000.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT, A-VIS)",
-     "evidence": "handles ['2160', '2161'] endpoints (14119980,210)-(14120300,210) [img PKS2-A-502.png #6]",
-     "layout": "PKS2-A-502",
-     "handle": "2160",
-     "xy": [
-      14119980.0,
-      210.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2179', '217D'] endpoints (14239900,0)-(14240300,0) [img PKS2-A-502.png #7]",
-     "layout": "PKS2-A-502",
-     "handle": "2179",
-     "xy": [
-      14239900.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['21ED', '21F4'] endpoints (14989502,-889)-(14989641,-830) [img PKS2-A-601.png #1]",
-     "layout": "PKS2-A-601",
-     "handle": "21ED",
-     "xy": [
-      14989502.0,
-      -889.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['220F', '2215'] endpoints (14993698,258)-(14993848,195) [img PKS2-A-601.png #2]",
-     "layout": "PKS2-A-601",
-     "handle": "220F",
-     "xy": [
-      14993698.0,
-      258.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['2228', '222F'] endpoints (14994122,120)-(14994272,57) [img PKS2-A-601.png #3]",
-     "layout": "PKS2-A-601",
-     "handle": "2228",
-     "xy": [
-      14994122.0,
-      120.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['263C', '2666'] endpoints (18000050,-2846)-(18000200,-2846) [img PKS2-S-103.png #1]",
-     "layout": "PKS2-S-103",
-     "handle": "263C",
-     "xy": [
-      18000050.0,
-      -2846.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['263C', '2666'] endpoints (18000200,-2846)-(18000200,-2696) [img PKS2-S-103.png #2]",
-     "layout": "PKS2-S-103",
-     "handle": "263C",
-     "xy": [
-      18000200.0,
-      -2846.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['263C', '2666'] endpoints (18000050,-2696)-(18000200,-2696) [img PKS2-S-103.png #3]",
-     "layout": "PKS2-S-103",
-     "handle": "263C",
-     "xy": [
-      18000050.0,
-      -2696.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['263C', '2666'] endpoints (18000050,-2846)-(18000050,-2696) [img PKS2-S-103.png #4]",
-     "layout": "PKS2-S-103",
-     "handle": "263C",
-     "xy": [
-      18000050.0,
-      -2846.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2664', '2674'] endpoints (18010050,154)-(18010200,154) [img PKS2-S-103.png #5]",
-     "layout": "PKS2-S-103",
-     "handle": "2664",
-     "xy": [
-      18010050.0,
-      154.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2664', '2674'] endpoints (18010200,154)-(18010200,304) [img PKS2-S-103.png #6]",
-     "layout": "PKS2-S-103",
-     "handle": "2664",
-     "xy": [
-      18010200.0,
-      154.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2664', '2674'] endpoints (18010050,304)-(18010200,304) [img PKS2-S-103.png #7]",
-     "layout": "PKS2-S-103",
-     "handle": "2664",
-     "xy": [
-      18010050.0,
-      304.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2664', '2674'] endpoints (18010050,154)-(18010050,304) [img PKS2-S-103.png #8]",
-     "layout": "PKS2-S-103",
-     "handle": "2664",
-     "xy": [
-      18010050.0,
-      154.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT, A-VIS)",
-     "evidence": "handles ['2AE2', '2AE3'] endpoints (20239900,0)-(20242075,0) [img PKS2-S-502.png #1]",
-     "layout": "PKS2-S-502",
-     "handle": "2AE2",
-     "xy": [
-      20239900.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2B3A', '2B3E'] endpoints (20359925,-75)-(20359925,75) [img PKS2-S-502.png #2]",
-     "layout": "PKS2-S-502",
-     "handle": "2B3A",
-     "xy": [
-      20359925.0,
-      -75.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2B3C', '2B3E'] endpoints (20360075,-75)-(20360075,75) [img PKS2-S-502.png #3]",
-     "layout": "PKS2-S-502",
-     "handle": "2B3C",
-     "xy": [
-      20360075.0,
-      -75.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2C43', '2C45'] endpoints (21119925,-400)-(21120075,-400) [img PKS2-S-503.png #1]",
-     "layout": "PKS2-S-503",
-     "handle": "2C43",
-     "xy": [
-      21119925.0,
-      -400.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['2D26', '2D28'] endpoints (21999700,-50)-(22000600,-50) [img PKS2-S-504.png #1]",
-     "layout": "PKS2-S-504",
-     "handle": "2D26",
-     "xy": [
-      21999700.0,
-      -50.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['2D67', '2D68'] endpoints (22239500,50)-(22239890,50) [img PKS2-S-504.png #2]",
-     "layout": "PKS2-S-504",
-     "handle": "2D67",
-     "xy": [
-      22239500.0,
-      50.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    }
-   ]
+   "status": "PASS",
+   "note": "0 duplicate groups (tol 1.0 mm)",
+   "findings": []
   },
   {
    "rule": "GEO-002",
@@ -1826,7 +1185,7 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 768 mm (A-CUT / A-VIS-FINE)",
-     "evidence": "handles 1DFD, 1DFF",
+     "evidence": "handles 1DFD, 3117",
      "layout": "Model",
      "handle": "1DFD",
      "xy": [
@@ -1843,9 +1202,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 768 mm (A-VIS-FINE / A-VIS)",
-     "evidence": "handles 1DFF, 1DFE",
+     "evidence": "handles 3117, 1DFE",
      "layout": "Model",
-     "handle": "1DFF",
+     "handle": "3117",
      "xy": [
       12360030.0,
       0.0
@@ -1860,7 +1219,7 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 379 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 1DFE, 1E00",
+     "evidence": "handles 1DFE, 311B",
      "layout": "Model",
      "handle": "1DFE",
      "xy": [
@@ -1928,9 +1287,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-CUT)",
-     "evidence": "handles 217D, 217B",
+     "evidence": "handles 2179, 217B",
      "layout": "Model",
-     "handle": "217D",
+     "handle": "2179",
      "xy": [
       14240050.0,
       0.0
@@ -2029,10 +1388,10 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 150 mm (A-VIS / A-CUT)",
-     "evidence": "handles 2AE3, 2AE0",
+     "message": "collinear overlap 150 mm (A-CUT / A-CUT)",
+     "evidence": "handles 2AE2, 2AE0",
      "layout": "Model",
-     "handle": "2AE3",
+     "handle": "2AE2",
      "xy": [
       20242075.0,
       0.0
@@ -2064,9 +1423,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 400 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2D28, 2D2A",
+     "evidence": "handles 3160, 2D2A",
      "layout": "Model",
-     "handle": "2D28",
+     "handle": "3160",
      "xy": [
       21999850.0,
       0.0
@@ -2319,9 +1678,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS)",
-     "evidence": "handles 16E6, 16E9",
+     "evidence": "handles 16E5, 16E9",
      "layout": "Model",
-     "handle": "16E6",
+     "handle": "16E5",
      "xy": [
       7010200.0,
       4150.0
@@ -3203,9 +2562,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS)",
-     "evidence": "handles 16E6, 16EA",
+     "evidence": "handles 30D9, 30DD",
      "layout": "Model",
-     "handle": "16E6",
+     "handle": "30D9",
      "xy": [
       7010200.0,
       8200.0
@@ -3220,7 +2579,7 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT)",
-     "evidence": "handles 1A90, 1A66",
+     "evidence": "handles 1A90, 30F1",
      "layout": "Model",
      "handle": "1A90",
      "xy": [
@@ -3254,9 +2613,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-VIS)",
-     "evidence": "handles 209F, 20A5",
+     "evidence": "handles 3139, 20A5",
      "layout": "Model",
-     "handle": "209F",
+     "handle": "3139",
      "xy": [
       14000050.0,
       8200.0
@@ -3849,7 +3208,7 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS-FINE / A-CUT)",
-     "evidence": "handles 1C5A, 1C34",
+     "evidence": "handles 1C5A, 3105",
      "layout": "Model",
      "handle": "1C5A",
      "xy": [
@@ -3866,9 +3225,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 40 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1C3C, 1C73",
+     "evidence": "handles 3111, 1C73",
      "layout": "Model",
-     "handle": "1C3C",
+     "handle": "3111",
      "xy": [
       11003886.0,
       10517.8
@@ -4019,9 +3378,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS-FINE / A-CUT)",
-     "evidence": "handles 1A41, 1A5D",
+     "evidence": "handles 30EB, 1A5D",
      "layout": "Model",
-     "handle": "1A41",
+     "handle": "30EB",
      "xy": [
       10000075.0,
       -200.0
@@ -4070,7 +3429,7 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-HID / A-VIS-FINE)",
-     "evidence": "handles 1C13, 1C08",
+     "evidence": "handles 1C13, 30F7",
      "layout": "Model",
      "handle": "1C13",
      "xy": [
@@ -4087,9 +3446,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS-FINE / A-CUT)",
-     "evidence": "handles 1C08, 1C18",
+     "evidence": "handles 30F7, 1C18",
      "layout": "Model",
-     "handle": "1C08",
+     "handle": "30F7",
      "xy": [
       10984925.0,
       -200.0
@@ -4206,9 +3565,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2666, 2611",
+     "evidence": "handles 263C, 2611",
      "layout": "Model",
-     "handle": "2666",
+     "handle": "263C",
      "xy": [
       18000125.0,
       -2846.0
@@ -4274,9 +3633,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2666, 2612",
+     "evidence": "handles 263C, 2612",
      "layout": "Model",
-     "handle": "2666",
+     "handle": "263C",
      "xy": [
       18000125.0,
       -2696.0
@@ -4359,9 +3718,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2666, 2609",
+     "evidence": "handles 263C, 2609",
      "layout": "Model",
-     "handle": "2666",
+     "handle": "263C",
      "xy": [
       18000050.0,
       -2771.0
@@ -4393,9 +3752,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2666, 260A",
+     "evidence": "handles 263C, 260A",
      "layout": "Model",
-     "handle": "2666",
+     "handle": "263C",
      "xy": [
       18000200.0,
       -2771.0
@@ -4495,9 +3854,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2674, 260F",
+     "evidence": "handles 2664, 260F",
      "layout": "Model",
-     "handle": "2674",
+     "handle": "2664",
      "xy": [
       18010125.0,
       154.0
@@ -4529,9 +3888,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS)",
-     "evidence": "handles 2674, 2610",
+     "evidence": "handles 2664, 2610",
      "layout": "Model",
-     "handle": "2674",
+     "handle": "2664",
      "xy": [
       18010125.0,
       304.0
@@ -4733,7 +4092,7 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2177, 217D",
+     "evidence": "handles 2177, 3143",
      "layout": "Model",
      "handle": "2177",
      "xy": [
@@ -4784,7 +4143,7 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2160, 2157",
+     "evidence": "handles 2160, 313D",
      "layout": "Model",
      "handle": "2160",
      "xy": [
@@ -4851,6 +4210,329 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
+     "message": "collinear overlap 15600 mm (A-ROOF / A-ROOF)",
+     "evidence": "handles 117D, 117E",
+     "layout": "Model",
+     "handle": "117D",
+     "xy": [
+      3010000.0,
+      15600.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 300 mm (A-ROOF / E-CABLE)",
+     "evidence": "handles 117E, 30D1",
+     "layout": "Model",
+     "handle": "117E",
+     "xy": [
+      3010000.0,
+      15300.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE)",
+     "evidence": "handles 1711, 170F",
+     "layout": "Model",
+     "handle": "1711",
+     "xy": [
+      7000050.0,
+      1950.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 20 mm (A-VIS / A-VIS)",
+     "evidence": "handles 30E0, 16F2",
+     "layout": "Model",
+     "handle": "30E0",
+     "xy": [
+      7017400.0,
+      8180.3
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 150 mm (A-CUT / A-VIS-FINE)",
+     "evidence": "handles 1A59, 30EC",
+     "layout": "Model",
+     "handle": "1A59",
+     "xy": [
+      10017375.0,
+      -200.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 150 mm (A-CUT / A-VIS-FINE)",
+     "evidence": "handles 1A47, 30EE",
+     "layout": "Model",
+     "handle": "1A47",
+     "xy": [
+      9999825.0,
+      -50.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 3800 mm (A-CUT / A-VIS)",
+     "evidence": "handles 1A64, 1A6B",
+     "layout": "Model",
+     "handle": "1A64",
+     "xy": [
+      10000200.0,
+      8000.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 50 mm (A-CUT / A-CUT)",
+     "evidence": "handles 1ABC, 1A64",
+     "layout": "Model",
+     "handle": "1ABC",
+     "xy": [
+      10000050.0,
+      8000.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 3800 mm (A-CUT / A-VIS)",
+     "evidence": "handles 1A68, 1A6B",
+     "layout": "Model",
+     "handle": "1A68",
+     "xy": [
+      10017250.0,
+      4200.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 3800 mm (A-CUT / A-VIS)",
+     "evidence": "handles 1C2E, 1C3F",
+     "layout": "Model",
+     "handle": "1C2E",
+     "xy": [
+      10984846.0,
+      4200.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 180 mm (A-HID / A-CUT)",
+     "evidence": "handles 1C56, 1C2A",
+     "layout": "Model",
+     "handle": "1C56",
+     "xy": [
+      11003846.0,
+      4030.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE)",
+     "evidence": "handles 208E, 312A",
+     "layout": "Model",
+     "handle": "208E",
+     "xy": [
+      14000175.0,
+      -50.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 50 mm (A-VIS / A-CUT)",
+     "evidence": "handles 2094, 2097",
+     "layout": "Model",
+     "handle": "2094",
+     "xy": [
+      14000200.0,
+      4150.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
+     "evidence": "handles 3144, 2179",
+     "layout": "Model",
+     "handle": "3144",
+     "xy": [
+      14240300.0,
+      -120.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 330 mm (A-CUT / A-CUT)",
+     "evidence": "handles 2177, 3146",
+     "layout": "Model",
+     "handle": "2177",
+     "xy": [
+      14239900.0,
+      0.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
+     "evidence": "handles 2AE0, 2AE2",
+     "layout": "Model",
+     "handle": "2AE0",
+     "xy": [
+      20242075.0,
+      -120.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
+     "evidence": "handles 2ADE, 2AE2",
+     "layout": "Model",
+     "handle": "2ADE",
+     "xy": [
+      20239900.0,
+      0.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 1242 mm (A-WALL-CUT / A-WALL-CUT)",
+     "evidence": "handles 3166, E93",
+     "layout": "Model",
+     "handle": "3166",
+     "xy": [
+      2000250.1,
+      228.3
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 1242 mm (A-WALL-CUT / A-WALL-CUT)",
+     "evidence": "handles 3168, E93",
+     "layout": "Model",
+     "handle": "3168",
+     "xy": [
+      2004625.1,
+      278.3
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
      "message": "collinear overlap 67 mm (A-WALL-CUT / A-WALL-CUT)",
      "evidence": "handles E61, E60",
      "layout": "Model",
@@ -4885,23 +4567,6 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 1242 mm (A-WALL-CUT / A-WALL-CUT)",
-     "evidence": "handles E94, E93",
-     "layout": "Model",
-     "handle": "E94",
-     "xy": [
-      2000250.1,
-      228.3
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
      "message": "collinear overlap 1218 mm (A-WALL-CUT / A-WALL-CUT)",
      "evidence": "handles E96, E97",
      "layout": "Model",
@@ -4919,23 +4584,6 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 1242 mm (A-WALL-CUT / A-WALL-CUT)",
-     "evidence": "handles E94, E93",
-     "layout": "Model",
-     "handle": "E94",
-     "xy": [
-      2004625.1,
-      278.3
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
      "message": "collinear overlap 1218 mm (A-WALL-CUT / A-WALL-CUT)",
      "evidence": "handles E96, E97",
      "layout": "Model",
@@ -4943,23 +4591,6 @@
      "xy": [
       2004675.1,
       -2146.7
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 15600 mm (A-ROOF / A-ROOF)",
-     "evidence": "handles 117D, 117E",
-     "layout": "Model",
-     "handle": "117D",
-     "xy": [
-      3010000.0,
-      15600.0
      ],
      "space": "model",
      "bbox": null,
@@ -5039,80 +4670,12 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 1711, 170F",
-     "layout": "Model",
-     "handle": "1711",
-     "xy": [
-      7000050.0,
-      1950.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 20 mm (A-VIS / A-VIS)",
-     "evidence": "handles 16ED, 16F2",
-     "layout": "Model",
-     "handle": "16ED",
-     "xy": [
-      7017400.0,
-      8180.3
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE)",
      "evidence": "handles 172E, 172C",
      "layout": "Model",
      "handle": "172E",
      "xy": [
       7018410.0,
       1950.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 150 mm (A-CUT / A-VIS-FINE)",
-     "evidence": "handles 1A59, 1A41",
-     "layout": "Model",
-     "handle": "1A59",
-     "xy": [
-      10017375.0,
-      -200.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 150 mm (A-CUT / A-VIS-FINE)",
-     "evidence": "handles 1A47, 1A41",
-     "layout": "Model",
-     "handle": "1A47",
-     "xy": [
-      9999825.0,
-      -50.0
      ],
      "space": "model",
      "bbox": null,
@@ -5174,57 +4737,6 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 3800 mm (A-CUT / A-VIS)",
-     "evidence": "handles 1A64, 1A6B",
-     "layout": "Model",
-     "handle": "1A64",
-     "xy": [
-      10000200.0,
-      8000.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 50 mm (A-CUT / A-CUT)",
-     "evidence": "handles 1ABC, 1A64",
-     "layout": "Model",
-     "handle": "1ABC",
-     "xy": [
-      10000050.0,
-      8000.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 3800 mm (A-CUT / A-VIS)",
-     "evidence": "handles 1A68, 1A6B",
-     "layout": "Model",
-     "handle": "1A68",
-     "xy": [
-      10017250.0,
-      4200.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
      "message": "collinear overlap 200 mm (A-CUT / A-CUT)",
      "evidence": "handles 1C1E, 1C28",
      "layout": "Model",
@@ -5232,57 +4744,6 @@
      "xy": [
       10984900.0,
       4030.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 180 mm (A-HID / A-CUT)",
-     "evidence": "handles 1C56, 1C2A",
-     "layout": "Model",
-     "handle": "1C56",
-     "xy": [
-      11003846.0,
-      4030.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 3800 mm (A-CUT / A-VIS)",
-     "evidence": "handles 1C2E, 1C3F",
-     "layout": "Model",
-     "handle": "1C2E",
-     "xy": [
-      10984846.0,
-      4200.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE)",
-     "evidence": "handles 208E, 2085",
-     "layout": "Model",
-     "handle": "208E",
-     "xy": [
-      14000175.0,
-      -50.0
      ],
      "space": "model",
      "bbox": null,
@@ -5310,23 +4771,6 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 50 mm (A-VIS / A-CUT)",
-     "evidence": "handles 2094, 2097",
-     "layout": "Model",
-     "handle": "2094",
-     "xy": [
-      14000200.0,
-      4150.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
      "message": "collinear overlap 207 mm (A-CUT / A-VIS)",
      "evidence": "handles 20AA, 20A4",
      "layout": "Model",
@@ -5334,40 +4778,6 @@
      "xy": [
       13999400.0,
       8039.2
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 330 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2177, 217D",
-     "layout": "Model",
-     "handle": "2177",
-     "xy": [
-      14239900.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
-     "evidence": "handles 217D, 2179",
-     "layout": "Model",
-     "handle": "217D",
-     "xy": [
-      14240300.0,
-      -120.0
      ],
      "space": "model",
      "bbox": null,
@@ -5504,40 +4914,6 @@
      "xy": [
       20119825.0,
       -50.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2ADE, 2AE2",
-     "layout": "Model",
-     "handle": "2ADE",
-     "xy": [
-      20239900.0,
-      0.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 120 mm (A-CUT / A-CUT)",
-     "evidence": "handles 2AE0, 2AE2",
-     "layout": "Model",
-     "handle": "2AE0",
-     "xy": [
-      20242075.0,
-      -120.0
      ],
      "space": "model",
      "bbox": null,
@@ -7218,16 +6594,576 @@
   },
   {
    "rule": "VIS-004",
-   "title": "PDF pages carry the drawing numbers of the source layouts, in order",
+   "title": "PDF pages carry the drawing numbers of the source layouts, in order (OCR of the title-block number)",
    "module": "CAD_VISUAL_QA",
    "method": "visual",
-   "status": "NOT_CHECKED",
-   "note": "PDF has no text layer (text drawn as vectors) and no OCR engine; page numbers not verified",
-   "findings": []
+   "status": "FAIL",
+   "note": "tesseract OCR of the title-block drawing number on 26 pages",
+   "findings": [
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 2: OCR reads 'PAOSZ-A-LOL', expected 'PKS2-A-101' (match 0.71)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-101.png #1] [crop 001_VIS-004_PKS2-A-101.png]",
+     "layout": "PKS2-A-101",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 3: OCR reads 'PAOZ-A-LO2', expected 'PKS2-A-102' (match 0.62)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-102.png #1] [crop 002_VIS-004_PKS2-A-102.png]",
+     "layout": "PKS2-A-102",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 4: OCR reads 'PAOZ-A-L0S', expected 'PKS2-A-103' (match 0.50)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-103.png #1] [crop 003_VIS-004_PKS2-A-103.png]",
+     "layout": "PKS2-A-103",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 5: OCR reads 'PAS2Z-A-LO4', expected 'PKS2-A-104' (match 0.82)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-104.png #1] [crop 004_VIS-004_PKS2-A-104.png]",
+     "layout": "PKS2-A-104",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 6: OCR reads 'PAO2Z-A-LOS', expected 'PKS2-A-105' (match 0.59)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-105.png #1] [crop 005_VIS-004_PKS2-A-105.png]",
+     "layout": "PKS2-A-105",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 7: OCR reads 'PASZ-A-201L', expected 'PKS2-A-201' (match 0.71)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-201.png #1] [crop 006_VIS-004_PKS2-A-201.png]",
+     "layout": "PKS2-A-201",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 8: OCR reads 'PAO2Z-A-202', expected 'PKS2-A-202' (match 0.71)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-202.png #1] [crop 007_VIS-004_PKS2-A-202.png]",
+     "layout": "PKS2-A-202",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 9: OCR reads 'PAOZ-A-2009', expected 'PKS2-A-203' (match 0.47)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-203.png #1] [crop 008_VIS-004_PKS2-A-203.png]",
+     "layout": "PKS2-A-203",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 10: OCR reads 'PAS2Z-A-204', expected 'PKS2-A-204' (match 0.82)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-204.png #1] [crop 009_VIS-004_PKS2-A-204.png]",
+     "layout": "PKS2-A-204",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 11: OCR reads 'PAOZ-A-3U0L', expected 'PKS2-A-301' (match 0.59)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-301.png #1] [crop 010_VIS-004_PKS2-A-301.png]",
+     "layout": "PKS2-A-301",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 12: OCR reads 'PAO2Z-A-302', expected 'PKS2-A-302' (match 0.71)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-302.png #1] [crop 011_VIS-004_PKS2-A-302.png]",
+     "layout": "PKS2-A-302",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 13: OCR reads 'PAOZ-A-401', expected 'PKS2-A-401' (match 0.62)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-401.png #1] [crop 012_VIS-004_PKS2-A-401.png]",
+     "layout": "PKS2-A-401",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 14: OCR reads 'PAOZ-A-JU0L', expected 'PKS2-A-501' (match 0.47)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-501.png #1] [crop 013_VIS-004_PKS2-A-501.png]",
+     "layout": "PKS2-A-501",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 15: OCR reads 'PAOZ-A-J02', expected 'PKS2-A-502' (match 0.50)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-502.png #1] [crop 014_VIS-004_PKS2-A-502.png]",
+     "layout": "PKS2-A-502",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 16: OCR reads 'PAOZ-A-0U0L', expected 'PKS2-A-601' (match 0.47)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-601.png #1] [crop 015_VIS-004_PKS2-A-601.png]",
+     "layout": "PKS2-A-601",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 17: OCR reads 'PAOZ-9-LOL', expected 'PKS2-S-101' (match 0.50)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-101.png #1] [crop 016_VIS-004_PKS2-S-101.png]",
+     "layout": "PKS2-S-101",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 18: OCR reads 'PRAO2Z-9-L02', expected 'PKS2-S-102' (match 0.56)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-102.png #1] [crop 017_VIS-004_PKS2-S-102.png]",
+     "layout": "PKS2-S-102",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 19: OCR reads 'PAS2Z-9-L05', expected 'PKS2-S-103' (match 0.59)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-103.png #1] [crop 018_VIS-004_PKS2-S-103.png]",
+     "layout": "PKS2-S-103",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 20: OCR reads 'PAS2Z-9-0U0L', expected 'PKS2-S-501' (match 0.56)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-501.png #1] [crop 019_VIS-004_PKS2-S-501.png]",
+     "layout": "PKS2-S-501",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 21: OCR reads 'PAS2Z-9-0U02', expected 'PKS2-S-502' (match 0.56)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-502.png #1] [crop 020_VIS-004_PKS2-S-502.png]",
+     "layout": "PKS2-S-502",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 22: OCR reads 'PAS2Z-9-9U095', expected 'PKS2-S-503' (match 0.42)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-503.png #1] [crop 021_VIS-004_PKS2-S-503.png]",
+     "layout": "PKS2-S-503",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 23: OCR reads 'PAS2Z-9-004', expected 'PKS2-S-504' (match 0.59)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-504.png #1] [crop 022_VIS-004_PKS2-S-504.png]",
+     "layout": "PKS2-S-504",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      368.36,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 24: OCR reads 'PAOZ-ME-LOL', expected 'PKS2-ME-101' (match 0.67)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 373.8, 16.5) [img PKS2-ME-101.png #1] [crop 023_VIS-004_PKS2-ME-101.png]",
+     "layout": "PKS2-ME-101",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      373.81,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 25: OCR reads 'PAOZ-ME-LOZ', expected 'PKS2-ME-102' (match 0.56)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 373.8, 16.5) [img PKS2-ME-102.png #1] [crop 024_VIS-004_PKS2-ME-102.png]",
+     "layout": "PKS2-ME-102",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      373.81,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    },
+    {
+     "rule": "VIS-004",
+     "severity": "MEDIUM",
+     "message": "page 26: OCR reads 'PAO2Z-ME-30L', expected 'PKS2-ME-501' (match 0.63)",
+     "evidence": "tesseract psm7 @400 dpi of paper box (332.0, 12.0, 373.8, 16.5) [img PKS2-ME-501.png #1] [crop 025_VIS-004_PKS2-ME-501.png]",
+     "layout": "PKS2-ME-501",
+     "handle": null,
+     "xy": [
+      332.0,
+      12.0
+     ],
+     "space": "paper",
+     "bbox": [
+      332.0,
+      12.0,
+      373.81,
+      16.5
+     ],
+     "category": "drafting",
+     "method": "visual",
+     "fix": ""
+    }
+   ]
   },
   {
    "rule": "VIS-005",
    "title": "Every printed DXF text (incl. dimension text) has ink at its place in the PDF",
+   "module": "CAD_VISUAL_QA",
+   "method": "visual",
+   "status": "PASS",
+   "note": "PKS2-SET-REV00.pdf, 26 pages @ 50 dpi",
+   "findings": []
+  },
+  {
+   "rule": "VIS-006",
+   "title": "Plotted stroke widths >= min_plot_lw_mm and >= 3 lineweight classes per sheet (PDF vectors)",
    "module": "CAD_VISUAL_QA",
    "method": "visual",
    "status": "PASS",
@@ -7257,7 +7193,7 @@
    "title": "Structural design & calculations approved by licensed engineer",
    "module": "CAD_DELIVERY_GATE",
    "method": "human",
-   "status": "MANUAL",
+   "status": "MANUAL_REVIEW",
    "note": "no human approval recorded (no approvals file given)",
    "findings": []
   },
@@ -7266,7 +7202,7 @@
    "title": "Level 2 technical QC signed (\u00a723)",
    "module": "CAD_DELIVERY_GATE",
    "method": "human",
-   "status": "MANUAL",
+   "status": "MANUAL_REVIEW",
    "note": "no human approval recorded (no approvals file given)",
    "findings": []
   },
@@ -7275,7 +7211,7 @@
    "title": "Level 3 final approval / IFC release authorised (\u00a723)",
    "module": "CAD_DELIVERY_GATE",
    "method": "human",
-   "status": "MANUAL",
+   "status": "MANUAL_REVIEW",
    "note": "no human approval recorded (no approvals file given)",
    "findings": []
   },
@@ -7284,7 +7220,7 @@
    "title": "Human visual audit of every sheet at print size signed (A2)",
    "module": "CAD_DELIVERY_GATE",
    "method": "human",
-   "status": "MANUAL",
+   "status": "MANUAL_REVIEW",
    "note": "no human approval recorded (no approvals file given)",
    "findings": []
   },
@@ -7293,9 +7229,12 @@
    "title": "Levels / grids consistent across disciplines",
    "module": "CAD_DELIVERY_GATE",
    "method": "human",
-   "status": "MANUAL",
+   "status": "MANUAL_REVIEW",
    "note": "levels/grids cross-discipline consistency: discipline coordinator review",
    "findings": []
   }
- ]
+ ],
+ "previews": 26,
+ "crops": 25,
+ "finished_utc": "2026-12-05T17:27:16+00:00"
 }

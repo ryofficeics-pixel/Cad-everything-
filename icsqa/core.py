@@ -1,7 +1,7 @@
 """Shared types for the ICS CAD anti-slop engine: findings, check records, rule config, sheet geometry.
 
 Anti-slop contract (enforced here, not only documented):
-- A check is recorded with status PASS / FAIL / NOT_CHECKED / MANUAL. A check that did not run is NOT_CHECKED,
+- A check is recorded with status PASS / FAIL / NOT_CHECKED / MANUAL_REVIEW. A check that did not run is NOT_CHECKED,
   never PASS.
 - Every Finding carries severity, location, message and evidence; findings without evidence are rejected.
 - Findings are tagged drafting vs engineering and by method (deterministic / visual / ai / human).
@@ -19,7 +19,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 SEVERITIES = ("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO")
 SEV_WEIGHT = {"CRITICAL": 25, "HIGH": 10, "MEDIUM": 3, "LOW": 1, "INFO": 0}
-STATUSES = ("PASS", "FAIL", "NOT_CHECKED", "MANUAL")
+STATUSES = ("PASS", "FAIL", "NOT_CHECKED", "MANUAL_REVIEW")
 
 
 @dataclass
@@ -82,7 +82,7 @@ class Check:
         return self
 
     def manual(self, why: str):
-        self.status, self.note, self.findings = "MANUAL", why, []
+        self.status, self.note, self.findings = "MANUAL_REVIEW", why, []
         return self
 
 

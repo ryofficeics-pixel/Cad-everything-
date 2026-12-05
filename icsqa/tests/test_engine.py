@@ -111,7 +111,7 @@ def test_gate_clean_not_full_pass_without_humans(fx, tmp_path):
     assert res["ifc_release"] == "BLOCKED"            # no human approvals recorded
     assert res["source_unchanged"] is True
     hum = [c for c in res["checks"] if c["rule"].startswith("HUM-")]
-    assert hum and all(c["status"] == "MANUAL" for c in hum)
+    assert hum and all(c["status"] == "MANUAL_REVIEW" for c in hum)
     md = (tmp_path / "q" / "CAD_QA_REPORT.md").read_text()
     assert "PASS does not equal engineering approval" in md
 
@@ -162,7 +162,7 @@ def test_ai_findings_capped_and_never_pass(fx, tmp_path):
         {"rule": "AI-001", "severity": "HIGH", "message": "no evidence given", "evidence": ""}]}))
     res = CAD_DELIVERY_GATE.run(fx / "clean.dxf", fx / "clean.pdf", tmp_path / "q", ai_json=ai)
     c = next(c for c in res["checks"] if c["rule"] == "AI-001")
-    assert c["status"] == "MANUAL"
+    assert c["status"] == "MANUAL_REVIEW"
     assert [f["severity"] for f in c["findings"]] == ["MEDIUM"]      # capped; evidence-less one dropped
 
 
@@ -172,3 +172,67 @@ def test_large_drawing_performance(fx):
     cs = run_all(fx, "large", pdf=False)
     assert time.time() - t < 30
     assert not found(cs, "GEO-001")           # 50k distinct lines -> no duplicates reported
+
+
+# ------------------------------------------------------------------ visual QA extensions
+def test_thin_plot_lines_detected(fx):
+    assert found(run_all(fx, "thin_lines"), "VIS-006", "MEDIUM")
+    assert not found(run_all(fx, "clean"), "VIS-006")
+
+
+def test_ocr_reads_drawing_number(fx):
+    import shutil
+    c = next(c for c in run_all(fx, "clean") if c.rule == "VIS-004")
+    if shutil.which("tesseract"):
+        assert c.status == "PASS", [f.message for f in c.findings]
+    else:
+        assert c.status == "NOT_CHECKED"
+
+
+def test_score_caps_hide_nothing():
+    from icsqa.core import Check
+    def chk(sev, n):
+        c = Check("X", "t", "m", "deterministic")
+        return c.done([Finding("X", sev, "m", "e") for _ in range(n)])
+    assert CAD_DELIVERY_GATE.score([chk("HIGH", 1)]) <= 69
+    assert CAD_DELIVERY_GATE.score([chk("CRITICAL", 1)]) <= 49
+    assert CAD_DELIVERY_GATE.score([chk("MEDIUM", 1)]) <= 89
+    assert CAD_DELIVERY_GATE.score([chk("LOW", 3)]) == 97            # every finding counts
+    assert CAD_DELIVERY_GATE.score([chk("LOW", 50)]) == 96           # one rule capped at 4x worst weight
+
+
+def test_cleanup_explodes_shared_polyline_edges():
+    import ezdxf
+    from pkscad.cleanup import dedupe_lines
+    doc = ezdxf.new()
+    m = doc.modelspace()
+    m.add_lwpolyline([(0, 0), (100, 0), (100, 50), (0, 50)], close=True)
+    m.add_lwpolyline([(100, 0), (200, 0), (200, 50), (100, 50)], close=True)      # shares x=100 edge
+    m.add_lwpolyline([(0, 100), (100, 100)], format="xyb", dxfattribs={})
+    log = dedupe_lines(doc, log=lambda *_: None)
+    assert any(a["action"] == "explode_polyline" for a in log)
+    segs = [s for _, _, s in CAD_GEOMETRY_QA.segments(m)]
+    keys = [CAD_GEOMETRY_QA._norm(s, 0.5) for s in segs]
+    assert len(keys) == len(set(keys))                                          # no duplicate left
+
+
+def test_gate_run_manifest_and_stale_evidence(fx, tmp_path):
+    q = tmp_path / "q"
+    (q / "evidence").mkdir(parents=True)
+    (q / "evidence" / "STALE.png").write_bytes(b"old")
+    res = CAD_DELIVERY_GATE.run(fx / "clean.dxf", fx / "clean.pdf", q)
+    assert not (q / "evidence" / "STALE.png").exists()
+    ev = json.loads((q / "EVIDENCE_MANIFEST.json").read_text())
+    assert ev["run_id"] == res["run_id"] and "CAD_QA_RESULT.json" in ev["files_sha256"]
+    assert res["previews"] == 1 and res["coverage"]["checks_total"] > 0
+
+
+def test_gate_fails_when_files_do_not_match_build(fx, tmp_path):
+    import shutil
+    w = tmp_path / "b"
+    w.mkdir()
+    for ext in ("dxf", "pdf"):
+        shutil.copy2(fx / f"clean.{ext}", w / f"clean.{ext}")
+    (w / "BUILD_MANIFEST.json").write_text(json.dumps({"build_id": "B-x", "outputs_sha256": {"clean.dxf": "0" * 64}}))
+    res = CAD_DELIVERY_GATE.run(w / "clean.dxf", w / "clean.pdf", tmp_path / "q")
+    assert res["verdict"] == "FAIL" and res["release"] == "BLOCKED" and res["build_link"].startswith("FAIL")

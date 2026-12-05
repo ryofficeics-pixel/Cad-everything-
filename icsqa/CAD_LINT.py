@@ -273,6 +273,8 @@ def layer_checks(d: Drawing, R: Rules):
     yield c.done(out)
     yield c5.done(o5)
 
+    yield from linetype_print_check(d, R)
+
     c = R.check("LAY-006", M)
     unused = [ly.dxf.name for ly in doc.layers if ly.dxf.name not in LS["exempt"] and ly.dxf.name not in used]
     yield c.done([F(R, "LAY-006", f"{len(unused)} unused layers", ", ".join(unused[:20]))] if unused else [])
@@ -408,6 +410,64 @@ def anno_lineweight_check(d: Drawing, R: Rules):
         out.append(F(R, "DIM-008", f"{n} {t} ({what}) in {ln} plot at {mm}, required 0.00 mm",
                      f"first #{e.dxf.handle} layer {e.dxf.layer}; dimstyle {e.dxf.dimstyle if t == 'DIMENSION' else '-'}",
                      layout=ln, handle=e.dxf.handle, space="model" if ln == "Model" else "paper"))
+    yield c.done(out)
+
+
+def linetype_print_check(d: Drawing, R: Rules):
+    """LAY-007 (STD-001 §6.3): a non-continuous linetype must plot as visible dashes at its viewport scale.
+    printed length = pattern element x $LTSCALE x entity ltscale / viewport scale ($PSLTSCALE 0, model space)."""
+    from icsqa.core import vps_at
+    c = R.check("LAY-007", M)
+    doc = d.doc
+    lts = doc.header.get("$LTSCALE", 1.0)
+    psl = doc.header.get("$PSLTSCALE", 1)
+    pat = {}
+    for lt in doc.linetypes:
+        el = [t.value for t in lt.pattern_tags.tags if t.code == 49]
+        gaps = [-x for x in el if x < 0]
+        if gaps:
+            pat[lt.dxf.name.upper()] = (max(abs(x) for x in el), min(gaps))
+    groups = Counter()
+    ev = {}
+    for e in doc.modelspace():
+        lt = e.dxf.get("linetype", "BYLAYER").upper()
+        if lt == "BYLAYER":
+            ly = doc.layers.get(e.dxf.layer) if doc.layers.has_entry(e.dxf.layer) else None
+            lt = ly.dxf.linetype.upper() if ly is not None else "CONTINUOUS"
+        if lt not in pat:
+            continue
+        try:
+            p = e.dxf.start if e.dxf.hasattr("start") else (e.dxf.center if e.dxf.hasattr("center") else None)
+            if p is None and e.dxftype() == "LWPOLYLINE":
+                p = e.get_points("xy")[0]
+        except Exception:                                    # noqa: BLE001
+            p = None
+        if p is None:
+            continue
+        v = vps_at(d.vps, p[0], p[1])
+        if not v:
+            continue
+        k = lts * e.dxf.get("ltscale", 1.0) * (1.0 if psl else v[0].scale)   # scale = paper mm per model unit
+        dmax, gmin = pat[lt]
+        bad = []
+        if gmin * k < 0.5:
+            bad.append(f"gap {gmin * k:.2f} mm < 0.5")
+        if dmax * k > 30:
+            bad.append(f"dash {dmax * k:.0f} mm > 30")
+        if bad:
+            key = (v[0].layout, e.dxf.layer, lt, "; ".join(bad))
+            groups[key] += 1
+            ev.setdefault(key, e.dxf.handle)
+    out = [F(R, "LAY-007", f"{n} {lt} entities on {ly} plot without visible dashes ({why})",
+             f"$LTSCALE {lts}, viewport scale applied; first handle #{ev[(lay, ly, lt, why)]}", layout=lay,
+             handle=ev[(lay, ly, lt, why)]) for (lay, ly, lt, why), n in groups.items()]
+    if not psl and any(
+            (e.dxf.get("linetype", "BYLAYER").upper() in pat) or
+            (doc.layers.has_entry(e.dxf.layer) and doc.layers.get(e.dxf.layer).dxf.linetype.upper() in pat)
+            for e in doc.modelspace()):
+        out.append(F(R, "LAY-007", "$PSLTSCALE 0 with dashed linetypes in viewports",
+                     "the PDF plot (ezdxf) always scales model linetypes per viewport (PSLTSCALE 1): dashes "
+                     "will not match the DWG plot", layout="Model"))
     yield c.done(out)
 
 

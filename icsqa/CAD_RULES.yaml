@@ -71,6 +71,7 @@ rules:
   - {id: LAY-004, title: "Entity colour/lineweight/linetype ByLayer", severity: LOW, method: deterministic}
   - {id: LAY-005, title: "Linetype matches layer class (hidden=dashed, grid=center)", severity: MEDIUM, method: deterministic}
   - {id: LAY-006, title: "Unused layers", severity: INFO, method: deterministic}
+  - {id: LAY-007, title: "Dashed/center linetypes print visible dashes (gap >= 0.5 mm, dash <= 30 mm)", severity: HIGH, method: deterministic}
   # ---------------------------------------------------------------- text
   - {id: TXT-001, title: "Printed text height >= 1.8 mm (incl. dimension text)", severity: HIGH, method: deterministic}
   - {id: TXT-002, title: "Text styles use approved fonts", severity: MEDIUM, method: deterministic}

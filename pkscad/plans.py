@@ -79,7 +79,8 @@ class Sheet:
 
 def setup(doc):
     doc.units = ezdxf.units.MM
-    doc.header["$LTSCALE"] = 25
+    doc.header["$LTSCALE"] = 4
+    doc.header["$PSLTSCALE"] = 1
     doc.styles.new("PKS", dxfattribs={"font": "DejaVuSans.ttf"})
     for name, (color, lt) in LAYERS.items():
         doc.layers.add(name, color=color, linetype=lt)

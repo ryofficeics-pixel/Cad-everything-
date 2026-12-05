@@ -10,7 +10,8 @@ from pkscad import model3d as D
 from pkscad.paper import Sheet
 from pkscad.views import View, view_title
 
-_F = (1 / math.sqrt(3), -1 / math.sqrt(3), -1 / math.sqrt(3))     # view direction: from SW (x-, y+) above
+_EL = math.radians(25)        # dimetric: isometric (35.3°) made the 30° stair flights project flat
+_F = (math.cos(_EL) / math.sqrt(2), -math.cos(_EL) / math.sqrt(2), -math.sin(_EL))   # from SW (x-, y+) above
 _R = (-1 / math.sqrt(2), -1 / math.sqrt(2), 0.0)
 
 
@@ -76,6 +77,6 @@ def axonometric(s: Sheet):
     for g, kind in edges:
         for ln in _lines(g):
             v.poly(ln, lay[kind])
-    view_title(s, 16000, 2600, "AKSONOMETRI (ISOMETRI) - DILIHAT DARI BARAT DAYA", "1:125", w=14000)
+    view_title(s, 16000, 2600, "AKSONOMETRI (DIMETRI) - DILIHAT DARI BARAT DAYA", "1:125", w=14000)
     s.text("Massa sederhana: kolom Lt1, plat Lt2, dinding Lt2, atap, tangga baja. Model 3D: PKS2-3D-REV00.dae/.obj",
            16000, 1550, h=200)

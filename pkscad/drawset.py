@@ -139,7 +139,8 @@ def main(argv):
     dxf = out / f"{stem}.dxf"
     doc.saveas(dxf)
     from pkscad.render_layouts import render_pdf
-    render_pdf(doc, names, out / f"{stem}.pdf", out)
+    import ezdxf as _ez                          # plot the file as saved, so the PDF matches the delivered DXF
+    render_pdf(_ez.readfile(dxf), names, out / f"{stem}.pdf", out)
     print(out / f"{stem}.pdf")
     if shutil.which("cadcraft-cli") and not only:
         subprocess.run(["cadcraft-cli", "convert", str(dxf), str(out / f"{stem}.dwg")], check=False)

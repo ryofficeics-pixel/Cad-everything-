@@ -180,14 +180,14 @@ def frame_elev(v: View, w, h, kind):
         v.poly([(f / 2 + lw, 0), (f / 2, (h - f / 2) / 2), (f / 2 + lw, h - f / 2)], "V-HIDDEN")
         v.rect(f / 2 + lw - 150, 950, f / 2 + lw - 60, 1100, "V-SEEN")
         if kind == "D01":
-            v.rect(f / 2 + 80, 950, f / 2 + lw - 80, 1010, "V-SEEN")
+            v.rect(f / 2 + 80, 950, f / 2 + lw - 170, 1010, "V-SEEN")      # panic bar ends clear of the handle
         else:
             v.rect(f / 2 + 150, 1100, f / 2 + lw - 150, h - 300, "V-THIN")
 
 
 def door_window_schedule(s: Sheet):
     k = 5
-    x = 3000
+    x = 3300
     base = 14200
     for code, w, h, *_ in TYPES:
         v = View(s, x, base + (M.SILL - M.FFL2) * k if code[0] == "W" else base, k)
@@ -200,8 +200,8 @@ def door_window_schedule(s: Sheet):
             v2.dim((-150, 0), (-150, M.SILL - M.FFL2), -150, vertical=True)
         else:
             v.line((-100, 0), (w + 100, 0), "V-GROUND")
-        s.text(code, x + k * w / 2, base - 900, h=380)
-        s.circle(x + k * w / 2, base - 900, 550, "A-TEXT")
+        s.text(code, x + k * w / 2, base - 900, h=300)
+        s.circle(x + k * w / 2, base - 900, 620, "A-SYMB")
         x += k * w + 2000
     view_title(s, 15000, 28000, "TAMPAK KUSEN (DILIHAT DARI DALAM)", "1:20", w=9000)
     rows = [(c, f"{w} x {h}", d, m, q, loc, "+0.90" if c[0] == "W" else "±0.00")
@@ -224,10 +224,10 @@ def door_window_schedule(s: Sheet):
     v.line((50, 160), (50, 240), "V-GLASS")
     v.poly([(-15, 0), (-15, 150), (0, 150)], "V-SEEN")
     v.poly([(100, 150), (130, 140), (130, 0)], "V-SEEN")
-    v.text("Kusen alum. 4\"", 200, 200, h=150, align=L)
-    v.text("Kaca 5 mm", 200, 150, h=150, align=L)
-    v.text("Hebel + plester", 200, 50, h=150, align=L)
-    v.text("Meja jendela miring 10%", 200, 100, h=150, align=L)
+    v.label("Kusen alum. 4\"", (100, 230), (250, 300), h=150)
+    v.label("Kaca 5 mm", (50, 200), (250, 220), h=150)
+    v.label("Meja jendela miring 10%", (115, 145), (250, 130), h=150)
+    v.label("Hebel + plester", (130, 60), (250, 40), h=150)
     s.text("DETAIL AMBANG 1:5", 27000, 1700, h=220)
 
 

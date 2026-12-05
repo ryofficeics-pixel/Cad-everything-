@@ -12,15 +12,15 @@ Date 2026-12-05 · target status **IFA** · engine icsqa (ICS-ENG-CAD-STD-001 Re
 
 | CRITICAL | HIGH | MEDIUM | LOW | INFO |
 |---:|---:|---:|---:|---:|
-| 0 | 0 | 58 | 343 | 1 |
+| 0 | 0 | 57 | 341 | 1 |
 
-Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 17.8 s.
+Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 19.6 s.
 
 ## Coverage (automated vs manual)
 
 | Method | PASS | FAIL | NOT_CHECKED | MANUAL |
 |---|---:|---:|---:|---:|
-| deterministic | 43 | 5 | 0 | 0 |
+| deterministic | 44 | 5 | 0 | 0 |
 | visual | 3 | 0 | 1 | 0 |
 | ai | 0 | 0 | 2 | 0 |
 | human | 0 | 0 | 0 | 5 |
@@ -47,6 +47,7 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | LAY-003 | PASS | 0 | Layer lineweight in ISO office palette and matches element class (§5) |  |
 | LAY-004 | FAIL | 3 | Entity colour/lineweight/linetype ByLayer |  |
 | LAY-005 | PASS | 0 | Linetype matches layer class (hidden=dashed, grid=center) |  |
+| LAY-007 | PASS | 0 | Dashed/center linetypes print visible dashes (gap >= 0.5 mm, dash <= 30 mm) |  |
 | LAY-006 | PASS | 1 | Unused layers |  |
 | TXT-001 | PASS | 0 | Printed text height >= 1.8 mm (incl. dimension text) | 2133 printed text instances |
 | TXT-002 | PASS | 0 | Text styles use approved fonts | only styles referenced by printed text |
@@ -56,9 +57,9 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | DIM-003 | PASS | 0 | One approved dimension style in use | 193 dimensions |
 | DIM-008 | PASS | 0 | Dimension, extension, leader and annotation lines plot at 0.00 mm (STD A3) |  |
 | CRD-001 | PASS | 0 | Sheet references in callouts/notes point to sheets in the set |  |
-| GEO-003 | FAIL | 10 | No zero-length geometry | 5023 segments scanned |
-| GEO-001 | FAIL | 58 | No exact duplicate geometry | 58 duplicate groups (tol 1.0 mm) |
-| GEO-002 | FAIL | 256 | No collinear overlapping segments |  |
+| GEO-003 | FAIL | 9 | No zero-length geometry | 5044 segments scanned |
+| GEO-001 | FAIL | 57 | No exact duplicate geometry | 57 duplicate groups (tol 1.0 mm) |
+| GEO-002 | FAIL | 255 | No collinear overlapping segments |  |
 | GEO-004 | PASS | 0 | Hatch pattern prints with spacing >= 0.8 mm |  |
 | GEO-005 | PASS | 0 | Cross-discipline clash candidates (needs human confirmation) | 322 closed outlines in disciplines ['E', 'FP', 'M', 'S'] |
 | DIM-001 | PASS | 0 | Dimension override text equals measured geometry | 193 dims, 0 with override text |
@@ -91,7 +92,7 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 
 ## Drafting findings
 
-### MEDIUM (58)
+### MEDIUM (57)
 
 | # | Rule | Location | Finding | Evidence | Action |
 |---:|---|---|---|---|---|
@@ -128,33 +129,32 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | 31 | GEO-001 | PKS2-A-401 #1E00 model(12480030.0, 0.0) | 2x duplicate segment (A-VIS, A-VIS-FINE) | handles ['1E00', '1E01'] endpoints (12480030,0)-(12480030,2270) [img PKS2-A-401.png #11] | Delete the duplicate (OVERKILL on a copy, then inspect). |
 | 32 | GEO-001 | PKS2-A-401 #1E5E model(12600000.0, 150.0) | 2x duplicate segment (A-CUT) | handles ['1E5E', '1E61'] endpoints (12600000,150)-(12600100,150) [img PKS2-A-401.png #12] | Delete the duplicate (OVERKILL on a copy, then inspect). |
 | 33 | GEO-001 | PKS2-A-401 #1E60 model(12600000.0, 250.0) | 2x duplicate segment (A-CUT) | handles ['1E60', '1E61'] endpoints (12600000,250)-(12600100,250) [img PKS2-A-401.png #13] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 34 | GEO-001 | PKS2-A-502 #2050 model(14000175.0, -50.0) | 2x duplicate segment (A-VIS, A-VIS-FINE) | handles ['2050', '2052'] endpoints (14000175,-50)-(14002300,-50) [img PKS2-A-502.png #1] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 35 | GEO-001 | PKS2-A-502 #2064 model(14000050.0, 5100.0) | 2x duplicate segment (A-CUT) | handles ['2064', '2065'] endpoints (14000050,5100)-(14000200,5100) [img PKS2-A-502.png #2] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 36 | GEO-001 | PKS2-A-502 #2065 model(14000050.0, 6600.0) | 3x duplicate segment (A-CUT) | handles ['2065', '2068', '206A'] endpoints (14000050,6600)-(14000200,6600) [img PKS2-A-502.png #3] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 37 | GEO-001 | PKS2-A-502 #2068 model(14000050.0, 8000.0) | 2x duplicate segment (A-CUT) | handles ['2068', '206C'] endpoints (14000050,8000)-(14000200,8000) [img PKS2-A-502.png #4] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 38 | GEO-001 | PKS2-A-502 #2122 model(14120000.0, 0.0) | 2x duplicate segment (A-CUT) | handles ['2122', '2124'] endpoints (14120000,0)-(14120150,0) [img PKS2-A-502.png #5] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 39 | GEO-001 | PKS2-A-502 #212D model(14119980.0, 210.0) | 2x duplicate segment (A-CUT, A-VIS) | handles ['212D', '212E'] endpoints (14119980,210)-(14120300,210) [img PKS2-A-502.png #6] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 40 | GEO-001 | PKS2-A-502 #2146 model(14239900.0, 0.0) | 2x duplicate segment (A-CUT) | handles ['2146', '214A'] endpoints (14239900,0)-(14240300,0) [img PKS2-A-502.png #7] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 41 | GEO-001 | PKS2-A-601 #221E model(14994810.0, -1343.0) | 2x duplicate segment (A-VIS) | handles ['221E', '222B'] endpoints (14994810,-1343)-(14994909,-1400) [img PKS2-A-601.png #1] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 42 | GEO-001 | PKS2-A-601 #223C model(14995234.0, -1384.0) | 2x duplicate segment (A-VIS) | handles ['223C', '2243'] endpoints (14995234,-1384)-(14995333,-1441) [img PKS2-A-601.png #2] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 43 | GEO-001 | PKS2-A-601 #2245 model(14995446.0, -1404.0) | 2x duplicate segment (A-VIS) | handles ['2245', '224C'] endpoints (14995446,-1404)-(14995545,-1462) [img PKS2-A-601.png #3] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 44 | GEO-001 | PKS2-A-601 #22BC model(14977090.0, 7675.0) | 2x duplicate segment (A-VIS) | handles ['22BC', '22BD'] endpoints (14977090,7675)-(14977090,7675) [img PKS2-A-601.png #4] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 45 | GEO-001 | PKS2-S-103 #25F6 model(18000050.0, -2846.0) | 2x duplicate segment (A-CUT) | handles ['25F6', '2620'] endpoints (18000050,-2846)-(18000200,-2846) [img PKS2-S-103.png #1] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 46 | GEO-001 | PKS2-S-103 #25F6 model(18000200.0, -2846.0) | 2x duplicate segment (A-CUT) | handles ['25F6', '2620'] endpoints (18000200,-2846)-(18000200,-2696) [img PKS2-S-103.png #2] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 47 | GEO-001 | PKS2-S-103 #25F6 model(18000050.0, -2696.0) | 2x duplicate segment (A-CUT) | handles ['25F6', '2620'] endpoints (18000050,-2696)-(18000200,-2696) [img PKS2-S-103.png #3] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 48 | GEO-001 | PKS2-S-103 #25F6 model(18000050.0, -2846.0) | 2x duplicate segment (A-CUT) | handles ['25F6', '2620'] endpoints (18000050,-2846)-(18000050,-2696) [img PKS2-S-103.png #4] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 49 | GEO-001 | PKS2-S-103 #261E model(18010050.0, 154.0) | 2x duplicate segment (A-CUT) | handles ['261E', '262E'] endpoints (18010050,154)-(18010200,154) [img PKS2-S-103.png #5] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 50 | GEO-001 | PKS2-S-103 #261E model(18010200.0, 154.0) | 2x duplicate segment (A-CUT) | handles ['261E', '262E'] endpoints (18010200,154)-(18010200,304) [img PKS2-S-103.png #6] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 51 | GEO-001 | PKS2-S-103 #261E model(18010050.0, 304.0) | 2x duplicate segment (A-CUT) | handles ['261E', '262E'] endpoints (18010050,304)-(18010200,304) [img PKS2-S-103.png #7] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 52 | GEO-001 | PKS2-S-103 #261E model(18010050.0, 154.0) | 2x duplicate segment (A-CUT) | handles ['261E', '262E'] endpoints (18010050,154)-(18010050,304) [img PKS2-S-103.png #8] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 53 | GEO-001 | PKS2-S-502 #2A99 model(20239900.0, 0.0) | 2x duplicate segment (A-CUT, A-VIS) | handles ['2A99', '2A9A'] endpoints (20239900,0)-(20242075,0) [img PKS2-S-502.png #1] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 54 | GEO-001 | PKS2-S-502 #2AF1 model(20359925.0, -75.0) | 2x duplicate segment (A-CUT) | handles ['2AF1', '2AF5'] endpoints (20359925,-75)-(20359925,75) [img PKS2-S-502.png #2] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 55 | GEO-001 | PKS2-S-502 #2AF3 model(20360075.0, -75.0) | 2x duplicate segment (A-CUT) | handles ['2AF3', '2AF5'] endpoints (20360075,-75)-(20360075,75) [img PKS2-S-502.png #3] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 56 | GEO-001 | PKS2-S-503 #2BFA model(21119925.0, -400.0) | 2x duplicate segment (A-CUT) | handles ['2BFA', '2BFC'] endpoints (21119925,-400)-(21120075,-400) [img PKS2-S-503.png #1] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 57 | GEO-001 | PKS2-S-504 #2CDD model(21999700.0, -50.0) | 2x duplicate segment (A-CUT) | handles ['2CDD', '2CDF'] endpoints (21999700,-50)-(22000600,-50) [img PKS2-S-504.png #1] | Delete the duplicate (OVERKILL on a copy, then inspect). |
-| 58 | GEO-001 | PKS2-S-504 #2D1E model(22239500.0, 50.0) | 2x duplicate segment (A-VIS) | handles ['2D1E', '2D1F'] endpoints (22239500,50)-(22239890,50) [img PKS2-S-504.png #2] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 34 | GEO-001 | PKS2-A-502 #205C model(14000175.0, -50.0) | 2x duplicate segment (A-VIS, A-VIS-FINE) | handles ['205C', '205E'] endpoints (14000175,-50)-(14002300,-50) [img PKS2-A-502.png #1] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 35 | GEO-001 | PKS2-A-502 #2070 model(14000050.0, 5100.0) | 2x duplicate segment (A-CUT) | handles ['2070', '2071'] endpoints (14000050,5100)-(14000200,5100) [img PKS2-A-502.png #2] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 36 | GEO-001 | PKS2-A-502 #2071 model(14000050.0, 6600.0) | 3x duplicate segment (A-CUT) | handles ['2071', '2074', '2076'] endpoints (14000050,6600)-(14000200,6600) [img PKS2-A-502.png #3] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 37 | GEO-001 | PKS2-A-502 #2074 model(14000050.0, 8000.0) | 2x duplicate segment (A-CUT) | handles ['2074', '2078'] endpoints (14000050,8000)-(14000200,8000) [img PKS2-A-502.png #4] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 38 | GEO-001 | PKS2-A-502 #212E model(14120000.0, 0.0) | 2x duplicate segment (A-CUT) | handles ['212E', '2130'] endpoints (14120000,0)-(14120150,0) [img PKS2-A-502.png #5] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 39 | GEO-001 | PKS2-A-502 #2139 model(14119980.0, 210.0) | 2x duplicate segment (A-CUT, A-VIS) | handles ['2139', '213A'] endpoints (14119980,210)-(14120300,210) [img PKS2-A-502.png #6] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 40 | GEO-001 | PKS2-A-502 #2152 model(14239900.0, 0.0) | 2x duplicate segment (A-CUT) | handles ['2152', '2156'] endpoints (14239900,0)-(14240300,0) [img PKS2-A-502.png #7] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 41 | GEO-001 | PKS2-A-601 #21C6 model(14989502.0, -889.0) | 2x duplicate segment (A-VIS) | handles ['21C6', '21CD'] endpoints (14989502,-889)-(14989641,-830) [img PKS2-A-601.png #1] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 42 | GEO-001 | PKS2-A-601 #21E8 model(14993698.0, 258.0) | 2x duplicate segment (A-VIS) | handles ['21E8', '21EE'] endpoints (14993698,258)-(14993848,195) [img PKS2-A-601.png #2] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 43 | GEO-001 | PKS2-A-601 #2201 model(14994122.0, 120.0) | 2x duplicate segment (A-VIS) | handles ['2201', '2208'] endpoints (14994122,120)-(14994272,57) [img PKS2-A-601.png #3] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 44 | GEO-001 | PKS2-S-103 #260F model(18000050.0, -2846.0) | 2x duplicate segment (A-CUT) | handles ['260F', '2639'] endpoints (18000050,-2846)-(18000200,-2846) [img PKS2-S-103.png #1] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 45 | GEO-001 | PKS2-S-103 #260F model(18000200.0, -2846.0) | 2x duplicate segment (A-CUT) | handles ['260F', '2639'] endpoints (18000200,-2846)-(18000200,-2696) [img PKS2-S-103.png #2] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 46 | GEO-001 | PKS2-S-103 #260F model(18000050.0, -2696.0) | 2x duplicate segment (A-CUT) | handles ['260F', '2639'] endpoints (18000050,-2696)-(18000200,-2696) [img PKS2-S-103.png #3] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 47 | GEO-001 | PKS2-S-103 #260F model(18000050.0, -2846.0) | 2x duplicate segment (A-CUT) | handles ['260F', '2639'] endpoints (18000050,-2846)-(18000050,-2696) [img PKS2-S-103.png #4] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 48 | GEO-001 | PKS2-S-103 #2637 model(18010050.0, 154.0) | 2x duplicate segment (A-CUT) | handles ['2637', '2647'] endpoints (18010050,154)-(18010200,154) [img PKS2-S-103.png #5] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 49 | GEO-001 | PKS2-S-103 #2637 model(18010200.0, 154.0) | 2x duplicate segment (A-CUT) | handles ['2637', '2647'] endpoints (18010200,154)-(18010200,304) [img PKS2-S-103.png #6] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 50 | GEO-001 | PKS2-S-103 #2637 model(18010050.0, 304.0) | 2x duplicate segment (A-CUT) | handles ['2637', '2647'] endpoints (18010050,304)-(18010200,304) [img PKS2-S-103.png #7] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 51 | GEO-001 | PKS2-S-103 #2637 model(18010050.0, 154.0) | 2x duplicate segment (A-CUT) | handles ['2637', '2647'] endpoints (18010050,154)-(18010050,304) [img PKS2-S-103.png #8] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 52 | GEO-001 | PKS2-S-502 #2AB2 model(20239900.0, 0.0) | 2x duplicate segment (A-CUT, A-VIS) | handles ['2AB2', '2AB3'] endpoints (20239900,0)-(20242075,0) [img PKS2-S-502.png #1] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 53 | GEO-001 | PKS2-S-502 #2B0A model(20359925.0, -75.0) | 2x duplicate segment (A-CUT) | handles ['2B0A', '2B0E'] endpoints (20359925,-75)-(20359925,75) [img PKS2-S-502.png #2] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 54 | GEO-001 | PKS2-S-502 #2B0C model(20360075.0, -75.0) | 2x duplicate segment (A-CUT) | handles ['2B0C', '2B0E'] endpoints (20360075,-75)-(20360075,75) [img PKS2-S-502.png #3] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 55 | GEO-001 | PKS2-S-503 #2C13 model(21119925.0, -400.0) | 2x duplicate segment (A-CUT) | handles ['2C13', '2C15'] endpoints (21119925,-400)-(21120075,-400) [img PKS2-S-503.png #1] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 56 | GEO-001 | PKS2-S-504 #2CF6 model(21999700.0, -50.0) | 2x duplicate segment (A-CUT) | handles ['2CF6', '2CF8'] endpoints (21999700,-50)-(22000600,-50) [img PKS2-S-504.png #1] | Delete the duplicate (OVERKILL on a copy, then inspect). |
+| 57 | GEO-001 | PKS2-S-504 #2D37 model(22239500.0, 50.0) | 2x duplicate segment (A-VIS) | handles ['2D37', '2D38'] endpoints (22239500,50)-(22239890,50) [img PKS2-S-504.png #2] | Delete the duplicate (OVERKILL on a copy, then inspect). |
 
-### LOW (343)
+### LOW (341)
 
 | # | Rule | Location | Finding | Evidence | Action |
 |---:|---|---|---|---|---|
@@ -166,79 +166,79 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | 6 | GEO-003 | Model #1826 model(8013729.0, 4200.0) | zero-length segment on A-VIS | start=end=(8013729.0,4200.0) | Delete zero-length geometry. |
 | 7 | GEO-003 | Model #194F model(8994350.0, 2100.0) | zero-length segment on A-VIS | start=end=(8994350.0,2100.0) | Delete zero-length geometry. |
 | 8 | GEO-003 | Model #1957 model(8990050.0, 4200.0) | zero-length segment on A-VIS | start=end=(8990050.0,4200.0) | Delete zero-length geometry. |
-| 9 | GEO-003 | Model #1EB3 model(13005650.0, 2100.0) | zero-length segment on A-VIS | start=end=(13005650.0,2100.0) | Delete zero-length geometry. |
-| 10 | GEO-003 | Model #1EBB model(13009950.0, 4200.0) | zero-length segment on A-VIS | start=end=(13009950.0,4200.0) | Delete zero-length geometry. |
-| 11 | GEO-003 | Model #21DA model(14989037.0, 529.1) | zero-length segment on A-VIS | start=end=(14989037.0,529.1) | Delete zero-length geometry. |
-| 12 | GEO-003 | Model #2256 model(14996712.0, 1249.2) | zero-length segment on A-VIS | start=end=(14996712.0,1249.2) | Delete zero-length geometry. |
-| 13 | GEO-003 | Model #22B4 model(15000000.0, 3147.6) | zero-length segment on A-VIS | start=end=(15000000.0,3147.6) | Delete zero-length geometry. |
-| 14 | GEO-002 | Model #1186 model(3000000.0, 0.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 1186, 11EB | Merge/trim overlapping collinear segments. |
-| 15 | GEO-002 | Model #11EB model(3007225.0, 0.0) | collinear overlap 1250 mm (S-BEAM-HID / A-VIS) | handles 11EB, 11C8 | Merge/trim overlapping collinear segments. |
-| 16 | GEO-002 | Model #1538 model(5981690.0, 0.0) | collinear overlap 100 mm (A-GRND / A-VIS) | handles 1538, 15AD | Merge/trim overlapping collinear segments. |
-| 17 | GEO-002 | Model #15AC model(5982975.0, 0.0) | collinear overlap 15 mm (A-VIS / A-VIS) | handles 15AC, 1574 | Merge/trim overlapping collinear segments. |
-| 18 | GEO-002 | Model #1571 model(6000050.0, 0.0) | collinear overlap 100 mm (A-VIS / A-VIS) | handles 1571, 1590 | Merge/trim overlapping collinear segments. |
-| 19 | GEO-002 | Model #167D model(6999000.0, 0.0) | collinear overlap 100 mm (A-GRND / A-VIS) | handles 167D, 16EA | Merge/trim overlapping collinear segments. |
-| 20 | GEO-002 | Model #16B6 model(6999950.0, 0.0) | collinear overlap 100 mm (A-VIS / A-VIS) | handles 16B6, 16EB | Merge/trim overlapping collinear segments. |
-| 21 | GEO-002 | Model #16B9 model(7017360.0, 0.0) | collinear overlap 15 mm (A-VIS / A-VIS) | handles 16B9, 1707 | Merge/trim overlapping collinear segments. |
-| 22 | GEO-002 | Model #17B7 model(7999825.0, 0.0) | collinear overlap 350 mm (A-GRND / A-VIS) | handles 17B7, 17EF | Merge/trim overlapping collinear segments. |
-| 23 | GEO-002 | Model #18DE model(8985175.0, 0.0) | collinear overlap 350 mm (A-GRND / A-VIS) | handles 18DE, 1919 | Merge/trim overlapping collinear segments. |
-| 24 | GEO-002 | Model #1A17 model(9999050.0, 0.0) | collinear overlap 100 mm (A-GRND / A-VIS) | handles 1A17, 1A9A | Merge/trim overlapping collinear segments. |
-| 25 | GEO-002 | Model #1A19 model(10014830.7, 0.0) | collinear overlap 155 mm (A-VIS / A-FURN-PPL) | handles 1A19, 1B53 | Merge/trim overlapping collinear segments. |
-| 26 | GEO-002 | Model #1BDE model(10985175.0, 0.0) | collinear overlap 350 mm (A-GRND / A-VIS) | handles 1BDE, 1BEE | Merge/trim overlapping collinear segments. |
-| 27 | GEO-002 | Model #1BEE model(10984825.0, 0.0) | collinear overlap 350 mm (A-VIS / A-VIS) | handles 1BEE, 1BE0 | Merge/trim overlapping collinear segments. |
-| 28 | GEO-002 | Model #1BE0 model(10990175.0, 0.0) | collinear overlap 350 mm (A-VIS / A-VIS) | handles 1BE0, 1BEB | Merge/trim overlapping collinear segments. |
-| 29 | GEO-002 | Model #1C30 model(11005300.0, 0.0) | collinear overlap 700 mm (A-HID / A-TEXT) | handles 1C30, 1C4F | Merge/trim overlapping collinear segments. |
-| 30 | GEO-002 | Model #1DD4 model(12240000.0, 0.0) | collinear overlap 1000 mm (A-GRND / A-CUT) | handles 1DD4, 1DB0 | Merge/trim overlapping collinear segments. |
-| 31 | GEO-002 | Model #1DB0 model(12240030.0, 0.0) | collinear overlap 940 mm (A-CUT / A-VIS) | handles 1DB0, 1DB1 | Merge/trim overlapping collinear segments. |
-| 32 | GEO-002 | Model #1DFC model(12360000.0, 0.0) | collinear overlap 1207 mm (A-GRND / A-CUT) | handles 1DFC, 1DD7 | Merge/trim overlapping collinear segments. |
-| 33 | GEO-002 | Model #1DD7 model(12360030.0, 0.0) | collinear overlap 768 mm (A-CUT / A-VIS-FINE) | handles 1DD7, 1DD9 | Merge/trim overlapping collinear segments. |
-| 34 | GEO-002 | Model #1DD9 model(12360030.0, 0.0) | collinear overlap 768 mm (A-VIS-FINE / A-VIS) | handles 1DD9, 1DD8 | Merge/trim overlapping collinear segments. |
-| 35 | GEO-002 | Model #1DD8 model(12360798.5, 0.0) | collinear overlap 379 mm (A-VIS / A-VIS-FINE) | handles 1DD8, 1DDA | Merge/trim overlapping collinear segments. |
-| 36 | GEO-002 | Model #1E23 model(12480000.0, 0.0) | collinear overlap 900 mm (A-GRND / A-CUT) | handles 1E23, 1DFF | Merge/trim overlapping collinear segments. |
-| 37 | GEO-002 | Model #1DFF model(12480030.0, 0.0) | collinear overlap 840 mm (A-CUT / A-VIS) | handles 1DFF, 1E00 | Merge/trim overlapping collinear segments. |
-| 38 | GEO-002 | Model #1ECF model(13002250.0, 0.0) | collinear overlap 350 mm (A-GRND / A-CUT) | handles 1ECF, 1ECE | Merge/trim overlapping collinear segments. |
-| 39 | GEO-002 | Model #214A model(14240050.0, 0.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 214A, 2148 | Merge/trim overlapping collinear segments. |
-| 40 | GEO-002 | Model #2478 model(17005850.0, 0.0) | collinear overlap 1175 mm (A-GRID / A-VIS) | handles 2478, 24D0 | Merge/trim overlapping collinear segments. |
-| 41 | GEO-002 | Model #25B7 model(18000000.0, 0.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 25B7, 262F | Merge/trim overlapping collinear segments. |
-| 42 | GEO-002 | Model #2A7A model(20119000.0, 0.0) | collinear overlap 20 mm (A-TEXT / A-GRND) | handles 2A7A, 2A24 | Merge/trim overlapping collinear segments. |
-| 43 | GEO-002 | Model #2A24 model(20119825.0, 0.0) | collinear overlap 725 mm (A-GRND / A-CUT) | handles 2A24, 2A2E | Merge/trim overlapping collinear segments. |
-| 44 | GEO-002 | Model #2A95 model(20242075.0, 0.0) | collinear overlap 200 mm (A-CUT / A-CUT) | handles 2A95, 2A99 | Merge/trim overlapping collinear segments. |
-| 45 | GEO-002 | Model #2A9A model(20242075.0, 0.0) | collinear overlap 150 mm (A-VIS / A-CUT) | handles 2A9A, 2A97 | Merge/trim overlapping collinear segments. |
-| 46 | GEO-002 | Model #2BFE model(21120075.0, 0.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 2BFE, 2BFA | Merge/trim overlapping collinear segments. |
-| 47 | GEO-002 | Model #2CDF model(21999850.0, 0.0) | collinear overlap 400 mm (A-CUT / A-CUT) | handles 2CDF, 2CE1 | Merge/trim overlapping collinear segments. |
-| 48 | GEO-002 | Model #2FFA model(24999425.0, 0.0) | collinear overlap 50 mm (A-CUT / S-STEEL) | handles 2FFA, 2FFD | Merge/trim overlapping collinear segments. |
-| 49 | GEO-002 | Model #1199 model(3000000.0, 5000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 1199, 11ED | Merge/trim overlapping collinear segments. |
-| 50 | GEO-002 | Model #11ED model(3010100.0, 5000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11ED, 119A | Merge/trim overlapping collinear segments. |
-| 51 | GEO-002 | Model #25BA model(18000000.0, 5000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 25BA, 2631 | Merge/trim overlapping collinear segments. |
-| 52 | GEO-002 | Model #2DF6 model(23016825.0, 5000.0) | collinear overlap 250 mm (A-GRID / M-HVAC) | handles 2DF6, 2EBB | Merge/trim overlapping collinear segments. |
-| 53 | GEO-002 | Model #11AD model(3000000.0, 10000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 11AD, 11EF | Merge/trim overlapping collinear segments. |
-| 54 | GEO-002 | Model #11EF model(3010100.0, 10000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11EF, 11AE | Merge/trim overlapping collinear segments. |
-| 55 | GEO-002 | Model #25BD model(18000000.0, 10000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 25BD, 2633 | Merge/trim overlapping collinear segments. |
-| 56 | GEO-002 | Model #2DF9 model(23016825.0, 10000.0) | collinear overlap 250 mm (A-GRID / M-HVAC) | handles 2DF9, 2EBE | Merge/trim overlapping collinear segments. |
-| 57 | GEO-002 | Model #11C1 model(3000000.0, 15000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 11C1, 11F1 | Merge/trim overlapping collinear segments. |
-| 58 | GEO-002 | Model #11F1 model(3010100.0, 15000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11F1, 11C2 | Merge/trim overlapping collinear segments. |
-| 59 | GEO-002 | Model #25C0 model(18000000.0, 15000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 25C0, 2635 | Merge/trim overlapping collinear segments. |
-| 60 | GEO-002 | Model #15B0 model(5982625.0, 4150.0) | collinear overlap 17325 mm (A-VIS / A-VIS) | handles 15B0, 1575 | Merge/trim overlapping collinear segments. |
-| 61 | GEO-002 | Model #16BA model(7004675.0, 4150.0) | collinear overlap 4625 mm (A-VIS / A-VIS) | handles 16BA, 16BB | Merge/trim overlapping collinear segments. |
-| 62 | GEO-002 | Model #16C0 model(7010200.0, 4150.0) | collinear overlap 150 mm (A-VIS / A-VIS) | handles 16C0, 16C3 | Merge/trim overlapping collinear segments. |
-| 63 | GEO-002 | Model #17F4 model(8015175.0, 4150.0) | collinear overlap 404 mm (A-VIS-FINE / A-VIS) | handles 17F4, 17F3 | Merge/trim overlapping collinear segments. |
-| 64 | GEO-002 | Model #17F3 model(8000154.0, 4150.0) | collinear overlap 15021 mm (A-VIS / A-VIS) | handles 17F3, 17F6 | Merge/trim overlapping collinear segments. |
-| 65 | GEO-002 | Model #191D model(8984825.0, 4150.0) | collinear overlap 15350 mm (A-VIS / A-VIS) | handles 191D, 191A | Merge/trim overlapping collinear segments. |
-| 66 | GEO-002 | Model #191A model(9000000.0, 4150.0) | collinear overlap 175 mm (A-VIS / A-VIS) | handles 191A, 191B | Merge/trim overlapping collinear segments. |
-| 67 | GEO-002 | Model #1A96 model(10017375.0, 4150.0) | collinear overlap 225 mm (A-CUT / A-CUT) | handles 1A96, 1A3B | Merge/trim overlapping collinear segments. |
-| 68 | GEO-002 | Model #1A3B model(10000050.0, 4150.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 1A3B, 1A3E | Merge/trim overlapping collinear segments. |
-| 69 | GEO-002 | Model #1C08 model(10984825.0, 4150.0) | collinear overlap 21 mm (A-CUT / A-CUT) | handles 1C08, 1BF8 | Merge/trim overlapping collinear segments. |
-| 70 | GEO-002 | Model #1BF8 model(11003771.0, 4150.0) | collinear overlap 4000 mm (A-CUT / A-VIS-FINE) | handles 1BF8, 1C2D | Merge/trim overlapping collinear segments. |
-| 71 | GEO-002 | Model #1C2D model(11003846.0, 4150.0) | collinear overlap 75 mm (A-VIS-FINE / A-CUT) | handles 1C2D, 1C10 | Merge/trim overlapping collinear segments. |
-| 72 | GEO-002 | Model #205E model(14000050.0, 4150.0) | collinear overlap 50 mm (A-CUT / A-CUT) | handles 205E, 2064 | Merge/trim overlapping collinear segments. |
-| 73 | GEO-002 | Model #2064 model(14002300.0, 4150.0) | collinear overlap 100 mm (A-CUT / A-CUT) | handles 2064, 2060 | Merge/trim overlapping collinear segments. |
-| 74 | GEO-002 | Model #2060 model(14000200.0, 4150.0) | collinear overlap 2100 mm (A-CUT / A-VIS) | handles 2060, 2061 | Merge/trim overlapping collinear segments. |
-| 75 | GEO-002 | Model #E9F model(2018410.2, 13729.0) | collinear overlap 1000 mm (X-BASE / A-WALL-CUT) | handles E9F, EA0 | Merge/trim overlapping collinear segments. |
-| 76 | GEO-002 | Model #10C1 model(2000000.1, 15183.3) | collinear overlap 100 mm (A-GRID / A-WALL-CUT) | handles 10C1, E60 | Merge/trim overlapping collinear segments. |
-| 77 | GEO-002 | Model #1A1D model(9999500.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A1D, 1A1F | Merge/trim overlapping collinear segments. |
-| 78 | GEO-002 | Model #1A23 model(10005300.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A23, 1A25 | Merge/trim overlapping collinear segments. |
-| 79 | GEO-002 | Model #1A29 model(10011000.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A29, 1A2B | Merge/trim overlapping collinear segments. |
-| 80 | GEO-002 | Model #1A2F model(10016700.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A2F, 1A31 | Merge/trim overlapping collinear segments. |
-| … | | | 263 more in CAD_QA_RESULT.json | | |
+| 9 | GEO-003 | Model #1EBF model(13005650.0, 2100.0) | zero-length segment on A-VIS | start=end=(13005650.0,2100.0) | Delete zero-length geometry. |
+| 10 | GEO-003 | Model #1EC7 model(13009950.0, 4200.0) | zero-length segment on A-VIS | start=end=(13009950.0,4200.0) | Delete zero-length geometry. |
+| 11 | GEO-003 | Model #220B model(14989037.0, 2918.1) | zero-length segment on A-VIS | start=end=(14989037.0,2918.1) | Delete zero-length geometry. |
+| 12 | GEO-003 | Model #22D3 model(15000000.0, 3547.8) | zero-length segment on A-VIS | start=end=(15000000.0,3547.8) | Delete zero-length geometry. |
+| 13 | GEO-002 | Model #1186 model(3000000.0, 0.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 1186, 11EB | Merge/trim overlapping collinear segments. |
+| 14 | GEO-002 | Model #11EB model(3007225.0, 0.0) | collinear overlap 1250 mm (S-BEAM-HID / A-VIS) | handles 11EB, 11C8 | Merge/trim overlapping collinear segments. |
+| 15 | GEO-002 | Model #1538 model(5981690.0, 0.0) | collinear overlap 100 mm (A-GRND / A-VIS) | handles 1538, 15AD | Merge/trim overlapping collinear segments. |
+| 16 | GEO-002 | Model #15AC model(5982975.0, 0.0) | collinear overlap 15 mm (A-VIS / A-VIS) | handles 15AC, 1574 | Merge/trim overlapping collinear segments. |
+| 17 | GEO-002 | Model #1571 model(6000050.0, 0.0) | collinear overlap 100 mm (A-VIS / A-VIS) | handles 1571, 1590 | Merge/trim overlapping collinear segments. |
+| 18 | GEO-002 | Model #167D model(6999000.0, 0.0) | collinear overlap 100 mm (A-GRND / A-VIS) | handles 167D, 16EA | Merge/trim overlapping collinear segments. |
+| 19 | GEO-002 | Model #16B6 model(6999950.0, 0.0) | collinear overlap 100 mm (A-VIS / A-VIS) | handles 16B6, 16EB | Merge/trim overlapping collinear segments. |
+| 20 | GEO-002 | Model #16B9 model(7017360.0, 0.0) | collinear overlap 15 mm (A-VIS / A-VIS) | handles 16B9, 1707 | Merge/trim overlapping collinear segments. |
+| 21 | GEO-002 | Model #17B7 model(7999825.0, 0.0) | collinear overlap 350 mm (A-GRND / A-VIS) | handles 17B7, 17EF | Merge/trim overlapping collinear segments. |
+| 22 | GEO-002 | Model #18DE model(8985175.0, 0.0) | collinear overlap 350 mm (A-GRND / A-VIS) | handles 18DE, 1919 | Merge/trim overlapping collinear segments. |
+| 23 | GEO-002 | Model #1A17 model(9999050.0, 0.0) | collinear overlap 100 mm (A-GRND / A-VIS) | handles 1A17, 1A9A | Merge/trim overlapping collinear segments. |
+| 24 | GEO-002 | Model #1A19 model(10014830.7, 0.0) | collinear overlap 155 mm (A-VIS / A-FURN-PPL) | handles 1A19, 1B53 | Merge/trim overlapping collinear segments. |
+| 25 | GEO-002 | Model #1BDE model(10985175.0, 0.0) | collinear overlap 350 mm (A-GRND / A-VIS) | handles 1BDE, 1BEE | Merge/trim overlapping collinear segments. |
+| 26 | GEO-002 | Model #1BEE model(10984825.0, 0.0) | collinear overlap 350 mm (A-VIS / A-VIS) | handles 1BEE, 1BE0 | Merge/trim overlapping collinear segments. |
+| 27 | GEO-002 | Model #1BE0 model(10990175.0, 0.0) | collinear overlap 350 mm (A-VIS / A-VIS) | handles 1BE0, 1BEB | Merge/trim overlapping collinear segments. |
+| 28 | GEO-002 | Model #1C30 model(11005300.0, 0.0) | collinear overlap 700 mm (A-HID / A-TEXT) | handles 1C30, 1C4F | Merge/trim overlapping collinear segments. |
+| 29 | GEO-002 | Model #1DD4 model(12240000.0, 0.0) | collinear overlap 1000 mm (A-GRND / A-CUT) | handles 1DD4, 1DB0 | Merge/trim overlapping collinear segments. |
+| 30 | GEO-002 | Model #1DB0 model(12240030.0, 0.0) | collinear overlap 940 mm (A-CUT / A-VIS) | handles 1DB0, 1DB1 | Merge/trim overlapping collinear segments. |
+| 31 | GEO-002 | Model #1DFC model(12360000.0, 0.0) | collinear overlap 1207 mm (A-GRND / A-CUT) | handles 1DFC, 1DD7 | Merge/trim overlapping collinear segments. |
+| 32 | GEO-002 | Model #1DD7 model(12360030.0, 0.0) | collinear overlap 768 mm (A-CUT / A-VIS-FINE) | handles 1DD7, 1DD9 | Merge/trim overlapping collinear segments. |
+| 33 | GEO-002 | Model #1DD9 model(12360030.0, 0.0) | collinear overlap 768 mm (A-VIS-FINE / A-VIS) | handles 1DD9, 1DD8 | Merge/trim overlapping collinear segments. |
+| 34 | GEO-002 | Model #1DD8 model(12360798.5, 0.0) | collinear overlap 379 mm (A-VIS / A-VIS-FINE) | handles 1DD8, 1DDA | Merge/trim overlapping collinear segments. |
+| 35 | GEO-002 | Model #1E23 model(12480000.0, 0.0) | collinear overlap 900 mm (A-GRND / A-CUT) | handles 1E23, 1DFF | Merge/trim overlapping collinear segments. |
+| 36 | GEO-002 | Model #1DFF model(12480030.0, 0.0) | collinear overlap 840 mm (A-CUT / A-VIS) | handles 1DFF, 1E00 | Merge/trim overlapping collinear segments. |
+| 37 | GEO-002 | Model #1EDB model(13002250.0, 0.0) | collinear overlap 350 mm (A-GRND / A-CUT) | handles 1EDB, 1EDA | Merge/trim overlapping collinear segments. |
+| 38 | GEO-002 | Model #2156 model(14240050.0, 0.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 2156, 2154 | Merge/trim overlapping collinear segments. |
+| 39 | GEO-002 | Model #2491 model(17005850.0, 0.0) | collinear overlap 1175 mm (A-GRID / A-VIS) | handles 2491, 24E9 | Merge/trim overlapping collinear segments. |
+| 40 | GEO-002 | Model #25D0 model(18000000.0, 0.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 25D0, 2648 | Merge/trim overlapping collinear segments. |
+| 41 | GEO-002 | Model #2A93 model(20119000.0, 0.0) | collinear overlap 20 mm (A-TEXT / A-GRND) | handles 2A93, 2A3D | Merge/trim overlapping collinear segments. |
+| 42 | GEO-002 | Model #2A3D model(20119825.0, 0.0) | collinear overlap 725 mm (A-GRND / A-CUT) | handles 2A3D, 2A47 | Merge/trim overlapping collinear segments. |
+| 43 | GEO-002 | Model #2AAE model(20242075.0, 0.0) | collinear overlap 200 mm (A-CUT / A-CUT) | handles 2AAE, 2AB2 | Merge/trim overlapping collinear segments. |
+| 44 | GEO-002 | Model #2AB3 model(20242075.0, 0.0) | collinear overlap 150 mm (A-VIS / A-CUT) | handles 2AB3, 2AB0 | Merge/trim overlapping collinear segments. |
+| 45 | GEO-002 | Model #2C17 model(21120075.0, 0.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 2C17, 2C13 | Merge/trim overlapping collinear segments. |
+| 46 | GEO-002 | Model #2CF8 model(21999850.0, 0.0) | collinear overlap 400 mm (A-CUT / A-CUT) | handles 2CF8, 2CFA | Merge/trim overlapping collinear segments. |
+| 47 | GEO-002 | Model #3013 model(24999425.0, 0.0) | collinear overlap 50 mm (A-CUT / S-STEEL) | handles 3013, 3016 | Merge/trim overlapping collinear segments. |
+| 48 | GEO-002 | Model #1199 model(3000000.0, 5000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 1199, 11ED | Merge/trim overlapping collinear segments. |
+| 49 | GEO-002 | Model #11ED model(3010100.0, 5000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11ED, 119A | Merge/trim overlapping collinear segments. |
+| 50 | GEO-002 | Model #25D3 model(18000000.0, 5000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 25D3, 264A | Merge/trim overlapping collinear segments. |
+| 51 | GEO-002 | Model #2E0F model(23016825.0, 5000.0) | collinear overlap 250 mm (A-GRID / M-HVAC) | handles 2E0F, 2ED4 | Merge/trim overlapping collinear segments. |
+| 52 | GEO-002 | Model #11AD model(3000000.0, 10000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 11AD, 11EF | Merge/trim overlapping collinear segments. |
+| 53 | GEO-002 | Model #11EF model(3010100.0, 10000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11EF, 11AE | Merge/trim overlapping collinear segments. |
+| 54 | GEO-002 | Model #25D6 model(18000000.0, 10000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 25D6, 264C | Merge/trim overlapping collinear segments. |
+| 55 | GEO-002 | Model #2E12 model(23016825.0, 10000.0) | collinear overlap 250 mm (A-GRID / M-HVAC) | handles 2E12, 2ED7 | Merge/trim overlapping collinear segments. |
+| 56 | GEO-002 | Model #11C1 model(3000000.0, 15000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 11C1, 11F1 | Merge/trim overlapping collinear segments. |
+| 57 | GEO-002 | Model #11F1 model(3010100.0, 15000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11F1, 11C2 | Merge/trim overlapping collinear segments. |
+| 58 | GEO-002 | Model #25D9 model(18000000.0, 15000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 25D9, 264E | Merge/trim overlapping collinear segments. |
+| 59 | GEO-002 | Model #15B0 model(5982625.0, 4150.0) | collinear overlap 17325 mm (A-VIS / A-VIS) | handles 15B0, 1575 | Merge/trim overlapping collinear segments. |
+| 60 | GEO-002 | Model #16BA model(7004675.0, 4150.0) | collinear overlap 4625 mm (A-VIS / A-VIS) | handles 16BA, 16BB | Merge/trim overlapping collinear segments. |
+| 61 | GEO-002 | Model #16C0 model(7010200.0, 4150.0) | collinear overlap 150 mm (A-VIS / A-VIS) | handles 16C0, 16C3 | Merge/trim overlapping collinear segments. |
+| 62 | GEO-002 | Model #17F4 model(8015175.0, 4150.0) | collinear overlap 404 mm (A-VIS-FINE / A-VIS) | handles 17F4, 17F3 | Merge/trim overlapping collinear segments. |
+| 63 | GEO-002 | Model #17F3 model(8000154.0, 4150.0) | collinear overlap 15021 mm (A-VIS / A-VIS) | handles 17F3, 17F6 | Merge/trim overlapping collinear segments. |
+| 64 | GEO-002 | Model #191D model(8984825.0, 4150.0) | collinear overlap 15350 mm (A-VIS / A-VIS) | handles 191D, 191A | Merge/trim overlapping collinear segments. |
+| 65 | GEO-002 | Model #191A model(9000000.0, 4150.0) | collinear overlap 175 mm (A-VIS / A-VIS) | handles 191A, 191B | Merge/trim overlapping collinear segments. |
+| 66 | GEO-002 | Model #1A96 model(10017375.0, 4150.0) | collinear overlap 225 mm (A-CUT / A-CUT) | handles 1A96, 1A3B | Merge/trim overlapping collinear segments. |
+| 67 | GEO-002 | Model #1A3B model(10000050.0, 4150.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 1A3B, 1A3E | Merge/trim overlapping collinear segments. |
+| 68 | GEO-002 | Model #1C08 model(10984825.0, 4150.0) | collinear overlap 21 mm (A-CUT / A-CUT) | handles 1C08, 1BF8 | Merge/trim overlapping collinear segments. |
+| 69 | GEO-002 | Model #1BF8 model(11003771.0, 4150.0) | collinear overlap 4000 mm (A-CUT / A-VIS-FINE) | handles 1BF8, 1C2D | Merge/trim overlapping collinear segments. |
+| 70 | GEO-002 | Model #1C2D model(11003846.0, 4150.0) | collinear overlap 75 mm (A-VIS-FINE / A-CUT) | handles 1C2D, 1C10 | Merge/trim overlapping collinear segments. |
+| 71 | GEO-002 | Model #206A model(14000050.0, 4150.0) | collinear overlap 50 mm (A-CUT / A-CUT) | handles 206A, 2070 | Merge/trim overlapping collinear segments. |
+| 72 | GEO-002 | Model #2070 model(14002300.0, 4150.0) | collinear overlap 100 mm (A-CUT / A-CUT) | handles 2070, 206C | Merge/trim overlapping collinear segments. |
+| 73 | GEO-002 | Model #206C model(14000200.0, 4150.0) | collinear overlap 2100 mm (A-CUT / A-VIS) | handles 206C, 206D | Merge/trim overlapping collinear segments. |
+| 74 | GEO-002 | Model #E9F model(2018410.2, 13729.0) | collinear overlap 1000 mm (X-BASE / A-WALL-CUT) | handles E9F, EA0 | Merge/trim overlapping collinear segments. |
+| 75 | GEO-002 | Model #10C1 model(2000000.1, 15183.3) | collinear overlap 100 mm (A-GRID / A-WALL-CUT) | handles 10C1, E60 | Merge/trim overlapping collinear segments. |
+| 76 | GEO-002 | Model #1A1D model(9999500.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A1D, 1A1F | Merge/trim overlapping collinear segments. |
+| 77 | GEO-002 | Model #1A23 model(10005300.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A23, 1A25 | Merge/trim overlapping collinear segments. |
+| 78 | GEO-002 | Model #1A29 model(10011000.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A29, 1A2B | Merge/trim overlapping collinear segments. |
+| 79 | GEO-002 | Model #1A2F model(10016700.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 1A2F, 1A31 | Merge/trim overlapping collinear segments. |
+| 80 | GEO-002 | Model #2062 model(13999500.0, -1500.0) | collinear overlap 1000 mm (A-CUT / A-CUT) | handles 2062, 2064 | Merge/trim overlapping collinear segments. |
+| … | | | 261 more in CAD_QA_RESULT.json | | |
 
 ### INFO (1)
 

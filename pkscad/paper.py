@@ -78,8 +78,8 @@ def setup(doc):
     doc.header["$INSUNITS"] = 4
     doc.header["$LUNITS"] = 2
     doc.header["$LUPREC"] = 0
-    doc.header["$LTSCALE"] = 25         # entity ltscale = 1/k * 0.01 ... see Sheet.lt
-    doc.header["$PSLTSCALE"] = 0
+    doc.header["$LTSCALE"] = 4          # PSLTSCALE 1: dashes sized in paper mm -> DASHED 5.1 / 1.0 mm at every
+    doc.header["$PSLTSCALE"] = 1        # viewport scale, in CAD and in the ezdxf PDF (which always behaves so)
     doc.styles.new("ISO", dxfattribs={"font": FONT})
     for old, (new, color, lt, lw) in LAYER_MAP.items():
         if old not in doc.layers:
@@ -136,6 +136,11 @@ def normalize_owner_layers(doc):
             if (e.dxftype() in ("DIMENSION", "LEADER", "MULTILEADER") or e.dxf.layer in anno) \
                     and e.dxf.hasattr("lineweight") and e.dxf.lineweight not in (-1, 0):
                 e.dxf.lineweight = -1
+    # STD §6.3: owner per-entity ltscale tuned for the old $LTSCALE -> rescale so dashes stay visible (LAY-007)
+    for e in doc.modelspace():
+        if e.dxf.hasattr("ltscale") and e.dxf.ltscale > 20 \
+                and e.dxf.get("linetype", "BYLAYER").upper() not in ("BYLAYER", "CONTINUOUS"):
+            e.dxf.ltscale = 6
 
 
 @dataclass
@@ -209,7 +214,7 @@ class Sheet:
         return _C()
 
     def _attr(self, layer, **kw):
-        a = {"layer": layer, "ltscale": self.f, **kw}
+        a = {"layer": layer, "ltscale": 1.0, **kw}
         if "const_width" in a:
             a["const_width"] *= self.f
         return a

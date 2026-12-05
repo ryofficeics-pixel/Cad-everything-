@@ -1,9 +1,9 @@
 {
- "run_id": "QA-20261205T174102-f17ffb",
+ "run_id": "QA-20261205T174201-d759c9",
  "build_id": "B-20261205T173822Z-47c62a",
- "git_commit": "85711d1559e7dab6146977fc8910ad257038a053",
+ "git_commit": "0bbf0f1c59518c47f3f191f78f6d3772e4c54dd9",
  "source_dirty": false,
- "created_utc": "2026-12-05T17:41:27+00:00",
+ "created_utc": "2026-12-05T17:42:26+00:00",
  "inputs_sha256": {
   "output/PKS2-SET-REV00.dxf": "8e8933b50d6d43c63b99919d0d8212d1ca721a0f9b608e8d54348c97313dc603",
   "output/PKS2-SET-REV00.pdf": "6bc8b790e31cdf1cfb32cdc17237c1ce1f4d7d68f5c54c0e9fa286cd7565d0c8"
@@ -15,8 +15,8 @@
  },
  "file_count": 184,
  "files_sha256": {
-  "CAD_QA_REPORT.md": "e7fd88ca467483fb5efa7fc4427240c6a2e8f42c9b847739e1380251403db57a",
-  "CAD_QA_RESULT.json": "59ebd9044a8e9ed615502368f875b3b705a77ff5f19d950592758b8a691400c0",
+  "CAD_QA_REPORT.md": "2392fc4564ee2abc72e7d053274f59a3ddb2a8c0fac0aa6f4cd8328e2f8a84a4",
+  "CAD_QA_RESULT.json": "40f1ffb3aba64dfee571481dfeb9db369c47bcfff3fa147c1125e28f1adc13b6",
   "previews/01_PKS2-G-001.png": "bf090a24d17dbf8155a7193bd2fe9a7c8fdac4f4ea64dfe1a1da9b353cea5485",
   "previews/02_PKS2-A-101.png": "32d8724f58f1997ec5bbfc440817c2c9d98aa3924df116cfa5dcd2e861e6f528",
   "previews/03_PKS2-A-102.png": "c504d89594b123bbb2090b4a7b2b8fd6e663e187619272e2a343c64b6c599ba4",

@@ -1,8 +1,8 @@
 {
- "run_id": "QA-20261205T174102-f17ffb",
- "started_utc": "2026-12-05T17:41:02+00:00",
+ "run_id": "QA-20261205T174201-d759c9",
+ "started_utc": "2026-12-05T17:42:01+00:00",
  "git": {
-  "commit": "85711d1559e7dab6146977fc8910ad257038a053",
+  "commit": "0bbf0f1c59518c47f3f191f78f6d3772e4c54dd9",
   "branch": "ccr-4e6ea193-bsn1p4",
   "source_dirty": false,
   "dirty_files": []
@@ -75,7 +75,7 @@
    "MEDIUM": 0,
    "LOW": 6,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-102": {
@@ -84,7 +84,7 @@
    "MEDIUM": 0,
    "LOW": 19,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-103": {
@@ -93,7 +93,7 @@
    "MEDIUM": 0,
    "LOW": 12,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-104": {
@@ -102,7 +102,7 @@
    "MEDIUM": 0,
    "LOW": 4,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-105": {
@@ -111,7 +111,7 @@
    "MEDIUM": 0,
    "LOW": 4,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-201": {
@@ -120,7 +120,7 @@
    "MEDIUM": 0,
    "LOW": 13,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-202": {
@@ -129,7 +129,7 @@
    "MEDIUM": 0,
    "LOW": 15,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-203": {
@@ -138,7 +138,7 @@
    "MEDIUM": 0,
    "LOW": 17,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-204": {
@@ -147,7 +147,7 @@
    "MEDIUM": 0,
    "LOW": 20,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-301": {
@@ -156,7 +156,7 @@
    "MEDIUM": 0,
    "LOW": 32,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-302": {
@@ -165,7 +165,7 @@
    "MEDIUM": 0,
    "LOW": 38,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-401": {
@@ -174,7 +174,7 @@
    "MEDIUM": 0,
    "LOW": 9,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-501": {
@@ -183,7 +183,7 @@
    "MEDIUM": 0,
    "LOW": 12,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-502": {
@@ -192,7 +192,7 @@
    "MEDIUM": 0,
    "LOW": 25,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-601": {
@@ -201,7 +201,7 @@
    "MEDIUM": 0,
    "LOW": 5,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-S-101": {
@@ -210,7 +210,7 @@
    "MEDIUM": 0,
    "LOW": 4,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-S-102": {
@@ -219,7 +219,7 @@
    "MEDIUM": 0,
    "LOW": 6,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-S-103": {
@@ -228,7 +228,7 @@
    "MEDIUM": 0,
    "LOW": 39,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-S-501": {
@@ -237,7 +237,7 @@
    "MEDIUM": 0,
    "LOW": 4,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-S-502": {
@@ -246,7 +246,7 @@
    "MEDIUM": 0,
    "LOW": 12,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-S-503": {
@@ -255,7 +255,7 @@
    "MEDIUM": 0,
    "LOW": 12,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-S-504": {
@@ -264,7 +264,7 @@
    "MEDIUM": 0,
    "LOW": 19,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-ME-101": {
@@ -273,7 +273,7 @@
    "MEDIUM": 0,
    "LOW": 2,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-ME-102": {
@@ -291,7 +291,7 @@
    "MEDIUM": 0,
    "LOW": 6,
    "INFO": 0,
-   "auto_status": "PASS",
+   "auto_status": "PASS, LOW open",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "(model space, outside every viewport)": {
@@ -325,7 +325,7 @@
   "output/PKS2-SET-REV00.pdf": "6bc8b790e31cdf1cfb32cdc17237c1ce1f4d7d68f5c54c0e9fa286cd7565d0c8"
  },
  "source_unchanged": true,
- "seconds": 25.5,
+ "seconds": 25.0,
  "evidence_images": {},
  "disclaimer": "PASS does not equal engineering approval. IFC release requires authorized human technical approval (ICS-ENG-CAD-STD-001 \u00a723 Level 2 + Level 3).",
  "checks": [
@@ -6646,5 +6646,5 @@
  ],
  "previews": 26,
  "crops": 0,
- "finished_utc": "2026-12-05T17:41:27+00:00"
+ "finished_utc": "2026-12-05T17:42:26+00:00"
 }

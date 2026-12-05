@@ -60,3 +60,9 @@ python -m pytest icsqa/tests -q        # seeded defect fixtures, false-positive 
 - IFC release stays BLOCKED until HUM-001/002/003 are recorded by authorised people in an approvals file.
 - Checks that cannot run are reported NOT_CHECKED, never PASS. Source files are hashed and never modified.
 - **PASS does not equal engineering approval.**
+
+## Audit & QA (2026-12-05)
+
+- `AUDIT_FULL.md`, `VISUAL_QA_AUDIT.md` — audit results, residual findings, limitations.
+- `tools/build_all.sh` — reproducible build + QA + tests; `output/BUILD_MANIFEST.json`, `output/qa/` (report, JSON, evidence manifest, previews, tiles).
+- Superseded outputs: `output/archive/`.

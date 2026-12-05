@@ -295,7 +295,7 @@ def footing_slab_details(s: Sheet):
                  (-175, M.FP_TOP), (-175, -50), (-1000, -50)],
                 [(1000, M.LK_BOT), (550, M.LK_BOT), (550, M.FP_BOT), (500, M.FP_BOT), (500, M.FP_TOP),
                  (175, M.FP_TOP), (175, M.S1_BOT), (1000, M.S1_BOT)]):
-        v.hatch(pts, "EARTH", scale=12)                              # urugan kembali (backfill)
+        v.hatch(pts, "EARTH", scale=18)                              # urugan kembali (backfill)
     v.line((-450, M.FP_BOT + 50), (450, M.FP_BOT + 50), "S-REBAR")
     for i in range(7):
         v.circle(-450 + i * 150, M.FP_BOT + 50 + 13, 6.5, "S-REBAR", fill=True)

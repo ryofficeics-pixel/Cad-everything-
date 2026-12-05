@@ -117,6 +117,8 @@ def build(spec: dict, root: Path, only=None):
     paper.finalize_layers(doc)
     paper.normalize_owner_layers(doc)
     from pkscad.declutter import declutter
+    from pkscad.cleanup import dedupe_lines
+    dedupe_lines(doc)                            # STD-001 §22: duplicate / zero-length LINEs
     declutter(doc)                               # STD-001 A2: leader notes off collisions, text masks
     for n in [ly.name for ly in doc.layouts if ly.name not in names and ly.name != "Model"]:
         doc.layouts.delete(n)

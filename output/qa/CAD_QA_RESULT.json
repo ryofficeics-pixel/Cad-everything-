@@ -8,31 +8,27 @@
  "release": "BLOCKED",
  "review_tiles": 156,
  "ifc_release": "BLOCKED",
- "score": 87,
+ "score": 93,
  "severity_counts": {
   "CRITICAL": 0,
   "HIGH": 0,
-  "MEDIUM": 133,
-  "LOW": 344,
+  "MEDIUM": 58,
+  "LOW": 343,
   "INFO": 1
  },
  "source_hashes": {
-  "output/PKS2-SET-REV00.dxf": "692ae76398fc566b5f14e0d94a0a11539596ebb06b56e0ac0aa28080ee53604d",
-  "output/PKS2-SET-REV00.pdf": "e65c54a3b149b95aa0debbe378ffc80a3919e13414dac00aea591c9ac77cea5a"
+  "output/PKS2-SET-REV00.dxf": "2b1cbf593753c24948d87a1c1147a1c149afcbe174591d7b3e76706f473c0b0f",
+  "output/PKS2-SET-REV00.pdf": "7e56acef68c3b4b39644af869865e5818ccbeaf5a50d579615be3dc0afda85f8"
  },
  "source_unchanged": true,
- "seconds": 22.6,
+ "seconds": 17.8,
  "evidence_images": {
-  "PKS2-A-101": "output/qa/evidence/PKS2-A-101.png",
+  "PKS2-A-102": "output/qa/evidence/PKS2-A-102.png",
   "PKS2-A-103": "output/qa/evidence/PKS2-A-103.png",
-  "PKS2-A-201": "output/qa/evidence/PKS2-A-201.png",
   "PKS2-A-202": "output/qa/evidence/PKS2-A-202.png",
-  "PKS2-A-203": "output/qa/evidence/PKS2-A-203.png",
   "PKS2-A-204": "output/qa/evidence/PKS2-A-204.png",
   "PKS2-A-301": "output/qa/evidence/PKS2-A-301.png",
   "PKS2-A-302": "output/qa/evidence/PKS2-A-302.png",
-  "PKS2-A-501": "output/qa/evidence/PKS2-A-501.png",
-  "PKS2-A-102": "output/qa/evidence/PKS2-A-102.png",
   "PKS2-A-401": "output/qa/evidence/PKS2-A-401.png",
   "PKS2-A-502": "output/qa/evidence/PKS2-A-502.png",
   "PKS2-A-601": "output/qa/evidence/PKS2-A-601.png",
@@ -350,7 +346,7 @@
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
    "status": "FAIL",
-   "note": "5057 segments scanned",
+   "note": "5023 segments scanned",
    "findings": [
     {
      "rule": "GEO-003",
@@ -530,501 +526,8 @@
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
    "status": "FAIL",
-   "note": "87 duplicate groups (tol 1.0 mm)",
+   "note": "58 duplicate groups (tol 1.0 mm)",
    "findings": [
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-STAIR)",
-     "evidence": "handles ['D86', 'D93'] endpoints (999050,2350)-(1000050,2350) [img PKS2-A-101.png #1]",
-     "layout": "PKS2-A-101",
-     "handle": "D86",
-     "xy": [
-      999050.0,
-      2350.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "3x duplicate segment (A-ROOF-HID, A-STAIR)",
-     "evidence": "handles ['D91', 'D94', 'D93'] endpoints (999050,5650)-(1000050,5650) [img PKS2-A-101.png #2]",
-     "layout": "PKS2-A-101",
-     "handle": "D91",
-     "xy": [
-      999050.0,
-      5650.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-STAIR)",
-     "evidence": "handles ['D9C', 'DA9'] endpoints (1017410,6129)-(1018410,6129) [img PKS2-A-101.png #3]",
-     "layout": "PKS2-A-101",
-     "handle": "D9C",
-     "xy": [
-      1017410.0,
-      6129.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "3x duplicate segment (A-ROOF-HID, A-STAIR)",
-     "evidence": "handles ['DA7', 'DAA', 'DA9'] endpoints (1017410,9429)-(1018410,9429) [img PKS2-A-101.png #4]",
-     "layout": "PKS2-A-101",
-     "handle": "DA7",
-     "xy": [
-      1017410.0,
-      9429.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-CUT, A-ROOF)",
-     "evidence": "handles ['117E', '117C'] endpoints (3010000,-4000)-(3010000,15600) [img PKS2-A-103.png #1]",
-     "layout": "PKS2-A-103",
-     "handle": "117E",
-     "xy": [
-      3010000.0,
-      -4000.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['1581', '158E'] endpoints (5999950,2100)-(6000950,2100) [img PKS2-A-201.png #1]",
-     "layout": "PKS2-A-201",
-     "handle": "1581",
-     "xy": [
-      5999950.0,
-      2100.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['159E', '15AB'] endpoints (5981590,2100)-(5982590,2100) [img PKS2-A-201.png #2]",
-     "layout": "PKS2-A-201",
-     "handle": "159E",
-     "xy": [
-      5981590.0,
-      2100.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['16DC', '16E9'] endpoints (6999050,2100)-(7000050,2100) [img PKS2-A-202.png #1]",
-     "layout": "PKS2-A-202",
-     "handle": "16DC",
-     "xy": [
-      6999050.0,
-      2100.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['16F9', '1706'] endpoints (7017410,2100)-(7018410,2100) [img PKS2-A-202.png #2]",
-     "layout": "PKS2-A-202",
-     "handle": "16F9",
-     "xy": [
-      7017410.0,
-      2100.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-ROOF)",
-     "evidence": "handles ['180B', '181D'] endpoints (8000000,11137)-(8015600,11137) [img PKS2-A-203.png #1]",
-     "layout": "PKS2-A-203",
-     "handle": "180B",
-     "xy": [
-      8000000.0,
-      11137.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['1825', '1830'] endpoints (8009429,2100)-(8009429,3100) [img PKS2-A-203.png #2]",
-     "layout": "PKS2-A-203",
-     "handle": "1825",
-     "xy": [
-      8009429.0,
-      2100.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['1829', '1831'] endpoints (8010429,2100)-(8010429,3100) [img PKS2-A-203.png #3]",
-     "layout": "PKS2-A-203",
-     "handle": "1829",
-     "xy": [
-      8010429.0,
-      2100.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['182D', '1834'] endpoints (8013729,4200)-(8013729,5200) [img PKS2-A-203.png #4]",
-     "layout": "PKS2-A-203",
-     "handle": "182D",
-     "xy": [
-      8013729.0,
-      4200.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-ROOF)",
-     "evidence": "handles ['1938', '194E'] endpoints (8984400,11137)-(9004000,11137) [img PKS2-A-204.png #1]",
-     "layout": "PKS2-A-204",
-     "handle": "1938",
-     "xy": [
-      8984400.0,
-      11137.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['1956', '1961'] endpoints (8994350,2100)-(8994350,3100) [img PKS2-A-204.png #2]",
-     "layout": "PKS2-A-204",
-     "handle": "1956",
-     "xy": [
-      8994350.0,
-      2100.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['195A', '1962'] endpoints (8993350,2100)-(8993350,3100) [img PKS2-A-204.png #3]",
-     "layout": "PKS2-A-204",
-     "handle": "195A",
-     "xy": [
-      8993350.0,
-      2100.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['195E', '1965'] endpoints (8990050,4200)-(8990050,5200) [img PKS2-A-204.png #4]",
-     "layout": "PKS2-A-204",
-     "handle": "195E",
-     "xy": [
-      8990050.0,
-      4200.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "3x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1A3C', '1A47', '1A45'] endpoints (10000200,4200)-(10017250,4200) [img PKS2-A-301.png #1]",
-     "layout": "PKS2-A-301",
-     "handle": "1A3C",
-     "xy": [
-      10000200.0,
-      4200.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "3x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1A46', '1A5A', '1A45'] endpoints (10000200,8000)-(10017250,8000) [img PKS2-A-301.png #2]",
-     "layout": "PKS2-A-301",
-     "handle": "1A46",
-     "xy": [
-      10000200.0,
-      8000.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1AA8', '1AA9'] endpoints (10017410,4200)-(10018410,4200) [img PKS2-A-301.png #3]",
-     "layout": "PKS2-A-301",
-     "handle": "1AA8",
-     "xy": [
-      10017410.0,
-      4200.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "3x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1C1A', '1C2E', '1C19'] endpoints (10984846,8000)-(10999696,8000) [img PKS2-A-302.png #1]",
-     "layout": "PKS2-A-302",
-     "handle": "1C1A",
-     "xy": [
-      10984846.0,
-      8000.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1C1B', '1C19'] endpoints (10984846,4200)-(10999696,4200) [img PKS2-A-302.png #2]",
-     "layout": "PKS2-A-302",
-     "handle": "1C1B",
-     "xy": [
-      10984846.0,
-      4200.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['1EBA', '1EC5'] endpoints (13005650,2100)-(13005650,3100) [img PKS2-A-501.png #1]",
-     "layout": "PKS2-A-501",
-     "handle": "1EBA",
-     "xy": [
-      13005650.0,
-      2100.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['1EBE', '1EC6'] endpoints (13006650,2100)-(13006650,3100) [img PKS2-A-501.png #2]",
-     "layout": "PKS2-A-501",
-     "handle": "1EBE",
-     "xy": [
-      13006650.0,
-      2100.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS-FINE)",
-     "evidence": "handles ['1EC2', '1EC9'] endpoints (13009950,4200)-(13009950,5200) [img PKS2-A-501.png #3]",
-     "layout": "PKS2-A-501",
-     "handle": "1EC2",
-     "xy": [
-      13009950.0,
-      4200.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1F86', '1F85'] endpoints (13122350,-500)-(13122350,500) [img PKS2-A-501.png #4]",
-     "layout": "PKS2-A-501",
-     "handle": "1F86",
-     "xy": [
-      13122350.0,
-      -500.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1F91', '1F9E'] endpoints (13125650,-500)-(13125650,500) [img PKS2-A-501.png #5]",
-     "layout": "PKS2-A-501",
-     "handle": "1F91",
-     "xy": [
-      13125650.0,
-      -500.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1F92', '1F9F'] endpoints (13126650,-500)-(13126650,500) [img PKS2-A-501.png #6]",
-     "layout": "PKS2-A-501",
-     "handle": "1F92",
-     "xy": [
-      13126650.0,
-      -500.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-001",
-     "severity": "MEDIUM",
-     "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1F9D', '1FA0'] endpoints (13129950,-500)-(13129950,500) [img PKS2-A-501.png #7]",
-     "layout": "PKS2-A-501",
-     "handle": "1F9D",
-     "xy": [
-      13129950.0,
-      -500.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
     {
      "rule": "GEO-001",
      "severity": "MEDIUM",
@@ -1063,7 +566,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-ROOF, E-CABLE)",
-     "evidence": "handles ['117D', '11E9'] endpoints (3010000,15600)-(3017800,15600) [img PKS2-A-103.png #2]",
+     "evidence": "handles ['117D', '11E9'] endpoints (3010000,15600)-(3017800,15600) [img PKS2-A-103.png #1]",
      "layout": "PKS2-A-103",
      "handle": "117D",
      "xy": [
@@ -1080,7 +583,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['16BB', '16BC'] endpoints (7000050,4150)-(7004675,4150) [img PKS2-A-202.png #3]",
+     "evidence": "handles ['16BB', '16BC'] endpoints (7000050,4150)-(7004675,4150) [img PKS2-A-202.png #1]",
      "layout": "PKS2-A-202",
      "handle": "16BB",
      "xy": [
@@ -1097,7 +600,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-HID, A-VIS)",
-     "evidence": "handles ['16BC', '16CA'] endpoints (7004675,4150)-(7004675,8200) [img PKS2-A-202.png #4]",
+     "evidence": "handles ['16BC', '16CA'] endpoints (7004675,4150)-(7004675,8200) [img PKS2-A-202.png #2]",
      "layout": "PKS2-A-202",
      "handle": "16BC",
      "xy": [
@@ -1114,7 +617,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['16BF', '16C0'] endpoints (7005850,4150)-(7007400,4150) [img PKS2-A-202.png #5]",
+     "evidence": "handles ['16BF', '16C0'] endpoints (7005850,4150)-(7007400,4150) [img PKS2-A-202.png #3]",
      "layout": "PKS2-A-202",
      "handle": "16BF",
      "xy": [
@@ -1131,7 +634,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-HID, A-VIS)",
-     "evidence": "handles ['16C0', '16CA'] endpoints (7005850,4150)-(7005850,8200) [img PKS2-A-202.png #6]",
+     "evidence": "handles ['16C0', '16CA'] endpoints (7005850,4150)-(7005850,8200) [img PKS2-A-202.png #4]",
      "layout": "PKS2-A-202",
      "handle": "16C0",
      "xy": [
@@ -1148,7 +651,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['16C3', '16C4'] endpoints (7007250,4150)-(7010200,4150) [img PKS2-A-202.png #7]",
+     "evidence": "handles ['16C3', '16C4'] endpoints (7007250,4150)-(7010200,4150) [img PKS2-A-202.png #5]",
      "layout": "PKS2-A-202",
      "handle": "16C3",
      "xy": [
@@ -1165,7 +668,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS)",
-     "evidence": "handles ['16C4', '16C7'] endpoints (7010200,4150)-(7010200,8200) [img PKS2-A-202.png #8]",
+     "evidence": "handles ['16C4', '16C7'] endpoints (7010200,4150)-(7010200,8200) [img PKS2-A-202.png #6]",
      "layout": "PKS2-A-202",
      "handle": "16C4",
      "xy": [
@@ -1182,7 +685,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['191C', '191D'] endpoints (9002846,4150)-(9002846,8200) [img PKS2-A-204.png #5]",
+     "evidence": "handles ['191C', '191D'] endpoints (9002846,4150)-(9002846,8200) [img PKS2-A-204.png #1]",
      "layout": "PKS2-A-204",
      "handle": "191C",
      "xy": [
@@ -1199,7 +702,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1A19', '1A1B'] endpoints (9999825,-50)-(10017375,-50) [img PKS2-A-301.png #4]",
+     "evidence": "handles ['1A19', '1A1B'] endpoints (9999825,-50)-(10017375,-50) [img PKS2-A-301.png #1]",
      "layout": "PKS2-A-301",
      "handle": "1A19",
      "xy": [
@@ -1216,7 +719,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1A3E', '1A40'] endpoints (10000050,8000)-(10000200,8000) [img PKS2-A-301.png #5]",
+     "evidence": "handles ['1A3E', '1A40'] endpoints (10000050,8000)-(10000200,8000) [img PKS2-A-301.png #2]",
      "layout": "PKS2-A-301",
      "handle": "1A3E",
      "xy": [
@@ -1233,7 +736,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1A42', '1A44'] endpoints (10017250,8000)-(10017400,8000) [img PKS2-A-301.png #6]",
+     "evidence": "handles ['1A42', '1A44'] endpoints (10017250,8000)-(10017400,8000) [img PKS2-A-301.png #3]",
      "layout": "PKS2-A-301",
      "handle": "1A42",
      "xy": [
@@ -1250,7 +753,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-VIS, A-VIS-FINE)",
-     "evidence": "handles ['1BE0', '1BE2'] endpoints (10984825,-50)-(11000175,-50) [img PKS2-A-302.png #3]",
+     "evidence": "handles ['1BE0', '1BE2'] endpoints (10984825,-50)-(11000175,-50) [img PKS2-A-302.png #1]",
      "layout": "PKS2-A-302",
      "handle": "1BE0",
      "xy": [
@@ -1267,7 +770,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C08', '1C0A'] endpoints (10984696,8000)-(10984846,8000) [img PKS2-A-302.png #4]",
+     "evidence": "handles ['1C08', '1C0A'] endpoints (10984696,8000)-(10984846,8000) [img PKS2-A-302.png #2]",
      "layout": "PKS2-A-302",
      "handle": "1C08",
      "xy": [
@@ -1284,7 +787,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C0A', '1C0C'] endpoints (10984696,8200)-(10984846,8200) [img PKS2-A-302.png #5]",
+     "evidence": "handles ['1C0A', '1C0C'] endpoints (10984696,8200)-(10984846,8200) [img PKS2-A-302.png #3]",
      "layout": "PKS2-A-302",
      "handle": "1C0A",
      "xy": [
@@ -1301,7 +804,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C0C', '1C0E'] endpoints (10984696,10368)-(10984846,10368) [img PKS2-A-302.png #6]",
+     "evidence": "handles ['1C0C', '1C0E'] endpoints (10984696,10368)-(10984846,10368) [img PKS2-A-302.png #4]",
      "layout": "PKS2-A-302",
      "handle": "1C0C",
      "xy": [
@@ -1318,7 +821,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C10', '1C12'] endpoints (11003696,8000)-(11003846,8000) [img PKS2-A-302.png #7]",
+     "evidence": "handles ['1C10', '1C12'] endpoints (11003696,8000)-(11003846,8000) [img PKS2-A-302.png #5]",
      "layout": "PKS2-A-302",
      "handle": "1C10",
      "xy": [
@@ -1335,7 +838,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C12', '1C14'] endpoints (11003696,8200)-(11003846,8200) [img PKS2-A-302.png #8]",
+     "evidence": "handles ['1C12', '1C14'] endpoints (11003696,8200)-(11003846,8200) [img PKS2-A-302.png #6]",
      "layout": "PKS2-A-302",
      "handle": "1C12",
      "xy": [
@@ -1352,7 +855,7 @@
      "rule": "GEO-001",
      "severity": "MEDIUM",
      "message": "2x duplicate segment (A-CUT)",
-     "evidence": "handles ['1C14', '1C16'] endpoints (11003696,10368)-(11003846,10368) [img PKS2-A-302.png #9]",
+     "evidence": "handles ['1C14', '1C16'] endpoints (11003696,10368)-(11003846,10368) [img PKS2-A-302.png #7]",
      "layout": "PKS2-A-302",
      "handle": "1C14",
      "xy": [
@@ -3095,40 +2598,6 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 15600 mm (A-CUT / A-ROOF)",
-     "evidence": "handles 117E, 117D",
-     "layout": "Model",
-     "handle": "117E",
-     "xy": [
-      3010000.0,
-      15600.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
-     "message": "collinear overlap 300 mm (A-ROOF / E-CABLE)",
-     "evidence": "handles 117D, 11E9",
-     "layout": "Model",
-     "handle": "117D",
-     "xy": [
-      3010000.0,
-      15300.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-CUT / A-CUT)",
      "evidence": "handles 1A1D, 1A1F",
      "layout": "Model",
@@ -3537,10 +3006,10 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 14850 mm (A-VIS-FINE / A-VIS)",
-     "evidence": "handles 1C1B, 1C06",
+     "message": "collinear overlap 14850 mm (A-VIS / A-VIS)",
+     "evidence": "handles 1C19, 1C06",
      "layout": "Model",
-     "handle": "1C1B",
+     "handle": "1C19",
      "xy": [
       11003846.0,
       4200.0
@@ -5577,6 +5046,23 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
+     "message": "collinear overlap 15600 mm (A-ROOF / A-ROOF)",
+     "evidence": "handles 117C, 117D",
+     "layout": "Model",
+     "handle": "117C",
+     "xy": [
+      3010000.0,
+      15600.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": ""
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
      "message": "collinear overlap 100 mm (A-VIS / A-VIS)",
      "evidence": "handles 15AD, 15AA",
      "layout": "Model",
@@ -6397,44 +5883,9 @@
    "title": "Hatch pattern prints with spacing >= 0.8 mm",
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
-   "status": "FAIL",
+   "status": "PASS",
    "note": "",
-   "findings": [
-    {
-     "rule": "GEO-004",
-     "severity": "MEDIUM",
-     "message": "hatch 'EARTH' prints 0.76 mm spacing (< 0.8)",
-     "evidence": "pattern spacing 15.24 model units; layout PKS2-S-502 [img PKS2-S-502.png #4]",
-     "layout": "PKS2-S-502",
-     "handle": "2A2F",
-     "xy": [
-      20119412.5,
-      -800.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    },
-    {
-     "rule": "GEO-004",
-     "severity": "MEDIUM",
-     "message": "hatch 'EARTH' prints 0.76 mm spacing (< 0.8)",
-     "evidence": "pattern spacing 15.24 model units; layout PKS2-S-502 [img PKS2-S-502.png #5]",
-     "layout": "PKS2-S-502",
-     "handle": "2A30",
-     "xy": [
-      20120587.5,
-      -1075.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": ""
-    }
-   ]
+   "findings": []
   },
   {
    "rule": "GEO-005",
@@ -7871,978 +7322,9 @@
    "title": "No solid-black blobs from dense hatch",
    "module": "CAD_VISUAL_QA",
    "method": "visual",
-   "status": "FAIL",
+   "status": "PASS",
    "note": "PKS2-SET-REV00.pdf, 26 pages @ 50 dpi",
-   "findings": [
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "56% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (80,100) [img PKS2-S-502.png #6]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      80.0,
-      100.0
-     ],
-     "space": "paper",
-     "bbox": [
-      80.0,
-      100.0,
-      90.0,
-      110.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "86% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (80,110) [img PKS2-S-502.png #7]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      80.0,
-      110.0
-     ],
-     "space": "paper",
-     "bbox": [
-      80.0,
-      110.0,
-      90.0,
-      120.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "96% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (80,120) [img PKS2-S-502.png #8]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      80.0,
-      120.0
-     ],
-     "space": "paper",
-     "bbox": [
-      80.0,
-      120.0,
-      90.0,
-      130.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "97% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (80,130) [img PKS2-S-502.png #9]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      80.0,
-      130.0
-     ],
-     "space": "paper",
-     "bbox": [
-      80.0,
-      130.0,
-      90.0,
-      140.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "95% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (80,140) [img PKS2-S-502.png #10]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      80.0,
-      140.0
-     ],
-     "space": "paper",
-     "bbox": [
-      80.0,
-      140.0,
-      90.0,
-      150.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "71% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (80,150) [img PKS2-S-502.png #11]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      80.0,
-      150.0
-     ],
-     "space": "paper",
-     "bbox": [
-      80.0,
-      150.0,
-      90.0,
-      160.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "95% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (80,160) [img PKS2-S-502.png #12]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      80.0,
-      160.0
-     ],
-     "space": "paper",
-     "bbox": [
-      80.0,
-      160.0,
-      90.0,
-      170.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "90% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (80,170) [img PKS2-S-502.png #13]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      80.0,
-      170.0
-     ],
-     "space": "paper",
-     "bbox": [
-      80.0,
-      170.0,
-      90.0,
-      180.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "83% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (90,110) [img PKS2-S-502.png #14]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      90.0,
-      110.0
-     ],
-     "space": "paper",
-     "bbox": [
-      90.0,
-      110.0,
-      100.0,
-      120.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "93% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (90,120) [img PKS2-S-502.png #15]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      90.0,
-      120.0
-     ],
-     "space": "paper",
-     "bbox": [
-      90.0,
-      120.0,
-      100.0,
-      130.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "94% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (90,130) [img PKS2-S-502.png #16]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      90.0,
-      130.0
-     ],
-     "space": "paper",
-     "bbox": [
-      90.0,
-      130.0,
-      100.0,
-      140.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "93% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (90,140) [img PKS2-S-502.png #17]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      90.0,
-      140.0
-     ],
-     "space": "paper",
-     "bbox": [
-      90.0,
-      140.0,
-      100.0,
-      150.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "71% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (90,150) [img PKS2-S-502.png #18]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      90.0,
-      150.0
-     ],
-     "space": "paper",
-     "bbox": [
-      90.0,
-      150.0,
-      100.0,
-      160.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "93% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (90,160) [img PKS2-S-502.png #19]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      90.0,
-      160.0
-     ],
-     "space": "paper",
-     "bbox": [
-      90.0,
-      160.0,
-      100.0,
-      170.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "94% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (90,170) [img PKS2-S-502.png #20]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      90.0,
-      170.0
-     ],
-     "space": "paper",
-     "bbox": [
-      90.0,
-      170.0,
-      100.0,
-      180.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "58% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (100,110) [img PKS2-S-502.png #21]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      100.0,
-      110.0
-     ],
-     "space": "paper",
-     "bbox": [
-      100.0,
-      110.0,
-      110.0,
-      120.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "91% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (100,120) [img PKS2-S-502.png #22]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      100.0,
-      120.0
-     ],
-     "space": "paper",
-     "bbox": [
-      100.0,
-      120.0,
-      110.0,
-      130.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "92% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (100,130) [img PKS2-S-502.png #23]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      100.0,
-      130.0
-     ],
-     "space": "paper",
-     "bbox": [
-      100.0,
-      130.0,
-      110.0,
-      140.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "91% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (100,140) [img PKS2-S-502.png #24]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      100.0,
-      140.0
-     ],
-     "space": "paper",
-     "bbox": [
-      100.0,
-      140.0,
-      110.0,
-      150.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "70% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (100,150) [img PKS2-S-502.png #25]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      100.0,
-      150.0
-     ],
-     "space": "paper",
-     "bbox": [
-      100.0,
-      150.0,
-      110.0,
-      160.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "92% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (100,160) [img PKS2-S-502.png #26]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      100.0,
-      160.0
-     ],
-     "space": "paper",
-     "bbox": [
-      100.0,
-      160.0,
-      110.0,
-      170.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "92% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (100,170) [img PKS2-S-502.png #27]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      100.0,
-      170.0
-     ],
-     "space": "paper",
-     "bbox": [
-      100.0,
-      170.0,
-      110.0,
-      180.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "100% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (110,120) [img PKS2-S-502.png #28]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      110.0,
-      120.0
-     ],
-     "space": "paper",
-     "bbox": [
-      110.0,
-      120.0,
-      120.0,
-      130.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "100% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (110,130) [img PKS2-S-502.png #29]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      110.0,
-      130.0
-     ],
-     "space": "paper",
-     "bbox": [
-      110.0,
-      130.0,
-      120.0,
-      140.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "100% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (110,140) [img PKS2-S-502.png #30]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      110.0,
-      140.0
-     ],
-     "space": "paper",
-     "bbox": [
-      110.0,
-      140.0,
-      120.0,
-      150.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "75% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (110,150) [img PKS2-S-502.png #31]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      110.0,
-      150.0
-     ],
-     "space": "paper",
-     "bbox": [
-      110.0,
-      150.0,
-      120.0,
-      160.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "100% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (110,160) [img PKS2-S-502.png #32]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      110.0,
-      160.0
-     ],
-     "space": "paper",
-     "bbox": [
-      110.0,
-      160.0,
-      120.0,
-      170.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "100% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (110,170) [img PKS2-S-502.png #33]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      110.0,
-      170.0
-     ],
-     "space": "paper",
-     "bbox": [
-      110.0,
-      170.0,
-      120.0,
-      180.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "95% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (140,120) [img PKS2-S-502.png #34]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      140.0,
-      120.0
-     ],
-     "space": "paper",
-     "bbox": [
-      140.0,
-      120.0,
-      150.0,
-      130.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "97% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (140,130) [img PKS2-S-502.png #35]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      140.0,
-      130.0
-     ],
-     "space": "paper",
-     "bbox": [
-      140.0,
-      130.0,
-      150.0,
-      140.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "96% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (140,140) [img PKS2-S-502.png #36]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      140.0,
-      140.0
-     ],
-     "space": "paper",
-     "bbox": [
-      140.0,
-      140.0,
-      150.0,
-      150.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "61% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (150,110) [img PKS2-S-502.png #37]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      150.0,
-      110.0
-     ],
-     "space": "paper",
-     "bbox": [
-      150.0,
-      110.0,
-      160.0,
-      120.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "96% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (150,120) [img PKS2-S-502.png #38]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      150.0,
-      120.0
-     ],
-     "space": "paper",
-     "bbox": [
-      150.0,
-      120.0,
-      160.0,
-      130.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "98% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (150,130) [img PKS2-S-502.png #39]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      150.0,
-      130.0
-     ],
-     "space": "paper",
-     "bbox": [
-      150.0,
-      130.0,
-      160.0,
-      140.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "98% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (150,140) [img PKS2-S-502.png #40]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      150.0,
-      140.0
-     ],
-     "space": "paper",
-     "bbox": [
-      150.0,
-      140.0,
-      160.0,
-      150.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "70% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (160,110) [img PKS2-S-502.png #41]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      160.0,
-      110.0
-     ],
-     "space": "paper",
-     "bbox": [
-      160.0,
-      110.0,
-      170.0,
-      120.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "88% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (160,120) [img PKS2-S-502.png #42]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      160.0,
-      120.0
-     ],
-     "space": "paper",
-     "bbox": [
-      160.0,
-      120.0,
-      170.0,
-      130.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "91% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (160,130) [img PKS2-S-502.png #43]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      160.0,
-      130.0
-     ],
-     "space": "paper",
-     "bbox": [
-      160.0,
-      130.0,
-      170.0,
-      140.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "76% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (160,140) [img PKS2-S-502.png #44]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      160.0,
-      140.0
-     ],
-     "space": "paper",
-     "bbox": [
-      160.0,
-      140.0,
-      170.0,
-      150.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "56% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (170,100) [img PKS2-S-502.png #45]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      170.0,
-      100.0
-     ],
-     "space": "paper",
-     "bbox": [
-      170.0,
-      100.0,
-      180.0,
-      110.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "85% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (170,110) [img PKS2-S-502.png #46]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      170.0,
-      110.0
-     ],
-     "space": "paper",
-     "bbox": [
-      170.0,
-      110.0,
-      180.0,
-      120.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "95% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (170,120) [img PKS2-S-502.png #47]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      170.0,
-      120.0
-     ],
-     "space": "paper",
-     "bbox": [
-      170.0,
-      120.0,
-      180.0,
-      130.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "97% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (170,130) [img PKS2-S-502.png #48]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      170.0,
-      130.0
-     ],
-     "space": "paper",
-     "bbox": [
-      170.0,
-      130.0,
-      180.0,
-      140.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-003",
-     "severity": "MEDIUM",
-     "message": "96% ink in 10 mm cell (not a solid fill)",
-     "evidence": "raster 50 dpi; cell (170,140) [img PKS2-S-502.png #49]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      170.0,
-      140.0
-     ],
-     "space": "paper",
-     "bbox": [
-      170.0,
-      140.0,
-      180.0,
-      150.0
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    }
-   ]
+   "findings": []
   },
   {
    "rule": "VIS-004",

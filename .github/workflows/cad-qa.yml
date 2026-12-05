@@ -1,0 +1,30 @@
+name: cad-qa
+on:
+  push:
+  pull_request:
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: System tools (OCR for VIS-004)
+        run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr
+      - name: Python deps (locked)
+        run: pip install -r requirements.lock || pip install -r requirements.txt
+      - name: Unit / integration / regression tests
+        run: python -m pytest -q
+      - name: Rebuild all sheets from source (DWG skipped without cadcraft-cli; recorded in BUILD_MANIFEST.json)
+        run: python -m pkscad.drawset specs/gudang2_pks.yaml ci_out
+      - name: QA gate (exit 2 = FAIL blocks the job)
+        run: python -m icsqa.CAD_DELIVERY_GATE ci_out/PKS2-SET-REV00.dxf --pdf ci_out/PKS2-SET-REV00.pdf --out ci_out/qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cad-qa-${{ github.sha }}
+          path: |
+            ci_out/BUILD_MANIFEST.json
+            ci_out/PKS2-SET-REV00.pdf
+            ci_out/qa

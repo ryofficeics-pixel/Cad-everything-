@@ -2,7 +2,7 @@
 
 Date 2026-12-05 · target status **IFA** · engine icsqa (ICS-ENG-CAD-STD-001 Rev00 + A1)
 
-## VERDICT: **CONDITIONAL PASS**  ·  Score 73/100  ·  IFC release: **BLOCKED**
+## VERDICT: **PASS**  ·  Score 85/100  ·  IFC release: **BLOCKED**
 
 ## HARDCORE VISUAL AUDIT (A2): **PASS**  ·  RELEASE (any issue): **BLOCKED**
 
@@ -12,22 +12,22 @@ Date 2026-12-05 · target status **IFA** · engine icsqa (ICS-ENG-CAD-STD-001 Re
 
 | CRITICAL | HIGH | MEDIUM | LOW | INFO |
 |---:|---:|---:|---:|---:|
-| 0 | 0 | 8 | 338 | 1 |
+| 0 | 0 | 0 | 338 | 1 |
 
-Run **QA-20261205T173132-3f36b6** · build **B-20261205T173131Z-cfca68** (PASS (files under test are the build's outputs)) · commit `219a80d99831` · started 2026-12-05T17:31:32+00:00
+Run **QA-20261205T173258-06f844** · build **B-20261205T173131Z-cfca68** (PASS (files under test are the build's outputs)) · commit `5714a61adb48` · started 2026-12-05T17:32:58+00:00
 
-Findings: **347** · checks executed 55/62 (88.7%) · sheets auto-inspected 26/26 · sheets human-signed-off 0/26 · previews 26 · finding crops 8
+Findings: **339** · checks executed 55/62 (88.7%) · sheets auto-inspected 26/26 · sheets human-signed-off 0/26 · previews 26 · finding crops 0
 
 > Score = quality index (all findings counted, capped per rule; CRITICAL caps it at 49, HIGH at 69, MEDIUM at 89). It is not an approval and never overrides the counts above.
 
-Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 25.8 s.
+Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 25.2 s.
 
 ## Coverage (automated vs manual)
 
 | Method | PASS | FAIL | NOT_CHECKED | MANUAL_REVIEW |
 |---|---:|---:|---:|---:|
 | deterministic | 45 | 4 | 0 | 0 |
-| visual | 5 | 1 | 0 | 0 |
+| visual | 6 | 0 | 0 | 0 |
 | ai | 0 | 0 | 2 | 0 |
 | human | 0 | 0 | 0 | 5 |
 
@@ -48,16 +48,16 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | PKS2-A-301 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
 | PKS2-A-302 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
 | PKS2-A-401 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-501 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
+| PKS2-A-501 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
 | PKS2-A-502 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
 | PKS2-A-601 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-S-101 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-S-102 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-S-103 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-S-501 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-S-502 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-S-503 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
-| PKS2-S-504 | 0 | 0 | 1 | 0 | 0 | CONDITIONAL | MANUAL_REVIEW |
+| PKS2-S-101 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-S-102 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-S-103 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-S-501 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-S-502 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-S-503 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
+| PKS2-S-504 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
 | PKS2-ME-101 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
 | PKS2-ME-102 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
 | PKS2-ME-501 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
@@ -119,7 +119,7 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | VIS-001 | PASS | 0 | PDF page count and page size match layouts | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
 | VIS-002 | PASS | 0 | No ink in margin band / page edge (clipping) | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
 | VIS-003 | PASS | 0 | No solid-black blobs from dense hatch | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
-| VIS-004 | FAIL | 8 | PDF pages carry the drawing numbers of the source layouts, in order (OCR of the title-block number) | tesseract OCR of the title-block drawing number on 26 pages |
+| VIS-004 | PASS | 0 | PDF pages carry the drawing numbers of the source layouts, in order (OCR of the title-block number) | tesseract OCR of the title-block drawing number on 26 pages |
 | VIS-005 | PASS | 0 | Every printed DXF text (incl. dimension text) has ink at its place in the PDF | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
 | VIS-006 | PASS | 0 | Plotted stroke widths >= min_plot_lw_mm and >= 3 lineweight classes per sheet (PDF vectors) | PKS2-SET-REV00.pdf, 26 pages @ 50 dpi |
 | AI-001 | NOT_CHECKED | 0 | Construction detail completeness review | no AI review supplied (see CAD_REVIEWER.md); not executed |
@@ -131,19 +131,6 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | CRD-002 | MANUAL_REVIEW | 0 | Levels / grids consistent across disciplines | levels/grids cross-discipline consistency: discipline coordinator review |
 
 ## Drafting findings
-
-### MEDIUM (8)
-
-| # | Rule | Location | Finding | Evidence | Action |
-|---:|---|---|---|---|---|
-| 1 | VIS-004 | PKS2-A-501 paper(332.0, 12.0) | page 14: OCR reads 'PKS2-A-S01', expected 'PKS2-A-501' (match 0.88) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-501.png #1] [crop 001_VIS-004_PKS2-A-501.png] |  |
-| 2 | VIS-004 | PKS2-S-101 paper(332.0, 12.0) | page 17: OCR reads 'PKS2-5-101', expected 'PKS2-S-101' (match 0.88) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-101.png #1] [crop 002_VIS-004_PKS2-S-101.png] |  |
-| 3 | VIS-004 | PKS2-S-102 paper(332.0, 12.0) | page 18: OCR reads 'PKS2-35-102', expected 'PKS2-S-102' (match 0.82) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-102.png #1] [crop 003_VIS-004_PKS2-S-102.png] |  |
-| 4 | VIS-004 | PKS2-S-103 paper(332.0, 12.0) | page 19: OCR reads 'PKS2-5-103', expected 'PKS2-S-103' (match 0.88) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-103.png #1] [crop 004_VIS-004_PKS2-S-103.png] |  |
-| 5 | VIS-004 | PKS2-S-501 paper(332.0, 12.0) | page 20: OCR reads 'PKS2-5-S01', expected 'PKS2-S-501' (match 0.88) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-501.png #1] [crop 005_VIS-004_PKS2-S-501.png] |  |
-| 6 | VIS-004 | PKS2-S-502 paper(332.0, 12.0) | page 21: OCR reads 'PKS2-5-502', expected 'PKS2-S-502' (match 0.88) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-502.png #1] [crop 006_VIS-004_PKS2-S-502.png] |  |
-| 7 | VIS-004 | PKS2-S-503 paper(332.0, 12.0) | page 22: OCR reads 'PKS2-5-503', expected 'PKS2-S-503' (match 0.88) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-503.png #1] [crop 007_VIS-004_PKS2-S-503.png] |  |
-| 8 | VIS-004 | PKS2-S-504 paper(332.0, 12.0) | page 23: OCR reads 'PKS2-5-504', expected 'PKS2-S-504' (match 0.88) | tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-504.png #1] [crop 008_VIS-004_PKS2-S-504.png] |  |
 
 ### LOW (338)
 
@@ -240,17 +227,6 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 ## Engineering / coordination findings (qualified human decides)
 
 None.
-
-## Annotated visual evidence
-
-- PKS2-A-501: `evidence/PKS2-A-501.png`
-- PKS2-S-101: `evidence/PKS2-S-101.png`
-- PKS2-S-102: `evidence/PKS2-S-102.png`
-- PKS2-S-103: `evidence/PKS2-S-103.png`
-- PKS2-S-501: `evidence/PKS2-S-501.png`
-- PKS2-S-502: `evidence/PKS2-S-502.png`
-- PKS2-S-503: `evidence/PKS2-S-503.png`
-- PKS2-S-504: `evidence/PKS2-S-504.png`
 
 ## Not checked automatically / requires a human
 

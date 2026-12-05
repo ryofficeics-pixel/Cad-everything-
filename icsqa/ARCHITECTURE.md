@@ -49,3 +49,30 @@ the source.
 Add a rule: entry in `CAD_RULES.yaml` (id, severity, method, category) + a generator yielding `Check` objects in
 the relevant module + a fixture defect in `tests/make_fixtures.py` + a test asserting detection and no false
 positive on `clean`.
+
+## Reproducibility and evidence (added 2026-12-05)
+
+- `pkscad.drawset` deletes the previous DXF/PDF/DWG, builds all sheets, exports the 3D massing and writes
+  `output/BUILD_MANIFEST.json`: build id, git commit and dirty files, tool versions, sha256 of every input
+  (spec, `source/`, `pkscad/*.py`) and output, sheet list, and the log of automated corrections.
+- `pkscad/cleanup.py` is the only automated correction: zero-length/duplicate LINEs deleted, straight polylines
+  sharing a segment exploded first. Every action is logged; `--no-cleanup` rebuilds without it.
+- `CAD_DELIVERY_GATE` wipes `evidence/ tiles/ previews/ crops/` and the old reports before a run, gives the run a
+  `run_id`, checks the DXF/PDF hashes against `BUILD_MANIFEST.json` (mismatch = FAIL: evidence from another build),
+  and writes `EVIDENCE_MANIFEST.json` (sha256 of every artefact of the run, rules hash, commit).
+- `tools/build_all.sh` = build + gate + tests in one run. CI: `.github/workflows/cad-qa.yml`.
+
+## Scoring and coverage
+
+- Status values: PASS, FAIL, NOT_CHECKED (did not run), MANUAL_REVIEW (needs a person).
+- Quality index: every finding counts (C25/H10/M3/L1), one rule capped at 4x its worst weight; any CRITICAL caps
+  the index at 49, HIGH at 69, MEDIUM at 89. The verdict comes from severities, never from the index.
+- Reported: finding counts by severity, % checks executed, sheets auto-inspected vs human-signed-off, per-method
+  coverage (deterministic / visual / ai / human), per-sheet severity table.
+
+## Visual checks on the plotted PDF
+
+VIS-001 page size/count, VIS-002 margin/clipping ink, VIS-003 hatch blobs, VIS-004 drawing number by tesseract
+OCR (NOT_CHECKED without tesseract), VIS-005 ink at every DXF text, VIS-006 plotted stroke widths from PDF vectors
+(>= 0.13 mm, >= 3 classes). Evidence: 100 dpi preview of every sheet, 300 dpi annotated crop of every
+CRITICAL/HIGH/MEDIUM finding, annotated sheet images, 3x2 zoom tiles at 200 dpi for HUM-004.

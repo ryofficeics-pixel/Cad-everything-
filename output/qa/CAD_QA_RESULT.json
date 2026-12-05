@@ -1,8 +1,8 @@
 {
- "run_id": "QA-20261205T173132-3f36b6",
- "started_utc": "2026-12-05T17:31:32+00:00",
+ "run_id": "QA-20261205T173258-06f844",
+ "started_utc": "2026-12-05T17:32:58+00:00",
  "git": {
-  "commit": "219a80d998317adb71c552435b4da2b97eacd99b",
+  "commit": "5714a61adb480ef1456ebd17b77193a00ce765b4",
   "branch": "ccr-4e6ea193-bsn1p4",
   "source_dirty": false,
   "dirty_files": []
@@ -180,10 +180,10 @@
   "PKS2-A-501": {
    "CRITICAL": 0,
    "HIGH": 0,
-   "MEDIUM": 1,
+   "MEDIUM": 0,
    "LOW": 0,
    "INFO": 0,
-   "auto_status": "CONDITIONAL",
+   "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-A-502": {
@@ -207,64 +207,64 @@
   "PKS2-S-101": {
    "CRITICAL": 0,
    "HIGH": 0,
-   "MEDIUM": 1,
+   "MEDIUM": 0,
    "LOW": 0,
    "INFO": 0,
-   "auto_status": "CONDITIONAL",
+   "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-S-102": {
    "CRITICAL": 0,
    "HIGH": 0,
-   "MEDIUM": 1,
+   "MEDIUM": 0,
    "LOW": 0,
    "INFO": 0,
-   "auto_status": "CONDITIONAL",
+   "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-S-103": {
    "CRITICAL": 0,
    "HIGH": 0,
-   "MEDIUM": 1,
+   "MEDIUM": 0,
    "LOW": 0,
    "INFO": 0,
-   "auto_status": "CONDITIONAL",
+   "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-S-501": {
    "CRITICAL": 0,
    "HIGH": 0,
-   "MEDIUM": 1,
+   "MEDIUM": 0,
    "LOW": 0,
    "INFO": 0,
-   "auto_status": "CONDITIONAL",
+   "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-S-502": {
    "CRITICAL": 0,
    "HIGH": 0,
-   "MEDIUM": 1,
+   "MEDIUM": 0,
    "LOW": 0,
    "INFO": 0,
-   "auto_status": "CONDITIONAL",
+   "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-S-503": {
    "CRITICAL": 0,
    "HIGH": 0,
-   "MEDIUM": 1,
+   "MEDIUM": 0,
    "LOW": 0,
    "INFO": 0,
-   "auto_status": "CONDITIONAL",
+   "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-S-504": {
    "CRITICAL": 0,
    "HIGH": 0,
-   "MEDIUM": 1,
+   "MEDIUM": 0,
    "LOW": 0,
    "INFO": 0,
-   "auto_status": "CONDITIONAL",
+   "auto_status": "PASS",
    "human_visual_review": "MANUAL_REVIEW"
   },
   "PKS2-ME-101": {
@@ -302,21 +302,21 @@
    "INFO": 1
   }
  },
- "finding_count": 347,
+ "finding_count": 339,
  "file": "output/PKS2-SET-REV00.dxf",
  "pdf": "output/PKS2-SET-REV00.pdf",
  "date": "2026-12-05",
  "target": "IFA",
- "verdict": "CONDITIONAL PASS",
+ "verdict": "PASS",
  "hardcore_visual_audit": "PASS",
  "release": "BLOCKED",
  "review_tiles": 156,
  "ifc_release": "BLOCKED",
- "score": 73,
+ "score": 85,
  "severity_counts": {
   "CRITICAL": 0,
   "HIGH": 0,
-  "MEDIUM": 8,
+  "MEDIUM": 0,
   "LOW": 338,
   "INFO": 1
  },
@@ -325,17 +325,8 @@
   "output/PKS2-SET-REV00.pdf": "8442662a80a14aa1c439c61f633bbd6d223907baa5dd13a7b8cd5ac6bae9ea39"
  },
  "source_unchanged": true,
- "seconds": 25.8,
- "evidence_images": {
-  "PKS2-A-501": "output/qa/evidence/PKS2-A-501.png",
-  "PKS2-S-101": "output/qa/evidence/PKS2-S-101.png",
-  "PKS2-S-102": "output/qa/evidence/PKS2-S-102.png",
-  "PKS2-S-103": "output/qa/evidence/PKS2-S-103.png",
-  "PKS2-S-501": "output/qa/evidence/PKS2-S-501.png",
-  "PKS2-S-502": "output/qa/evidence/PKS2-S-502.png",
-  "PKS2-S-503": "output/qa/evidence/PKS2-S-503.png",
-  "PKS2-S-504": "output/qa/evidence/PKS2-S-504.png"
- },
+ "seconds": 25.2,
+ "evidence_images": {},
  "disclaimer": "PASS does not equal engineering approval. IFC release requires authorized human technical approval (ICS-ENG-CAD-STD-001 \u00a723 Level 2 + Level 3).",
  "checks": [
   {
@@ -6567,186 +6558,9 @@
    "title": "PDF pages carry the drawing numbers of the source layouts, in order (OCR of the title-block number)",
    "module": "CAD_VISUAL_QA",
    "method": "visual",
-   "status": "FAIL",
+   "status": "PASS",
    "note": "tesseract OCR of the title-block drawing number on 26 pages",
-   "findings": [
-    {
-     "rule": "VIS-004",
-     "severity": "MEDIUM",
-     "message": "page 14: OCR reads 'PKS2-A-S01', expected 'PKS2-A-501' (match 0.88)",
-     "evidence": "tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-A-501.png #1] [crop 001_VIS-004_PKS2-A-501.png]",
-     "layout": "PKS2-A-501",
-     "handle": null,
-     "xy": [
-      332.0,
-      12.0
-     ],
-     "space": "paper",
-     "bbox": [
-      332.0,
-      12.0,
-      368.36,
-      16.5
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-004",
-     "severity": "MEDIUM",
-     "message": "page 17: OCR reads 'PKS2-5-101', expected 'PKS2-S-101' (match 0.88)",
-     "evidence": "tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-101.png #1] [crop 002_VIS-004_PKS2-S-101.png]",
-     "layout": "PKS2-S-101",
-     "handle": null,
-     "xy": [
-      332.0,
-      12.0
-     ],
-     "space": "paper",
-     "bbox": [
-      332.0,
-      12.0,
-      368.36,
-      16.5
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-004",
-     "severity": "MEDIUM",
-     "message": "page 18: OCR reads 'PKS2-35-102', expected 'PKS2-S-102' (match 0.82)",
-     "evidence": "tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-102.png #1] [crop 003_VIS-004_PKS2-S-102.png]",
-     "layout": "PKS2-S-102",
-     "handle": null,
-     "xy": [
-      332.0,
-      12.0
-     ],
-     "space": "paper",
-     "bbox": [
-      332.0,
-      12.0,
-      368.36,
-      16.5
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-004",
-     "severity": "MEDIUM",
-     "message": "page 19: OCR reads 'PKS2-5-103', expected 'PKS2-S-103' (match 0.88)",
-     "evidence": "tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-103.png #1] [crop 004_VIS-004_PKS2-S-103.png]",
-     "layout": "PKS2-S-103",
-     "handle": null,
-     "xy": [
-      332.0,
-      12.0
-     ],
-     "space": "paper",
-     "bbox": [
-      332.0,
-      12.0,
-      368.36,
-      16.5
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-004",
-     "severity": "MEDIUM",
-     "message": "page 20: OCR reads 'PKS2-5-S01', expected 'PKS2-S-501' (match 0.88)",
-     "evidence": "tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-501.png #1] [crop 005_VIS-004_PKS2-S-501.png]",
-     "layout": "PKS2-S-501",
-     "handle": null,
-     "xy": [
-      332.0,
-      12.0
-     ],
-     "space": "paper",
-     "bbox": [
-      332.0,
-      12.0,
-      368.36,
-      16.5
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-004",
-     "severity": "MEDIUM",
-     "message": "page 21: OCR reads 'PKS2-5-502', expected 'PKS2-S-502' (match 0.88)",
-     "evidence": "tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-502.png #1] [crop 006_VIS-004_PKS2-S-502.png]",
-     "layout": "PKS2-S-502",
-     "handle": null,
-     "xy": [
-      332.0,
-      12.0
-     ],
-     "space": "paper",
-     "bbox": [
-      332.0,
-      12.0,
-      368.36,
-      16.5
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-004",
-     "severity": "MEDIUM",
-     "message": "page 22: OCR reads 'PKS2-5-503', expected 'PKS2-S-503' (match 0.88)",
-     "evidence": "tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-503.png #1] [crop 007_VIS-004_PKS2-S-503.png]",
-     "layout": "PKS2-S-503",
-     "handle": null,
-     "xy": [
-      332.0,
-      12.0
-     ],
-     "space": "paper",
-     "bbox": [
-      332.0,
-      12.0,
-      368.36,
-      16.5
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    },
-    {
-     "rule": "VIS-004",
-     "severity": "MEDIUM",
-     "message": "page 23: OCR reads 'PKS2-5-504', expected 'PKS2-S-504' (match 0.88)",
-     "evidence": "tesseract psm7 @300 dpi of paper box (332.0, 12.0, 368.4, 16.5) [img PKS2-S-504.png #1] [crop 008_VIS-004_PKS2-S-504.png]",
-     "layout": "PKS2-S-504",
-     "handle": null,
-     "xy": [
-      332.0,
-      12.0
-     ],
-     "space": "paper",
-     "bbox": [
-      332.0,
-      12.0,
-      368.36,
-      16.5
-     ],
-     "category": "drafting",
-     "method": "visual",
-     "fix": ""
-    }
-   ]
+   "findings": []
   },
   {
    "rule": "VIS-005",
@@ -6831,6 +6645,6 @@
   }
  ],
  "previews": 26,
- "crops": 8,
- "finished_utc": "2026-12-05T17:31:57+00:00"
+ "crops": 0,
+ "finished_utc": "2026-12-05T17:33:23+00:00"
 }

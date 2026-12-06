@@ -92,3 +92,55 @@ CRITICAL/HIGH/MEDIUM finding, annotated sheet images, 3x2 zoom tiles at 200 dpi 
   font substitution / missing glyphs), XSH-001 (title-block consistency), NAT-001 (native CAD, NOT_CHECKED by method).
 - `pkscad/cleanup.py`: removes only duplicates with identical (layer, linetype, colour, lineweight); every action logged in
   BUILD_MANIFEST; `restore_deleted()` reverses it; `--no-cleanup` skips it.
+
+## Release-gate hardening (2026-12-06)
+
+**Verdict = rule class × rule status, finding severity kept separate.** Each rule has a gate class
+(`CAD_RULES.yaml gate:`; `Rules.gate()`): `mandatory` (default for every non-INFO rule — fail-safe), `tolerated`
+(explicitly permitted exception; today LAY-004, TXT-005, DIM-002, GEO-002, GEO-003, AI-002), `informational`
+(default for INFO rules). `verdict()`:
+- FAIL: any mandatory rule with status FAIL (whatever the finding severity, even LOW), any CRITICAL/HIGH finding,
+  HVA not clean, files under test changed or not the build's outputs;
+- CONDITIONAL PASS: only tolerated FAILs, MEDIUM in a tolerated rule, or deterministic/visual NOT_CHECKED;
+- PASS: every mandatory check passed and nothing tolerated open.
+The result carries `gate` = {blockers, tolerated, informational, not_checked, classes}. A verdict FAIL is a release
+blocker for every target above WIP.
+
+**Exit codes.** 0 = release ALLOWED at `--target`; 2 = verdict FAIL; 3 = target BLOCKED; anything else = execution
+error. `--report-only` writes the same report, exits 0 and authorises nothing. CI gates the requested target
+(`workflow_dispatch` input → repo variable `CAD_RELEASE_TARGET` → WIP); IFA is reported non-blocking; IFC must be
+BLOCKED.
+
+**Provenance** (`pkscad/manifest.py`, `CAD_DELIVERY_GATE.provenance()`). BUILD_MANIFEST records git commit, dirty state
+(tracked AND untracked files under pkscad/icsqa/specs/source/tools), `origin` local|ci with the GitHub run id/sha, and
+`official` (CI, clean, CI sha = HEAD). The gate hashes EVERY recorded output (DXF, DWG, PDF, 3D) beside the DXF:
+missing/different = "build set mixed". IFR/IFA/IFC/ASB: dirty build, stale manifest (build commit not an ancestor of
+HEAD, or unrecorded) or mixed set block. IFC/ASB additionally need `official`, which the gate accepts only when it runs
+inside the same CI run (GITHUB_RUN_ID equal) — a hand-edited "origin: ci" is worthless. EVIDENCE_MANIFEST now records
+build_id, build origin/official/commit, all build output hashes, target, verdict and release; `verify_evidence` checks
+every build output still matches.
+
+**Approvals** (`approvals.py`). Signed fields: approval_id, rule, signer, name, role, decision, date, expires,
+revision, build_id, dxf_sha256, pdf_sha256, evidence_sha256, scope. evidence_sha256 = sha256 of the
+EVIDENCE_MANIFEST.json of the QA run the signer reviewed, passed with `--reviewed-evidence DIR`; the gate verifies that
+folder (intact, same build_id, same DXF/PDF) before accepting any approval. Rejected: missing/duplicate approval_id,
+id in the registry's `revoked_approvals`, signer `revoked`, signer `valid_until` passed (at signing OR now), record
+`expires` passed, any hash mismatch. Registry changes: `.github/CODEOWNERS` (owner review) + the gate records the
+registry's sha256 and last git commit (hash, author, date, subject) in every result.
+
+**Cleanup** (`pkscad/cleanup.py`). Each action: id C0001…, handle, type, layer, linetype, colour, lineweight, reason,
+before_sha256 / after_sha256 of the entity geometry, full geometry for rebuild. `rollback(doc, log, ids)` undoes any
+subset (refuses if the rebuilt geometry hash differs, i.e. a tampered log). `verify(doc, log)` runs after every build:
+each removed duplicate must still be drawn by a same-signature segment, each exploded polyline by its LINEs; failure
+aborts the build. The plotted result is the PDF of the cleaned DXF, judged by the visual rules.
+
+**Geometry classification.** GEO-002/GEO-003/DIM-002/LAY-004 findings carry sheet (via viewports), layer, tolerance,
+confidence and classification: GEO-002 same signature → probable_defect, different layer/linetype → likely_intentional
+(never auto-deleted); GEO-003 → probable_defect; DIM-002 endpoint ≤ 3×tol from geometry → snap_error, else
+needs_review (often a dimension to an undrawn axis); LAY-004 → needs_review with the layers involved.
+
+**Delivery checks** (`delivery_checks.py`, result `delivery_checks`). DWG round-trip via cadcraft-cli (layouts,
+layers, entity counts per layout vs the DXF; FAIL blocks above WIP), CTB/STB and plotter per layout, SHX fonts, XREFs.
+All labelled with their method; native AutoCAD/BricsCAD plot, CTB/STB files and SHX rendering stay NOT_CHECKED
+(NAT-001). Per sheet, the result keeps Automated / Native CAD / Human (HUM-004 signer or PENDING) separate; coverage
+counts a sheet as visually inspected only if its PDF page exists.

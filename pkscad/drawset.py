@@ -27,6 +27,7 @@ def sheet_list(spec=None, root=None):
     """(no, title, frame_origin, draw_fn, notes). draw_fn(sheet) draws in sheet units."""
     from pkscad import rework as RW
     from pkscad import sheets_detail as SD
+    from pkscad import sheets_detail2 as SD2
     from pkscad import sheets_me as SM
     from pkscad import sheets_axo as AX
     from pkscad import sheets_steel as ST
@@ -57,6 +58,8 @@ def sheet_list(spec=None, root=None):
         ("A-401", "DAFTAR PINTU & JENDELA", (0, 0), SD.door_window_schedule, []),
         ("A-501", "DETAIL TANGGA BAJA", (0, 0), SD.stair_detail, []),
         ("A-502", "DETAIL POTONGAN DINDING", (0, 0), SD.wall_detail, []),
+        ("A-503", "DETAIL KUSEN & ANGKUR HEBEL", (0, 0), SD2.window_details, []),
+        ("A-504", "DETAIL PLINT, LANTAI & PLAFON", (0, 0), SD2.finish_details, []),
         ("A-601", "AKSONOMETRI", (0, 0), AX.axonometric, []),
         ("S-101", "DENAH PONDASI & SLOOF", PLAN_FRAME, SS.foundation_plan, []),
         ("S-102", "DENAH BALOK & PLAT LT.2", PLAN_FRAME, SS.beam_plan, []),
@@ -67,6 +70,7 @@ def sheet_list(spec=None, root=None):
         ("S-502", "DETAIL FOOTPLAT & PLAT", (0, 0), SS.footing_slab_details, []),
         ("S-503", "DETAIL KUDA-KUDA BAJA", (0, 0), ST.truss_details, []),
         ("S-504", "DETAIL TANGGA BAJA & ANNEX", (0, 0), ST.stair_annex_details, []),
+        ("S-505", "DETAIL PRINSIP PENULANGAN", (0, 0), SD2.rebar_principles, []),
         ("ME-101", "RENCANA ME LT.2", PLAN_FRAME, SM.me_lt2, []),
         ("ME-102", "RENCANA ME LT.1", PLAN_FRAME, SM.me_lt1, []),
         ("ME-501", "DETAIL ODU & TALANG", (0, 0), ST.odu_rwp_details, []),

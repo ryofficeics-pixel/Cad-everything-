@@ -217,19 +217,7 @@ def door_window_schedule(s: Sheet):
         "4. Aksesoris: engsel, handle, kunci, grendel, sealant sekeliling kusen.",
         "5. Pintu darurat D01 membuka ke arah luar (tangga), dilengkapi door closer.",
     ], h=180, gap=430)
-    # detail ambang jendela 1:5 (k=20)
-    v = View(s, 23300, 3300, 20)
-    v.cut_rect(0, 0, 100, 150, "ANSI37")
-    v.cut_rect(0, 250, 100, 300, "ANSI37")
-    v.rect(0, 150, 100, 250, "V-CUT")
-    v.line((50, 160), (50, 240), "V-GLASS")
-    v.poly([(-15, 0), (-15, 150), (0, 150)], "V-SEEN")
-    v.poly([(100, 150), (130, 140), (130, 0)], "V-SEEN")
-    v.label("Kusen alum. 4\"", (100, 230), (250, 300), h=150)
-    v.label("Kaca 5 mm", (50, 200), (250, 220), h=150)
-    v.label("Meja jendela miring 10%", (115, 145), (250, 130), h=150)
-    v.label("Hebel + plester", (130, 60), (250, 40), h=150)
-    s.text("DETAIL AMBANG 1:5", 27000, 1700, h=220)
+    s.text("DETAIL KUSEN, AMBANG & KUSEN TEGAK: LIHAT PKS2-A-503", 2500, 6200, h=220, align=L)
 
 
 # ===================================================================== A-503

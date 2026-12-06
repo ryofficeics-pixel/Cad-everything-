@@ -345,7 +345,7 @@ def footing_slab_details(s: Sheet):
         v.line((-75, z / 6), (-75 - 400, z / 6), "S-REBAR")
         v.line((75, z / 6), (75 + 400, z / 6), "S-REBAR")
     v.text("DETAIL KP - DINDING HEBEL (denah)", 0, -400, h=220)
-    v.text("Angkur Ø8 L=40 cm tiap 3 lapis hebel", 0, -470, h=170)
+    v.text("Angkur Ø10 L=40 cm tiap 2 lapis (A-503) - ASUMSI", 0, -470, h=170)
     v.text("Hebel 10 cm + plester/aci 2x25 mm", 0, -530, h=170)
     s.text("CATATAN STRUKTUR", 21000, 26300, h=240, align=TA.MIDDLE_LEFT)
     for i, t in enumerate([f"Beton: K300 (fc' 25 MPa); kolom praktis K250", f"Besi: {M.SPEC['besi']}", f"Selimut: {M.SPEC['selimut']}",

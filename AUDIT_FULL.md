@@ -123,3 +123,22 @@ every criterion except the non-committed test registry.
 ### Performance
 
 Full build 157 s (26 sheets + DWG + 3D, includes cleanup), gate 32 s, 89 tests ≈ 36 s (local container).
+
+
+## Addendum 2026-12-06 — enlarged details (set now 29 sheets)
+
+Build `B-20261206T010118Z-8b9ec9` · QA run `QA-20261206T010118-045ef1` · gate: 0 CRITICAL / 0 HIGH / 0 MEDIUM, HVA PASS, release (IFA) BLOCKED (HUM-002, HUM-004).
+Requested by the user from general reference posts (principles only; redrawn, no source graphics or branding copied).
+
+| Sheet | CRIT | HIGH | MED | LOW | Auto | Personal visual check | Human sign-off |
+|---|---:|---:|---:|---:|---|---|---|
+| PKS2-A-503 | 0 | 0 | 0 | 20 | PASS, LOW open | new sheet, inspected page-by-page at 110–200 dpi | MANUAL_REVIEW |
+| PKS2-A-504 | 0 | 0 | 0 | 29 | PASS, LOW open | new sheet, inspected page-by-page at 110–200 dpi | MANUAL_REVIEW |
+| PKS2-S-505 | 0 | 0 | 0 | 14 | PASS, LOW open | new sheet, inspected page-by-page at 110–200 dpi | MANUAL_REVIEW |
+
+- A-503: W01 head (latei 10x15, drip groove, backer rod + sealant), sill (sloope 10 %, drip, weep holes, rollag), jamb plan at KP, hebel-to-column anchors.
+- A-504: plint flush with wall + 6x6 groove, new/old floor junction with steel inlay, shadowline ceiling (10 mm gap), manhole 600x600.
+- S-505: K1 135° stirrup hooks, SNI 2847 standard hooks, two-way slab top/bottom bar principle (Lx/4), B1 longitudinal (RAB bars, L/4 zones, first stirrup 50 mm, lap 40d).
+- Fixed during own inspection before release: stirrup hooks at two corners (now same corner), 180° hook drawn as V (now U-bend).
+- A-401 small ambang detail replaced by reference to A-503. S-502 KP anchor note aligned with A-503 (Ø10 every 2 courses, ASUMSI).
+- Values not in the RAB are marked ASUMSI; reinforcement principles need structural engineer verification.

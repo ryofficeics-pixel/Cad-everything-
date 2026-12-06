@@ -35,7 +35,7 @@ jobs:
       - run: cadcraft-cli --version
       - name: Unit / integration / regression / adversarial tests
         run: python -m pytest -q
-      - name: Rebuild all 26 sheets + DWG + 3D from source
+      - name: Rebuild all 29 sheets + DWG + 3D from source
         run: python -m pkscad.drawset specs/gudang2_pks.yaml ci_out
       - name: QA gate, target IFA (exit 2 = FAIL blocks the job)
         run: python -m icsqa.CAD_DELIVERY_GATE ci_out/PKS2-SET-REV00.dxf --pdf ci_out/PKS2-SET-REV00.pdf --out ci_out/qa --target IFA

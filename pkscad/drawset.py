@@ -102,6 +102,9 @@ def build(spec: dict, root: Path, only=None, cleanup=True):
     SM.make_base_blocks(doc, spec, root)
     sheets = sheet_list(spec, root)
     total = len(sheets)
+    if only and not only & {no for no, *_ in sheets}:
+        raise SystemExit(f"ERROR: no sheet matches {sorted(only)}; use sheet numbers like A-503,S-505 "
+                         f"(available: {', '.join(no for no, *_ in sheets)})")
     names = []
     for i, (no, title, (fx, fy), fn, notes) in enumerate(sheets):
         if only and no not in only:

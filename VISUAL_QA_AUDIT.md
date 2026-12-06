@@ -102,3 +102,10 @@ Requested by the user from general reference posts (principles only; redrawn, no
 - Fixed during own inspection before release: stirrup hooks at two corners (now same corner), 180° hook drawn as V (now U-bend).
 - A-401 small ambang detail replaced by reference to A-503. S-502 KP anchor note aligned with A-503 (Ø10 every 2 courses, ASUMSI).
 - Values not in the RAB are marked ASUMSI; reinforcement principles need structural engineer verification.
+
+### Revisi detail existing (2026-12-06, build/run B-20261206T011556Z-c37e9f QA-20261206T011556-7868e7)
+
+- A-401: detail ambang W01 1:5 direvisi (sloope 10%, alur tetesan, weep hole, backer rod + sealant, rollag); rujukan lengkap A-503.
+- S-501: B1 memanjang dikoreksi: sengkang Ø10-150 sepanjang bentang sesuai RAB (sebelumnya tergambar renggang 300 di lapangan), sengkang pertama 50 mm, +1D16 atas tumpuan / bawah lapangan.
+- S-502: label tulangan atas plat = tumpuan Lx/4; A-502: rujukan ke A-503/A-504.
+- Gate: 0 CRITICAL/HIGH/MEDIUM; halaman A-401 & S-501 diinspeksi visual.

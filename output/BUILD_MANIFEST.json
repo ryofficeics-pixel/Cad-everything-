@@ -1,13 +1,13 @@
 {
- "build_id": "B-20261206T010118Z-8b9ec9",
- "created_utc": "2026-12-06T01:01:18+00:00",
+ "build_id": "B-20261206T011556Z-c37e9f",
+ "created_utc": "2026-12-06T01:15:56+00:00",
  "git": {
-  "commit": "4073b412f4b20d363eaf57559bcb3827438b16ed",
+  "commit": "a4e1b6d0ade21a5c64a65f368ed1cdfdac47be0d",
   "branch": "ccr-4e6ea193-bsn1p4",
   "source_dirty": true,
   "dirty_files": [
-   "M pkscad/drawset.py",
-   " M pkscad/sheets_detail.py",
+   "M pkscad/sheets_detail.py",
+   " M pkscad/sheets_detail2.py",
    " M pkscad/sheets_struct.py"
   ]
  },
@@ -41,20 +41,20 @@
   "pkscad/rework.py": "c6b88fd917302774511b3f52eaf05e5ede2033885199efd412fb893c5711b9ae",
   "pkscad/sheets_arch.py": "f6676b22409458a4d800d64ceb8a04310cc345e51b5655f369cfb0f2ffde5cf2",
   "pkscad/sheets_axo.py": "45dd8a8a28225a6ee410488e6c8b6989d4e278f9324bbadf20bb1689939284d9",
-  "pkscad/sheets_detail.py": "89ec5102cae35a8ff45e7daf341c424b0fcc1b0c63a20f3e0bae2f21be1e7dd8",
-  "pkscad/sheets_detail2.py": "4cbcf981c45e7ebdf54e64d042a3ff33b99c5b51ea9159731014ef7a1065a98c",
+  "pkscad/sheets_detail.py": "359f52c428ace39ebc3434daf8230d2c644d4e0af49784c6a2963dd7f7dc6a9b",
+  "pkscad/sheets_detail2.py": "f7f320a7b7e2c2c07ec153d9c0605d1cc3bc3cc4b96d3d13d8c962143fa4045d",
   "pkscad/sheets_me.py": "ef9822807d863257dc851e4d191b3963fb0f239243ebfd5295e248acce686095",
   "pkscad/sheets_steel.py": "20396175f4d9fc4a4effd101e975119bcb8a7c8f052facbecac6782130843882",
-  "pkscad/sheets_struct.py": "0bb65821625febd4be2c1299cb648ab6771cb61ca673870726c4add5e8ea85f5",
+  "pkscad/sheets_struct.py": "90ae00a983dc5a5cdb4e47a53c0c359eab187ad0ea5d05b6de877b45b4ef7419",
   "pkscad/views.py": "dbeabd0b5955b01bb82220384e01f0fed0510215235898c106310ee10fd8abc4"
  },
  "outputs_sha256": {
-  "output/PKS2-SET-REV00.dxf": "5577f9cd4fbc9063a272ea4ffe0a93d849a7a16d08421772813e70129d81221e",
-  "output/PKS2-SET-REV00.pdf": "07e662444d12eb72fc2c0b454aac8ed95ee1d84a48a19de444a0170a7a0ec553",
-  "output/PKS2-SET-REV00.dwg": "5d794e7cceb00d0bfab79d2c7adc5043dba6fcadc4f7b6fad0c082845f115034",
+  "output/PKS2-SET-REV00.dxf": "2f9c9ce4e45a91fa2bf79aa5f5535b3d22a31bf80225d637319aa0bb18d9404d",
+  "output/PKS2-SET-REV00.pdf": "5334e04d0e8a7e84b3c64dfef2f948933ec0e2d84bf3c04e328aac203b8e8fcc",
+  "output/PKS2-SET-REV00.dwg": "f99b1bea9d3afd4fa8abf34691e85e84fe970f9fe97d9310bde89768a18c9bb5",
   "output/PKS2-3D-REV00.obj": "f7cb932b03d9c1f14089ef79395d1af5b9ff8fd95dcd9eba65deab35d8c9d12d",
   "output/PKS2-3D-REV00.dae": "1075da1c1a06eb0d7ca8573d61d356a4e8c47a218229ab088127732666afce01",
-  "output/PKS2-3D-REV00.dxf": "64a24f11e1da4276a7234a6233617d2cfea5192bf0a34c325833727f323aa55a"
+  "output/PKS2-3D-REV00.dxf": "5ae27a2bf2d9e5f96b8edf857e672680bba580c335c841664b0cf4762157b1f1"
  },
  "sheets": [
   "PKS2-G-001",
@@ -89,7 +89,7 @@
  ],
  "sheet_count": 29,
  "automated_corrections": {
-  "count": 101,
+  "count": 103,
   "reversible_by": "rebuild with --no-cleanup",
   "log": [
    {
@@ -185,147 +185,154 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "208B",
+    "handle": "1E94",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "208E",
+    "handle": "20DB",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "2090",
+    "handle": "20DE",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "2092",
+    "handle": "20E0",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "214A",
+    "handle": "20E2",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "2170",
+    "handle": "219A",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "21D5",
+    "handle": "21C0",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "21D9",
+    "handle": "2225",
+    "layer": "A-CUT",
+    "segments": 4,
+    "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "2229",
     "layer": "A-VIS-FINE",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "221B",
+    "handle": "226B",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "22E8",
+    "handle": "2338",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "2394",
+    "handle": "23E4",
     "layer": "A-VIS",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "2404",
+    "handle": "2454",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "24D0",
-    "layer": "A-VIS",
-    "segments": 1,
-    "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
-   },
-   {
-    "action": "explode_polyline",
-    "handle": "24F1",
+    "handle": "2520",
     "layer": "A-VIS",
     "segments": 1,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "250B",
+    "handle": "2541",
     "layer": "A-VIS",
     "segments": 1,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "2942",
+    "handle": "255B",
+    "layer": "A-VIS",
+    "segments": 1,
+    "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
+   },
+   {
+    "action": "explode_polyline",
+    "handle": "2992",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "2950",
+    "handle": "29A0",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "2E1A",
+    "handle": "2E79",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "2F21",
+    "handle": "2F80",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "3004",
+    "handle": "3063",
     "layer": "A-CUT",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
    },
    {
     "action": "explode_polyline",
-    "handle": "3044",
+    "handle": "30A3",
     "layer": "A-VIS",
     "segments": 4,
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline"
@@ -586,7 +593,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1EEA",
+    "handle": "1F3A",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
     "color": 256,
@@ -602,7 +609,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1EEB",
+    "handle": "1F3B",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
     "color": 256,
@@ -618,7 +625,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1EEE",
+    "handle": "1F3E",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
     "color": 256,
@@ -634,7 +641,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3552",
+    "handle": "35B1",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
     "color": 256,
@@ -650,7 +657,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3556",
+    "handle": "35B5",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
     "color": 256,
@@ -666,7 +673,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "355A",
+    "handle": "35B9",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
     "color": 256,
@@ -682,7 +689,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3561",
+    "handle": "35C0",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
     "color": 256,
@@ -698,7 +705,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3562",
+    "handle": "35C1",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -714,7 +721,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3566",
+    "handle": "35C5",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -730,7 +737,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "356A",
+    "handle": "35C9",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -746,7 +753,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "356E",
+    "handle": "35CD",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -762,7 +769,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3572",
+    "handle": "35D1",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -778,7 +785,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3576",
+    "handle": "35D5",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -794,7 +801,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "357A",
+    "handle": "35D9",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -810,7 +817,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "357E",
+    "handle": "35DD",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -826,7 +833,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3585",
+    "handle": "35E4",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
     "color": 256,
@@ -842,7 +849,23 @@
    },
    {
     "action": "delete_line",
-    "handle": "3586",
+    "handle": "35E5",
+    "layer": "A-CUT",
+    "linetype": "BYLAYER",
+    "color": 256,
+    "start": [
+     12600025.0,
+     -40.0
+    ],
+    "end": [
+     12600125.0,
+     -40.0
+    ],
+    "reason": "same-signature duplicate"
+   },
+   {
+    "action": "delete_line",
+    "handle": "35E9",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -858,7 +881,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "358A",
+    "handle": "35ED",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -874,7 +897,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "358E",
+    "handle": "35F1",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -890,7 +913,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3592",
+    "handle": "35F5",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -906,7 +929,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3596",
+    "handle": "35F9",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -922,7 +945,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "359C",
+    "handle": "35FF",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -938,7 +961,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "359E",
+    "handle": "3601",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -954,7 +977,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35A4",
+    "handle": "3607",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
     "color": 256,
@@ -970,7 +993,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35A6",
+    "handle": "3609",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -986,7 +1009,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35AD",
+    "handle": "3610",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1002,7 +1025,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35B0",
+    "handle": "3613",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1018,7 +1041,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35B5",
+    "handle": "3618",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1034,7 +1057,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35B6",
+    "handle": "3619",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1050,7 +1073,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35B7",
+    "handle": "361A",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1066,7 +1089,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35B8",
+    "handle": "361B",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1082,7 +1105,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35B9",
+    "handle": "361C",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1098,7 +1121,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35BA",
+    "handle": "361D",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1114,7 +1137,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35BB",
+    "handle": "361E",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1130,7 +1153,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35BC",
+    "handle": "361F",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1146,7 +1169,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35BD",
+    "handle": "3620",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1162,7 +1185,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35BE",
+    "handle": "3621",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1178,7 +1201,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35BF",
+    "handle": "3622",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1194,7 +1217,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35C0",
+    "handle": "3623",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1210,7 +1233,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35C2",
+    "handle": "3625",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1226,7 +1249,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35C4",
+    "handle": "3627",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1242,7 +1265,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35C7",
+    "handle": "362A",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1258,7 +1281,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35C9",
+    "handle": "362C",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1274,7 +1297,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35CD",
+    "handle": "3630",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1290,7 +1313,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35D4",
+    "handle": "3637",
     "layer": "A-WALL-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1306,7 +1329,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35D8",
+    "handle": "363B",
     "layer": "A-WALL-CUT",
     "linetype": "BYLAYER",
     "color": 256,
@@ -1390,5 +1413,5 @@
  "cleanup": true,
  "only": null,
  "dwg": "produced by cadcraft-cli 0.21.0 (dev) (DXF->DWG; not verified in a native CAD application)",
- "seconds": 182.8
+ "seconds": 177.9
 }

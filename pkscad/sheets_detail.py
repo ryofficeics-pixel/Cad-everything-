@@ -217,7 +217,10 @@ def door_window_schedule(s: Sheet):
         "4. Aksesoris: engsel, handle, kunci, grendel, sealant sekeliling kusen.",
         "5. Pintu darurat D01 membuka ke arah luar (tangga), dilengkapi door closer.",
     ], h=180, gap=430)
-    s.text("DETAIL KUSEN, AMBANG & KUSEN TEGAK: LIHAT PKS2-A-503", 2500, 6200, h=220, align=L)
+    from pkscad.sheets_detail2 import sill_compact
+    sill_compact(View(s, 22000, 6000, 20))
+    view_title(s, 24500, 2100, "DETAIL AMBANG JENDELA W01", "1:5", w=6000)
+    s.text("Detail lengkap kepala, ambang & kusen tegak: PKS2-A-503", 2500, 6200, h=200, align=L)
 
 
 # ===================================================================== A-503
@@ -277,9 +280,9 @@ def wall_detail(s: Sheet):
         ((xe, M.EAVE), M.EAVE + 200, "Listplank GRC 20 cm + talang - ASUMSI"),
         ((1200, M.RING_TOP + 100), M.RING_TOP - 100, "Kuda-kuda CNP200 (E.34), angkur ke RB"),
         (((wa + wb) / 2, M.RING_TOP - 100), M.RING_TOP - 500, "Ring balok 15x20, 4D10 Ø8-200"),
-        ((1200, M.PLAFON), M.PLAFON - 900, "Plafon akustik 60x120, rangka hollow, FFL+3.80"),
+        ((1200, M.PLAFON), M.PLAFON - 900, "Plafon akustik 60x120, FFL+3.80, shadowline (A-504)"),
         ((wa, M.SILL + M.WIN_H + 75), M.SILL + M.WIN_H + 200, "Balok latei 10x15, 2D10"),
-        (((wa + wb) / 2, M.SILL + 700), M.SILL + 700, "Jendela W01 kusen alum. 4\", kaca 5 mm"),
+        (((wa + wb) / 2, M.SILL + 700), M.SILL + 700, "Jendela W01 kusen alum. 4\", kaca 5 mm (A-503)"),
         ((wa, M.SILL - 400), M.SILL - 500, "Hebel 10 cm, plester+aci, cat (E.27-E.29)"),
         ((1200, M.FFL2), M.FFL2 + 260, "Keramik 60x60 + spesi (E.38)"),
         ((1200, M.SLAB_TOP - 60), M.SLAB_TOP - 400, "Plat t=12 cm, D10-250 / Ø8-250"),
@@ -320,7 +323,7 @@ def wall_detail(s: Sheet):
     v.rect(-100, -450, 300, 0, "V-CUT")
     v.line((125, -100), (125, 120), "S-REBAR")
     v.label("Stek Ø8 tiap 600 ke dinding/KP", (125, 80), (380, 360), h=170)
-    v.label("Keramik + spesi, plint 10 cm", (250, 40), (380, 120), h=170)
+    v.label("Keramik + spesi, plint 10 cm (A-504)", (250, 40), (380, 120), h=170)
     v.label("Plat t=12 cm", (250, -60), (380, -150), h=170)
     v.label("Balok B1 20x45 (tepi)", (0, -300), (380, -380), h=170)
     v.label("Waterproofing coating tepi plat 30 cm - ASUMSI", (-100, -20), (-150, 300), h=170)

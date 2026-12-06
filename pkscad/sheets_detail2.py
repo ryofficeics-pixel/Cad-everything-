@@ -114,6 +114,33 @@ def window_sill(v: View):
     v.text("DALAM", 190, 150, h=200)
 
 
+def sill_compact(v: View):
+    """Revised ambang detail for A-401 (same construction as A-503 detail B, shorter notes)."""
+    _wall_planes(v, -120, -40)
+    v.cut_rect(25, -40, 125, -10, "AR-CONC")
+    v.cut_poly([(0, -40), (0, -14), (24, -10), (24, -14), (-35, -20), (-35, -32), (-24, -32), (-24, -40)], "AR-SAND")
+    v.rect(125, -40, 165, -10, "V-SEEN")
+    brk_h(v, 0, 150, -120)
+    v.rect(24, 0, 24 + FR_W, FR_D, "V-CUT")
+    v.rect(30, 6, 24 + FR_W - 6, FR_D - 6, "V-THIN")
+    for u in (34, 44):
+        v.rect(u, 0, u + 6, 3, "V-SEEN")
+    v.rect(40, FR_D, 110, 95, "V-CUT")
+    v.line((75, 95), (75, 150), "V-GLASS")
+    v.line((72.5, 95), (72.5, 150), "V-GLASS")
+    brk_h(v, 30, 120, 150)
+    sealant(v, 14, -14, r=4)
+    sealant(v, 136, -9, r=4)
+    v.dim_chain([(-35, -120), (0, -120), (150, -120)], -50, total=False)
+    for at, z, t in (((75, 130), 130, "Kaca 5 mm, karet EPDM"),
+                     ((60, 20), 70, "Kusen alum. 4\" + weep hole"),
+                     ((-15, -17), 20, "Sloope miring 10% + alur tetesan"),
+                     ((136, -5), -30, "Backer rod + sealant"),
+                     ((75, -25), -80, "Rollag beton 3 cm"),
+                     ((100, -100), -120, "Hebel + plester/aci")):
+        v.label(t, at, (230, z), h=H)
+
+
 def window_jamb(v: View):
     """Plan: u along the wall (opening starts at u=10), v across the wall (0 = outside face)."""
     v.cut_rect(-150, 0, 0, 150, "AR-CONC")                            # kolom praktis KP 15x15

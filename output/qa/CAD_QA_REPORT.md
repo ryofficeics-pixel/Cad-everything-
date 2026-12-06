@@ -12,15 +12,15 @@ Date 2026-12-06 · target status **IFA** · engine icsqa (ICS-ENG-CAD-STD-001 Re
 
 | CRITICAL | HIGH | MEDIUM | LOW | INFO |
 |---:|---:|---:|---:|---:|
-| 0 | 0 | 0 | 390 | 46 |
+| 0 | 0 | 0 | 393 | 49 |
 
-Run **QA-20261206T010118-045ef1** · build **B-20261206T010118Z-8b9ec9** (PASS (files under test are the build's outputs)) · commit `4073b412f4b2` (+uncommitted source changes) · started 2026-12-06T01:01:18+00:00
+Run **QA-20261206T011556-7868e7** · build **B-20261206T011556Z-c37e9f** (PASS (files under test are the build's outputs)) · commit `a4e1b6d0ade2` (+uncommitted source changes) · started 2026-12-06T01:15:56+00:00
 
-Findings: **436** · checks executed 58/67 (86.6%) · sheets auto-inspected 29/29 · sheets human-signed-off 0/29 · previews 29 · finding crops 0
+Findings: **442** · checks executed 58/67 (86.6%) · sheets auto-inspected 29/29 · sheets human-signed-off 0/29 · previews 29 · finding crops 0
 
 > Score = quality index (all findings counted, capped per rule; CRITICAL caps it at 49, HIGH at 69, MEDIUM at 89). It is not an approval and never overrides the counts above.
 
-Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 31.7 s.
+Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 30.8 s.
 
 ## Coverage (automated vs manual)
 
@@ -48,15 +48,15 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | PKS2-A-204 | 0 | 0 | 0 | 20 | 1 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-A-301 | 0 | 0 | 0 | 32 | 4 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-A-302 | 0 | 0 | 0 | 38 | 3 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-401 | 0 | 0 | 0 | 9 | 10 | PASS, LOW open | MANUAL_REVIEW |
+| PKS2-A-401 | 0 | 0 | 0 | 15 | 13 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-A-501 | 0 | 0 | 0 | 12 | 4 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-A-502 | 0 | 0 | 0 | 26 | 2 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-503 | 0 | 0 | 0 | 20 | 4 | PASS, LOW open | MANUAL_REVIEW |
+| PKS2-A-503 | 0 | 0 | 0 | 18 | 4 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-A-504 | 0 | 0 | 0 | 29 | 8 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-A-601 | 0 | 0 | 0 | 5 | 0 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-S-101 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-S-102 | 0 | 0 | 0 | 6 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-S-103 | 0 | 0 | 0 | 29 | 0 | PASS, LOW open | MANUAL_REVIEW |
+| PKS2-S-103 | 0 | 0 | 0 | 28 | 0 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-S-501 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-S-502 | 0 | 0 | 0 | 12 | 1 | PASS, LOW open | MANUAL_REVIEW |
 | PKS2-S-503 | 0 | 0 | 0 | 11 | 0 | PASS, LOW open | MANUAL_REVIEW |
@@ -112,24 +112,24 @@ Signer registry: COMMITTED, 0 signers, sha256 `b046e66535d5`. Approvals accepted
 | LAY-005 | PASS | 0 | Linetype matches layer class (hidden=dashed, grid=center) |  |
 | LAY-007 | PASS | 0 | Dashed/center linetypes print visible dashes (gap >= 0.5 mm, dash <= 30 mm) |  |
 | LAY-006 | PASS | 1 | Unused layers |  |
-| TXT-001 | PASS | 0 | Printed text height >= 1.8 mm (incl. dimension text) | 2416 printed text instances |
+| TXT-001 | PASS | 0 | Printed text height >= 1.8 mm (incl. dimension text) | 2427 printed text instances |
 | TXT-002 | PASS | 0 | Text styles use approved fonts | only styles referenced by printed text |
 | TXT-006 | PASS | 2 | Printed fonts available (no substitution with other metrics) and every glyph present | 2 styles, 83 distinct characters |
 | XSH-001 | PASS | 0 | Title-block entries common to the set present on every sheet (cross-sheet consistency) | 29 sheets compared |
 | TXT-003 | PASS | 0 | No overlapping text (printed) |  |
 | TXT-004 | PASS | 0 | Model text not visible in any viewport |  |
 | TXT-005 | PASS | 0 | No stretched text (width factor 1.0) |  |
-| DIM-003 | PASS | 0 | One approved dimension style in use | 219 dimensions |
+| DIM-003 | PASS | 0 | One approved dimension style in use | 221 dimensions |
 | DIM-008 | PASS | 0 | Dimension, extension, leader and annotation lines plot at 0.00 mm (STD A3) |  |
 | CRD-001 | PASS | 0 | Sheet references in callouts/notes point to sheets in the set |  |
-| GEO-003 | FAIL | 10 | No zero-length geometry | 5633 segments scanned |
+| GEO-003 | FAIL | 10 | No zero-length geometry | 5718 segments scanned |
 | GEO-001 | PASS | 0 | No exact duplicate geometry | 0 same-line duplicate groups (tol 1.0 mm) |
-| GEO-006 | MANUAL_REVIEW | 43 | Coincident segments on different layer/linetype/colour (possible intentional overlap) reviewed | 43 cross-layer coincident groups; not modified by cleanup; human review |
-| GEO-002 | FAIL | 289 | No collinear overlapping segments |  |
+| GEO-006 | MANUAL_REVIEW | 46 | Coincident segments on different layer/linetype/colour (possible intentional overlap) reviewed | 46 cross-layer coincident groups; not modified by cleanup; human review |
+| GEO-002 | FAIL | 291 | No collinear overlapping segments |  |
 | GEO-004 | PASS | 0 | Hatch pattern prints with spacing >= 0.8 mm |  |
 | GEO-005 | PASS | 0 | Cross-discipline clash candidates (needs human confirmation) | 349 closed outlines in disciplines ['E', 'FP', 'M', 'S'] |
-| DIM-001 | PASS | 0 | Dimension override text equals measured geometry | 219 dims, 0 with override text |
-| DIM-002 | FAIL | 88 | Dimension defpoints lie on drawn geometry | 219 linear dims; endpoint must lie within 5.0 mm of a vertex or segment |
+| DIM-001 | PASS | 0 | Dimension override text equals measured geometry | 221 dims, 0 with override text |
+| DIM-002 | FAIL | 89 | Dimension defpoints lie on drawn geometry | 221 linear dims; endpoint must lie within 5.0 mm of a vertex or segment |
 | DIM-004 | PASS | 0 | Dimension text clear of other text/dimension text |  |
 | DIM-005 | PASS | 0 | Dimension lines do not cross each other |  |
 | DIM-006 | PASS | 0 | No duplicate dimensions |  |
@@ -162,23 +162,23 @@ Signer registry: COMMITTED, 0 signers, sha256 `b046e66535d5`. Approvals accepted
 
 ## Drafting findings
 
-### LOW (390)
+### LOW (393)
 
 | # | Rule | Location | Finding | Evidence | Action |
 |---:|---|---|---|---|---|
 | 1 | LAY-004 | Model #7B1 | 45 entities with explicit linetype in Model | first #7B1 DIMENSION linetype=Continuous | Set colour/lineweight/linetype to ByLayer. |
 | 2 | LAY-004 | Model #7BB | 28 entities with explicit lineweight in Model | first #7BB INSERT lineweight=9 | Set colour/lineweight/linetype to ByLayer. |
-| 3 | LAY-004 | Model #11D4 | 152 entities with explicit color in Model | first #11D4 HATCH color=7 | Set colour/lineweight/linetype to ByLayer. |
+| 3 | LAY-004 | Model #11D4 | 155 entities with explicit color in Model | first #11D4 HATCH color=7 | Set colour/lineweight/linetype to ByLayer. |
 | 4 | GEO-003 | Model #7DC model(1009249.7, 229.4) | zero-length segment on A-WALL-CUT | start=end=(1009249.7,229.4) | Delete zero-length geometry. |
 | 5 | GEO-003 | Model #1850 model(8009429.0, 2100.0) | zero-length segment on A-VIS | start=end=(8009429.0,2100.0) | Delete zero-length geometry. |
 | 6 | GEO-003 | Model #1858 model(8013729.0, 4200.0) | zero-length segment on A-VIS | start=end=(8013729.0,4200.0) | Delete zero-length geometry. |
 | 7 | GEO-003 | Model #1981 model(8994350.0, 2100.0) | zero-length segment on A-VIS | start=end=(8994350.0,2100.0) | Delete zero-length geometry. |
 | 8 | GEO-003 | Model #1989 model(8990050.0, 4200.0) | zero-length segment on A-VIS | start=end=(8990050.0,4200.0) | Delete zero-length geometry. |
-| 9 | GEO-003 | Model #1ED8 model(13005650.0, 2100.0) | zero-length segment on A-VIS | start=end=(13005650.0,2100.0) | Delete zero-length geometry. |
-| 10 | GEO-003 | Model #1EE0 model(13009950.0, 4200.0) | zero-length segment on A-VIS | start=end=(13009950.0,4200.0) | Delete zero-length geometry. |
-| 11 | GEO-003 | Model #250E model(16989037.0, 2918.1) | zero-length segment on A-VIS | start=end=(16989037.0,2918.1) | Delete zero-length geometry. |
-| 12 | GEO-003 | Model #25D6 model(17000000.0, 3547.8) | zero-length segment on A-VIS | start=end=(17000000.0,3547.8) | Delete zero-length geometry. |
-| 13 | GEO-003 | Model #3180 model(25120330.0, 60.0) | zero-length segment on S-REBAR | start=end=(25120330.0,60.0) | Delete zero-length geometry. |
+| 9 | GEO-003 | Model #1F28 model(13005650.0, 2100.0) | zero-length segment on A-VIS | start=end=(13005650.0,2100.0) | Delete zero-length geometry. |
+| 10 | GEO-003 | Model #1F30 model(13009950.0, 4200.0) | zero-length segment on A-VIS | start=end=(13009950.0,4200.0) | Delete zero-length geometry. |
+| 11 | GEO-003 | Model #255E model(16989037.0, 2918.1) | zero-length segment on A-VIS | start=end=(16989037.0,2918.1) | Delete zero-length geometry. |
+| 12 | GEO-003 | Model #2626 model(17000000.0, 3547.8) | zero-length segment on A-VIS | start=end=(17000000.0,3547.8) | Delete zero-length geometry. |
+| 13 | GEO-003 | Model #31DF model(25120330.0, 60.0) | zero-length segment on S-REBAR | start=end=(25120330.0,60.0) | Delete zero-length geometry. |
 | 14 | GEO-002 | Model #1193 model(3000000.0, 0.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 1193, 11F8 | Merge/trim overlapping collinear segments. |
 | 15 | GEO-002 | Model #11F8 model(3007225.0, 0.0) | collinear overlap 1250 mm (S-BEAM-HID / A-VIS) | handles 11F8, 11D5 | Merge/trim overlapping collinear segments. |
 | 16 | GEO-002 | Model #156A model(5981690.0, 0.0) | collinear overlap 100 mm (A-GRND / A-VIS) | handles 156A, 15DF | Merge/trim overlapping collinear segments. |
@@ -200,55 +200,55 @@ Signer registry: COMMITTED, 0 signers, sha256 `b046e66535d5`. Approvals accepted
 | 32 | GEO-002 | Model #1E2E model(12360000.0, 0.0) | collinear overlap 1207 mm (A-GRND / A-CUT) | handles 1E2E, 1E09 | Merge/trim overlapping collinear segments. |
 | 33 | GEO-002 | Model #1E09 model(12360030.0, 0.0) | collinear overlap 768 mm (A-CUT / A-VIS-FINE) | handles 1E09, 1E0B | Merge/trim overlapping collinear segments. |
 | 34 | GEO-002 | Model #1E0B model(12360030.0, 0.0) | collinear overlap 768 mm (A-VIS-FINE / A-VIS) | handles 1E0B, 1E0A | Merge/trim overlapping collinear segments. |
-| 35 | GEO-002 | Model #1E0A model(12360798.5, 0.0) | collinear overlap 379 mm (A-VIS / A-VIS-FINE) | handles 1E0A, 3582 | Merge/trim overlapping collinear segments. |
+| 35 | GEO-002 | Model #1E0A model(12360798.5, 0.0) | collinear overlap 379 mm (A-VIS / A-VIS-FINE) | handles 1E0A, 35E1 | Merge/trim overlapping collinear segments. |
 | 36 | GEO-002 | Model #1E55 model(12480000.0, 0.0) | collinear overlap 900 mm (A-GRND / A-CUT) | handles 1E55, 1E31 | Merge/trim overlapping collinear segments. |
 | 37 | GEO-002 | Model #1E31 model(12480030.0, 0.0) | collinear overlap 840 mm (A-CUT / A-VIS) | handles 1E31, 1E32 | Merge/trim overlapping collinear segments. |
-| 38 | GEO-002 | Model #1EF4 model(13002250.0, 0.0) | collinear overlap 350 mm (A-GRND / A-CUT) | handles 1EF4, 1EF3 | Merge/trim overlapping collinear segments. |
-| 39 | GEO-002 | Model #216C model(14240050.0, 0.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 216C, 216E | Merge/trim overlapping collinear segments. |
-| 40 | GEO-002 | Model #2220 model(15120034.0, 0.0) | collinear overlap 6 mm (A-CUT / A-VIS) | handles 2220, 2222 | Merge/trim overlapping collinear segments. |
-| 41 | GEO-002 | Model #2440 model(16359705.0, 0.0) | collinear overlap 15 mm (A-VIS / A-CUT) | handles 2440, 2442 | Merge/trim overlapping collinear segments. |
-| 42 | GEO-002 | Model #2442 model(16360300.0, 0.0) | collinear overlap 15 mm (A-CUT / A-VIS) | handles 2442, 2441 | Merge/trim overlapping collinear segments. |
-| 43 | GEO-002 | Model #2797 model(19005850.0, 0.0) | collinear overlap 1175 mm (A-GRID / A-VIS) | handles 2797, 27EF | Merge/trim overlapping collinear segments. |
-| 44 | GEO-002 | Model #28D9 model(20000000.0, 0.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 28D9, 2951 | Merge/trim overlapping collinear segments. |
-| 45 | GEO-002 | Model #2D9F model(22119000.0, 0.0) | collinear overlap 20 mm (A-TEXT / A-GRND) | handles 2D9F, 2D49 | Merge/trim overlapping collinear segments. |
-| 46 | GEO-002 | Model #2D49 model(22119825.0, 0.0) | collinear overlap 725 mm (A-GRND / A-CUT) | handles 2D49, 2D53 | Merge/trim overlapping collinear segments. |
-| 47 | GEO-002 | Model #2DBA model(22242075.0, 0.0) | collinear overlap 200 mm (A-CUT / A-CUT) | handles 2DBA, 2DBE | Merge/trim overlapping collinear segments. |
-| 48 | GEO-002 | Model #2DBF model(22242075.0, 0.0) | collinear overlap 150 mm (A-VIS / A-CUT) | handles 2DBF, 2DBC | Merge/trim overlapping collinear segments. |
-| 49 | GEO-002 | Model #2F23 model(23120075.0, 0.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 2F23, 2F1F | Merge/trim overlapping collinear segments. |
-| 50 | GEO-002 | Model #35CB model(23999850.0, 0.0) | collinear overlap 400 mm (A-CUT / A-CUT) | handles 35CB, 3006 | Merge/trim overlapping collinear segments. |
-| 51 | GEO-002 | Model #34CC model(27999425.0, 0.0) | collinear overlap 50 mm (A-CUT / S-STEEL) | handles 34CC, 34CF | Merge/trim overlapping collinear segments. |
-| 52 | GEO-002 | Model #11A6 model(3000000.0, 5000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 11A6, 11FA | Merge/trim overlapping collinear segments. |
-| 53 | GEO-002 | Model #11FA model(3010100.0, 5000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11FA, 11A7 | Merge/trim overlapping collinear segments. |
-| 54 | GEO-002 | Model #28DC model(20000000.0, 5000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 28DC, 2953 | Merge/trim overlapping collinear segments. |
-| 55 | GEO-002 | Model #32C0 model(26016825.0, 5000.0) | collinear overlap 250 mm (A-GRID / M-HVAC) | handles 32C0, 3385 | Merge/trim overlapping collinear segments. |
-| 56 | GEO-002 | Model #11BA model(3000000.0, 10000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 11BA, 11FC | Merge/trim overlapping collinear segments. |
-| 57 | GEO-002 | Model #11FC model(3010100.0, 10000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11FC, 11BB | Merge/trim overlapping collinear segments. |
-| 58 | GEO-002 | Model #28DF model(20000000.0, 10000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 28DF, 2955 | Merge/trim overlapping collinear segments. |
-| 59 | GEO-002 | Model #32C3 model(26016825.0, 10000.0) | collinear overlap 250 mm (A-GRID / M-HVAC) | handles 32C3, 3388 | Merge/trim overlapping collinear segments. |
-| 60 | GEO-002 | Model #11CE model(3000000.0, 15000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 11CE, 11FE | Merge/trim overlapping collinear segments. |
-| 61 | GEO-002 | Model #11FE model(3010100.0, 15000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11FE, 11CF | Merge/trim overlapping collinear segments. |
-| 62 | GEO-002 | Model #28E2 model(20000000.0, 15000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 28E2, 2957 | Merge/trim overlapping collinear segments. |
-| 63 | GEO-002 | Model #15E2 model(5982625.0, 4150.0) | collinear overlap 17325 mm (A-VIS / A-VIS) | handles 15E2, 15A7 | Merge/trim overlapping collinear segments. |
-| 64 | GEO-002 | Model #16EC model(7004675.0, 4150.0) | collinear overlap 4625 mm (A-VIS / A-VIS) | handles 16EC, 16ED | Merge/trim overlapping collinear segments. |
-| 65 | GEO-002 | Model #16F1 model(7010200.0, 4150.0) | collinear overlap 150 mm (A-VIS / A-VIS) | handles 16F1, 16F5 | Merge/trim overlapping collinear segments. |
-| 66 | GEO-002 | Model #1826 model(8015175.0, 4150.0) | collinear overlap 404 mm (A-VIS-FINE / A-VIS) | handles 1826, 1825 | Merge/trim overlapping collinear segments. |
-| 67 | GEO-002 | Model #1825 model(8000154.0, 4150.0) | collinear overlap 15021 mm (A-VIS / A-VIS) | handles 1825, 1828 | Merge/trim overlapping collinear segments. |
-| 68 | GEO-002 | Model #194F model(8984825.0, 4150.0) | collinear overlap 15350 mm (A-VIS / A-VIS) | handles 194F, 194C | Merge/trim overlapping collinear segments. |
-| 69 | GEO-002 | Model #194C model(9000000.0, 4150.0) | collinear overlap 175 mm (A-VIS / A-VIS) | handles 194C, 194D | Merge/trim overlapping collinear segments. |
-| 70 | GEO-002 | Model #1AC8 model(10017375.0, 4150.0) | collinear overlap 225 mm (A-CUT / A-CUT) | handles 1AC8, 1A6D | Merge/trim overlapping collinear segments. |
-| 71 | GEO-002 | Model #1A6D model(10000050.0, 4150.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 1A6D, 1A70 | Merge/trim overlapping collinear segments. |
-| 72 | GEO-002 | Model #1C3A model(10984825.0, 4150.0) | collinear overlap 21 mm (A-CUT / A-CUT) | handles 1C3A, 1C2A | Merge/trim overlapping collinear segments. |
-| 73 | GEO-002 | Model #1C2A model(11003771.0, 4150.0) | collinear overlap 4000 mm (A-CUT / A-VIS-FINE) | handles 1C2A, 1C5F | Merge/trim overlapping collinear segments. |
-| 74 | GEO-002 | Model #1C5F model(11003846.0, 4150.0) | collinear overlap 75 mm (A-VIS-FINE / A-CUT) | handles 1C5F, 1C42 | Merge/trim overlapping collinear segments. |
-| 75 | GEO-002 | Model #2084 model(14000050.0, 4150.0) | collinear overlap 50 mm (A-CUT / A-CUT) | handles 2084, 208A | Merge/trim overlapping collinear segments. |
-| 76 | GEO-002 | Model #208A model(14002300.0, 4150.0) | collinear overlap 100 mm (A-CUT / A-CUT) | handles 208A, 2086 | Merge/trim overlapping collinear segments. |
-| 77 | GEO-002 | Model #2086 model(14000200.0, 4150.0) | collinear overlap 2100 mm (A-CUT / A-VIS) | handles 2086, 2087 | Merge/trim overlapping collinear segments. |
-| 78 | GEO-002 | Model #EAB model(2018410.2, 13729.0) | collinear overlap 1000 mm (X-BASE / A-WALL-CUT) | handles EAB, EAC | Merge/trim overlapping collinear segments. |
-| 79 | GEO-002 | Model #10CD model(2000000.1, 15183.3) | collinear overlap 100 mm (A-GRID / A-WALL-CUT) | handles 10CD, E6C | Merge/trim overlapping collinear segments. |
-| 80 | GEO-002 | Model #118B model(3010000.0, 15600.0) | collinear overlap 15600 mm (A-CUT / A-ROOF) | handles 118B, 118A | Merge/trim overlapping collinear segments. |
-| … | | | 310 more in CAD_QA_RESULT.json | | |
+| 38 | GEO-002 | Model #1E99 model(12600034.0, 0.0) | collinear overlap 6 mm (A-CUT / A-VIS) | handles 1E99, 1E9B | Merge/trim overlapping collinear segments. |
+| 39 | GEO-002 | Model #1F44 model(13002250.0, 0.0) | collinear overlap 350 mm (A-GRND / A-CUT) | handles 1F44, 1F43 | Merge/trim overlapping collinear segments. |
+| 40 | GEO-002 | Model #21BC model(14240050.0, 0.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 21BC, 21BE | Merge/trim overlapping collinear segments. |
+| 41 | GEO-002 | Model #2270 model(15120034.0, 0.0) | collinear overlap 6 mm (A-CUT / A-VIS) | handles 2270, 2272 | Merge/trim overlapping collinear segments. |
+| 42 | GEO-002 | Model #2490 model(16359705.0, 0.0) | collinear overlap 15 mm (A-VIS / A-CUT) | handles 2490, 2492 | Merge/trim overlapping collinear segments. |
+| 43 | GEO-002 | Model #2492 model(16360300.0, 0.0) | collinear overlap 15 mm (A-CUT / A-VIS) | handles 2492, 2491 | Merge/trim overlapping collinear segments. |
+| 44 | GEO-002 | Model #27E7 model(19005850.0, 0.0) | collinear overlap 1175 mm (A-GRID / A-VIS) | handles 27E7, 283F | Merge/trim overlapping collinear segments. |
+| 45 | GEO-002 | Model #2929 model(20000000.0, 0.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 2929, 29A1 | Merge/trim overlapping collinear segments. |
+| 46 | GEO-002 | Model #2DFE model(22119000.0, 0.0) | collinear overlap 20 mm (A-TEXT / A-GRND) | handles 2DFE, 2DA8 | Merge/trim overlapping collinear segments. |
+| 47 | GEO-002 | Model #2DA8 model(22119825.0, 0.0) | collinear overlap 725 mm (A-GRND / A-CUT) | handles 2DA8, 2DB2 | Merge/trim overlapping collinear segments. |
+| 48 | GEO-002 | Model #2E19 model(22242075.0, 0.0) | collinear overlap 200 mm (A-CUT / A-CUT) | handles 2E19, 2E1D | Merge/trim overlapping collinear segments. |
+| 49 | GEO-002 | Model #2E1E model(22242075.0, 0.0) | collinear overlap 150 mm (A-VIS / A-CUT) | handles 2E1E, 2E1B | Merge/trim overlapping collinear segments. |
+| 50 | GEO-002 | Model #2F82 model(23120075.0, 0.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 2F82, 2F7E | Merge/trim overlapping collinear segments. |
+| 51 | GEO-002 | Model #362E model(23999850.0, 0.0) | collinear overlap 400 mm (A-CUT / A-CUT) | handles 362E, 3065 | Merge/trim overlapping collinear segments. |
+| 52 | GEO-002 | Model #352B model(27999425.0, 0.0) | collinear overlap 50 mm (A-CUT / S-STEEL) | handles 352B, 352E | Merge/trim overlapping collinear segments. |
+| 53 | GEO-002 | Model #11A6 model(3000000.0, 5000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 11A6, 11FA | Merge/trim overlapping collinear segments. |
+| 54 | GEO-002 | Model #11FA model(3010100.0, 5000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11FA, 11A7 | Merge/trim overlapping collinear segments. |
+| 55 | GEO-002 | Model #292C model(20000000.0, 5000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 292C, 29A3 | Merge/trim overlapping collinear segments. |
+| 56 | GEO-002 | Model #331F model(26016825.0, 5000.0) | collinear overlap 250 mm (A-GRID / M-HVAC) | handles 331F, 33E4 | Merge/trim overlapping collinear segments. |
+| 57 | GEO-002 | Model #11BA model(3000000.0, 10000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 11BA, 11FC | Merge/trim overlapping collinear segments. |
+| 58 | GEO-002 | Model #11FC model(3010100.0, 10000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11FC, 11BB | Merge/trim overlapping collinear segments. |
+| 59 | GEO-002 | Model #292F model(20000000.0, 10000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 292F, 29A5 | Merge/trim overlapping collinear segments. |
+| 60 | GEO-002 | Model #3322 model(26016825.0, 10000.0) | collinear overlap 250 mm (A-GRID / M-HVAC) | handles 3322, 33E7 | Merge/trim overlapping collinear segments. |
+| 61 | GEO-002 | Model #11CE model(3000000.0, 15000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 11CE, 11FE | Merge/trim overlapping collinear segments. |
+| 62 | GEO-002 | Model #11FE model(3010100.0, 15000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11FE, 11CF | Merge/trim overlapping collinear segments. |
+| 63 | GEO-002 | Model #2932 model(20000000.0, 15000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 2932, 29A7 | Merge/trim overlapping collinear segments. |
+| 64 | GEO-002 | Model #15E2 model(5982625.0, 4150.0) | collinear overlap 17325 mm (A-VIS / A-VIS) | handles 15E2, 15A7 | Merge/trim overlapping collinear segments. |
+| 65 | GEO-002 | Model #16EC model(7004675.0, 4150.0) | collinear overlap 4625 mm (A-VIS / A-VIS) | handles 16EC, 16ED | Merge/trim overlapping collinear segments. |
+| 66 | GEO-002 | Model #16F1 model(7010200.0, 4150.0) | collinear overlap 150 mm (A-VIS / A-VIS) | handles 16F1, 16F5 | Merge/trim overlapping collinear segments. |
+| 67 | GEO-002 | Model #1826 model(8015175.0, 4150.0) | collinear overlap 404 mm (A-VIS-FINE / A-VIS) | handles 1826, 1825 | Merge/trim overlapping collinear segments. |
+| 68 | GEO-002 | Model #1825 model(8000154.0, 4150.0) | collinear overlap 15021 mm (A-VIS / A-VIS) | handles 1825, 1828 | Merge/trim overlapping collinear segments. |
+| 69 | GEO-002 | Model #194F model(8984825.0, 4150.0) | collinear overlap 15350 mm (A-VIS / A-VIS) | handles 194F, 194C | Merge/trim overlapping collinear segments. |
+| 70 | GEO-002 | Model #194C model(9000000.0, 4150.0) | collinear overlap 175 mm (A-VIS / A-VIS) | handles 194C, 194D | Merge/trim overlapping collinear segments. |
+| 71 | GEO-002 | Model #1AC8 model(10017375.0, 4150.0) | collinear overlap 225 mm (A-CUT / A-CUT) | handles 1AC8, 1A6D | Merge/trim overlapping collinear segments. |
+| 72 | GEO-002 | Model #1A6D model(10000050.0, 4150.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 1A6D, 1A70 | Merge/trim overlapping collinear segments. |
+| 73 | GEO-002 | Model #1C3A model(10984825.0, 4150.0) | collinear overlap 21 mm (A-CUT / A-CUT) | handles 1C3A, 1C2A | Merge/trim overlapping collinear segments. |
+| 74 | GEO-002 | Model #1C2A model(11003771.0, 4150.0) | collinear overlap 4000 mm (A-CUT / A-VIS-FINE) | handles 1C2A, 1C5F | Merge/trim overlapping collinear segments. |
+| 75 | GEO-002 | Model #1C5F model(11003846.0, 4150.0) | collinear overlap 75 mm (A-VIS-FINE / A-CUT) | handles 1C5F, 1C42 | Merge/trim overlapping collinear segments. |
+| 76 | GEO-002 | Model #20D4 model(14000050.0, 4150.0) | collinear overlap 50 mm (A-CUT / A-CUT) | handles 20D4, 20DA | Merge/trim overlapping collinear segments. |
+| 77 | GEO-002 | Model #20DA model(14002300.0, 4150.0) | collinear overlap 100 mm (A-CUT / A-CUT) | handles 20DA, 20D6 | Merge/trim overlapping collinear segments. |
+| 78 | GEO-002 | Model #20D6 model(14000200.0, 4150.0) | collinear overlap 2100 mm (A-CUT / A-VIS) | handles 20D6, 20D7 | Merge/trim overlapping collinear segments. |
+| 79 | GEO-002 | Model #EAB model(2018410.2, 13729.0) | collinear overlap 1000 mm (X-BASE / A-WALL-CUT) | handles EAB, EAC | Merge/trim overlapping collinear segments. |
+| 80 | GEO-002 | Model #10CD model(2000000.1, 15183.3) | collinear overlap 100 mm (A-GRID / A-WALL-CUT) | handles 10CD, E6C | Merge/trim overlapping collinear segments. |
+| … | | | 313 more in CAD_QA_RESULT.json | | |
 
-### INFO (46)
+### INFO (49)
 
 | # | Rule | Location | Finding | Evidence | Action |
 |---:|---|---|---|---|---|
@@ -263,41 +263,44 @@ Signer registry: COMMITTED, 0 signers, sha256 `b046e66535d5`. Approvals accepted
 | 9 | GEO-006 | Model #1ADA model(10017410.0, 4200.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1ADA', '1ADB'] endpoints (10017410,4200)-(10018410,4200) |  |
 | 10 | GEO-006 | Model #1C4C model(10984846.0, 8000.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1C4C', '1C4B'] endpoints (10984846,8000)-(10999696,8000) |  |
 | 11 | GEO-006 | Model #1C4D model(10984846.0, 4200.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1C4D', '1C4B'] endpoints (10984846,4200)-(10999696,4200) |  |
-| 12 | GEO-006 | Model #1FAB model(13122350.0, -500.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1FAB', '1FAA'] endpoints (13122350,-500)-(13122350,500) |  |
-| 13 | GEO-006 | Model #1FB6 model(13125650.0, -500.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1FB6', '1FC3'] endpoints (13125650,-500)-(13125650,500) |  |
-| 14 | GEO-006 | Model #1FB7 model(13126650.0, -500.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1FB7', '1FC4'] endpoints (13126650,-500)-(13126650,500) |  |
-| 15 | GEO-006 | Model #1FC2 model(13129950.0, -500.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1FC2', '1FC5'] endpoints (13129950,-500)-(13129950,500) |  |
-| 16 | GEO-006 | Model #22DC model(15360000.0, 0.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['22DC', '35AA'] endpoints (15360000,0)-(15361200,0) |  |
-| 17 | GEO-006 | Model #3553 model(7004675.0, 4150.0) | coincident segments on different layer/linetype: ["('A-HID', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['3553', '16FC'] endpoints (7004675,4150)-(7004675,8200) |  |
-| 18 | GEO-006 | Model #3559 model(7005850.0, 4150.0) | coincident segments on different layer/linetype: ["('A-HID', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['3559', '16FC'] endpoints (7005850,4150)-(7005850,8200) |  |
-| 19 | GEO-006 | Model #3583 model(12361177.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['3583', '1E0A'] endpoints (12361177,0)-(12361177,2270) |  |
-| 20 | GEO-006 | Model #35A7 model(15120125.0, -40.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['35A7', '221E'] endpoints (15120125,-40)-(15120125,-10) |  |
-| 21 | GEO-006 | Model #118A model(3010000.0, 15600.0) | coincident segments on different layer/linetype: ["('A-ROOF', 'BYLAYER')", "('E-CABLE', 'BYLAYER')"] | handles ['118A', '11F6'] endpoints (3010000,15600)-(3017800,15600) |  |
-| 22 | GEO-006 | Model #194E model(9002846.0, 4150.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['194E', '194F'] endpoints (9002846,4150)-(9002846,8200) |  |
-| 23 | GEO-006 | Model #1A4B model(9999825.0, -50.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1A4B', '1A4D'] endpoints (9999825,-50)-(10017375,-50) |  |
-| 24 | GEO-006 | Model #1C12 model(10984825.0, -50.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1C12', '1C14'] endpoints (10984825,-50)-(11000175,-50) |  |
-| 25 | GEO-006 | Model #1DE3 model(12240030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1DE3', '1DE4'] endpoints (12240030,0)-(12240970,0) |  |
-| 26 | GEO-006 | Model #1DE3 model(12240970.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1DE3', '1DE4'] endpoints (12240970,0)-(12240970,2270) |  |
-| 27 | GEO-006 | Model #1DE3 model(12240030.0, 2270.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1DE3', '1DE4'] endpoints (12240030,2270)-(12240970,2270) |  |
-| 28 | GEO-006 | Model #1DE3 model(12240030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1DE3', '1DE4'] endpoints (12240030,0)-(12240030,2270) |  |
-| 29 | GEO-006 | Model #1E0A model(12360030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1E0A', '1E0B'] endpoints (12360030,0)-(12360030,2270) |  |
-| 30 | GEO-006 | Model #1E32 model(12480030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1E32', '1E33'] endpoints (12480030,0)-(12480870,0) |  |
-| 31 | GEO-006 | Model #1E32 model(12480870.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1E32', '1E33'] endpoints (12480870,0)-(12480870,2270) |  |
-| 32 | GEO-006 | Model #1E32 model(12480030.0, 2270.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1E32', '1E33'] endpoints (12480030,2270)-(12480870,2270) |  |
-| 33 | GEO-006 | Model #1E32 model(12480030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1E32', '1E33'] endpoints (12480030,0)-(12480030,2270) |  |
-| 34 | GEO-006 | Model #2076 model(14000175.0, -50.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['2076', '2078'] endpoints (14000175,-50)-(14002300,-50) |  |
-| 35 | GEO-006 | Model #2153 model(14119980.0, 210.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['2153', '2154'] endpoints (14119980,210)-(14120300,210) |  |
-| 36 | GEO-006 | Model #2217 model(15120125.0, -300.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['2217', '2219'] endpoints (15120125,-300)-(15120125,-40) |  |
-| 37 | GEO-006 | Model #2217 model(15120025.0, -300.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['2217', '2218'] endpoints (15120025,-300)-(15120025,-40) |  |
-| 38 | GEO-006 | Model #238E model(16000025.0, -40.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['238E', '238F'] endpoints (16000025,-40)-(16000025,400) |  |
-| 39 | GEO-006 | Model #23D4 model(16120125.0, -200.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['23D4', '23D6'] endpoints (16120125,-200)-(16120125,450) |  |
-| 40 | GEO-006 | Model #23D4 model(16120025.0, -200.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['23D4', '23D5'] endpoints (16120025,-200)-(16120025,450) |  |
-| 41 | GEO-006 | Model #243A model(16359450.0, 12.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['243A', '243B'] endpoints (16359450,12)-(16359680,12) |  |
-| 42 | GEO-006 | Model #243B model(16359680.0, 12.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['243B', '243E'] endpoints (16359680,12)-(16359680,52) |  |
-| 43 | GEO-006 | Model #243C model(16360320.0, 12.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['243C', '243D'] endpoints (16360320,12)-(16360550,12) |  |
-| 44 | GEO-006 | Model #243D model(16360320.0, 12.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['243D', '243F'] endpoints (16360320,12)-(16360320,52) |  |
-| 45 | GEO-006 | Model #2442 model(16359705.0, 12.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['2442', '2443'] endpoints (16359705,12)-(16360295,12) |  |
-| 46 | GEO-006 | Model #2DBE model(22239900.0, 0.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['2DBE', '2DBF'] endpoints (22239900,0)-(22242075,0) |  |
+| 12 | GEO-006 | Model #1FFB model(13122350.0, -500.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1FFB', '1FFA'] endpoints (13122350,-500)-(13122350,500) |  |
+| 13 | GEO-006 | Model #2006 model(13125650.0, -500.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['2006', '2013'] endpoints (13125650,-500)-(13125650,500) |  |
+| 14 | GEO-006 | Model #2007 model(13126650.0, -500.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['2007', '2014'] endpoints (13126650,-500)-(13126650,500) |  |
+| 15 | GEO-006 | Model #2012 model(13129950.0, -500.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['2012', '2015'] endpoints (13129950,-500)-(13129950,500) |  |
+| 16 | GEO-006 | Model #232C model(15360000.0, 0.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['232C', '360D'] endpoints (15360000,0)-(15361200,0) |  |
+| 17 | GEO-006 | Model #35B2 model(7004675.0, 4150.0) | coincident segments on different layer/linetype: ["('A-HID', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['35B2', '16FC'] endpoints (7004675,4150)-(7004675,8200) |  |
+| 18 | GEO-006 | Model #35B8 model(7005850.0, 4150.0) | coincident segments on different layer/linetype: ["('A-HID', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['35B8', '16FC'] endpoints (7005850,4150)-(7005850,8200) |  |
+| 19 | GEO-006 | Model #35E2 model(12361177.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['35E2', '1E0A'] endpoints (12361177,0)-(12361177,2270) |  |
+| 20 | GEO-006 | Model #35E6 model(12600125.0, -40.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['35E6', '1E97'] endpoints (12600125,-40)-(12600125,-10) |  |
+| 21 | GEO-006 | Model #360A model(15120125.0, -40.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['360A', '226E'] endpoints (15120125,-40)-(15120125,-10) |  |
+| 22 | GEO-006 | Model #118A model(3010000.0, 15600.0) | coincident segments on different layer/linetype: ["('A-ROOF', 'BYLAYER')", "('E-CABLE', 'BYLAYER')"] | handles ['118A', '11F6'] endpoints (3010000,15600)-(3017800,15600) |  |
+| 23 | GEO-006 | Model #194E model(9002846.0, 4150.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['194E', '194F'] endpoints (9002846,4150)-(9002846,8200) |  |
+| 24 | GEO-006 | Model #1A4B model(9999825.0, -50.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1A4B', '1A4D'] endpoints (9999825,-50)-(10017375,-50) |  |
+| 25 | GEO-006 | Model #1C12 model(10984825.0, -50.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1C12', '1C14'] endpoints (10984825,-50)-(11000175,-50) |  |
+| 26 | GEO-006 | Model #1DE3 model(12240030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1DE3', '1DE4'] endpoints (12240030,0)-(12240970,0) |  |
+| 27 | GEO-006 | Model #1DE3 model(12240970.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1DE3', '1DE4'] endpoints (12240970,0)-(12240970,2270) |  |
+| 28 | GEO-006 | Model #1DE3 model(12240030.0, 2270.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1DE3', '1DE4'] endpoints (12240030,2270)-(12240970,2270) |  |
+| 29 | GEO-006 | Model #1DE3 model(12240030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1DE3', '1DE4'] endpoints (12240030,0)-(12240030,2270) |  |
+| 30 | GEO-006 | Model #1E0A model(12360030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1E0A', '1E0B'] endpoints (12360030,0)-(12360030,2270) |  |
+| 31 | GEO-006 | Model #1E32 model(12480030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1E32', '1E33'] endpoints (12480030,0)-(12480870,0) |  |
+| 32 | GEO-006 | Model #1E32 model(12480870.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1E32', '1E33'] endpoints (12480870,0)-(12480870,2270) |  |
+| 33 | GEO-006 | Model #1E32 model(12480030.0, 2270.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1E32', '1E33'] endpoints (12480030,2270)-(12480870,2270) |  |
+| 34 | GEO-006 | Model #1E32 model(12480030.0, 0.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['1E32', '1E33'] endpoints (12480030,0)-(12480030,2270) |  |
+| 35 | GEO-006 | Model #1E90 model(12600125.0, -120.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['1E90', '1E92'] endpoints (12600125,-120)-(12600125,-40) |  |
+| 36 | GEO-006 | Model #1E90 model(12600025.0, -120.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['1E90', '1E91'] endpoints (12600025,-120)-(12600025,-40) |  |
+| 37 | GEO-006 | Model #20C6 model(14000175.0, -50.0) | coincident segments on different layer/linetype: ["('A-VIS', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['20C6', '20C8'] endpoints (14000175,-50)-(14002300,-50) |  |
+| 38 | GEO-006 | Model #21A3 model(14119980.0, 210.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['21A3', '21A4'] endpoints (14119980,210)-(14120300,210) |  |
+| 39 | GEO-006 | Model #2267 model(15120125.0, -300.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['2267', '2269'] endpoints (15120125,-300)-(15120125,-40) |  |
+| 40 | GEO-006 | Model #2267 model(15120025.0, -300.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['2267', '2268'] endpoints (15120025,-300)-(15120025,-40) |  |
+| 41 | GEO-006 | Model #23DE model(16000025.0, -40.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['23DE', '23DF'] endpoints (16000025,-40)-(16000025,400) |  |
+| 42 | GEO-006 | Model #2424 model(16120125.0, -200.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['2424', '2426'] endpoints (16120125,-200)-(16120125,450) |  |
+| 43 | GEO-006 | Model #2424 model(16120025.0, -200.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['2424', '2425'] endpoints (16120025,-200)-(16120025,450) |  |
+| 44 | GEO-006 | Model #248A model(16359450.0, 12.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['248A', '248B'] endpoints (16359450,12)-(16359680,12) |  |
+| 45 | GEO-006 | Model #248B model(16359680.0, 12.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['248B', '248E'] endpoints (16359680,12)-(16359680,52) |  |
+| 46 | GEO-006 | Model #248C model(16360320.0, 12.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['248C', '248D'] endpoints (16360320,12)-(16360550,12) |  |
+| 47 | GEO-006 | Model #248D model(16360320.0, 12.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['248D', '248F'] endpoints (16360320,12)-(16360320,52) |  |
+| 48 | GEO-006 | Model #2492 model(16359705.0, 12.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS-FINE', 'BYLAYER')"] | handles ['2492', '2493'] endpoints (16359705,12)-(16360295,12) |  |
+| 49 | GEO-006 | Model #2E1D model(22239900.0, 0.0) | coincident segments on different layer/linetype: ["('A-CUT', 'BYLAYER')", "('A-VIS', 'BYLAYER')"] | handles ['2E1D', '2E1E'] endpoints (22239900,0)-(22242075,0) |  |
 
 ## Engineering / coordination findings (qualified human decides)
 
@@ -305,7 +308,7 @@ None.
 
 ## Not checked automatically / requires a human
 
-- **GEO-006** Coincident segments on different layer/linetype/colour (possible intentional overlap) reviewed — MANUAL_REVIEW: 43 cross-layer coincident groups; not modified by cleanup; human review
+- **GEO-006** Coincident segments on different layer/linetype/colour (possible intentional overlap) reviewed — MANUAL_REVIEW: 46 cross-layer coincident groups; not modified by cleanup; human review
 - **AI-001** Construction detail completeness review — NOT_CHECKED: no AI review supplied (see CAD_REVIEWER.md); not executed
 - **AI-002** Missing annotation / callout plausibility review — NOT_CHECKED: no AI review supplied (see CAD_REVIEWER.md); not executed
 - **NAT-001** Native AutoCAD/BricsCAD plot of the DWG (CTB/STB, SHX fonts) matches the PDF — NOT_CHECKED: no AutoCAD/BricsCAD in this environment: native DWG plot, CTB/STB and SHX fonts not verified

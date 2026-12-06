@@ -248,10 +248,11 @@ def rebar_details(s: Sheet):
     v.rect(175, 0, L - 175, 450, "V-CUT")
     v.line((175, 450 - 45), (L - 175, 450 - 45), "S-REBAR")
     v.line((175, 45), (L - 175, 45), "S-REBAR")
-    for x in range(250, L - 175, 150):
-        dens = x < L / 4 or x > 3 * L / 4
-        if dens or (x // 150) % 2 == 0:
-            v.line((x, 45), (x, 405), "S-REBAR")
+    for x in range(225, L - 174, 150):                     # Ø10-150 sepanjang bentang (RAB E.18), pertama 50 dari muka
+        v.line((x, 45), (x, 405), "S-REBAR")
+    v.line((175, 450 - 70), (L / 4, 450 - 70), "S-REBAR")           # +1D16 atas tumpuan (4D16)
+    v.line((3 * L / 4, 450 - 70), (L - 175, 450 - 70), "S-REBAR")
+    v.line((L / 4 - 300, 70), (3 * L / 4 + 300, 70), "S-REBAR")     # +1D16 bawah lapangan (4D16)
     v.line((L / 4, -120), (L / 4, 570), "V-HIDDEN")
     v.line((3 * L / 4, -120), (3 * L / 4, 570), "V-HIDDEN")
     v.dim((0, 0), (L / 4, 0), -350)
@@ -264,6 +265,7 @@ def rebar_details(s: Sheet):
     s.text("Sambungan lewatan 40d: atas di lapangan, bawah di tumpuan.", 18500, 4600, h=200,
            align=TA.MIDDLE_LEFT)
     s.text("Kait sengkang 135°, panjang 6d (min. 75 mm).", 18500, 4100, h=200, align=TA.MIDDLE_LEFT)
+    s.text("Sengkang Ø10-150 sepanjang bentang (RAB); prinsip: S-505.", 18500, 3600, h=200, align=TA.MIDDLE_LEFT)
     view_title(s, 15000, 27900, "PENAMPANG KOLOM & BALOK", "1:10", w=8000)
 
 
@@ -329,7 +331,7 @@ def footing_slab_details(s: Sheet):
     v.dim((-100, -450), (L + 75, -450), -150)
     v.dim((L + 75, -120), (L + 75, 0), 150, vertical=True)
     v.label("Plat t=12 cm, D10-250 bawah dua arah", (1000, -95), (1300, -650))
-    v.label("Tulangan atas Ø8-250 dua arah (E.20)", (1500, -25), (2350, 200))
+    v.label("Atas Ø8-250 tumpuan, Lx/4 (E.20, S-505)", (1500, -25), (2350, 200))
     v.label("Keramik 60x60 + spesi (finishing +4.20)", (600, 50), (2350, 500))
     v.label("Balok B1 20x45", (0, -300), (-60, -700))
     v.label("Anak balok B2 15x25", (L, -200), (L - 100, -800))

@@ -56,7 +56,14 @@ python -m icsqa.CAD_DELIVERY_GATE output/PKS2-SET-REV00.dxf --pdf output/PKS2-SE
 python -m pytest icsqa/tests -q        # seeded defect fixtures, false-positive guards, contract tests
 ```
 
-- Verdict: CRITICAL/HIGH → FAIL; MEDIUM or unexecuted automated check → CONDITIONAL PASS; else PASS.
+- Verdict: any FAIL of a **mandatory** rule, any CRITICAL/HIGH finding or unclean HVA → FAIL; only FAILs of rules
+  marked `gate: tolerated` in `CAD_RULES.yaml`, MEDIUM in those, or an unexecuted automated check → CONDITIONAL PASS;
+  PASS only when every mandatory check passes. Informational rules never count.
+- Exit code: 0 = release ALLOWED at `--target`, 2 = verdict FAIL, 3 = target BLOCKED. `--report-only` exits 0 and
+  authorises nothing. CI fails when the requested target (`workflow_dispatch` input / repo variable
+  `CAD_RELEASE_TARGET`, default WIP) is blocked.
+- Provenance: the whole build set (DXF, DWG, PDF, 3D) must match `BUILD_MANIFEST.json`; IFR+ need a clean, non-stale
+  build; IFC/ASB need an official build (made and gated in the same CI run). Local builds are never official.
 - Release (IFR/IFA/IFC/ASB) stays BLOCKED until authorised people sign the HUM/CRD approvals (see Signing).
 - Checks that cannot run are reported NOT_CHECKED, never PASS. Source files are hashed and never modified.
 - **PASS does not equal engineering approval.**
@@ -71,8 +78,13 @@ python -m pytest icsqa/tests -q        # seeded defect fixtures, false-positive 
 
 1. QA lead adds each real signer (name, roles, allowed rules, OpenSSH public key, valid_until) to
    `icsqa/AUTHORIZED_SIGNERS.yaml` via a reviewed commit. Never add a signer on someone's behalf.
-2. Signer writes a record for the build under test (`revision`, `build_id`, `dxf_sha256` from `output/qa/CAD_QA_RESULT.json`),
-   e.g. `rule: HUM-002, signer: S01, name: ..., role: Checker, decision: APPROVED, date: 2026-12-06T09:00:00Z, scope: ALL`.
+2. Signer reviews a QA run of the build (e.g. `output/qa`) and writes a record bound to it: `approval_id` (unique),
+   `revision`, `build_id`, `dxf_sha256`, `pdf_sha256` (from `output/qa/CAD_QA_RESULT.json` source_hashes) and
+   `evidence_sha256` = sha256 of that run's `EVIDENCE_MANIFEST.json`; optional `expires`. E.g. `approval_id: AP-0001,
+   rule: HUM-002, signer: S01, name: ..., role: Checker, decision: APPROVED, date: 2026-12-06T09:00:00Z, scope: ALL`.
 3. `python -m icsqa.approvals sign rec.yaml ~/.ssh/id_ed25519` (signer's own key), collect records in `approvals.yaml`.
 4. `python -m icsqa.CAD_DELIVERY_GATE output/PKS2-SET-REV00.dxf --pdf output/PKS2-SET-REV00.pdf --out output/qa
-   --approvals approvals.yaml --target IFC`. Rejected records are listed with the reason.
+   --approvals approvals.yaml --reviewed-evidence output/qa_reviewed --target IFC` (the reviewed QA folder, kept
+   unchanged; it is verified to be of this build). Rejected records are listed with the reason.
+5. Revoke: add `{approval_id, reason, revoked_by, date}` to `revoked_approvals` (or `revoked: true` on a signer) in the
+   registry by a reviewed commit. Any change of DXF, PDF or reviewed evidence voids every approval automatically.

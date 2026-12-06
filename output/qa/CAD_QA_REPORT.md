@@ -2,7 +2,7 @@
 
 Date 2026-12-06 · target status **IFA** · engine icsqa (ICS-ENG-CAD-STD-001 Rev00 + A1)
 
-## VERDICT: **PASS**  ·  Score 85/100  ·  IFC release: **BLOCKED**
+## VERDICT: **CONDITIONAL PASS**  ·  Score 85/100  ·  IFC release: **BLOCKED**
 
 ## HARDCORE VISUAL AUDIT (A2): **PASS**  ·  RELEASE (any issue): **BLOCKED**
 
@@ -14,13 +14,13 @@ Date 2026-12-06 · target status **IFA** · engine icsqa (ICS-ENG-CAD-STD-001 Re
 |---:|---:|---:|---:|---:|
 | 0 | 0 | 0 | 393 | 49 |
 
-Run **QA-20261206T011556-7868e7** · build **B-20261206T011556Z-c37e9f** (PASS (files under test are the build's outputs)) · commit `a4e1b6d0ade2` (+uncommitted source changes) · started 2026-12-06T01:15:56+00:00
+Run **QA-20261206T020716-3a1094** · build **B-20261206T020637Z-2c7adb** (PASS (files under test are the build's outputs)) · commit `b7923bc9cc46` · started 2026-12-06T02:07:16+00:00
 
 Findings: **442** · checks executed 58/67 (86.6%) · sheets auto-inspected 29/29 · sheets human-signed-off 0/29 · previews 29 · finding crops 0
 
 > Score = quality index (all findings counted, capped per rule; CRITICAL caps it at 49, HIGH at 69, MEDIUM at 89). It is not an approval and never overrides the counts above.
 
-Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 30.8 s.
+Source files unchanged after run: **YES** (sha256 before/after; engine works on copies; no automated fixes applied). Run time 32.6 s.
 
 ## Coverage (automated vs manual)
 
@@ -32,40 +32,61 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 | ai | 0 | 0 | 2 | 0 |
 | human | 0 | 0 | 0 | 5 |
 
-## Per-sheet result (automated) — human visual review per sheet is MANUAL_REVIEW until HUM-004
+## Per-sheet result — automated, native CAD and human levels kept separate
 
-| Sheet | CRIT | HIGH | MED | LOW | INFO | Auto | Human |
-|---|---:|---:|---:|---:|---:|---|---|
-| PKS2-G-001 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-A-101 | 0 | 0 | 0 | 6 | 2 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-102 | 0 | 0 | 0 | 21 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-103 | 0 | 0 | 0 | 11 | 2 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-104 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-105 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-201 | 0 | 0 | 0 | 13 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-202 | 0 | 0 | 0 | 15 | 2 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-203 | 0 | 0 | 0 | 17 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-204 | 0 | 0 | 0 | 20 | 1 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-301 | 0 | 0 | 0 | 32 | 4 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-302 | 0 | 0 | 0 | 38 | 3 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-401 | 0 | 0 | 0 | 15 | 13 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-501 | 0 | 0 | 0 | 12 | 4 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-502 | 0 | 0 | 0 | 26 | 2 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-503 | 0 | 0 | 0 | 18 | 4 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-504 | 0 | 0 | 0 | 29 | 8 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-A-601 | 0 | 0 | 0 | 5 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-S-101 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-S-102 | 0 | 0 | 0 | 6 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-S-103 | 0 | 0 | 0 | 28 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-S-501 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-S-502 | 0 | 0 | 0 | 12 | 1 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-S-503 | 0 | 0 | 0 | 11 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-S-504 | 0 | 0 | 0 | 19 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-S-505 | 0 | 0 | 0 | 14 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-ME-101 | 0 | 0 | 0 | 2 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| PKS2-ME-102 | 0 | 0 | 0 | 0 | 0 | PASS | MANUAL_REVIEW |
-| PKS2-ME-501 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | MANUAL_REVIEW |
-| (model space, outside every viewport) | 0 | 0 | 0 | 3 | 3 | - | - |
+| Sheet | CRIT | HIGH | MED | LOW | INFO | Automated | Native CAD | Human (HUM-004) |
+|---|---:|---:|---:|---:|---:|---|---|---|
+| PKS2-G-001 | 0 | 0 | 0 | 0 | 0 | PASS | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-101 | 0 | 0 | 0 | 6 | 2 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-102 | 0 | 0 | 0 | 21 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-103 | 0 | 0 | 0 | 11 | 2 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-104 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-105 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-201 | 0 | 0 | 0 | 13 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-202 | 0 | 0 | 0 | 15 | 2 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-203 | 0 | 0 | 0 | 17 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-204 | 0 | 0 | 0 | 20 | 1 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-301 | 0 | 0 | 0 | 32 | 4 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-302 | 0 | 0 | 0 | 38 | 3 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-401 | 0 | 0 | 0 | 15 | 13 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-501 | 0 | 0 | 0 | 12 | 4 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-502 | 0 | 0 | 0 | 26 | 2 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-503 | 0 | 0 | 0 | 18 | 4 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-504 | 0 | 0 | 0 | 29 | 8 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-A-601 | 0 | 0 | 0 | 5 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-S-101 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-S-102 | 0 | 0 | 0 | 6 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-S-103 | 0 | 0 | 0 | 28 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-S-501 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-S-502 | 0 | 0 | 0 | 12 | 1 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-S-503 | 0 | 0 | 0 | 11 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-S-504 | 0 | 0 | 0 | 19 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-S-505 | 0 | 0 | 0 | 14 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-ME-101 | 0 | 0 | 0 | 2 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-ME-102 | 0 | 0 | 0 | 0 | 0 | PASS | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| PKS2-ME-501 | 0 | 0 | 0 | 4 | 0 | PASS, LOW open | NOT_CHECKED | PENDING (HUM-004 signed review required) |
+| (model space, outside every viewport) | 0 | 0 | 0 | 3 | 3 | - | - | - |
+
+## Gate classes (rule status, separated)
+
+- Mandatory FAILs (each forces verdict FAIL): 0
+- Tolerated (explicitly permitted exceptions, cap at CONDITIONAL PASS): LAY-004 (3), GEO-003 (10), GEO-002 (291), DIM-002 (89)
+- Informational (no effect): LAY-006 (1), GEO-006 (46)
+- Deterministic/visual NOT_CHECKED: none
+
+## Build provenance
+
+- origin **local**, official **False**, build commit `b7923bc9cc46`, built from dirty source: False, stale: no
+- whole build set (DXF/DWG/PDF/3D) hash-checked: all outputs match BUILD_MANIFEST
+- reviewed evidence for approvals: not supplied
+
+## Native-CAD / delivery readiness (automated facts; native CAD NOT CHECKED)
+
+- DWG round-trip: PASS — 30 layouts, 37 layers, entity counts preserved [automated (cadcraft-cli DWG->DXF + ezdxf); not native CAD]
+- CTB/STB: none assigned — NOT_CHECKED (style sheet files and native plot need AutoCAD/BricsCAD); no CTB/STB assigned: native plot uses the plotter default
+- SHX fonts: ['txt'] — NOT_CHECKED (SHX glyphs render only in native CAD)
+- XREFs: none
+- NOT_CHECKED: no AutoCAD/BricsCAD here (NAT-001 needs a signed human disposition)
 
 ## Release decision — target IFA: **BLOCKED**
 
@@ -74,7 +95,7 @@ Source files unchanged after run: **YES** (sha256 before/after; engine works on 
 
 IFC criteria: **BLOCKED** (10 blockers)
 
-- build made from uncommitted source code
+- build provenance not official (origin=local; IFC/ASB need a clean build made and gated in the same CI run)
 - HUM-001 not satisfied (no valid signed approval)
 - HUM-002 not satisfied (no valid signed approval)
 - HUM-003 not satisfied (no valid signed approval)
@@ -85,7 +106,7 @@ IFC criteria: **BLOCKED** (10 blockers)
 - AI-002 NOT_CHECKED without signed disposition
 - NAT-001 NOT_CHECKED without signed disposition
 
-Signer registry: COMMITTED, 0 signers, sha256 `b046e66535d5`. Approvals accepted: 0, rejected: 0.
+Signer registry: COMMITTED, 0 signers, sha256 `dbeb2a0a3999`. Approvals accepted: 0, rejected: 0.
 
 
 ## Checks
@@ -166,86 +187,86 @@ Signer registry: COMMITTED, 0 signers, sha256 `b046e66535d5`. Approvals accepted
 
 | # | Rule | Location | Finding | Evidence | Action |
 |---:|---|---|---|---|---|
-| 1 | LAY-004 | Model #7B1 | 45 entities with explicit linetype in Model | first #7B1 DIMENSION linetype=Continuous | Set colour/lineweight/linetype to ByLayer. |
-| 2 | LAY-004 | Model #7BB | 28 entities with explicit lineweight in Model | first #7BB INSERT lineweight=9 | Set colour/lineweight/linetype to ByLayer. |
-| 3 | LAY-004 | Model #11D4 | 155 entities with explicit color in Model | first #11D4 HATCH color=7 | Set colour/lineweight/linetype to ByLayer. |
-| 4 | GEO-003 | Model #7DC model(1009249.7, 229.4) | zero-length segment on A-WALL-CUT | start=end=(1009249.7,229.4) | Delete zero-length geometry. |
-| 5 | GEO-003 | Model #1850 model(8009429.0, 2100.0) | zero-length segment on A-VIS | start=end=(8009429.0,2100.0) | Delete zero-length geometry. |
-| 6 | GEO-003 | Model #1858 model(8013729.0, 4200.0) | zero-length segment on A-VIS | start=end=(8013729.0,4200.0) | Delete zero-length geometry. |
-| 7 | GEO-003 | Model #1981 model(8994350.0, 2100.0) | zero-length segment on A-VIS | start=end=(8994350.0,2100.0) | Delete zero-length geometry. |
-| 8 | GEO-003 | Model #1989 model(8990050.0, 4200.0) | zero-length segment on A-VIS | start=end=(8990050.0,4200.0) | Delete zero-length geometry. |
-| 9 | GEO-003 | Model #1F28 model(13005650.0, 2100.0) | zero-length segment on A-VIS | start=end=(13005650.0,2100.0) | Delete zero-length geometry. |
-| 10 | GEO-003 | Model #1F30 model(13009950.0, 4200.0) | zero-length segment on A-VIS | start=end=(13009950.0,4200.0) | Delete zero-length geometry. |
-| 11 | GEO-003 | Model #255E model(16989037.0, 2918.1) | zero-length segment on A-VIS | start=end=(16989037.0,2918.1) | Delete zero-length geometry. |
-| 12 | GEO-003 | Model #2626 model(17000000.0, 3547.8) | zero-length segment on A-VIS | start=end=(17000000.0,3547.8) | Delete zero-length geometry. |
-| 13 | GEO-003 | Model #31DF model(25120330.0, 60.0) | zero-length segment on S-REBAR | start=end=(25120330.0,60.0) | Delete zero-length geometry. |
-| 14 | GEO-002 | Model #1193 model(3000000.0, 0.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 1193, 11F8 | Merge/trim overlapping collinear segments. |
-| 15 | GEO-002 | Model #11F8 model(3007225.0, 0.0) | collinear overlap 1250 mm (S-BEAM-HID / A-VIS) | handles 11F8, 11D5 | Merge/trim overlapping collinear segments. |
-| 16 | GEO-002 | Model #156A model(5981690.0, 0.0) | collinear overlap 100 mm (A-GRND / A-VIS) | handles 156A, 15DF | Merge/trim overlapping collinear segments. |
-| 17 | GEO-002 | Model #15DE model(5982975.0, 0.0) | collinear overlap 15 mm (A-VIS / A-VIS) | handles 15DE, 15A6 | Merge/trim overlapping collinear segments. |
-| 18 | GEO-002 | Model #15A3 model(6000050.0, 0.0) | collinear overlap 100 mm (A-VIS / A-VIS) | handles 15A3, 15C2 | Merge/trim overlapping collinear segments. |
-| 19 | GEO-002 | Model #16AF model(6999000.0, 0.0) | collinear overlap 100 mm (A-GRND / A-VIS) | handles 16AF, 171C | Merge/trim overlapping collinear segments. |
-| 20 | GEO-002 | Model #16E8 model(6999950.0, 0.0) | collinear overlap 100 mm (A-VIS / A-VIS) | handles 16E8, 171D | Merge/trim overlapping collinear segments. |
-| 21 | GEO-002 | Model #16EB model(7017360.0, 0.0) | collinear overlap 15 mm (A-VIS / A-VIS) | handles 16EB, 1739 | Merge/trim overlapping collinear segments. |
-| 22 | GEO-002 | Model #17E9 model(7999825.0, 0.0) | collinear overlap 350 mm (A-GRND / A-VIS) | handles 17E9, 1821 | Merge/trim overlapping collinear segments. |
-| 23 | GEO-002 | Model #1910 model(8985175.0, 0.0) | collinear overlap 350 mm (A-GRND / A-VIS) | handles 1910, 194B | Merge/trim overlapping collinear segments. |
-| 24 | GEO-002 | Model #1A49 model(9999050.0, 0.0) | collinear overlap 100 mm (A-GRND / A-VIS) | handles 1A49, 1ACC | Merge/trim overlapping collinear segments. |
-| 25 | GEO-002 | Model #1A4B model(10014830.7, 0.0) | collinear overlap 155 mm (A-VIS / A-FURN-PPL) | handles 1A4B, 1B85 | Merge/trim overlapping collinear segments. |
-| 26 | GEO-002 | Model #1C10 model(10985175.0, 0.0) | collinear overlap 350 mm (A-GRND / A-VIS) | handles 1C10, 1C20 | Merge/trim overlapping collinear segments. |
-| 27 | GEO-002 | Model #1C20 model(10984825.0, 0.0) | collinear overlap 350 mm (A-VIS / A-VIS) | handles 1C20, 1C12 | Merge/trim overlapping collinear segments. |
-| 28 | GEO-002 | Model #1C12 model(10990175.0, 0.0) | collinear overlap 350 mm (A-VIS / A-VIS) | handles 1C12, 1C1D | Merge/trim overlapping collinear segments. |
-| 29 | GEO-002 | Model #1C62 model(11005300.0, 0.0) | collinear overlap 700 mm (A-HID / A-TEXT) | handles 1C62, 1C81 | Merge/trim overlapping collinear segments. |
-| 30 | GEO-002 | Model #1E06 model(12240000.0, 0.0) | collinear overlap 1000 mm (A-GRND / A-CUT) | handles 1E06, 1DE2 | Merge/trim overlapping collinear segments. |
-| 31 | GEO-002 | Model #1DE2 model(12240030.0, 0.0) | collinear overlap 940 mm (A-CUT / A-VIS) | handles 1DE2, 1DE3 | Merge/trim overlapping collinear segments. |
-| 32 | GEO-002 | Model #1E2E model(12360000.0, 0.0) | collinear overlap 1207 mm (A-GRND / A-CUT) | handles 1E2E, 1E09 | Merge/trim overlapping collinear segments. |
-| 33 | GEO-002 | Model #1E09 model(12360030.0, 0.0) | collinear overlap 768 mm (A-CUT / A-VIS-FINE) | handles 1E09, 1E0B | Merge/trim overlapping collinear segments. |
-| 34 | GEO-002 | Model #1E0B model(12360030.0, 0.0) | collinear overlap 768 mm (A-VIS-FINE / A-VIS) | handles 1E0B, 1E0A | Merge/trim overlapping collinear segments. |
-| 35 | GEO-002 | Model #1E0A model(12360798.5, 0.0) | collinear overlap 379 mm (A-VIS / A-VIS-FINE) | handles 1E0A, 35E1 | Merge/trim overlapping collinear segments. |
-| 36 | GEO-002 | Model #1E55 model(12480000.0, 0.0) | collinear overlap 900 mm (A-GRND / A-CUT) | handles 1E55, 1E31 | Merge/trim overlapping collinear segments. |
-| 37 | GEO-002 | Model #1E31 model(12480030.0, 0.0) | collinear overlap 840 mm (A-CUT / A-VIS) | handles 1E31, 1E32 | Merge/trim overlapping collinear segments. |
-| 38 | GEO-002 | Model #1E99 model(12600034.0, 0.0) | collinear overlap 6 mm (A-CUT / A-VIS) | handles 1E99, 1E9B | Merge/trim overlapping collinear segments. |
-| 39 | GEO-002 | Model #1F44 model(13002250.0, 0.0) | collinear overlap 350 mm (A-GRND / A-CUT) | handles 1F44, 1F43 | Merge/trim overlapping collinear segments. |
-| 40 | GEO-002 | Model #21BC model(14240050.0, 0.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 21BC, 21BE | Merge/trim overlapping collinear segments. |
-| 41 | GEO-002 | Model #2270 model(15120034.0, 0.0) | collinear overlap 6 mm (A-CUT / A-VIS) | handles 2270, 2272 | Merge/trim overlapping collinear segments. |
-| 42 | GEO-002 | Model #2490 model(16359705.0, 0.0) | collinear overlap 15 mm (A-VIS / A-CUT) | handles 2490, 2492 | Merge/trim overlapping collinear segments. |
-| 43 | GEO-002 | Model #2492 model(16360300.0, 0.0) | collinear overlap 15 mm (A-CUT / A-VIS) | handles 2492, 2491 | Merge/trim overlapping collinear segments. |
-| 44 | GEO-002 | Model #27E7 model(19005850.0, 0.0) | collinear overlap 1175 mm (A-GRID / A-VIS) | handles 27E7, 283F | Merge/trim overlapping collinear segments. |
-| 45 | GEO-002 | Model #2929 model(20000000.0, 0.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 2929, 29A1 | Merge/trim overlapping collinear segments. |
-| 46 | GEO-002 | Model #2DFE model(22119000.0, 0.0) | collinear overlap 20 mm (A-TEXT / A-GRND) | handles 2DFE, 2DA8 | Merge/trim overlapping collinear segments. |
-| 47 | GEO-002 | Model #2DA8 model(22119825.0, 0.0) | collinear overlap 725 mm (A-GRND / A-CUT) | handles 2DA8, 2DB2 | Merge/trim overlapping collinear segments. |
-| 48 | GEO-002 | Model #2E19 model(22242075.0, 0.0) | collinear overlap 200 mm (A-CUT / A-CUT) | handles 2E19, 2E1D | Merge/trim overlapping collinear segments. |
-| 49 | GEO-002 | Model #2E1E model(22242075.0, 0.0) | collinear overlap 150 mm (A-VIS / A-CUT) | handles 2E1E, 2E1B | Merge/trim overlapping collinear segments. |
-| 50 | GEO-002 | Model #2F82 model(23120075.0, 0.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 2F82, 2F7E | Merge/trim overlapping collinear segments. |
-| 51 | GEO-002 | Model #362E model(23999850.0, 0.0) | collinear overlap 400 mm (A-CUT / A-CUT) | handles 362E, 3065 | Merge/trim overlapping collinear segments. |
-| 52 | GEO-002 | Model #352B model(27999425.0, 0.0) | collinear overlap 50 mm (A-CUT / S-STEEL) | handles 352B, 352E | Merge/trim overlapping collinear segments. |
-| 53 | GEO-002 | Model #11A6 model(3000000.0, 5000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 11A6, 11FA | Merge/trim overlapping collinear segments. |
-| 54 | GEO-002 | Model #11FA model(3010100.0, 5000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11FA, 11A7 | Merge/trim overlapping collinear segments. |
-| 55 | GEO-002 | Model #292C model(20000000.0, 5000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 292C, 29A3 | Merge/trim overlapping collinear segments. |
-| 56 | GEO-002 | Model #331F model(26016825.0, 5000.0) | collinear overlap 250 mm (A-GRID / M-HVAC) | handles 331F, 33E4 | Merge/trim overlapping collinear segments. |
-| 57 | GEO-002 | Model #11BA model(3000000.0, 10000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 11BA, 11FC | Merge/trim overlapping collinear segments. |
-| 58 | GEO-002 | Model #11FC model(3010100.0, 10000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11FC, 11BB | Merge/trim overlapping collinear segments. |
-| 59 | GEO-002 | Model #292F model(20000000.0, 10000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 292F, 29A5 | Merge/trim overlapping collinear segments. |
-| 60 | GEO-002 | Model #3322 model(26016825.0, 10000.0) | collinear overlap 250 mm (A-GRID / M-HVAC) | handles 3322, 33E7 | Merge/trim overlapping collinear segments. |
-| 61 | GEO-002 | Model #11CE model(3000000.0, 15000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) | handles 11CE, 11FE | Merge/trim overlapping collinear segments. |
-| 62 | GEO-002 | Model #11FE model(3010100.0, 15000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) | handles 11FE, 11CF | Merge/trim overlapping collinear segments. |
-| 63 | GEO-002 | Model #2932 model(20000000.0, 15000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) | handles 2932, 29A7 | Merge/trim overlapping collinear segments. |
-| 64 | GEO-002 | Model #15E2 model(5982625.0, 4150.0) | collinear overlap 17325 mm (A-VIS / A-VIS) | handles 15E2, 15A7 | Merge/trim overlapping collinear segments. |
-| 65 | GEO-002 | Model #16EC model(7004675.0, 4150.0) | collinear overlap 4625 mm (A-VIS / A-VIS) | handles 16EC, 16ED | Merge/trim overlapping collinear segments. |
-| 66 | GEO-002 | Model #16F1 model(7010200.0, 4150.0) | collinear overlap 150 mm (A-VIS / A-VIS) | handles 16F1, 16F5 | Merge/trim overlapping collinear segments. |
-| 67 | GEO-002 | Model #1826 model(8015175.0, 4150.0) | collinear overlap 404 mm (A-VIS-FINE / A-VIS) | handles 1826, 1825 | Merge/trim overlapping collinear segments. |
-| 68 | GEO-002 | Model #1825 model(8000154.0, 4150.0) | collinear overlap 15021 mm (A-VIS / A-VIS) | handles 1825, 1828 | Merge/trim overlapping collinear segments. |
-| 69 | GEO-002 | Model #194F model(8984825.0, 4150.0) | collinear overlap 15350 mm (A-VIS / A-VIS) | handles 194F, 194C | Merge/trim overlapping collinear segments. |
-| 70 | GEO-002 | Model #194C model(9000000.0, 4150.0) | collinear overlap 175 mm (A-VIS / A-VIS) | handles 194C, 194D | Merge/trim overlapping collinear segments. |
-| 71 | GEO-002 | Model #1AC8 model(10017375.0, 4150.0) | collinear overlap 225 mm (A-CUT / A-CUT) | handles 1AC8, 1A6D | Merge/trim overlapping collinear segments. |
-| 72 | GEO-002 | Model #1A6D model(10000050.0, 4150.0) | collinear overlap 150 mm (A-CUT / A-CUT) | handles 1A6D, 1A70 | Merge/trim overlapping collinear segments. |
-| 73 | GEO-002 | Model #1C3A model(10984825.0, 4150.0) | collinear overlap 21 mm (A-CUT / A-CUT) | handles 1C3A, 1C2A | Merge/trim overlapping collinear segments. |
-| 74 | GEO-002 | Model #1C2A model(11003771.0, 4150.0) | collinear overlap 4000 mm (A-CUT / A-VIS-FINE) | handles 1C2A, 1C5F | Merge/trim overlapping collinear segments. |
-| 75 | GEO-002 | Model #1C5F model(11003846.0, 4150.0) | collinear overlap 75 mm (A-VIS-FINE / A-CUT) | handles 1C5F, 1C42 | Merge/trim overlapping collinear segments. |
-| 76 | GEO-002 | Model #20D4 model(14000050.0, 4150.0) | collinear overlap 50 mm (A-CUT / A-CUT) | handles 20D4, 20DA | Merge/trim overlapping collinear segments. |
-| 77 | GEO-002 | Model #20DA model(14002300.0, 4150.0) | collinear overlap 100 mm (A-CUT / A-CUT) | handles 20DA, 20D6 | Merge/trim overlapping collinear segments. |
-| 78 | GEO-002 | Model #20D6 model(14000200.0, 4150.0) | collinear overlap 2100 mm (A-CUT / A-VIS) | handles 20D6, 20D7 | Merge/trim overlapping collinear segments. |
-| 79 | GEO-002 | Model #EAB model(2018410.2, 13729.0) | collinear overlap 1000 mm (X-BASE / A-WALL-CUT) | handles EAB, EAC | Merge/trim overlapping collinear segments. |
-| 80 | GEO-002 | Model #10CD model(2000000.1, 15183.3) | collinear overlap 100 mm (A-GRID / A-WALL-CUT) | handles 10CD, E6C | Merge/trim overlapping collinear segments. |
+| 1 | LAY-004 | Model #7B1 | 45 entities with explicit linetype in Model (layers A-ANNO, A-SYMB, S-COL-STEEL) | first #7B1 DIMENSION linetype=Continuous | Set colour/lineweight/linetype to ByLayer. |
+| 2 | LAY-004 | Model #7BB | 28 entities with explicit lineweight in Model (layers S-COL-STEEL) | first #7BB INSERT lineweight=9 | Set colour/lineweight/linetype to ByLayer. |
+| 3 | LAY-004 | Model #11D4 | 155 entities with explicit color in Model (layers A-HATCH, X-BASE) | first #11D4 HATCH color=7 | Set colour/lineweight/linetype to ByLayer. |
+| 4 | GEO-003 | Model #7DC model(1009249.7, 229.4) | zero-length segment on A-WALL-CUT [PKS2-A-101] | start=end=(1009249.7,229.4) | Delete zero-length geometry. |
+| 5 | GEO-003 | Model #1850 model(8009429.0, 2100.0) | zero-length segment on A-VIS [PKS2-A-203] | start=end=(8009429.0,2100.0) | Delete zero-length geometry. |
+| 6 | GEO-003 | Model #1858 model(8013729.0, 4200.0) | zero-length segment on A-VIS [PKS2-A-203] | start=end=(8013729.0,4200.0) | Delete zero-length geometry. |
+| 7 | GEO-003 | Model #1981 model(8994350.0, 2100.0) | zero-length segment on A-VIS [PKS2-A-204] | start=end=(8994350.0,2100.0) | Delete zero-length geometry. |
+| 8 | GEO-003 | Model #1989 model(8990050.0, 4200.0) | zero-length segment on A-VIS [PKS2-A-204] | start=end=(8990050.0,4200.0) | Delete zero-length geometry. |
+| 9 | GEO-003 | Model #1F28 model(13005650.0, 2100.0) | zero-length segment on A-VIS [PKS2-A-501] | start=end=(13005650.0,2100.0) | Delete zero-length geometry. |
+| 10 | GEO-003 | Model #1F30 model(13009950.0, 4200.0) | zero-length segment on A-VIS [PKS2-A-501] | start=end=(13009950.0,4200.0) | Delete zero-length geometry. |
+| 11 | GEO-003 | Model #255E model(16989037.0, 2918.1) | zero-length segment on A-VIS [PKS2-A-601] | start=end=(16989037.0,2918.1) | Delete zero-length geometry. |
+| 12 | GEO-003 | Model #2626 model(17000000.0, 3547.8) | zero-length segment on A-VIS [PKS2-A-601] | start=end=(17000000.0,3547.8) | Delete zero-length geometry. |
+| 13 | GEO-003 | Model #31DF model(25120330.0, 60.0) | zero-length segment on S-REBAR [PKS2-S-505] | start=end=(25120330.0,60.0) | Delete zero-length geometry. |
+| 14 | GEO-002 | Model #1193 model(3000000.0, 0.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) [PKS2-A-103] likely_intentional | handles 1193, 11F8; signatures differ; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 15 | GEO-002 | Model #11F8 model(3007225.0, 0.0) | collinear overlap 1250 mm (S-BEAM-HID / A-VIS) [PKS2-A-103] likely_intentional | handles 11F8, 11D5; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 16 | GEO-002 | Model #156A model(5981690.0, 0.0) | collinear overlap 100 mm (A-GRND / A-VIS) [PKS2-A-201] likely_intentional | handles 156A, 15DF; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 17 | GEO-002 | Model #15DE model(5982975.0, 0.0) | collinear overlap 15 mm (A-VIS / A-VIS) [PKS2-A-201] probable_defect | handles 15DE, 15A6; signatures equal; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 18 | GEO-002 | Model #15A3 model(6000050.0, 0.0) | collinear overlap 100 mm (A-VIS / A-VIS) [PKS2-A-201] probable_defect | handles 15A3, 15C2; signatures equal; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 19 | GEO-002 | Model #16AF model(6999000.0, 0.0) | collinear overlap 100 mm (A-GRND / A-VIS) [PKS2-A-202] likely_intentional | handles 16AF, 171C; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 20 | GEO-002 | Model #16E8 model(6999950.0, 0.0) | collinear overlap 100 mm (A-VIS / A-VIS) [PKS2-A-202] probable_defect | handles 16E8, 171D; signatures equal; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 21 | GEO-002 | Model #16EB model(7017360.0, 0.0) | collinear overlap 15 mm (A-VIS / A-VIS) [PKS2-A-202] probable_defect | handles 16EB, 1739; signatures equal; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 22 | GEO-002 | Model #17E9 model(7999825.0, 0.0) | collinear overlap 350 mm (A-GRND / A-VIS) [PKS2-A-203] likely_intentional | handles 17E9, 1821; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 23 | GEO-002 | Model #1910 model(8985175.0, 0.0) | collinear overlap 350 mm (A-GRND / A-VIS) [PKS2-A-204] likely_intentional | handles 1910, 194B; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 24 | GEO-002 | Model #1A49 model(9999050.0, 0.0) | collinear overlap 100 mm (A-GRND / A-VIS) [PKS2-A-301] likely_intentional | handles 1A49, 1ACC; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 25 | GEO-002 | Model #1A4B model(10014830.7, 0.0) | collinear overlap 155 mm (A-VIS / A-FURN-PPL) [PKS2-A-301] likely_intentional | handles 1A4B, 1B85; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 26 | GEO-002 | Model #1C10 model(10985175.0, 0.0) | collinear overlap 350 mm (A-GRND / A-VIS) [PKS2-A-302] likely_intentional | handles 1C10, 1C20; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 27 | GEO-002 | Model #1C20 model(10984825.0, 0.0) | collinear overlap 350 mm (A-VIS / A-VIS) [PKS2-A-302] probable_defect | handles 1C20, 1C12; signatures equal; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 28 | GEO-002 | Model #1C12 model(10990175.0, 0.0) | collinear overlap 350 mm (A-VIS / A-VIS) [PKS2-A-302] probable_defect | handles 1C12, 1C1D; signatures equal; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 29 | GEO-002 | Model #1C62 model(11005300.0, 0.0) | collinear overlap 700 mm (A-HID / A-TEXT) [PKS2-A-302] likely_intentional | handles 1C62, 1C81; signatures differ; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 30 | GEO-002 | Model #1E06 model(12240000.0, 0.0) | collinear overlap 1000 mm (A-GRND / A-CUT) [PKS2-A-401] likely_intentional | handles 1E06, 1DE2; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 31 | GEO-002 | Model #1DE2 model(12240030.0, 0.0) | collinear overlap 940 mm (A-CUT / A-VIS) [PKS2-A-401] likely_intentional | handles 1DE2, 1DE3; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 32 | GEO-002 | Model #1E2E model(12360000.0, 0.0) | collinear overlap 1207 mm (A-GRND / A-CUT) [PKS2-A-401] likely_intentional | handles 1E2E, 1E09; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 33 | GEO-002 | Model #1E09 model(12360030.0, 0.0) | collinear overlap 768 mm (A-CUT / A-VIS-FINE) [PKS2-A-401] likely_intentional | handles 1E09, 1E0B; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 34 | GEO-002 | Model #1E0B model(12360030.0, 0.0) | collinear overlap 768 mm (A-VIS-FINE / A-VIS) [PKS2-A-401] likely_intentional | handles 1E0B, 1E0A; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 35 | GEO-002 | Model #1E0A model(12360798.5, 0.0) | collinear overlap 379 mm (A-VIS / A-VIS-FINE) [PKS2-A-401] likely_intentional | handles 1E0A, 35E1; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 36 | GEO-002 | Model #1E55 model(12480000.0, 0.0) | collinear overlap 900 mm (A-GRND / A-CUT) [PKS2-A-401] likely_intentional | handles 1E55, 1E31; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 37 | GEO-002 | Model #1E31 model(12480030.0, 0.0) | collinear overlap 840 mm (A-CUT / A-VIS) [PKS2-A-401] likely_intentional | handles 1E31, 1E32; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 38 | GEO-002 | Model #1E99 model(12600034.0, 0.0) | collinear overlap 6 mm (A-CUT / A-VIS) [PKS2-A-401] likely_intentional | handles 1E99, 1E9B; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 39 | GEO-002 | Model #1F44 model(13002250.0, 0.0) | collinear overlap 350 mm (A-GRND / A-CUT) [PKS2-A-501] likely_intentional | handles 1F44, 1F43; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 40 | GEO-002 | Model #21BC model(14240050.0, 0.0) | collinear overlap 150 mm (A-CUT / A-CUT) [PKS2-A-502] probable_defect | handles 21BC, 21BE; signatures equal; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 41 | GEO-002 | Model #2270 model(15120034.0, 0.0) | collinear overlap 6 mm (A-CUT / A-VIS) [PKS2-A-503] likely_intentional | handles 2270, 2272; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 42 | GEO-002 | Model #2490 model(16359705.0, 0.0) | collinear overlap 15 mm (A-VIS / A-CUT) [PKS2-A-504] likely_intentional | handles 2490, 2492; signatures differ; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 43 | GEO-002 | Model #2492 model(16360300.0, 0.0) | collinear overlap 15 mm (A-CUT / A-VIS) [PKS2-A-504] likely_intentional | handles 2492, 2491; signatures differ; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 44 | GEO-002 | Model #27E7 model(19005850.0, 0.0) | collinear overlap 1175 mm (A-GRID / A-VIS) [PKS2-S-102] likely_intentional | handles 27E7, 283F; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 45 | GEO-002 | Model #2929 model(20000000.0, 0.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) [PKS2-S-103] likely_intentional | handles 2929, 29A1; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 46 | GEO-002 | Model #2DFE model(22119000.0, 0.0) | collinear overlap 20 mm (A-TEXT / A-GRND) [PKS2-S-502] likely_intentional | handles 2DFE, 2DA8; signatures differ; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 47 | GEO-002 | Model #2DA8 model(22119825.0, 0.0) | collinear overlap 725 mm (A-GRND / A-CUT) [PKS2-S-502] likely_intentional | handles 2DA8, 2DB2; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 48 | GEO-002 | Model #2E19 model(22242075.0, 0.0) | collinear overlap 200 mm (A-CUT / A-CUT) [PKS2-S-502] probable_defect | handles 2E19, 2E1D; signatures equal; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 49 | GEO-002 | Model #2E1E model(22242075.0, 0.0) | collinear overlap 150 mm (A-VIS / A-CUT) [PKS2-S-502] likely_intentional | handles 2E1E, 2E1B; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 50 | GEO-002 | Model #2F82 model(23120075.0, 0.0) | collinear overlap 150 mm (A-CUT / A-CUT) [PKS2-S-503] probable_defect | handles 2F82, 2F7E; signatures equal; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 51 | GEO-002 | Model #362E model(23999850.0, 0.0) | collinear overlap 400 mm (A-CUT / A-CUT) [PKS2-S-504] probable_defect | handles 362E, 3065; signatures equal; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 52 | GEO-002 | Model #352B model(27999425.0, 0.0) | collinear overlap 50 mm (A-CUT / S-STEEL) [PKS2-ME-501] likely_intentional | handles 352B, 352E; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 53 | GEO-002 | Model #11A6 model(3000000.0, 5000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) [PKS2-A-103] likely_intentional | handles 11A6, 11FA; signatures differ; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 54 | GEO-002 | Model #11FA model(3010100.0, 5000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) [PKS2-A-103] likely_intentional | handles 11FA, 11A7; signatures differ; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 55 | GEO-002 | Model #292C model(20000000.0, 5000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) [PKS2-S-103] likely_intentional | handles 292C, 29A3; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 56 | GEO-002 | Model #331F model(26016825.0, 5000.0) | collinear overlap 250 mm (A-GRID / M-HVAC) [PKS2-ME-101] likely_intentional | handles 331F, 33E4; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 57 | GEO-002 | Model #11BA model(3000000.0, 10000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) [PKS2-A-103] likely_intentional | handles 11BA, 11FC; signatures differ; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 58 | GEO-002 | Model #11FC model(3010100.0, 10000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) [PKS2-A-103] likely_intentional | handles 11FC, 11BB; signatures differ; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 59 | GEO-002 | Model #292F model(20000000.0, 10000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) [PKS2-S-103] likely_intentional | handles 292F, 29A5; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 60 | GEO-002 | Model #3322 model(26016825.0, 10000.0) | collinear overlap 250 mm (A-GRID / M-HVAC) [PKS2-ME-101] likely_intentional | handles 3322, 33E7; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 61 | GEO-002 | Model #11CE model(3000000.0, 15000.0) | collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) [PKS2-A-103] likely_intentional | handles 11CE, 11FE; signatures differ; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 62 | GEO-002 | Model #11FE model(3010100.0, 15000.0) | collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) [PKS2-A-103] likely_intentional | handles 11FE, 11CF; signatures differ; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 63 | GEO-002 | Model #2932 model(20000000.0, 15000.0) | collinear overlap 17200 mm (A-GRID / S-REBAR) [PKS2-S-103] likely_intentional | handles 2932, 29A7; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 64 | GEO-002 | Model #15E2 model(5982625.0, 4150.0) | collinear overlap 17325 mm (A-VIS / A-VIS) [PKS2-A-201] probable_defect | handles 15E2, 15A7; signatures equal; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 65 | GEO-002 | Model #16EC model(7004675.0, 4150.0) | collinear overlap 4625 mm (A-VIS / A-VIS) [PKS2-A-202] probable_defect | handles 16EC, 16ED; signatures equal; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 66 | GEO-002 | Model #16F1 model(7010200.0, 4150.0) | collinear overlap 150 mm (A-VIS / A-VIS) [PKS2-A-202] probable_defect | handles 16F1, 16F5; signatures equal; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 67 | GEO-002 | Model #1826 model(8015175.0, 4150.0) | collinear overlap 404 mm (A-VIS-FINE / A-VIS) [PKS2-A-203] likely_intentional | handles 1826, 1825; signatures differ; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 68 | GEO-002 | Model #1825 model(8000154.0, 4150.0) | collinear overlap 15021 mm (A-VIS / A-VIS) [PKS2-A-203] probable_defect | handles 1825, 1828; signatures equal; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 69 | GEO-002 | Model #194F model(8984825.0, 4150.0) | collinear overlap 15350 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect | handles 194F, 194C; signatures equal; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 70 | GEO-002 | Model #194C model(9000000.0, 4150.0) | collinear overlap 175 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect | handles 194C, 194D; signatures equal; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 71 | GEO-002 | Model #1AC8 model(10017375.0, 4150.0) | collinear overlap 225 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect | handles 1AC8, 1A6D; signatures equal; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 72 | GEO-002 | Model #1A6D model(10000050.0, 4150.0) | collinear overlap 150 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect | handles 1A6D, 1A70; signatures equal; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 73 | GEO-002 | Model #1C3A model(10984825.0, 4150.0) | collinear overlap 21 mm (A-CUT / A-CUT) [PKS2-A-302] probable_defect | handles 1C3A, 1C2A; signatures equal; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 74 | GEO-002 | Model #1C2A model(11003771.0, 4150.0) | collinear overlap 4000 mm (A-CUT / A-VIS-FINE) [PKS2-A-302] likely_intentional | handles 1C2A, 1C5F; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 75 | GEO-002 | Model #1C5F model(11003846.0, 4150.0) | collinear overlap 75 mm (A-VIS-FINE / A-CUT) [PKS2-A-302] likely_intentional | handles 1C5F, 1C42; signatures differ; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 76 | GEO-002 | Model #20D4 model(14000050.0, 4150.0) | collinear overlap 50 mm (A-CUT / A-CUT) [PKS2-A-502] probable_defect | handles 20D4, 20DA; signatures equal; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 77 | GEO-002 | Model #20DA model(14002300.0, 4150.0) | collinear overlap 100 mm (A-CUT / A-CUT) [PKS2-A-502] probable_defect | handles 20DA, 20D6; signatures equal; partial; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 78 | GEO-002 | Model #20D6 model(14000200.0, 4150.0) | collinear overlap 2100 mm (A-CUT / A-VIS) [PKS2-A-502] likely_intentional | handles 20D6, 20D7; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 79 | GEO-002 | Model #EAB model(2018410.2, 13729.0) | collinear overlap 1000 mm (X-BASE / A-WALL-CUT) [PKS2-A-102] likely_intentional | handles EAB, EAC; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
+| 80 | GEO-002 | Model #10CD model(2000000.1, 15183.3) | collinear overlap 100 mm (A-GRID / A-WALL-CUT) [PKS2-A-102] likely_intentional | handles 10CD, E6C; signatures differ; contained; tol 1.0 mm | Merge/trim overlapping collinear segments. |
 | … | | | 313 more in CAD_QA_RESULT.json | | |
 
 ### INFO (49)

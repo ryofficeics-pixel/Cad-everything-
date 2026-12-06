@@ -149,3 +149,43 @@ Requested by the user from general reference posts (principles only; redrawn, no
 - S-501: B1 memanjang dikoreksi: sengkang Ø10-150 sepanjang bentang sesuai RAB (sebelumnya tergambar renggang 300 di lapangan), sengkang pertama 50 mm, +1D16 atas tumpuan / bawah lapangan.
 - S-502: label tulangan atas plat = tumpuan Lx/4; A-502: rujukan ke A-503/A-504.
 - Gate: 0 CRITICAL/HIGH/MEDIUM; halaman A-401 & S-501 diinspeksi visual.
+
+## 7. Release-gate hardening (CRITICAL IMPROVEMENT & HARDENING, 2026-12-06)
+
+Audited HEAD 7008876 before changes. Implemented in c480343 (+ docs); outputs rebuilt from clean commit
+b7923bc (local, `origin: local`, `official: false`).
+
+### Before → after
+
+| # | Finding at 7008876 | Severity | After |
+|---|---|---|---|
+| P0.1 | Verdict from finding severity only: 4 rules with status FAIL (LAY-004, GEO-003, GEO-002, DIM-002) still gave **PASS**; a mandatory MEDIUM rule FAIL gave CONDITIONAL | critical (gate logic) | Gate class per rule (mandatory default, tolerated only where explicit, informational for INFO). Mandatory FAIL → FAIL always. Same set now **CONDITIONAL PASS** with the 4 tolerated rules listed; blocker list in result/report |
+| P0.2 | Exit 0 even when the requested target was BLOCKED; CI green with IFA blocked | critical | Exit 0/2/3; `--report-only`; CI gates requested target, IFA report-only, IFC must be BLOCKED |
+| P0.3 | Manifest not bound to origin; dirty build blocked only IFC; untracked source not counted as dirty; DWG/3D not hash-checked at QA; no stale check | high | origin/official + CI run id; untracked files = dirty; whole build set hash-checked (gate + verify_evidence); stale commit check; dirty/stale/mixed block IFR+; IFC/ASB need official CI provenance verified in the same run |
+| P1.4 | Approval bound to DXF only; no PDF/evidence binding; no revocation; signer expiry checked only at signing date | high | approval_id, pdf_sha256, evidence_sha256 (`--reviewed-evidence`, verified), expires; revoked_approvals, signer revoked, valid_until vs now; CODEOWNERS + registry last-commit recorded |
+| P1.5 | GEO-002/003, DIM-002, LAY-004 findings unclassified | medium | sheet, layer, tolerance, confidence, classification; fixtures for intentional cases |
+| P1.6 | Cleanup log without ids/hashes; rollback only of all LINE deletions; no post-check | medium | id, identity, before/after sha256; rollback per id (exploded polylines too, tampered log refused); verification aborts the build on lost geometry |
+| P2.7 | coverage claimed 100 % sheets inspected whenever any visual check ran; human column fixed "MANUAL_REVIEW" | medium | sheets counted only with a PDF page; per sheet Automated / Native CAD / Human (signer or PENDING) |
+| P2.8 | No DWG integrity, CTB/STB, SHX facts | medium | delivery_checks: DWG round-trip (cadcraft) PASS 30 layouts / 37 layers / 7391 entities; CTB/STB none assigned; SHX `txt` in style Standard; no XREFs — native items NOT_CHECKED |
+
+### Current result (output/qa, target IFA)
+
+- Verdict **CONDITIONAL PASS** (was PASS: same drawing, honest semantics); HVA PASS; score 85;
+  0 CRITICAL / 0 HIGH / 0 MEDIUM / 393 LOW / 49 INFO; EVIDENCE OK; exit IFA 3, IFC 3, WIP 0.
+- Tolerated open: GEO-002 291 (100 probable_defect/high, 23 probable_defect/medium, 168 likely_intentional),
+  DIM-002 89 (7 snap_error, 82 needs_review), GEO-003 10 probable_defect, LAY-004 3 needs_review. Not auto-fixed:
+  removal of partial overlaps changes geometry and needs a drafting decision per case (no blind deletion).
+- Release IFA **BLOCKED**: HUM-004, HUM-002 (no registered signers). IFC **BLOCKED**: + HUM-001, HUM-003, CRD-002,
+  NAT-001, AI-001/002, GEO-006 dispositions, non-official (local) provenance.
+- Tests: 142 passed (was 89).
+
+### Remaining blockers / limitations (BLOCKED, not pretended)
+
+- Human: no signer registered in `AUTHORIZED_SIGNERS.yaml`; HUM-001..004, CRD-002 need real named people.
+- Native CAD (NAT-001): AutoCAD/BricsCAD plot, CTB/STB files, SHX glyphs, DWG opened natively — not available here.
+- Official provenance exists only inside the CI run; downloaded CI artifacts are evidence of that run, the committed
+  `output/` is a local build.
+- CODEOWNERS is enforced only if the branch protection rule "Require review from Code Owners" is enabled (repo setting,
+  owner action).
+- Plotted-output check after cleanup = the gate's visual rules on the PDF of the cleaned DXF; no with/without-cleanup
+  raster diff.

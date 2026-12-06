@@ -2,8 +2,18 @@ name: cad-qa
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Release target this run must authorise (job fails if it is BLOCKED)"
+        type: choice
+        default: WIP
+        options: [WIP, IFR, IFA, IFC, ASB]
 env:
   CADCRAFT_REV: 0fcbe92a4544f78426b80b46c4968b6e72b5a6de
+  # Requested release target: manual input, else repository variable CAD_RELEASE_TARGET, else WIP (work in progress).
+  # The gate exits non-zero when this target is blocked, so the job cannot be green for a blocked release.
+  RELEASE_TARGET: ${{ inputs.target || vars.CAD_RELEASE_TARGET || 'WIP' }}
 jobs:
   qa:
     runs-on: ubuntu-24.04
@@ -37,19 +47,28 @@ jobs:
         run: python -m pytest -q
       - name: Rebuild all 29 sheets + DWG + 3D from source
         run: python -m pkscad.drawset specs/gudang2_pks.yaml ci_out
-      - name: QA gate, target IFA (exit 2 = FAIL blocks the job)
-        run: python -m icsqa.CAD_DELIVERY_GATE ci_out/PKS2-SET-REV00.dxf --pdf ci_out/PKS2-SET-REV00.pdf --out ci_out/qa --target IFA
+      - name: QA gate, requested target (exit 2 = verdict FAIL, 3 = target BLOCKED; both fail the job)
+        run: python -m icsqa.CAD_DELIVERY_GATE ci_out/PKS2-SET-REV00.dxf --pdf ci_out/PKS2-SET-REV00.pdf --out ci_out/qa --target "$RELEASE_TARGET"
+      - name: IFA status report (non-blocking, authorises nothing)
+        if: env.RELEASE_TARGET != 'IFA'
+        run: python -m icsqa.CAD_DELIVERY_GATE ci_out/PKS2-SET-REV00.dxf --pdf ci_out/PKS2-SET-REV00.pdf --out ci_out/qa_ifa --target IFA --report-only
       - name: IFC must stay blocked without signed human approvals
         run: |
-          python -m icsqa.CAD_DELIVERY_GATE ci_out/PKS2-SET-REV00.dxf --pdf ci_out/PKS2-SET-REV00.pdf --out ci_out/qa_ifc --target IFC || true
+          python -m icsqa.CAD_DELIVERY_GATE ci_out/PKS2-SET-REV00.dxf --pdf ci_out/PKS2-SET-REV00.pdf --out ci_out/qa_ifc --target IFC --report-only
           python -c "import json,sys; r=json.load(open('ci_out/qa_ifc/CAD_QA_RESULT.json')); sys.exit(0 if r['release']=='BLOCKED' else 1)"
-      - name: Evidence manifest verifies
-        run: python -m icsqa.verify_evidence ci_out/qa
+      - name: Evidence manifest verifies (QA evidence + every build output belongs to this build)
+        run: |
+          python -m icsqa.verify_evidence ci_out/qa
+          python -c "import json,sys; b=json.load(open('ci_out/BUILD_MANIFEST.json')); print('origin', b['origin'], 'official', b['official']); sys.exit(0 if b['official'] else 1)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cad-qa-${{ github.sha }}
+          name: cad-ci-build-${{ github.sha }}-${{ github.run_id }}
           path: |
             ci_out/BUILD_MANIFEST.json
+            ci_out/PKS2-SET-REV00.dxf
+            ci_out/PKS2-SET-REV00.dwg
             ci_out/PKS2-SET-REV00.pdf
             ci_out/qa
+            ci_out/qa_ifa
+            ci_out/qa_ifc

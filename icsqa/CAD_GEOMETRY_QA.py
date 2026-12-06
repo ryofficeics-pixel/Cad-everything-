@@ -22,6 +22,12 @@ def F(R: Rules, rid, msg, ev, **kw) -> Finding:
     return Finding(rid, kw.pop("severity"), msg, ev, method=R.by_id[rid]["method"], **kw)
 
 
+def _sheet(d: Drawing, x, y) -> str:
+    """Sheet(s) whose viewports show model point (x, y), for per-sheet classification."""
+    lays = sorted({v.layout for v in vps_at(d.vps, x, y)})
+    return lays[0] if len(lays) == 1 else (", ".join(lays) if lays else "Model (not shown on any sheet)")
+
+
 def _paper(d: Drawing, x, y):
     """First viewport showing model point (x, y) -> (layout, paper xy, scale) or None."""
     v = vps_at(d.vps, x, y)
@@ -66,10 +72,13 @@ def geometry_checks(d: Drawing, R: Rules):
     c = R.check("GEO-003", M)
     z = [(h, ly, s) for h, ly, s in segs if math.hypot(s[2] - s[0], s[3] - s[1]) < 1e-6]
     zc = [e for e in msp.query("CIRCLE ARC") if e.dxf.radius < 1e-6]
-    out = [F(R, "GEO-003", f"zero-length segment on {ly}", f"start=end=({s[0]:.1f},{s[1]:.1f})", handle=h,
-             xy=s[:2]) for h, ly, s in z[:50]]
-    out += [F(R, "GEO-003", f"zero-radius {e.dxftype()}", "radius 0", handle=e.dxf.handle, xy=e.dxf.center)
-            for e in zc[:20]]
+    # zero-length geometry prints nothing (or a dot) and has no intent: probable defect, high confidence
+    out = [F(R, "GEO-003", f"zero-length segment on {ly} [{_sheet(d, s[0], s[1])}]",
+             f"start=end=({s[0]:.1f},{s[1]:.1f})", handle=h, xy=s[:2], layer=ly, tolerance=1e-6,
+             confidence="high", classification="probable_defect") for h, ly, s in z[:50]]
+    out += [F(R, "GEO-003", f"zero-radius {e.dxftype()} [{_sheet(d, e.dxf.center.x, e.dxf.center.y)}]", "radius 0",
+              handle=e.dxf.handle, xy=e.dxf.center, layer=e.dxf.layer, tolerance=1e-6, confidence="high",
+              classification="probable_defect") for e in zc[:20]]
     yield c.done(out, note=f"{len(segs)} segments scanned")
 
     # GEO-001 exact duplicates of the SAME drawing line (same layer/linetype/colour/lineweight)
@@ -132,8 +141,18 @@ def geometry_checks(d: Drawing, R: Rules):
             ov = min(a[1], b[1]) - b[0]
             same = abs(a[0] - b[0]) < q and abs(a[1] - b[1]) < q
             if ov > q and not same and a[2] != b[2]:
-                out.append(F(R, "GEO-002", f"collinear overlap {ov:.0f} mm ({a[3]} / {b[3]})",
-                             f"handles {a[2]}, {b[2]}", handle=a[2], xy=b[4][:2]))
+                # same layer/linetype/colour/lineweight = the same line drawn twice in part: probable defect.
+                # A different signature (e.g. hidden over cut, other discipline) is likely intentional.
+                same_sig = sig.get(a[2]) == sig.get(b[2])
+                cont = min(a[1] - a[0], b[1] - b[0]) - ov < q      # one segment lies inside the other
+                cls = ("probable_defect" if same_sig else "likely_intentional")
+                conf = ("high" if cont else "medium") if same_sig else "medium"
+                out.append(F(R, "GEO-002", f"collinear overlap {ov:.0f} mm ({a[3]} / {b[3]}) "
+                             f"[{_sheet(d, *b[4][:2])}] {cls}",
+                             f"handles {a[2]}, {b[2]}; signatures {'equal' if same_sig else 'differ'}; "
+                             f"{'contained' if cont else 'partial'}; tol {q} mm", handle=a[2], xy=b[4][:2],
+                             layer=a[3] if a[3] == b[3] else f"{a[3]} / {b[3]}", tolerance=q, confidence=conf,
+                             classification=cls))
             if len(out) >= 200:
                 break
     yield c.done(out)
@@ -301,6 +320,13 @@ def dimension_checks(d: Drawing, R: Rules):
             return False
         return len(seg_tree.query(Point(x, y).buffer(tol), predicate="intersects")) > 0
 
+    def _gap(x, y):             # distance to the nearest drawn segment (inf when nothing is drawn)
+        if seg_tree is None:
+            return float("inf")
+        p = Point(x, y)
+        i = seg_tree.nearest(p)
+        return float(seg_geoms[i].distance(p)) if i is not None else float("inf")
+
     out, checked = [], 0
     for e in dims:
         if e.dimtype not in (0, 1):
@@ -309,9 +335,15 @@ def dimension_checks(d: Drawing, R: Rules):
         free = [(k, e.dxf.get(k)) for k in ("defpoint2", "defpoint3") if e.dxf.hasattr(k)]
         bad = [(k, p) for k, p in free if not on_geo(p.x, p.y) and not on_line(p.x, p.y)]
         if bad:
-            out.append(F(R, "DIM-002", f"dimension endpoint(s) not on any vertex ({len(bad)}/2)",
-                         "; ".join(f"{k}=({p.x:.0f},{p.y:.0f})" for k, p in bad) + f"; tol {tol} mm",
-                         handle=e.dxf.handle, xy=bad[0][1],
+            gap = min(_gap(p.x, p.y) for _, p in bad)
+            # near miss (<= 3x tol): snap error, real but cosmetic; far: dimension to a grid/axis/reference that
+            # is not drawn as geometry here (often intentional) -> needs review, low confidence of a defect
+            cls, conf = (("snap_error", "high") if gap <= 3 * tol else ("needs_review", "low"))
+            out.append(F(R, "DIM-002", f"dimension endpoint(s) not on any vertex ({len(bad)}/2) "
+                         f"[{_sheet(d, bad[0][1].x, bad[0][1].y)}] {cls}",
+                         "; ".join(f"{k}=({p.x:.0f},{p.y:.0f})" for k, p in bad) + f"; nearest geometry "
+                         f"{gap:.1f} mm; tol {tol} mm", handle=e.dxf.handle, xy=bad[0][1], layer=e.dxf.layer,
+                         tolerance=tol, confidence=conf, classification=cls,
                          fix="Snap dimension to construction reference point (§8.1.6)"))
     yield c.done(out, note=f"{checked} linear dims; endpoint must lie within {tol} mm of a vertex or segment")
 

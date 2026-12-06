@@ -7,7 +7,7 @@ from __future__ import annotations
 import fnmatch
 import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from icsqa.collect import Drawing, layout_texts, load
@@ -253,7 +253,7 @@ def layer_checks(d: Drawing, R: Rules):
     yield c3.done(o3)
 
     c = R.check("LAY-004", M)
-    cnt, first = Counter(), {}
+    cnt, first, lyr = Counter(), {}, defaultdict(set)
     exempt = set(R.param("bylayer_exempt_layers", []) or [])
     for lay in doc.layouts:
         for e in lay.query(DRAW_TYPES):
@@ -265,11 +265,16 @@ def layer_checks(d: Drawing, R: Rules):
                     k = (lay.name, prop)
                     cnt[k] += 1
                     first.setdefault(k, e)
+                    lyr[k].add(e.dxf.layer)
     out = []
     for (ln, prop), k in cnt.items():
         e = first[(ln, prop)]
-        out.append(F(R, "LAY-004", f"{k} entities with explicit {prop} in {ln}",
-                     f"first #{e.dxf.handle} {e.dxftype()} {prop}={e.dxf.get(prop)}", layout=ln, handle=e.dxf.handle))
+        # an explicit property is a drafting-standard deviation, not a geometric defect; whether it is intended
+        # (e.g. a highlight colour) is a human call -> needs_review; the count itself is certain
+        lys = sorted(lyr[(ln, prop)])
+        out.append(F(R, "LAY-004", f"{k} entities with explicit {prop} in {ln} (layers {', '.join(lys[:5])})",
+                     f"first #{e.dxf.handle} {e.dxftype()} {prop}={e.dxf.get(prop)}", layout=ln, handle=e.dxf.handle,
+                     layer=", ".join(lys[:5]), tolerance=0.0, confidence="high", classification="needs_review"))
     yield c.done(out)
     yield c5.done(o5)
 

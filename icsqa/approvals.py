@@ -5,7 +5,12 @@ An approval counts only if ALL of these hold; otherwise it is rejected with a re
   not expired, the role is one of the signer's roles AND allowed for that rule by the registry policy, and the
   signer is allowed that rule;
 - decision is APPROVED; date is ISO-8601, not in the future, not older than policy max_age_days;
-- revision, build_id and dxf_sha256 equal the build under test (an approval of another build/revision/file is void);
+- revision, build_id, dxf_sha256 and pdf_sha256 equal the build under test, and evidence_sha256 equals the
+  EVIDENCE_MANIFEST.json of the QA run the signer reviewed (gate --reviewed-evidence, verified to be of this build);
+  any change to the DXF, PDF or evidence voids the approval;
+- approval_id is present, unique in the file and not listed in the registry's `revoked_approvals`; the signer is
+  not `revoked` and `valid_until` has not passed (today, not only at the signing date); `expires`, if set, has
+  not passed;
 - the scope covers what the rule needs (HUM-004: every sheet, possibly over several records; others: ALL sheets);
 - the OpenSSH signature (`ssh-keygen -Y sign -n ics-cad-approval`) over the canonical record verifies against the
   signer's registered public key. Without ssh-keygen nothing can be verified, so nothing is accepted.
@@ -30,7 +35,8 @@ import yaml
 HERE = Path(__file__).resolve().parent
 REGISTRY = HERE / "AUTHORIZED_SIGNERS.yaml"
 NS = "ics-cad-approval"
-FIELDS = ("rule", "signer", "name", "role", "decision", "date", "revision", "build_id", "dxf_sha256", "scope")
+FIELDS = ("approval_id", "rule", "signer", "name", "role", "decision", "date", "expires", "revision", "build_id",
+          "dxf_sha256", "pdf_sha256", "evidence_sha256", "scope")
 
 
 def message(rec: dict) -> bytes:
@@ -47,6 +53,7 @@ def load_registry(path: Path | None = None) -> dict:
     data = data or {}
     data.setdefault("signers", [])
     data.setdefault("policy", {})
+    data.setdefault("revoked_approvals", [])
     return data
 
 
@@ -84,6 +91,8 @@ def validate(records: list, ctx: dict, registry: dict, now: datetime | None = No
     max_age = int(pol.get("max_age_days", 30))
     roles_for = pol.get("rule_roles", {})
     signers = {str(s.get("id")): s for s in registry["signers"]}
+    revoked = {str(r.get("approval_id")): r for r in registry.get("revoked_approvals") or [] if isinstance(r, dict)}
+    seen = set()
     ok, bad = {}, []
     for rec in records or []:
         if not isinstance(rec, dict):
@@ -96,8 +105,21 @@ def validate(records: list, ctx: dict, registry: dict, now: datetime | None = No
             d = _parse_date(rec.get("date"))
         except Exception:  # noqa: BLE001
             d = None
-        if s is None:
+        aid = str(rec.get("approval_id") or "").strip()
+        try:
+            exp = _parse_date(rec["expires"]) if rec.get("expires") else None
+        except Exception:  # noqa: BLE001
+            exp = "bad"
+        if not aid:
+            why = "approval_id missing"
+        elif aid in seen:
+            why = f"duplicate approval_id {aid}"
+        elif aid in revoked:
+            why = f"approval {aid} revoked: {revoked[aid].get('reason', 'no reason given')}"
+        elif s is None:
             why = "signer not in AUTHORIZED_SIGNERS registry"
+        elif s.get("revoked"):
+            why = f"signer revoked ({s.get('revoked_reason', 'no reason given')})"
         elif str(rec.get("name", "")).strip() != str(s.get("name", "")).strip():
             why = "name does not match the registered signer"
         elif rec.get("role") not in (s.get("roles") or []):
@@ -114,20 +136,32 @@ def validate(records: list, ctx: dict, registry: dict, now: datetime | None = No
             why = "date in the future"
         elif d < now - timedelta(days=max_age):
             why = f"approval older than {max_age} days (expired)"
-        elif s.get("valid_until") and d > _parse_date(s["valid_until"]):
-            why = "signer authorisation expired at that date"
+        elif s.get("valid_until") and (d > _parse_date(s["valid_until"]) or now > _parse_date(s["valid_until"])):
+            why = "signer authorisation expired"
+        elif exp == "bad":
+            why = "expires not ISO-8601"
+        elif exp is not None and now > exp:
+            why = f"approval expired at {rec['expires']}"
         elif str(rec.get("revision")) != str(ctx.get("revision")):
             why = f"revision {rec.get('revision')} != build revision {ctx.get('revision')}"
         elif not ctx.get("build_id") or rec.get("build_id") != ctx.get("build_id"):
             why = "build_id does not match the build under test"
-        elif rec.get("dxf_sha256") != ctx.get("dxf_sha256"):
+        elif not ctx.get("dxf_sha256") or rec.get("dxf_sha256") != ctx.get("dxf_sha256"):
             why = "dxf_sha256 does not match the file under test"
+        elif not ctx.get("pdf_sha256") or rec.get("pdf_sha256") != ctx.get("pdf_sha256"):
+            why = "pdf_sha256 does not match the PDF under test"
+        elif not ctx.get("evidence_sha256"):
+            why = "reviewed evidence manifest not supplied or not verified (--reviewed-evidence)"
+        elif rec.get("evidence_sha256") != ctx.get("evidence_sha256"):
+            why = "evidence_sha256 does not match the reviewed evidence manifest"
         elif rec.get("scope") != "ALL" and not (isinstance(rec.get("scope"), list) and rec.get("scope")):
             why = "scope must be ALL or a non-empty list of sheets"
         elif isinstance(rec.get("scope"), list) and set(rec["scope"]) - set(ctx.get("sheets", [])):
             why = "scope names sheets that are not in the set"
         else:
             why = _verify_sig(rec, s)
+        if aid:
+            seen.add(aid)
         if why:
             bad.append((rec, why))
         else:

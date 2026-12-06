@@ -130,9 +130,12 @@ def test_gate_fail_blocks(fx, tmp_path):
     assert (tmp_path / "q" / "evidence" / "TST-A-101.png").is_file()
 
 
-def test_gate_medium_conditional(fx, tmp_path):
+def test_gate_mandatory_medium_fail_is_fail(fx, tmp_path):
+    # DIM-007 (MEDIUM, mandatory) FAIL: was CONDITIONAL PASS before the gate-class change; must now be FAIL
     res = CAD_DELIVERY_GATE.run(fx / "missing_dims.dxf", fx / "missing_dims.pdf", tmp_path / "q")
-    assert res["verdict"] == "CONDITIONAL PASS"
+    assert res["verdict"] == "FAIL"
+    assert any(b.startswith("DIM-007 FAIL (mandatory") for b in res["gate"]["blockers"])
+    assert any(b.startswith("QA verdict FAIL") for b in res["release_blockers"])
 
 
 def test_source_files_untouched(fx, tmp_path):

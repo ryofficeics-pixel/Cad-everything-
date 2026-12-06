@@ -2,7 +2,8 @@
 
     python -m icsqa.verify_evidence output/qa
 Checks: every file listed in EVIDENCE_MANIFEST.json exists with the same sha256; no unlisted files; run_id equals
-CAD_QA_RESULT.json; the DXF/PDF hashes recorded by the run equal BUILD_MANIFEST.json outputs (when present).
+CAD_QA_RESULT.json; the DXF/PDF hashes recorded by the run equal BUILD_MANIFEST.json outputs (when present), and
+every output of that build (DXF, DWG, PDF, 3D) still exists beside the DXF with its recorded sha256.
 """
 from __future__ import annotations
 
@@ -44,6 +45,14 @@ def verify(out: Path) -> list[str]:
                     errs.append(f"{Path(p).name} QA'd is not the output of build {b.get('build_id')}")
             if b.get("build_id") != m.get("build_id"):
                 errs.append(f"build_id mismatch: evidence {m.get('build_id')} vs build {b.get('build_id')}")
+            if m.get("build_outputs_sha256") and m["build_outputs_sha256"] != b.get("outputs_sha256"):
+                errs.append("evidence records other build outputs than BUILD_MANIFEST.json")
+            for k, h in b.get("outputs_sha256", {}).items():     # DXF, DWG, PDF, 3D: one build, unchanged
+                f = dxf.parent / Path(k).name
+                if not f.is_file():
+                    errs.append(f"build output missing: {Path(k).name}")
+                elif sha256(f) != h:
+                    errs.append(f"build output changed since build {b.get('build_id')}: {Path(k).name}")
     return errs
 
 

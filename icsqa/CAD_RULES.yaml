@@ -3,6 +3,9 @@
 # category: drafting (CAD/graphics error) | engineering (design/coordination; needs a qualified human)
 # Severity: CRITICAL, HIGH block IFC; MEDIUM requires correction; LOW; INFO.
 # A rule whose check cannot run is reported NOT_CHECKED, never PASS.
+# gate:     release-gate class (CAD_DELIVERY_GATE.verdict). mandatory: a FAIL makes the verdict FAIL;
+#           tolerated: an explicitly permitted exception, a FAIL caps the verdict at CONDITIONAL PASS and is listed;
+#           informational: never affects the verdict. Default: INFO rules informational, all others mandatory.
 version: 1
 params:
   paper_mm: [420, 297]            # A1: all sheets A3
@@ -70,7 +73,7 @@ rules:
   - {id: LAY-001, title: "Layer names follow DISCIPLINE-ELEMENT (§15)", severity: MEDIUM, method: deterministic}
   - {id: LAY-002, title: "No drawing entities on layer 0", severity: MEDIUM, method: deterministic}
   - {id: LAY-003, title: "Layer lineweight in ISO office palette and matches element class (§5)", severity: MEDIUM, method: deterministic}
-  - {id: LAY-004, title: "Entity colour/lineweight/linetype ByLayer", severity: LOW, method: deterministic}
+  - {id: LAY-004, title: "Entity colour/lineweight/linetype ByLayer", severity: LOW, method: deterministic, gate: tolerated}
   - {id: LAY-005, title: "Linetype matches layer class (hidden=dashed, grid=center)", severity: MEDIUM, method: deterministic}
   - {id: LAY-006, title: "Unused layers", severity: INFO, method: deterministic}
   - {id: LAY-007, title: "Dashed/center linetypes print visible dashes (gap >= 0.5 mm, dash <= 30 mm)", severity: HIGH, method: deterministic}
@@ -81,10 +84,10 @@ rules:
   - {id: TXT-004, title: "Model text not visible in any viewport", severity: INFO, method: deterministic}
   - {id: TXT-006, title: "Printed fonts available (no substitution with other metrics) and every glyph present", severity: HIGH, method: deterministic}
   - {id: XSH-001, title: "Title-block entries common to the set present on every sheet (cross-sheet consistency)", severity: MEDIUM, method: deterministic}
-  - {id: TXT-005, title: "No stretched text (width factor 1.0)", severity: LOW, method: deterministic}
+  - {id: TXT-005, title: "No stretched text (width factor 1.0)", severity: LOW, method: deterministic, gate: tolerated}
   # ---------------------------------------------------------------- dimensions
   - {id: DIM-001, title: "Dimension override text equals measured geometry", severity: HIGH, method: deterministic}
-  - {id: DIM-002, title: "Dimension defpoints lie on drawn geometry", severity: LOW, method: deterministic}
+  - {id: DIM-002, title: "Dimension defpoints lie on drawn geometry", severity: LOW, method: deterministic, gate: tolerated}
   - {id: DIM-003, title: "One approved dimension style in use", severity: MEDIUM, method: deterministic}
   - {id: DIM-004, title: "Dimension text clear of other text/dimension text", severity: HIGH, method: deterministic}
   - {id: DIM-005, title: "Dimension lines do not cross each other", severity: MEDIUM, method: deterministic}
@@ -93,8 +96,8 @@ rules:
   - {id: DIM-008, title: "Dimension, extension, leader and annotation lines plot at 0.00 mm (STD A3)", severity: HIGH, method: deterministic}
   # ---------------------------------------------------------------- geometry
   - {id: GEO-001, title: "No exact duplicate geometry", severity: MEDIUM, method: deterministic}
-  - {id: GEO-002, title: "No collinear overlapping segments", severity: LOW, method: deterministic}
-  - {id: GEO-003, title: "No zero-length geometry", severity: LOW, method: deterministic}
+  - {id: GEO-002, title: "No collinear overlapping segments", severity: LOW, method: deterministic, gate: tolerated}
+  - {id: GEO-003, title: "No zero-length geometry", severity: LOW, method: deterministic, gate: tolerated}
   - {id: GEO-004, title: "Hatch pattern prints with spacing >= 0.8 mm", severity: MEDIUM, method: deterministic}
   - {id: GEO-006, title: "Coincident segments on different layer/linetype/colour (possible intentional overlap) reviewed", severity: INFO, method: deterministic}
   - {id: GEO-005, title: "Cross-discipline clash candidates (needs human confirmation)", severity: HIGH, method: deterministic, category: engineering}
@@ -123,7 +126,7 @@ rules:
   - {id: CRD-002, title: "Levels / grids consistent across disciplines", severity: MEDIUM, method: human, category: engineering}
   # ---------------------------------------------------------------- AI-assisted (advisory only, never approves)
   - {id: AI-001, title: "Construction detail completeness review", severity: MEDIUM, method: ai, category: engineering}
-  - {id: AI-002, title: "Missing annotation / callout plausibility review", severity: LOW, method: ai}
+  - {id: AI-002, title: "Missing annotation / callout plausibility review", severity: LOW, method: ai, gate: tolerated}
   # ---------------------------------------------------------------- human approval (never automated)
   - {id: NAT-001, title: "Native AutoCAD/BricsCAD plot of the DWG (CTB/STB, SHX fonts) matches the PDF", severity: HIGH, method: native}
   - {id: HUM-001, title: "Structural design & calculations approved by licensed engineer", severity: CRITICAL, method: human, category: engineering}

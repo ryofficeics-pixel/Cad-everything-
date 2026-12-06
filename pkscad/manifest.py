@@ -24,7 +24,8 @@ def git_state() -> dict:
     def g(*a):
         r = subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
         return r.stdout.strip() if r.returncode == 0 else None
-    dirty = g("status", "--porcelain", "--untracked-files=no", "--", "pkscad", "icsqa", "specs", "source")
+    # untracked files count too: a new, uncommitted module is part of what was built
+    dirty = g("status", "--porcelain", "--untracked-files=all", "--", "pkscad", "icsqa", "specs", "source", "tools")
     return {"commit": g("rev-parse", "HEAD"), "branch": g("rev-parse", "--abbrev-ref", "HEAD"),
             "source_dirty": bool(dirty), "dirty_files": dirty.splitlines() if dirty else []}
 
@@ -53,14 +54,27 @@ def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def origin() -> dict:
+    """Where this build runs. CI only when GitHub Actions says so; everything else is a local build, which is
+    never official release evidence."""
+    import os
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return {"origin": "local", "ci": None}
+    return {"origin": "ci", "ci": {k.lower(): os.environ.get(f"GITHUB_{k}") for k in
+                                   ("RUN_ID", "RUN_ATTEMPT", "REPOSITORY", "SHA", "REF", "WORKFLOW")}}
+
+
 def write_build_manifest(path: Path, spec: Path, outputs, sheets, cleanup_log, extra) -> dict:
     inputs = [spec] + sorted(p for p in (ROOT / "source").rglob("*") if p.is_file()) + \
         sorted((ROOT / "pkscad").glob("*.py"))
+    gs, org = git_state(), origin()
+    official = bool(org["origin"] == "ci" and not gs["source_dirty"] and gs["commit"]
+                    and org["ci"].get("sha") == gs["commit"])
     m = {"build_id": f"B-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:6]}",
-         "created_utc": now(), "git": git_state(), "tools": tool_versions(),
+         "created_utc": now(), "git": gs, **org, "official": official, "tools": tool_versions(),
          "inputs_sha256": files_hash(inputs), "outputs_sha256": files_hash(outputs),
          "sheets": list(sheets), "sheet_count": len(sheets),
-         "automated_corrections": {"count": len(cleanup_log), "reversible_by": "rebuild with --no-cleanup",
+         "automated_corrections": {"count": len(cleanup_log), "reversible_by": "pkscad.cleanup.rollback(doc, log, ids) per action, or rebuild with --no-cleanup",
                                    "log": cleanup_log},
          **extra}
     path.write_text(json.dumps(m, indent=1))

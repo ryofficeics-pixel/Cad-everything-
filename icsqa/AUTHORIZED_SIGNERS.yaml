@@ -1,6 +1,7 @@
 # Controlled registry of people who may sign approvals (icsqa/approvals.py).
-# Changes to this file must be reviewed by the project's QA lead; the gate records its sha256 in every result and
-# refuses IFC/ASB when this file differs from the committed version (git HEAD).
+# Changes to this file must be reviewed by the project's QA lead (.github/CODEOWNERS requires the owner's review);
+# the gate records its sha256 and last git commit (hash, author, date) in every result and refuses IFC/ASB when
+# this file differs from the committed version (git HEAD).
 #
 # No signer is registered: no approval can be accepted, so IFR/IFA/IFC/ASB release stays BLOCKED until the
 # project adds real, named signers with their OpenSSH public keys. Never add a signer on someone's behalf.
@@ -11,8 +12,13 @@
 #     roles: [Checker]              # roles this person holds
 #     rules: [HUM-002, HUM-004]     # rules this person may sign ("*" = any rule allowed by policy for the role)
 #     public_key: "ssh-ed25519 AAAA..."
-#     valid_until: 2027-12-31
+#     valid_until: 2027-12-31       # after this date nothing this signer signed is accepted
+#     revoked: false                # true (+ revoked_reason) invalidates every approval by this signer
 signers: []
+
+# Revoke a single approval (it stays in approvals.yaml but is rejected), e.g. after an error was found:
+#   - {approval_id: AP-0001, reason: "...", revoked_by: "<name>", date: 2027-01-05}
+revoked_approvals: []
 
 policy:
   max_age_days: 30                  # approvals older than this are expired

@@ -1,0 +1,7 @@
+# Release-gate controls: changes need the repository owner's review (enable "Require review from Code Owners"
+# in the branch protection rule of the release branch for this to be enforced).
+/icsqa/AUTHORIZED_SIGNERS.yaml  @ryofficeics-pixel
+/icsqa/CAD_RULES.yaml           @ryofficeics-pixel
+/icsqa/CAD_DELIVERY_GATE.py     @ryofficeics-pixel
+/icsqa/approvals.py             @ryofficeics-pixel
+/.github/                       @ryofficeics-pixel

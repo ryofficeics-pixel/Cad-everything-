@@ -36,7 +36,8 @@ def env(tmp_path_factory):
     bdir.mkdir()
     for ext in ("dxf", "pdf"):
         shutil.copy2(fx / f"clean.{ext}", bdir / f"clean.{ext}")
-    bm = {"build_id": "B-TEST-1", "revision": "00", "git": {"source_dirty": False},
+    head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    bm = {"build_id": "B-TEST-1", "revision": "00", "git": {"source_dirty": False, "commit": head},
           "outputs_sha256": {f"clean.{e}": sha256(bdir / f"clean.{e}") for e in ("dxf", "pdf")},
           "inputs_sha256": {}}
     (bdir / "BUILD_MANIFEST.json").write_text(json.dumps(bm))
@@ -51,7 +52,19 @@ def env(tmp_path_factory):
         "id": "S01", "name": "Test Signer", "valid_until": "2027-12-31",
         "roles": ["Structural Engineer", "Checker", "Approver", "Discipline Coordinator", "CAD Manager"],
         "rules": ["*"], "public_key": (t / "signer.pub").read_text().strip() if keys else ""}]}))
-    return dict(t=t, bdir=bdir, bm=bm, keys=keys, reg=reg)
+    rev = t / "reviewed"                   # the QA run of this build that the signers looked at
+    G.run(bdir / "clean.dxf", bdir / "clean.pdf", rev, "WIP")
+    return dict(t=t, bdir=bdir, bm=bm, keys=keys, reg=reg, rev=rev, ev=sha256(rev / "EVIDENCE_MANIFEST.json"))
+
+
+_N = iter(range(1, 10 ** 6))
+
+
+def ctx(env, **over):
+    c = dict(revision="00", build_id="B-TEST-1", dxf_sha256=sha256(env["bdir"] / "clean.dxf"),
+             pdf_sha256=sha256(env["bdir"] / "clean.pdf"), evidence_sha256=env["ev"], sheets=["TST-A-101"])
+    c.update(over)
+    return c
 
 
 ROLE = {"HUM-001": "Structural Engineer", "HUM-002": "Checker", "HUM-003": "Approver", "HUM-004": "Checker",
@@ -61,7 +74,8 @@ ROLE = {"HUM-001": "Structural Engineer", "HUM-002": "Checker", "HUM-003": "Appr
 def rec(env, rule, key="signer", **over):
     r = {"rule": rule, "signer": "S01", "name": "Test Signer", "role": ROLE.get(rule, "Checker"),
          "decision": "APPROVED", "date": "2026-12-05T10:00:00+00:00", "revision": "00", "build_id": "B-TEST-1",
-         "dxf_sha256": sha256(env["bdir"] / "clean.dxf"), "scope": "ALL"}
+         "dxf_sha256": sha256(env["bdir"] / "clean.dxf"), "scope": "ALL", "approval_id": f"AP-{next(_N):04d}",
+         "pdf_sha256": sha256(env["bdir"] / "clean.pdf"), "evidence_sha256": env["ev"]}
     r.update({k: v for k, v in over.items() if not k.startswith("_")})
     s = subprocess.run(["ssh-keygen", "-Y", "sign", "-f", str(env["keys"][key]), "-n", A.NS],
                        input=A.message(r), capture_output=True, check=True)
@@ -81,7 +95,8 @@ def run(env, recs, target="IFC", tmp=None, ai=True, **kw):
         aij.write_text(json.dumps({"findings": []}))
     out = Path(tmp or env["t"] / "q")
     return G.run(env["bdir"] / "clean.dxf", env["bdir"] / "clean.pdf", out, target, ap, aij,
-                 registry=kw.get("registry", env["reg"]), now_utc=kw.get("now", NOW))
+                 registry=kw.get("registry", env["reg"]), now_utc=kw.get("now", NOW),
+                 reviewed_evidence=kw.get("reviewed", env["rev"]))
 
 
 def full(env):
@@ -95,8 +110,10 @@ def test_signed_complete_set_meets_every_criterion_except_test_registry(env, tmp
     assert res["approvals"]["valid"] == 7, res["approvals"]["rejected"]
     hum = {c["rule"]: c["status"] for c in res["checks"] if c["rule"].startswith(("HUM", "CRD", "NAT", "AI"))}
     assert set(hum.values()) == {"PASS"}, hum
-    # the only remaining IFC blocker is the non-committed (test) signer registry
-    assert res["ifc_blockers"] == ["signer registry not the committed one (NON-STANDARD (test/override registry))"]
+    # remaining IFC blockers: local (non-CI) provenance and the non-committed (test) signer registry
+    assert len(res["ifc_blockers"]) == 2, res["ifc_blockers"]
+    assert res["ifc_blockers"][0].startswith("build provenance not official (origin=local")
+    assert res["ifc_blockers"][1] == "signer registry not the committed one (NON-STANDARD (test/override registry))"
     assert res["ifc_release"] == "BLOCKED"
     res = run(env, full(env), "IFA", tmp=tmp_path / "q2")
     assert res["release"] == "ALLOWED", res["release_blockers"]
@@ -131,16 +148,14 @@ def test_unsigned_yaml_cannot_approve(env, tmp_path):
 ])
 def test_tampered_or_mismatched_approval_rejected(env, over, why):
     r = rec(env, "HUM-001", **over)
-    ok, bad = A.validate([r], dict(revision="00", build_id="B-TEST-1", dxf_sha256=sha256(env["bdir"] / "clean.dxf"),
-                                   sheets=["TST-A-101"]), A.load_registry(env["reg"]), NOW)
+    ok, bad = A.validate([r], ctx(env), A.load_registry(env["reg"]), NOW)
     assert not ok and bad and why in bad[0][1], bad
 
 
 @needs_ssh
 def test_signature_from_unregistered_key_rejected(env):
     r = rec(env, "HUM-003", key="attacker")              # attacker signs in the name of S01
-    ok, bad = A.validate([r], dict(revision="00", build_id="B-TEST-1", dxf_sha256=r["dxf_sha256"],
-                                   sheets=["TST-A-101"]), A.load_registry(env["reg"]), NOW)
+    ok, bad = A.validate([r], ctx(env), A.load_registry(env["reg"]), NOW)
     assert not ok and "signature does not verify" in bad[0][1]
 
 
@@ -148,8 +163,7 @@ def test_signature_from_unregistered_key_rejected(env):
 def test_no_ssh_keygen_means_nothing_accepted(env, monkeypatch):
     r = rec(env, "HUM-002")
     monkeypatch.setattr(A.shutil, "which", lambda _: None)
-    ok, bad = A.validate([r], dict(revision="00", build_id="B-TEST-1", dxf_sha256=r["dxf_sha256"],
-                                   sheets=["TST-A-101"]), A.load_registry(env["reg"]), NOW)
+    ok, bad = A.validate([r], ctx(env), A.load_registry(env["reg"]), NOW)
     assert not ok and "ssh-keygen" in bad[0][1]
 
 
@@ -211,10 +225,11 @@ def test_source_drift_blocks(env, tmp_path):
     assert res["release"] == "BLOCKED" and any("inputs changed" in x for x in res["release_blockers"])
 
 
-def test_dirty_build_blocks_ifc_only(env, tmp_path):
+def test_dirty_build_blocks_every_target_above_wip(env, tmp_path):
     from collections import Counter
     integ = dict(source_unchanged=True, build_link="PASS", source_drift=[], built_dirty=True, registry="COMMITTED")
-    assert any("uncommitted" in x for x in G.release_blockers("IFC", [], Counter(), True, integ))
+    for t in ("IFR", "IFA", "IFC", "ASB"):
+        assert any("uncommitted" in x for x in G.release_blockers(t, [], Counter(), True, integ)), t
     assert not any("uncommitted" in x for x in G.release_blockers("WIP", [], Counter(), True, integ))
 
 

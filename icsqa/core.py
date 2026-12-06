@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 SEVERITIES = ("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO")
 SEV_WEIGHT = {"CRITICAL": 25, "HIGH": 10, "MEDIUM": 3, "LOW": 1, "INFO": 0}
 STATUSES = ("PASS", "FAIL", "NOT_CHECKED", "MANUAL_REVIEW")
+GATES = ("mandatory", "tolerated", "informational")
 
 
 @dataclass
@@ -36,6 +37,10 @@ class Finding:
     category: str = "drafting"         # drafting | engineering
     method: str = "deterministic"      # deterministic | visual | ai | human
     fix: str = ""
+    layer: str | None = None           # entity layer (geometry/layer findings)
+    tolerance: float | None = None     # tolerance the finding was judged against (mm)
+    confidence: str | None = None      # high | medium | low: how sure the engine is that this is a real defect
+    classification: str | None = None  # e.g. probable_defect | likely_intentional | needs_review
 
     def __post_init__(self):
         if self.severity not in SEVERITIES:
@@ -107,6 +112,16 @@ class Rules:
 
     def param(self, key, default=None):
         return self.rules.get("params", {}).get(key, default)
+
+    def gate(self, rid: str) -> str:
+        """Release-gate class of a rule: mandatory | tolerated | informational.
+        Explicit `gate:` in CAD_RULES.yaml wins. Without it, INFO rules are informational and EVERY other rule is
+        mandatory (fail-safe: a rule is tolerated only where the catalogue says so explicitly)."""
+        r = self.by_id[rid]
+        g = r.get("gate") or ("informational" if r["severity"] == "INFO" else "mandatory")
+        if g not in GATES:
+            raise ValueError(f"{rid}: bad gate class {g}")
+        return g
 
     def cat(self, rid: str) -> str:
         return self.by_id[rid].get("category", "drafting")

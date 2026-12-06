@@ -124,8 +124,11 @@ def build(spec: dict, root: Path, only=None, cleanup=True):
     paper.finalize_layers(doc)
     paper.normalize_owner_layers(doc)
     from pkscad.declutter import declutter
-    from pkscad.cleanup import dedupe_lines
+    from pkscad.cleanup import dedupe_lines, verify as verify_cleanup
     doc.pkscad_cleanup = dedupe_lines(doc) if cleanup else []   # STD-001 §22: duplicates / zero-length (logged)
+    bad = verify_cleanup(doc, doc.pkscad_cleanup)
+    if bad:                                      # never deliver a cleanup that lost visible geometry
+        raise SystemExit("ERROR: cleanup verification failed: " + "; ".join(bad[:5]))
     declutter(doc)                               # STD-001 A2: leader notes off collisions, text masks
     for n in [ly.name for ly in doc.layouts if ly.name not in names and ly.name != "Model"]:
         doc.layouts.delete(n)

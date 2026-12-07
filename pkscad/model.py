@@ -22,6 +22,7 @@ FP_TOP = -1300          # footplat t=20 cm (E.12)
 S1_TOP, S1_BOT = -200, -600     # sloof 15x40 (E.13); atas sloof = bawah lapis aspal+sirtu  ASUMSI
 S2_TOP, S2_BOT = -200, -400     # sloof tarik 15x20 (E.14)   ASUMSI elevasi
 L1 = 0                  # ±0.00 aspal parkir (E.60)
+ROAD = -4820           # jalan aspal eksisting: 4,82 m di bawah ±0.00 (konfirmasi user 2026-12-07)
 B1_BOT = 3700           # balok 20x45: 4150-450
 B2_BOT = 3900           # anak balok 15x25
 SLAB_BOT, SLAB_TOP = 4030, 4150   # plat 12 cm (E.20)

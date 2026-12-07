@@ -28,6 +28,17 @@ def ground(v: View, u0, u1):
         v.line((u, 0), (u + 200, -200), "V-THIN")
 
 
+def road_datum(v: View, u0, u1, far_u, level_col=None, side=1):
+    """Existing asphalt road datum (M.ROAD = -4.82 m below ±0.00, user 2026-12-07): dashed reference line over the
+    view width, a 4820 dimension at `far_u` (the end opposite the level column), a level mark in `level_col`.
+    Datum only: no slope / retaining wall / access is drawn because no data exists for them."""
+    v.line((u0, M.ROAD), (u1, M.ROAD), "V-HIDDEN")
+    out = 500 if far_u >= (u0 + u1) / 2 else -500
+    v.dim((far_u, 0), (far_u, M.ROAD), out, vertical=True)
+    if level_col is not None:
+        v.level(level_col, M.ROAD, f"{fmt_lv(M.ROAD)}  JALAN ASPAL EKSISTING", side=side)
+
+
 def lt1_frame(v: View, posts, span, cantilever=None):
     for p in posts:
         v.rect(p - M.K1[0] / 2, 0, p + M.K1[0] / 2, M.B1_BOT)
@@ -174,6 +185,7 @@ def elev_west(s: Sheet, gy):
     gable_profile(v, 50, 17400)
     roof_edge_profile(v)
     levels(v, -2900, LV_ELEV)
+    road_datum(v, -2600, 20000, 20000, -2900)
     grid_x(v)
     v.label("Atap uPVC 2 layer, rangka CNP200 (E.34/35)", (6000, M.roof_top(6000) + 60), (3000, 10800))
     v.label("Lisplang + talang galvalum (E.36)", (14000, M.roof_top(14000) - 100), (15700, 9600))
@@ -182,7 +194,7 @@ def elev_west(s: Sheet, gy):
     v.label("Kolom K1 35x35 skimcoat + cat", (5800, 2000), (8500, 2600))
     v.label("Tangga darurat baja (E.59)", (-450, 3000), (-2000, 2600))
     v.text("PARKIR", 8650, 1600, h=260)
-    view_title(s, CX, gy - 4200, "TAMPAK BARAT", "1 : 100", w=8000)
+    view_title(s, CX, gy - 5900, "TAMPAK BARAT", "1 : 100", w=8000)
 
 
 def elev_east(s: Sheet, gy):
@@ -200,13 +212,14 @@ def elev_east(s: Sheet, gy):
     v.line((M.RIDGE_X, M.RING_TOP), (M.RIDGE_X, M.RIDGE_TOP), "V-SEEN")
     stair_end(v, "S"), stair_end(v, "N")
     levels(v, 20000, LV_ELEV)
+    road_datum(v, -2600, 20000, -2600, 20000)
     grid_x(v)
     v.label("Ruang 1", (2300, 6500), (1200, 9800))
     v.label("Shaft / skylight", (6600, 6500), (6000, 10600))
     v.label("Ruang 2 (annex)", (8700, 6000), (12500, 9800))
     v.label("Annex tumpu bangunan lama - S-102", (3000, 3900), (3500, 2400))
     v.text("PARKIR", 13000, 1600, h=260)
-    view_title(s, CX, gy - 4200, "TAMPAK TIMUR", "1 : 100", w=8000)
+    view_title(s, CX, gy - 5900, "TAMPAK TIMUR", "1 : 100", w=8000)
 
 
 def elev_north(s: Sheet, gy):
@@ -219,11 +232,12 @@ def elev_north(s: Sheet, gy):
     roof_face(v, 0, M.ROOF_Y_W)
     stair_side(v, "N")
     levels(v, 16900, LV_ELEV)
+    road_datum(v, -5000, 17200, -5000, 16900)
     grid_y(v)
     v.label("Tangga darurat baja + bordes, railing h=1000", (11500, 3800), (8000, 2200))
     v.label("Atap uPVC 2 layer i=20°", (12000, 9500), (16400, 7000))
     v.label("Dinding Ruang 2", (-3000, 7000), (-4300, 6500))
-    view_title(s, CX, gy - 4200, "TAMPAK UTARA", "1 : 100", w=8000)
+    view_title(s, CX, gy - 5900, "TAMPAK UTARA", "1 : 100", w=8000)
 
 
 def elev_south(s: Sheet, gy):
@@ -235,12 +249,13 @@ def elev_south(s: Sheet, gy):
     roof_face(v, M.ROOF_Y_E_SOUTH, M.ROOF_Y_W)
     stair_side(v, "S")
     levels(v, -5300, LV_ELEV)
+    road_datum(v, -5000, 17200, 17200, -5300)
     grid_y(v)
     v.label("Ruang 1 (annex)", (-1400, 6500), (-3000, 9800))
     v.label("Tangga darurat baja + bordes 1000", (7500, 2800), (11000, 2300))
     v.label("D01 pintu darurat", (10960, 5500), (13000, 6400))
     v.label("Atap uPVC 2 layer i=15°", (6000, 10000), (9000, 11800))
-    view_title(s, CX, gy - 4200, "TAMPAK SELATAN", "1 : 100", w=8000)
+    view_title(s, CX, gy - 5900, "TAMPAK SELATAN", "1 : 100", w=8000)
 
 
 # ===================================================================== potongan
@@ -330,7 +345,8 @@ def sec_AA(s: Sheet):
     # anotasi
     lv = [(M.FP_BOT, "DASAR PONDASI"), (0, "LT.1"), (M.B1_BOT, "BAWAH BALOK"), (M.FFL2, "LT.2"),
           (M.RING_TOP, "RING BALOK"), (M.RIDGE_TOP + M.ROOFING, "NOK")]
-    levels(v, 20300, lv)
+    levels(v, 20300, lv + [(M.ROAD, "JALAN ASPAL EKSISTING")])
+    road_datum(v, -2600, 20000, -2600)
     v.dim_chain([(19700, z) for z in (M.FP_TOP, 0, M.B1_BOT, M.SLAB_TOP, M.PLAFON, M.RING_TOP,
                                        M.RIDGE_TOP + M.ROOFING)], 0, vertical=True, total=False)
     v.dim_chain([(x, M.LK_BOT) for x in M.GX], -900, total=False)
@@ -410,6 +426,7 @@ def sec_BB(s: Sheet):
             v.line((y, M.RING_TOP + M.CHORD), (y, hb), "V-THIN")
     levels(v, -5400, [(0, "LT.1"), (M.FFL2, "LT.2"), (M.RING_TOP, "RING BALOK"),
                       (M.RIDGE_TOP + M.ROOFING, "NOK")], side=1)
+    road_datum(v, -5000, 17200, 17200, -5400)
     v.dim_chain([(16600, z) for z in (M.S1_BOT, 0, M.B1_BOT, M.SLAB_TOP, M.PLAFON, M.RING_TOP, rt + M.ROOFING)],
                 0, vertical=True, total=False)
     v.dim_chain([(y, M.LK_BOT) for y in M.GY], -900)

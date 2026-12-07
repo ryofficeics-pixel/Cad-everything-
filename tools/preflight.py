@@ -4,7 +4,7 @@
 
 Builds only those sheets (~10 s, no DWG), runs the QA gate on them (~5 s) and lists every finding that would
 block the full set, per sheet. Artefacts of a partial build are filtered out and said so: SHT-005 (sheet total vs
-layouts) and CRD-001 references to sheets that exist in the full set. Sheet previews for your own visual check:
+layouts), XSH-001 (set-wide title-block consistency) and CRD-001 references to sheets that exist in the full set. Sheet previews for your own visual check:
 <out>/qa/previews/*.png. Exit 1 if anything blocking is left. This is NOT a release check: run the full build +
 gate afterwards (tools/build_all.sh); it never authorises anything.
 """
@@ -47,7 +47,7 @@ def main(argv=None):
     block, skipped = [], 0
     for c in res["checks"]:
         for f in c["findings"]:
-            if c["rule"] == "SHT-005" or (c["rule"] == "CRD-001" and any(n in f["message"] for n in full)):
+            if c["rule"] in ("SHT-005", "XSH-001") or (c["rule"] == "CRD-001" and any(n in f["message"] for n in full)):
                 skipped += 1
                 continue
             g = R.gate(c["rule"]) if c["rule"] in R.by_id else "mandatory"

@@ -1,8 +1,8 @@
 {
- "build_id": "B-20261206T020637Z-2c7adb",
- "created_utc": "2026-12-06T02:06:37+00:00",
+ "build_id": "B-20261207T022707Z-664b99",
+ "created_utc": "2026-12-07T02:27:07+00:00",
  "git": {
-  "commit": "b7923bc9cc4647c763e4864d49f290d2b90dc961",
+  "commit": "31731395e20a0cb3cda2324c3c0f5c4a956ee8bd",
   "branch": "ccr-4e6ea193-bsn1p4",
   "source_dirty": false,
   "dirty_files": []
@@ -26,10 +26,10 @@
   "pkscad/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "pkscad/cleanup.py": "6e4f4cafbcea67d17d96689d6d59c8c5c0aa2cbfb07786249a17ef95bdb1496c",
   "pkscad/declutter.py": "55cc239a561c2c77487a491b3c0dc81e88ca9f42c4d83036d318613eb3cbbed3",
-  "pkscad/drawset.py": "d50f58552d6eb6084d1577833f2d6709758b54289ccba4e556ac701d83aadeba",
+  "pkscad/drawset.py": "bf05f74ac8f9b47168279eb2cc99896766bd2b7072675c144c2f95362c6d201c",
   "pkscad/logo_vector.py": "ef074a7f854b08dfa75ee091cd1ebd8646323f8c7468bf72600099c156faedf2",
   "pkscad/manifest.py": "de62176f25c06a0cd48231ee593bfa1fba0a83b94500a59dc2b5aaa9410c7edf",
-  "pkscad/model.py": "25e1bd47c587f7143f9e5c0bedb133ea862400c442204ca6adde4faf9373457b",
+  "pkscad/model.py": "60f8397ea981b8877f4c785a6492799a21a0a6b67c41a0095a265123c032453d",
   "pkscad/model3d.py": "0daf1a77c1c280c22dd11bff484acd44f691131a945bcc1c43e2ac123eb125d3",
   "pkscad/paper.py": "8be7524458bc9cc1c28addf01985e943394bf1352b2f2df51e695dde53a07fd5",
   "pkscad/people.py": "88a1bd59ee08b2802874f8bfba05042b7d43c16103d700a4d17d98444e731d6c",
@@ -38,7 +38,7 @@
   "pkscad/render_layouts.py": "d90686dcbd8af52841f359488d3e4acde584c2cbd547ea081f04be1336d7b582",
   "pkscad/render_pdf.py": "63c7b400b8c3e481819c960f5fc71e99ad8dd97bcd6b314cfa2909fe53898075",
   "pkscad/rework.py": "c6b88fd917302774511b3f52eaf05e5ede2033885199efd412fb893c5711b9ae",
-  "pkscad/sheets_arch.py": "f6676b22409458a4d800d64ceb8a04310cc345e51b5655f369cfb0f2ffde5cf2",
+  "pkscad/sheets_arch.py": "f17a55acd70fb7dae72d97e11b0907a0bc6185befa84761945c835630b565fb1",
   "pkscad/sheets_axo.py": "45dd8a8a28225a6ee410488e6c8b6989d4e278f9324bbadf20bb1689939284d9",
   "pkscad/sheets_detail.py": "359f52c428ace39ebc3434daf8230d2c644d4e0af49784c6a2963dd7f7dc6a9b",
   "pkscad/sheets_detail2.py": "f7f320a7b7e2c2c07ec153d9c0605d1cc3bc3cc4b96d3d13d8c962143fa4045d",
@@ -48,12 +48,12 @@
   "pkscad/views.py": "dbeabd0b5955b01bb82220384e01f0fed0510215235898c106310ee10fd8abc4"
  },
  "outputs_sha256": {
-  "output/PKS2-SET-REV00.dxf": "dab7a4a8c4176215b895cd8e7b9fda182fb69bff8e3aaf592c6bbe9bd80a5709",
-  "output/PKS2-SET-REV00.pdf": "4f23b9c8dd2819cb73a831274a437894697cc62d1f61e22068247b45ecd36219",
-  "output/PKS2-SET-REV00.dwg": "0b534bf605a2beead0efd95bdbe5ebcc209b14639d720f0b814d5d09cb669566",
+  "output/PKS2-SET-REV00.dxf": "0a20f77316ed303d01b9d49888cf2b7d4dc6acdbd6c675de4af3bcfda195ebe3",
+  "output/PKS2-SET-REV00.pdf": "9cc807a3f23cc5cf574101c21e06af46aa19d702beb78113e21ef6afc8130c39",
+  "output/PKS2-SET-REV00.dwg": "44c811786ab7159c9796920b4490383c0f901eaed2415bbe1a56348f1b48b04c",
   "output/PKS2-3D-REV00.obj": "f7cb932b03d9c1f14089ef79395d1af5b9ff8fd95dcd9eba65deab35d8c9d12d",
   "output/PKS2-3D-REV00.dae": "1075da1c1a06eb0d7ca8573d61d356a4e8c47a218229ab088127732666afce01",
-  "output/PKS2-3D-REV00.dxf": "f9a42127ae4f834b0e6a3fa96a29619f3ab8ea54ff70afd66f940d83a75e09a8"
+  "output/PKS2-3D-REV00.dxf": "b5edca8b92531308f63c86cc5fc06d11e4466302a4c9d62f8de7ef0a77ea79d5"
  },
  "sheets": [
   "PKS2-G-001",
@@ -93,7 +93,7 @@
   "log": [
    {
     "action": "explode_polyline",
-    "handle": "16EE",
+    "handle": "1708",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -133,10 +133,10 @@
     "before_sha256": "2e4c9c738376ec75241678f16e95f8b6bbfd0c250dc08983adca34357e64762c",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35B1",
-     "35B2",
-     "35B3",
-     "35B4"
+     "3643",
+     "3644",
+     "3645",
+     "3646"
     ],
     "segments": 4,
     "after_sha256": "691d60fd347026919fb32a39adb3bfccc45610b89fbfacab56655529284a38e0",
@@ -144,7 +144,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "16F2",
+    "handle": "170C",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -184,10 +184,10 @@
     "before_sha256": "fdc595337001ae57180b546bf240c535ad06c73ee484766db53375a0f20958e9",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35B5",
-     "35B6",
-     "35B7",
-     "35B8"
+     "3647",
+     "3648",
+     "3649",
+     "364A"
     ],
     "segments": 4,
     "after_sha256": "d04e82c90afb84ba7399540054f1e2dc205936314785ce8fbf1e52ace9299296",
@@ -195,7 +195,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "16F6",
+    "handle": "1710",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -235,10 +235,10 @@
     "before_sha256": "b80d981620006c07ddd8aae0964fb80df12ab556c3e3d95d1373fbf774de58fd",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35B9",
-     "35BA",
-     "35BB",
-     "35BC"
+     "364B",
+     "364C",
+     "364D",
+     "364E"
     ],
     "segments": 4,
     "after_sha256": "2d26e89ef11639b6f74c1379dbd0a0f7c66b1824e50c3a91945304ad6c89e8d0",
@@ -246,7 +246,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "16F9",
+    "handle": "1713",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -286,10 +286,10 @@
     "before_sha256": "330ab2dc506590b76573eb17bbde923e1c98faecec7ea9968435d1085cd8f4d0",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35BD",
-     "35BE",
-     "35BF",
-     "35C0"
+     "364F",
+     "3650",
+     "3651",
+     "3652"
     ],
     "segments": 4,
     "after_sha256": "9abcfe7feb803c689e1cb945ff9c9ff3b55cc698d29586c8759b162fa70b940a",
@@ -297,7 +297,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "1A72",
+    "handle": "1AD1",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -337,10 +337,10 @@
     "before_sha256": "8d01804cce91ed4d45792d89d7fb9593142c6b566f052bb68a5b2b188c053d4e",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35C1",
-     "35C2",
-     "35C3",
-     "35C4"
+     "3653",
+     "3654",
+     "3655",
+     "3656"
     ],
     "segments": 4,
     "after_sha256": "e4332304b7d99ccc618f62ee28a273a9b0ae9a096c07ac1fb4f7f8a36718e5f5",
@@ -348,7 +348,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "1A76",
+    "handle": "1AD5",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -388,10 +388,10 @@
     "before_sha256": "33909a07ffafce73f287fd2a75a7c1ed736df0885e3b0bb38383411df31c7e25",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35C5",
-     "35C6",
-     "35C7",
-     "35C8"
+     "3657",
+     "3658",
+     "3659",
+     "365A"
     ],
     "segments": 4,
     "after_sha256": "e34246e7ee2e4936bc497b5515406e100778977c4c6940b4de71fb43972f85fc",
@@ -399,7 +399,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "1C3C",
+    "handle": "1CB2",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -439,10 +439,10 @@
     "before_sha256": "c49d8574640ccc2fa7cedea50c2875cc33ab284e791638fe498ebf3ec186a7a4",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35C9",
-     "35CA",
-     "35CB",
-     "35CC"
+     "365B",
+     "365C",
+     "365D",
+     "365E"
     ],
     "segments": 4,
     "after_sha256": "106c2936435747d9fb6bef7e036d001ab7e4dddece1467f156fb94a1cc6a224d",
@@ -450,7 +450,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "1C3E",
+    "handle": "1CB4",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -490,10 +490,10 @@
     "before_sha256": "a000fb050ced6f12972c746deeaaf837b1e06a48cd6b192839d2b3ba2a0d5057",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35CD",
-     "35CE",
-     "35CF",
-     "35D0"
+     "365F",
+     "3660",
+     "3661",
+     "3662"
     ],
     "segments": 4,
     "after_sha256": "c8e2be8aa31946b3d69c7c259564226a8460965def08becebef6a4696e8e6a81",
@@ -501,7 +501,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "1C40",
+    "handle": "1CB6",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -541,10 +541,10 @@
     "before_sha256": "387ce336db03d5f68f033a7901cd66f117bb0fa03036e07072557534040264a8",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35D1",
-     "35D2",
-     "35D3",
-     "35D4"
+     "3663",
+     "3664",
+     "3665",
+     "3666"
     ],
     "segments": 4,
     "after_sha256": "811d8f94611ac7c1802626a3ef7ba81ef7017a18f9fa61f9355c15e277617e4d",
@@ -552,7 +552,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "1C44",
+    "handle": "1CBA",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -592,10 +592,10 @@
     "before_sha256": "2d4dada90081f3d5c3c2c8fdc456a1925fcfc15bb873a6f0f474547050a5acf2",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35D5",
-     "35D6",
-     "35D7",
-     "35D8"
+     "3667",
+     "3668",
+     "3669",
+     "366A"
     ],
     "segments": 4,
     "after_sha256": "a4bd953d56c4b6f3db5f3d64401572545a9457ce98c7d7538a70857a61571550",
@@ -603,7 +603,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "1C46",
+    "handle": "1CBC",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -643,10 +643,10 @@
     "before_sha256": "94d4a783e50635020547ceb9ea7f47c23e564af4b32bb5673341f98fb3eeff76",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35D9",
-     "35DA",
-     "35DB",
-     "35DC"
+     "366B",
+     "366C",
+     "366D",
+     "366E"
     ],
     "segments": 4,
     "after_sha256": "c0d74cba1e63ab9db20ad89d07348e300cf6dc044062b77467508f369753854d",
@@ -654,7 +654,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "1C48",
+    "handle": "1CBE",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -694,10 +694,10 @@
     "before_sha256": "8de269f1a570b85f0dab9e9b520af851a2aedc348b02275092b02989663e18e1",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35DD",
-     "35DE",
-     "35DF",
-     "35E0"
+     "366F",
+     "3670",
+     "3671",
+     "3672"
     ],
     "segments": 4,
     "after_sha256": "19bc12b3594df465baec82f9557a5f5b33bdd772db3bf5c7e9a4110e3983cac5",
@@ -705,7 +705,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "1E0C",
+    "handle": "1E99",
     "type": "LWPOLYLINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -745,10 +745,10 @@
     "before_sha256": "c674dd81e35fd9d160da1d6bf065dfcf701d486df02acadaa759ea99f64c4143",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35E1",
-     "35E2",
-     "35E3",
-     "35E4"
+     "3673",
+     "3674",
+     "3675",
+     "3676"
     ],
     "segments": 4,
     "after_sha256": "c476089f40b92f33741b75684eebca89c113ae367336066fb422be899b0b65ff",
@@ -756,7 +756,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "1E94",
+    "handle": "1F21",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -796,10 +796,10 @@
     "before_sha256": "a6df3f1e85ee7e13c8f1713c9cdaf906b6f544dc512782584d9f46ab3a0d9f2e",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35E5",
-     "35E6",
-     "35E7",
-     "35E8"
+     "3677",
+     "3678",
+     "3679",
+     "367A"
     ],
     "segments": 4,
     "after_sha256": "0b0288aa9dcab521bb42f370a6c0591c74aceb6e78ccd13008fba6e6c65d29dc",
@@ -807,7 +807,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "20DB",
+    "handle": "2168",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -847,10 +847,10 @@
     "before_sha256": "ce0dd286092501e4035512b0af77e10f318000cd9428c9959198b058e23c2945",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35E9",
-     "35EA",
-     "35EB",
-     "35EC"
+     "367B",
+     "367C",
+     "367D",
+     "367E"
     ],
     "segments": 4,
     "after_sha256": "841492e04956a7eb23547f637e59818e31e91bb5098bb438b6e80166bc71427f",
@@ -858,7 +858,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "20DE",
+    "handle": "216B",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -898,10 +898,10 @@
     "before_sha256": "8b51b5d6a4caec827ec430ce944de00f80860bfe348c82be2c63b24443afbb9b",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35ED",
-     "35EE",
-     "35EF",
-     "35F0"
+     "367F",
+     "3680",
+     "3681",
+     "3682"
     ],
     "segments": 4,
     "after_sha256": "3fb416564b1952ccdf7506e96ef57b2aefd4b4de7924f41f7a02681af4726d11",
@@ -909,7 +909,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "20E0",
+    "handle": "216D",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -949,10 +949,10 @@
     "before_sha256": "6814e72288ddba00a9481f628f477715621f71651de19629fde95ac2669df11a",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35F1",
-     "35F2",
-     "35F3",
-     "35F4"
+     "3683",
+     "3684",
+     "3685",
+     "3686"
     ],
     "segments": 4,
     "after_sha256": "08e259d087f0bd36ffae68fcbb0d8d9bed1c30d2b7627c29bb499b0630ad59c3",
@@ -960,7 +960,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "20E2",
+    "handle": "216F",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -1000,10 +1000,10 @@
     "before_sha256": "999e40739d63ca1ca3df101a002b52de7d741d2499383fff5ff7a9eccf9c1ec6",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35F5",
-     "35F6",
-     "35F7",
-     "35F8"
+     "3687",
+     "3688",
+     "3689",
+     "368A"
     ],
     "segments": 4,
     "after_sha256": "64f52118431fde13b65cff59a3f38e337938150ff9d6cb8c9bcc132a96dc6bef",
@@ -1011,7 +1011,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "219A",
+    "handle": "2227",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -1051,10 +1051,10 @@
     "before_sha256": "6c75e6caad4539f26a6226158d31ba0d11dce9c26fa3dfeff693745614875abd",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35F9",
-     "35FA",
-     "35FB",
-     "35FC"
+     "368B",
+     "368C",
+     "368D",
+     "368E"
     ],
     "segments": 4,
     "after_sha256": "fd76659158acc0e533202f335e3241dcb6f0ad502eabbc02d351736d665ccd24",
@@ -1062,7 +1062,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "21C0",
+    "handle": "224D",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -1102,10 +1102,10 @@
     "before_sha256": "ffd710612c750a23eb08d1546f6891fe24c6d84307d505399cb4eea069395036",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "35FD",
-     "35FE",
-     "35FF",
-     "3600"
+     "368F",
+     "3690",
+     "3691",
+     "3692"
     ],
     "segments": 4,
     "after_sha256": "376bf4ab9da729a19c24543e967f42cef0058557b4b967f9048fc05f5386d04a",
@@ -1113,7 +1113,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "2225",
+    "handle": "22B2",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -1153,10 +1153,10 @@
     "before_sha256": "e4987c488f505140f9a2648e4cf7ae6aca68ee3d7ddd65f1a0dc1e97ac535e4a",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3601",
-     "3602",
-     "3603",
-     "3604"
+     "3693",
+     "3694",
+     "3695",
+     "3696"
     ],
     "segments": 4,
     "after_sha256": "fe8b668f77989673e99710d5f0b26c5ba193f44ddcdd01cf1d15d3861176f3a3",
@@ -1164,7 +1164,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "2229",
+    "handle": "22B6",
     "type": "LWPOLYLINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -1204,10 +1204,10 @@
     "before_sha256": "68190913b4f02b01f52bd8e7d0a15816333b52e5f5efd7d3fe7ab6a988ad27ae",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3605",
-     "3606",
-     "3607",
-     "3608"
+     "3697",
+     "3698",
+     "3699",
+     "369A"
     ],
     "segments": 4,
     "after_sha256": "2bdabe726c0e1c4a3e9e36679adc31ede80583a6d156687393c372f2500346b1",
@@ -1215,7 +1215,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "226B",
+    "handle": "22F8",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -1255,10 +1255,10 @@
     "before_sha256": "f2c6562fe7a1a03becbbb1b029bc8659f2253ca34b7dda102235b5f33357a791",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3609",
-     "360A",
-     "360B",
-     "360C"
+     "369B",
+     "369C",
+     "369D",
+     "369E"
     ],
     "segments": 4,
     "after_sha256": "f3b40dca1d64a8429a9225955e5b2463ef36848197f442caa694c626b625a809",
@@ -1266,7 +1266,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "2338",
+    "handle": "23C5",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -1306,10 +1306,10 @@
     "before_sha256": "8b0c75df7a63530cfdf2536f6ef664fffe203ee2d9e018647ba4dd8a05298116",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "360D",
-     "360E",
-     "360F",
-     "3610"
+     "369F",
+     "36A0",
+     "36A1",
+     "36A2"
     ],
     "segments": 4,
     "after_sha256": "ace06cfe9964d8c84b20a31ca30c3f0960bde86d3ba2acffe4241f241852fe85",
@@ -1317,7 +1317,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "23E4",
+    "handle": "2471",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -1357,10 +1357,10 @@
     "before_sha256": "2c24a7da2774d6fc5189433f7bfb065ac1f595265b18609fd791cbf21b0b49b2",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3611",
-     "3612",
-     "3613",
-     "3614"
+     "36A3",
+     "36A4",
+     "36A5",
+     "36A6"
     ],
     "segments": 4,
     "after_sha256": "8d879a94f3d90bf5fc73caea26985feaf541ba69b7eae8714010d3644e23b951",
@@ -1368,7 +1368,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "2454",
+    "handle": "24E1",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -1408,10 +1408,10 @@
     "before_sha256": "fd8a5be60fc8cec3eae8bdcc3054d5fb9f470dfde103ae67f3eb1662c6cc01bb",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3615",
-     "3616",
-     "3617",
-     "3618"
+     "36A7",
+     "36A8",
+     "36A9",
+     "36AA"
     ],
     "segments": 4,
     "after_sha256": "6ca1b2304bbddf010fc1a87bd7658d7f4094111a8e9afe2b3c164382a1a65d10",
@@ -1419,7 +1419,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "2520",
+    "handle": "25AD",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -1445,7 +1445,7 @@
     "before_sha256": "fa1a170316c6aa07439e74465ad9d6471e13d9f39ef8764f86b0b543f38517bf",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3619"
+     "36AB"
     ],
     "segments": 1,
     "after_sha256": "f7eeaa43b11d77cdf739ecd876b8c6f7455ced4da13904fa88ccc37e2dbd2c9f",
@@ -1453,7 +1453,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "2541",
+    "handle": "25CE",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -1479,7 +1479,7 @@
     "before_sha256": "8e20f80957760cb5d81ed2f6ebabfd6736edb5d177cef2dd3cb8d2566eae6550",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "361A"
+     "36AC"
     ],
     "segments": 1,
     "after_sha256": "32c82916932397f1716a41db899576505b16766664f87abb0604fb1afaf5c3d7",
@@ -1487,7 +1487,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "255B",
+    "handle": "25E8",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -1513,7 +1513,7 @@
     "before_sha256": "0fd9eebe3ae7d0e8ba3e1aed43ef5febc2bb45070cfb27a89e6cc7ed4963ede8",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "361B"
+     "36AD"
     ],
     "segments": 1,
     "after_sha256": "4e6088a534111ecdbe31f4240e9303fc747aa4938bb4ae24ba4b583c599b0455",
@@ -1521,7 +1521,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "2992",
+    "handle": "2A24",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -1561,10 +1561,10 @@
     "before_sha256": "1182ee003127eedba5f0037034eb34c47bd1c16c06bfe76862ea5a5958e66ae8",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "361C",
-     "361D",
-     "361E",
-     "361F"
+     "36AE",
+     "36AF",
+     "36B0",
+     "36B1"
     ],
     "segments": 4,
     "after_sha256": "15b84014514c213a72b42c4685d07ab9308387cd29e6a33d643617ef15743c4d",
@@ -1572,7 +1572,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "29A0",
+    "handle": "2A32",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -1612,10 +1612,10 @@
     "before_sha256": "a234de23c93e599c1c4313800283962d777ee64851a1a0568be118ebadba2172",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3620",
-     "3621",
-     "3622",
-     "3623"
+     "36B2",
+     "36B3",
+     "36B4",
+     "36B5"
     ],
     "segments": 4,
     "after_sha256": "5ef3030b038a8f3f9af3cb12b9fa0e83b38d0abac7d7cb1c55fec509f285a6c0",
@@ -1623,7 +1623,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "2E79",
+    "handle": "2F0B",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -1663,10 +1663,10 @@
     "before_sha256": "fcaee9da4bfff5eabb3826ee19da0de689f5fbdf7f9c400eba33408295a42bac",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3624",
-     "3625",
-     "3626",
-     "3627"
+     "36B6",
+     "36B7",
+     "36B8",
+     "36B9"
     ],
     "segments": 4,
     "after_sha256": "1286bdb7d9ae2a5ec9b6cf00c8f942481ef79ea3c4f49e3fc990020a869ad839",
@@ -1674,7 +1674,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "2F80",
+    "handle": "3012",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -1714,10 +1714,10 @@
     "before_sha256": "0372200b0751fe9cf09280ab67143762d069264f118f147d214481bda17f7c90",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3628",
-     "3629",
-     "362A",
-     "362B"
+     "36BA",
+     "36BB",
+     "36BC",
+     "36BD"
     ],
     "segments": 4,
     "after_sha256": "3737dfabf1de64d868cd0e7eb636811807819192569491abb2fcea03dcccfb23",
@@ -1725,7 +1725,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "3063",
+    "handle": "30F5",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -1765,10 +1765,10 @@
     "before_sha256": "50d3aa1ce1be0ef855d55ed3e9bf22ba02c5897a220a9071683f7ae1668d00af",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "362C",
-     "362D",
-     "362E",
-     "362F"
+     "36BE",
+     "36BF",
+     "36C0",
+     "36C1"
     ],
     "segments": 4,
     "after_sha256": "7d81ddcf2773ced073dbaee322060d79be96196289f0a8594b81a4b8518b7e58",
@@ -1776,7 +1776,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "30A3",
+    "handle": "3135",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -1816,10 +1816,10 @@
     "before_sha256": "effe62827a7c0841a8b380611172b0536ede3ce235ab8dcbbf6c353d21c225e7",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3630",
-     "3631",
-     "3632",
-     "3633"
+     "36C2",
+     "36C3",
+     "36C4",
+     "36C5"
     ],
     "segments": 4,
     "after_sha256": "d995d8a1ea566daf98f0e8fec67beb23336f7e88f590362379b32963a0e29792",
@@ -1827,7 +1827,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "EA0",
+    "handle": "EA3",
     "type": "LWPOLYLINE",
     "layer": "A-WALL-CUT",
     "linetype": "BYLAYER",
@@ -1867,10 +1867,10 @@
     "before_sha256": "2dc6fc32830bd82a7daaed6c3292d073505886917b97676642a7e28d1959b680",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3634",
-     "3635",
-     "3636",
-     "3637"
+     "36C6",
+     "36C7",
+     "36C8",
+     "36C9"
     ],
     "segments": 4,
     "after_sha256": "2fb2e23467104ef8862083c15beb1a565d1468c01f4ae87fec6e382b4757f7d7",
@@ -1878,7 +1878,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "ECD",
+    "handle": "ED0",
     "type": "LWPOLYLINE",
     "layer": "A-WALL-CUT",
     "linetype": "BYLAYER",
@@ -1918,10 +1918,10 @@
     "before_sha256": "17e15d50a8f9ce76d0e32dc0e449c3da076b486114af19858255e138f5cc9326",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3638",
-     "3639",
-     "363A",
-     "363B"
+     "36CA",
+     "36CB",
+     "36CC",
+     "36CD"
     ],
     "segments": 4,
     "after_sha256": "d97cb981839bec7f659749617ca97e8d3b2dfcd2fd56ee505499dd4dc8a717cf",
@@ -1929,7 +1929,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "15B3",
+    "handle": "15B6",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -1950,7 +1950,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "15D0",
+    "handle": "15D3",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -1971,7 +1971,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "170E",
+    "handle": "1728",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -1992,7 +1992,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "172B",
+    "handle": "1745",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -2013,7 +2013,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "183D",
+    "handle": "186E",
     "type": "LINE",
     "layer": "A-ROOF",
     "linetype": "BYLAYER",
@@ -2034,7 +2034,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1862",
+    "handle": "1893",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -2055,7 +2055,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1863",
+    "handle": "1894",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -2076,7 +2076,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1866",
+    "handle": "1897",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -2097,7 +2097,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "196A",
+    "handle": "19B2",
     "type": "LINE",
     "layer": "A-ROOF",
     "linetype": "BYLAYER",
@@ -2118,7 +2118,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1993",
+    "handle": "19DB",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -2139,7 +2139,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1994",
+    "handle": "19DC",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -2160,7 +2160,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1997",
+    "handle": "19DF",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -2181,7 +2181,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1A6E",
+    "handle": "1ACD",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2202,7 +2202,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1A8C",
+    "handle": "1AEB",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2223,7 +2223,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1C60",
+    "handle": "1CD6",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2244,7 +2244,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1F3A",
+    "handle": "1FC7",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -2265,7 +2265,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1F3B",
+    "handle": "1FC8",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -2286,7 +2286,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "1F3E",
+    "handle": "1FCB",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -2307,7 +2307,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35B1",
+    "handle": "3643",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2328,7 +2328,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35B5",
+    "handle": "3647",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2349,7 +2349,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35B9",
+    "handle": "364B",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2370,7 +2370,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35C0",
+    "handle": "3652",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2391,7 +2391,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35C1",
+    "handle": "3653",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2412,7 +2412,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35C5",
+    "handle": "3657",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2433,7 +2433,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35C9",
+    "handle": "365B",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2454,7 +2454,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35CD",
+    "handle": "365F",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2475,7 +2475,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35D1",
+    "handle": "3663",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2496,7 +2496,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35D5",
+    "handle": "3667",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2517,7 +2517,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35D9",
+    "handle": "366B",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2538,7 +2538,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35DD",
+    "handle": "366F",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2559,7 +2559,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35E4",
+    "handle": "3676",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -2580,7 +2580,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35E5",
+    "handle": "3677",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2601,7 +2601,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35E9",
+    "handle": "367B",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2622,7 +2622,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35ED",
+    "handle": "367F",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2643,7 +2643,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35F1",
+    "handle": "3683",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2664,7 +2664,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35F5",
+    "handle": "3687",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2685,7 +2685,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35F9",
+    "handle": "368B",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2706,7 +2706,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "35FF",
+    "handle": "3691",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2727,7 +2727,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3601",
+    "handle": "3693",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2748,7 +2748,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3607",
+    "handle": "3699",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -2769,7 +2769,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3609",
+    "handle": "369B",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2790,7 +2790,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3610",
+    "handle": "36A2",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2811,7 +2811,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3613",
+    "handle": "36A5",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2832,7 +2832,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3618",
+    "handle": "36AA",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2853,7 +2853,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3619",
+    "handle": "36AB",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2874,7 +2874,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "361A",
+    "handle": "36AC",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2895,7 +2895,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "361B",
+    "handle": "36AD",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2916,7 +2916,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "361C",
+    "handle": "36AE",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2937,7 +2937,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "361D",
+    "handle": "36AF",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2958,7 +2958,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "361E",
+    "handle": "36B0",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2979,7 +2979,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "361F",
+    "handle": "36B1",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3000,7 +3000,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3620",
+    "handle": "36B2",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3021,7 +3021,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3621",
+    "handle": "36B3",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3042,7 +3042,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3622",
+    "handle": "36B4",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3063,7 +3063,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3623",
+    "handle": "36B5",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3084,7 +3084,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3625",
+    "handle": "36B7",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3105,7 +3105,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3627",
+    "handle": "36B9",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3126,7 +3126,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "362A",
+    "handle": "36BC",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3147,7 +3147,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "362C",
+    "handle": "36BE",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3168,7 +3168,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3630",
+    "handle": "36C2",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -3189,7 +3189,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3637",
+    "handle": "36C9",
     "type": "LINE",
     "layer": "A-WALL-CUT",
     "linetype": "BYLAYER",
@@ -3210,7 +3210,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "363B",
+    "handle": "36CD",
     "type": "LINE",
     "layer": "A-WALL-CUT",
     "linetype": "BYLAYER",
@@ -3319,5 +3319,5 @@
  "cleanup": true,
  "only": null,
  "dwg": "produced by cadcraft-cli 0.21.0 (dev) (DXF->DWG; not verified in a native CAD application)",
- "seconds": 184.2
+ "seconds": 184.6
 }

@@ -1,8 +1,8 @@
 {
- "run_id": "QA-20261206T020716-3a1094",
- "started_utc": "2026-12-06T02:07:16+00:00",
+ "run_id": "QA-20261207T022708-8f43c7",
+ "started_utc": "2026-12-07T02:27:08+00:00",
  "git": {
-  "commit": "b7923bc9cc4647c763e4864d49f290d2b90dc961",
+  "commit": "31731395e20a0cb3cda2324c3c0f5c4a956ee8bd",
   "branch": "ccr-4e6ea193-bsn1p4",
   "source_dirty": false,
   "dirty_files": []
@@ -22,7 +22,7 @@
   "CAD_LAYER_STANDARD.yaml": "03ef35c37d951e2fd9211049eaf992bdf0e91715d2fd95af091b985ddda10a01",
   "CAD_DIMENSION_RULES.yaml": "76e2b73daef26f898b92fa39afd8c4ee03090ac58bc09f93269d8173c09bdb4d"
  },
- "build_id": "B-20261206T020637Z-2c7adb",
+ "build_id": "B-20261207T022707Z-664b99",
  "build_link": "PASS (files under test are the build's outputs)",
  "integrity": {
   "dwg_roundtrip": "PASS",
@@ -35,7 +35,7 @@
   "build_set": [],
   "origin": "local",
   "official": false,
-  "build_commit": "b7923bc9cc4647c763e4864d49f290d2b90dc961"
+  "build_commit": "31731395e20a0cb3cda2324c3c0f5c4a956ee8bd"
  },
  "release_blockers": [
   "HUM-004 not satisfied (no valid signed approval)",
@@ -66,7 +66,7 @@
    },
    {
     "rule": "GEO-002",
-    "findings": 291
+    "findings": 292
    },
    {
     "rule": "DIM-002",
@@ -308,11 +308,11 @@
    "note": "30 layouts, 37 layers, entity counts preserved",
    "dxf": {
     "layouts": 30,
-    "entities": 7391
+    "entities": 7453
    },
    "dwg_readback": {
     "layouts": 30,
-    "entities": 7391
+    "entities": 7453
    }
   },
   "native_cad": "NOT_CHECKED: no AutoCAD/BricsCAD here (NAT-001 needs a signed human disposition)"
@@ -435,7 +435,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 15,
+   "LOW": 16,
    "INFO": 2,
    "auto_status": "PASS, LOW open",
    "human_visual_review": "PENDING (HUM-004 signed review required)",
@@ -445,7 +445,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 17,
+   "LOW": 18,
    "INFO": 0,
    "auto_status": "PASS, LOW open",
    "human_visual_review": "PENDING (HUM-004 signed review required)",
@@ -565,7 +565,7 @@
    "CRITICAL": 0,
    "HIGH": 0,
    "MEDIUM": 0,
-   "LOW": 28,
+   "LOW": 27,
    "INFO": 0,
    "auto_status": "PASS, LOW open",
    "human_visual_review": "PENDING (HUM-004 signed review required)",
@@ -659,10 +659,10 @@
    "INFO": 3
   }
  },
- "finding_count": 442,
+ "finding_count": 443,
  "file": "output/PKS2-SET-REV00.dxf",
  "pdf": "output/PKS2-SET-REV00.pdf",
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "target": "IFA",
  "verdict": "CONDITIONAL PASS",
  "hardcore_visual_audit": "PASS",
@@ -674,15 +674,15 @@
   "CRITICAL": 0,
   "HIGH": 0,
   "MEDIUM": 0,
-  "LOW": 393,
+  "LOW": 394,
   "INFO": 49
  },
  "source_hashes": {
-  "output/PKS2-SET-REV00.dxf": "dab7a4a8c4176215b895cd8e7b9fda182fb69bff8e3aaf592c6bbe9bd80a5709",
-  "output/PKS2-SET-REV00.pdf": "4f23b9c8dd2819cb73a831274a437894697cc62d1f61e22068247b45ecd36219"
+  "output/PKS2-SET-REV00.dxf": "0a20f77316ed303d01b9d49888cf2b7d4dc6acdbd6c675de4af3bcfda195ebe3",
+  "output/PKS2-SET-REV00.pdf": "9cc807a3f23cc5cf574101c21e06af46aa19d702beb78113e21ef6afc8130c39"
  },
  "source_unchanged": true,
- "seconds": 32.6,
+ "seconds": 32.5,
  "evidence_images": {},
  "disclaimer": "PASS does not equal engineering approval. IFC release requires authorized human technical approval (ICS-ENG-CAD-STD-001 \u00a723 Level 2 + Level 3).",
  "checks": [
@@ -878,9 +878,9 @@
      "rule": "LAY-004",
      "severity": "LOW",
      "message": "155 entities with explicit color in Model (layers A-HATCH, X-BASE)",
-     "evidence": "first #11D4 HATCH color=7",
+     "evidence": "first #11D7 HATCH color=7",
      "layout": "Model",
-     "handle": "11D4",
+     "handle": "11D7",
      "xy": null,
      "space": "model",
      "bbox": null,
@@ -946,7 +946,7 @@
    "module": "CAD_LINT",
    "method": "deterministic",
    "status": "PASS",
-   "note": "2427 printed text instances",
+   "note": "2471 printed text instances",
    "findings": []
   },
   {
@@ -1046,7 +1046,7 @@
    "module": "CAD_LINT",
    "method": "deterministic",
    "status": "PASS",
-   "note": "221 dimensions",
+   "note": "227 dimensions",
    "findings": []
   },
   {
@@ -1073,7 +1073,7 @@
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
    "status": "FAIL",
-   "note": "5718 segments scanned",
+   "note": "5748 segments scanned",
    "findings": [
     {
      "rule": "GEO-003",
@@ -1102,7 +1102,7 @@
      "message": "zero-length segment on A-VIS [PKS2-A-203]",
      "evidence": "start=end=(8009429.0,2100.0)",
      "layout": "Model",
-     "handle": "1850",
+     "handle": "1881",
      "xy": [
       8009429.0,
       2100.0
@@ -1123,7 +1123,7 @@
      "message": "zero-length segment on A-VIS [PKS2-A-203]",
      "evidence": "start=end=(8013729.0,4200.0)",
      "layout": "Model",
-     "handle": "1858",
+     "handle": "1889",
      "xy": [
       8013729.0,
       4200.0
@@ -1144,7 +1144,7 @@
      "message": "zero-length segment on A-VIS [PKS2-A-204]",
      "evidence": "start=end=(8994350.0,2100.0)",
      "layout": "Model",
-     "handle": "1981",
+     "handle": "19C9",
      "xy": [
       8994350.0,
       2100.0
@@ -1165,7 +1165,7 @@
      "message": "zero-length segment on A-VIS [PKS2-A-204]",
      "evidence": "start=end=(8990050.0,4200.0)",
      "layout": "Model",
-     "handle": "1989",
+     "handle": "19D1",
      "xy": [
       8990050.0,
       4200.0
@@ -1186,7 +1186,7 @@
      "message": "zero-length segment on A-VIS [PKS2-A-501]",
      "evidence": "start=end=(13005650.0,2100.0)",
      "layout": "Model",
-     "handle": "1F28",
+     "handle": "1FB5",
      "xy": [
       13005650.0,
       2100.0
@@ -1207,7 +1207,7 @@
      "message": "zero-length segment on A-VIS [PKS2-A-501]",
      "evidence": "start=end=(13009950.0,4200.0)",
      "layout": "Model",
-     "handle": "1F30",
+     "handle": "1FBD",
      "xy": [
       13009950.0,
       4200.0
@@ -1228,7 +1228,7 @@
      "message": "zero-length segment on A-VIS [PKS2-A-601]",
      "evidence": "start=end=(16989037.0,2918.1)",
      "layout": "Model",
-     "handle": "255E",
+     "handle": "25EB",
      "xy": [
       16989037.0,
       2918.1
@@ -1249,7 +1249,7 @@
      "message": "zero-length segment on A-VIS [PKS2-A-601]",
      "evidence": "start=end=(17000000.0,3547.8)",
      "layout": "Model",
-     "handle": "2626",
+     "handle": "26B3",
      "xy": [
       17000000.0,
       3547.8
@@ -1270,7 +1270,7 @@
      "message": "zero-length segment on S-REBAR [PKS2-S-505]",
      "evidence": "start=end=(25120330.0,60.0)",
      "layout": "Model",
-     "handle": "31DF",
+     "handle": "3271",
      "xy": [
       25120330.0,
       60.0
@@ -1350,9 +1350,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-ROOF', 'BYLAYER')\"]",
-     "evidence": "handles ['118B', '1189'] endpoints (3010000,-4000)-(3010000,15600)",
+     "evidence": "handles ['118E', '118C'] endpoints (3010000,-4000)-(3010000,15600)",
      "layout": "Model",
-     "handle": "118B",
+     "handle": "118E",
      "xy": [
       3010000.0,
       -4000.0
@@ -1371,9 +1371,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1A78', '1A77'] endpoints (10000200,8000)-(10017250,8000)",
+     "evidence": "handles ['1AD7', '1AD6'] endpoints (10000200,8000)-(10017250,8000)",
      "layout": "Model",
-     "handle": "1A78",
+     "handle": "1AD7",
      "xy": [
       10000200.0,
       8000.0
@@ -1392,9 +1392,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1A79', '1A77'] endpoints (10000200,4200)-(10017250,4200)",
+     "evidence": "handles ['1AD8', '1AD6'] endpoints (10000200,4200)-(10017250,4200)",
      "layout": "Model",
-     "handle": "1A79",
+     "handle": "1AD8",
      "xy": [
       10000200.0,
       4200.0
@@ -1413,9 +1413,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1ADA', '1ADB'] endpoints (10017410,4200)-(10018410,4200)",
+     "evidence": "handles ['1B39', '1B3A'] endpoints (10017410,4200)-(10018410,4200)",
      "layout": "Model",
-     "handle": "1ADA",
+     "handle": "1B39",
      "xy": [
       10017410.0,
       4200.0
@@ -1434,9 +1434,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1C4C', '1C4B'] endpoints (10984846,8000)-(10999696,8000)",
+     "evidence": "handles ['1CC2', '1CC1'] endpoints (10984846,8000)-(10999696,8000)",
      "layout": "Model",
-     "handle": "1C4C",
+     "handle": "1CC2",
      "xy": [
       10984846.0,
       8000.0
@@ -1455,9 +1455,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1C4D', '1C4B'] endpoints (10984846,4200)-(10999696,4200)",
+     "evidence": "handles ['1CC3', '1CC1'] endpoints (10984846,4200)-(10999696,4200)",
      "layout": "Model",
-     "handle": "1C4D",
+     "handle": "1CC3",
      "xy": [
       10984846.0,
       4200.0
@@ -1476,9 +1476,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1FFB', '1FFA'] endpoints (13122350,-500)-(13122350,500)",
+     "evidence": "handles ['2088', '2087'] endpoints (13122350,-500)-(13122350,500)",
      "layout": "Model",
-     "handle": "1FFB",
+     "handle": "2088",
      "xy": [
       13122350.0,
       -500.0
@@ -1497,9 +1497,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['2006', '2013'] endpoints (13125650,-500)-(13125650,500)",
+     "evidence": "handles ['2093', '20A0'] endpoints (13125650,-500)-(13125650,500)",
      "layout": "Model",
-     "handle": "2006",
+     "handle": "2093",
      "xy": [
       13125650.0,
       -500.0
@@ -1518,9 +1518,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['2007', '2014'] endpoints (13126650,-500)-(13126650,500)",
+     "evidence": "handles ['2094', '20A1'] endpoints (13126650,-500)-(13126650,500)",
      "layout": "Model",
-     "handle": "2007",
+     "handle": "2094",
      "xy": [
       13126650.0,
       -500.0
@@ -1539,9 +1539,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['2012', '2015'] endpoints (13129950,-500)-(13129950,500)",
+     "evidence": "handles ['209F', '20A2'] endpoints (13129950,-500)-(13129950,500)",
      "layout": "Model",
-     "handle": "2012",
+     "handle": "209F",
      "xy": [
       13129950.0,
       -500.0
@@ -1560,9 +1560,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['232C', '360D'] endpoints (15360000,0)-(15361200,0)",
+     "evidence": "handles ['23B9', '369F'] endpoints (15360000,0)-(15361200,0)",
      "layout": "Model",
-     "handle": "232C",
+     "handle": "23B9",
      "xy": [
       15360000.0,
       0.0
@@ -1581,9 +1581,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-HID', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['35B2', '16FC'] endpoints (7004675,4150)-(7004675,8200)",
+     "evidence": "handles ['3644', '1716'] endpoints (7004675,4150)-(7004675,8200)",
      "layout": "Model",
-     "handle": "35B2",
+     "handle": "3644",
      "xy": [
       7004675.0,
       4150.0
@@ -1602,9 +1602,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-HID', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['35B8', '16FC'] endpoints (7005850,4150)-(7005850,8200)",
+     "evidence": "handles ['364A', '1716'] endpoints (7005850,4150)-(7005850,8200)",
      "layout": "Model",
-     "handle": "35B8",
+     "handle": "364A",
      "xy": [
       7005850.0,
       4150.0
@@ -1623,9 +1623,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['35E2', '1E0A'] endpoints (12361177,0)-(12361177,2270)",
+     "evidence": "handles ['3674', '1E97'] endpoints (12361177,0)-(12361177,2270)",
      "layout": "Model",
-     "handle": "35E2",
+     "handle": "3674",
      "xy": [
       12361177.0,
       0.0
@@ -1644,9 +1644,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['35E6', '1E97'] endpoints (12600125,-40)-(12600125,-10)",
+     "evidence": "handles ['3678', '1F24'] endpoints (12600125,-40)-(12600125,-10)",
      "layout": "Model",
-     "handle": "35E6",
+     "handle": "3678",
      "xy": [
       12600125.0,
       -40.0
@@ -1665,9 +1665,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['360A', '226E'] endpoints (15120125,-40)-(15120125,-10)",
+     "evidence": "handles ['369C', '22FB'] endpoints (15120125,-40)-(15120125,-10)",
      "layout": "Model",
-     "handle": "360A",
+     "handle": "369C",
      "xy": [
       15120125.0,
       -40.0
@@ -1686,9 +1686,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-ROOF', 'BYLAYER')\", \"('E-CABLE', 'BYLAYER')\"]",
-     "evidence": "handles ['118A', '11F6'] endpoints (3010000,15600)-(3017800,15600)",
+     "evidence": "handles ['118D', '11F9'] endpoints (3010000,15600)-(3017800,15600)",
      "layout": "Model",
-     "handle": "118A",
+     "handle": "118D",
      "xy": [
       3010000.0,
       15600.0
@@ -1707,9 +1707,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['194E', '194F'] endpoints (9002846,4150)-(9002846,8200)",
+     "evidence": "handles ['1996', '1997'] endpoints (9002846,4150)-(9002846,8200)",
      "layout": "Model",
-     "handle": "194E",
+     "handle": "1996",
      "xy": [
       9002846.0,
       4150.0
@@ -1728,9 +1728,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1A4B', '1A4D'] endpoints (9999825,-50)-(10017375,-50)",
+     "evidence": "handles ['1AAA', '1AAC'] endpoints (9999825,-50)-(10017375,-50)",
      "layout": "Model",
-     "handle": "1A4B",
+     "handle": "1AAA",
      "xy": [
       9999825.0,
       -50.0
@@ -1749,9 +1749,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1C12', '1C14'] endpoints (10984825,-50)-(11000175,-50)",
+     "evidence": "handles ['1C88', '1C8A'] endpoints (10984825,-50)-(11000175,-50)",
      "layout": "Model",
-     "handle": "1C12",
+     "handle": "1C88",
      "xy": [
       10984825.0,
       -50.0
@@ -1770,9 +1770,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1DE3', '1DE4'] endpoints (12240030,0)-(12240970,0)",
+     "evidence": "handles ['1E70', '1E71'] endpoints (12240030,0)-(12240970,0)",
      "layout": "Model",
-     "handle": "1DE3",
+     "handle": "1E70",
      "xy": [
       12240030.0,
       0.0
@@ -1791,9 +1791,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1DE3', '1DE4'] endpoints (12240970,0)-(12240970,2270)",
+     "evidence": "handles ['1E70', '1E71'] endpoints (12240970,0)-(12240970,2270)",
      "layout": "Model",
-     "handle": "1DE3",
+     "handle": "1E70",
      "xy": [
       12240970.0,
       0.0
@@ -1812,9 +1812,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1DE3', '1DE4'] endpoints (12240030,2270)-(12240970,2270)",
+     "evidence": "handles ['1E70', '1E71'] endpoints (12240030,2270)-(12240970,2270)",
      "layout": "Model",
-     "handle": "1DE3",
+     "handle": "1E70",
      "xy": [
       12240030.0,
       2270.0
@@ -1833,9 +1833,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1DE3', '1DE4'] endpoints (12240030,0)-(12240030,2270)",
+     "evidence": "handles ['1E70', '1E71'] endpoints (12240030,0)-(12240030,2270)",
      "layout": "Model",
-     "handle": "1DE3",
+     "handle": "1E70",
      "xy": [
       12240030.0,
       0.0
@@ -1854,9 +1854,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1E0A', '1E0B'] endpoints (12360030,0)-(12360030,2270)",
+     "evidence": "handles ['1E97', '1E98'] endpoints (12360030,0)-(12360030,2270)",
      "layout": "Model",
-     "handle": "1E0A",
+     "handle": "1E97",
      "xy": [
       12360030.0,
       0.0
@@ -1875,9 +1875,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1E32', '1E33'] endpoints (12480030,0)-(12480870,0)",
+     "evidence": "handles ['1EBF', '1EC0'] endpoints (12480030,0)-(12480870,0)",
      "layout": "Model",
-     "handle": "1E32",
+     "handle": "1EBF",
      "xy": [
       12480030.0,
       0.0
@@ -1896,9 +1896,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1E32', '1E33'] endpoints (12480870,0)-(12480870,2270)",
+     "evidence": "handles ['1EBF', '1EC0'] endpoints (12480870,0)-(12480870,2270)",
      "layout": "Model",
-     "handle": "1E32",
+     "handle": "1EBF",
      "xy": [
       12480870.0,
       0.0
@@ -1917,9 +1917,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1E32', '1E33'] endpoints (12480030,2270)-(12480870,2270)",
+     "evidence": "handles ['1EBF', '1EC0'] endpoints (12480030,2270)-(12480870,2270)",
      "layout": "Model",
-     "handle": "1E32",
+     "handle": "1EBF",
      "xy": [
       12480030.0,
       2270.0
@@ -1938,9 +1938,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['1E32', '1E33'] endpoints (12480030,0)-(12480030,2270)",
+     "evidence": "handles ['1EBF', '1EC0'] endpoints (12480030,0)-(12480030,2270)",
      "layout": "Model",
-     "handle": "1E32",
+     "handle": "1EBF",
      "xy": [
       12480030.0,
       0.0
@@ -1959,9 +1959,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['1E90', '1E92'] endpoints (12600125,-120)-(12600125,-40)",
+     "evidence": "handles ['1F1D', '1F1F'] endpoints (12600125,-120)-(12600125,-40)",
      "layout": "Model",
-     "handle": "1E90",
+     "handle": "1F1D",
      "xy": [
       12600125.0,
       -120.0
@@ -1980,9 +1980,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['1E90', '1E91'] endpoints (12600025,-120)-(12600025,-40)",
+     "evidence": "handles ['1F1D', '1F1E'] endpoints (12600025,-120)-(12600025,-40)",
      "layout": "Model",
-     "handle": "1E90",
+     "handle": "1F1D",
      "xy": [
       12600025.0,
       -120.0
@@ -2001,9 +2001,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-VIS', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['20C6', '20C8'] endpoints (14000175,-50)-(14002300,-50)",
+     "evidence": "handles ['2153', '2155'] endpoints (14000175,-50)-(14002300,-50)",
      "layout": "Model",
-     "handle": "20C6",
+     "handle": "2153",
      "xy": [
       14000175.0,
       -50.0
@@ -2022,9 +2022,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['21A3', '21A4'] endpoints (14119980,210)-(14120300,210)",
+     "evidence": "handles ['2230', '2231'] endpoints (14119980,210)-(14120300,210)",
      "layout": "Model",
-     "handle": "21A3",
+     "handle": "2230",
      "xy": [
       14119980.0,
       210.0
@@ -2043,9 +2043,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['2267', '2269'] endpoints (15120125,-300)-(15120125,-40)",
+     "evidence": "handles ['22F4', '22F6'] endpoints (15120125,-300)-(15120125,-40)",
      "layout": "Model",
-     "handle": "2267",
+     "handle": "22F4",
      "xy": [
       15120125.0,
       -300.0
@@ -2064,9 +2064,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['2267', '2268'] endpoints (15120025,-300)-(15120025,-40)",
+     "evidence": "handles ['22F4', '22F5'] endpoints (15120025,-300)-(15120025,-40)",
      "layout": "Model",
-     "handle": "2267",
+     "handle": "22F4",
      "xy": [
       15120025.0,
       -300.0
@@ -2085,9 +2085,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['23DE', '23DF'] endpoints (16000025,-40)-(16000025,400)",
+     "evidence": "handles ['246B', '246C'] endpoints (16000025,-40)-(16000025,400)",
      "layout": "Model",
-     "handle": "23DE",
+     "handle": "246B",
      "xy": [
       16000025.0,
       -40.0
@@ -2106,9 +2106,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['2424', '2426'] endpoints (16120125,-200)-(16120125,450)",
+     "evidence": "handles ['24B1', '24B3'] endpoints (16120125,-200)-(16120125,450)",
      "layout": "Model",
-     "handle": "2424",
+     "handle": "24B1",
      "xy": [
       16120125.0,
       -200.0
@@ -2127,9 +2127,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['2424', '2425'] endpoints (16120025,-200)-(16120025,450)",
+     "evidence": "handles ['24B1', '24B2'] endpoints (16120025,-200)-(16120025,450)",
      "layout": "Model",
-     "handle": "2424",
+     "handle": "24B1",
      "xy": [
       16120025.0,
       -200.0
@@ -2148,9 +2148,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['248A', '248B'] endpoints (16359450,12)-(16359680,12)",
+     "evidence": "handles ['2517', '2518'] endpoints (16359450,12)-(16359680,12)",
      "layout": "Model",
-     "handle": "248A",
+     "handle": "2517",
      "xy": [
       16359450.0,
       12.0
@@ -2169,9 +2169,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['248B', '248E'] endpoints (16359680,12)-(16359680,52)",
+     "evidence": "handles ['2518', '251B'] endpoints (16359680,12)-(16359680,52)",
      "layout": "Model",
-     "handle": "248B",
+     "handle": "2518",
      "xy": [
       16359680.0,
       12.0
@@ -2190,9 +2190,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['248C', '248D'] endpoints (16360320,12)-(16360550,12)",
+     "evidence": "handles ['2519', '251A'] endpoints (16360320,12)-(16360550,12)",
      "layout": "Model",
-     "handle": "248C",
+     "handle": "2519",
      "xy": [
       16360320.0,
       12.0
@@ -2211,9 +2211,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['248D', '248F'] endpoints (16360320,12)-(16360320,52)",
+     "evidence": "handles ['251A', '251C'] endpoints (16360320,12)-(16360320,52)",
      "layout": "Model",
-     "handle": "248D",
+     "handle": "251A",
      "xy": [
       16360320.0,
       12.0
@@ -2232,9 +2232,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS-FINE', 'BYLAYER')\"]",
-     "evidence": "handles ['2492', '2493'] endpoints (16359705,12)-(16360295,12)",
+     "evidence": "handles ['251F', '2520'] endpoints (16359705,12)-(16360295,12)",
      "layout": "Model",
-     "handle": "2492",
+     "handle": "251F",
      "xy": [
       16359705.0,
       12.0
@@ -2253,9 +2253,9 @@
      "rule": "GEO-006",
      "severity": "INFO",
      "message": "coincident segments on different layer/linetype: [\"('A-CUT', 'BYLAYER')\", \"('A-VIS', 'BYLAYER')\"]",
-     "evidence": "handles ['2E1D', '2E1E'] endpoints (22239900,0)-(22242075,0)",
+     "evidence": "handles ['2EAF', '2EB0'] endpoints (22239900,0)-(22242075,0)",
      "layout": "Model",
-     "handle": "2E1D",
+     "handle": "2EAF",
      "xy": [
       22239900.0,
       0.0
@@ -2284,9 +2284,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) [PKS2-A-103] likely_intentional",
-     "evidence": "handles 1193, 11F8; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 1196, 11FB; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1193",
+     "handle": "1196",
      "xy": [
       3000000.0,
       0.0
@@ -2305,9 +2305,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1250 mm (S-BEAM-HID / A-VIS) [PKS2-A-103] likely_intentional",
-     "evidence": "handles 11F8, 11D5; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 11FB, 11D8; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "11F8",
+     "handle": "11FB",
      "xy": [
       3007225.0,
       0.0
@@ -2326,9 +2326,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-GRND / A-VIS) [PKS2-A-201] likely_intentional",
-     "evidence": "handles 156A, 15DF; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 156D, 15E2; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "156A",
+     "handle": "156D",
      "xy": [
       5981690.0,
       0.0
@@ -2347,9 +2347,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 15 mm (A-VIS / A-VIS) [PKS2-A-201] probable_defect",
-     "evidence": "handles 15DE, 15A6; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 15E1, 15A9; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "15DE",
+     "handle": "15E1",
      "xy": [
       5982975.0,
       0.0
@@ -2368,9 +2368,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-VIS / A-VIS) [PKS2-A-201] probable_defect",
-     "evidence": "handles 15A3, 15C2; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 15A6, 15C5; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "15A3",
+     "handle": "15A6",
      "xy": [
       6000050.0,
       0.0
@@ -2389,9 +2389,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-GRND / A-VIS) [PKS2-A-202] likely_intentional",
-     "evidence": "handles 16AF, 171C; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 16C9, 1736; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "16AF",
+     "handle": "16C9",
      "xy": [
       6999000.0,
       0.0
@@ -2410,9 +2410,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-VIS / A-VIS) [PKS2-A-202] probable_defect",
-     "evidence": "handles 16E8, 171D; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1702, 1737; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "16E8",
+     "handle": "1702",
      "xy": [
       6999950.0,
       0.0
@@ -2431,9 +2431,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 15 mm (A-VIS / A-VIS) [PKS2-A-202] probable_defect",
-     "evidence": "handles 16EB, 1739; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 1705, 1753; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "16EB",
+     "handle": "1705",
      "xy": [
       7017360.0,
       0.0
@@ -2452,9 +2452,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-GRND / A-VIS) [PKS2-A-203] likely_intentional",
-     "evidence": "handles 17E9, 1821; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 181A, 1852; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "17E9",
+     "handle": "181A",
      "xy": [
       7999825.0,
       0.0
@@ -2473,9 +2473,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-GRND / A-VIS) [PKS2-A-204] likely_intentional",
-     "evidence": "handles 1910, 194B; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1958, 1993; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1910",
+     "handle": "1958",
      "xy": [
       8985175.0,
       0.0
@@ -2494,9 +2494,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-GRND / A-VIS) [PKS2-A-301] likely_intentional",
-     "evidence": "handles 1A49, 1ACC; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1AA8, 1B2B; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A49",
+     "handle": "1AA8",
      "xy": [
       9999050.0,
       0.0
@@ -2515,9 +2515,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 155 mm (A-VIS / A-FURN-PPL) [PKS2-A-301] likely_intentional",
-     "evidence": "handles 1A4B, 1B85; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1AAA, 1BF7; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A4B",
+     "handle": "1AAA",
      "xy": [
       10014830.7,
       0.0
@@ -2536,9 +2536,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-GRND / A-VIS) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C10, 1C20; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1C86, 1C96; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C10",
+     "handle": "1C86",
      "xy": [
       10985175.0,
       0.0
@@ -2557,9 +2557,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS) [PKS2-A-302] probable_defect",
-     "evidence": "handles 1C20, 1C12; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1C96, 1C88; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C20",
+     "handle": "1C96",
      "xy": [
       10984825.0,
       0.0
@@ -2578,9 +2578,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS) [PKS2-A-302] probable_defect",
-     "evidence": "handles 1C12, 1C1D; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1C88, 1C93; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C12",
+     "handle": "1C88",
      "xy": [
       10990175.0,
       0.0
@@ -2599,9 +2599,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 700 mm (A-HID / A-TEXT) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C62, 1C81; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 1CD8, 1CF7; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C62",
+     "handle": "1CD8",
      "xy": [
       11005300.0,
       0.0
@@ -2620,9 +2620,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-GRND / A-CUT) [PKS2-A-401] likely_intentional",
-     "evidence": "handles 1E06, 1DE2; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1E93, 1E6F; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1E06",
+     "handle": "1E93",
      "xy": [
       12240000.0,
       0.0
@@ -2641,9 +2641,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 940 mm (A-CUT / A-VIS) [PKS2-A-401] likely_intentional",
-     "evidence": "handles 1DE2, 1DE3; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1E6F, 1E70; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1DE2",
+     "handle": "1E6F",
      "xy": [
       12240030.0,
       0.0
@@ -2662,9 +2662,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1207 mm (A-GRND / A-CUT) [PKS2-A-401] likely_intentional",
-     "evidence": "handles 1E2E, 1E09; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1EBB, 1E96; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1E2E",
+     "handle": "1EBB",
      "xy": [
       12360000.0,
       0.0
@@ -2683,9 +2683,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 768 mm (A-CUT / A-VIS-FINE) [PKS2-A-401] likely_intentional",
-     "evidence": "handles 1E09, 1E0B; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1E96, 1E98; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1E09",
+     "handle": "1E96",
      "xy": [
       12360030.0,
       0.0
@@ -2704,9 +2704,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 768 mm (A-VIS-FINE / A-VIS) [PKS2-A-401] likely_intentional",
-     "evidence": "handles 1E0B, 1E0A; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1E98, 1E97; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1E0B",
+     "handle": "1E98",
      "xy": [
       12360030.0,
       0.0
@@ -2725,9 +2725,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 379 mm (A-VIS / A-VIS-FINE) [PKS2-A-401] likely_intentional",
-     "evidence": "handles 1E0A, 35E1; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1E97, 3673; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1E0A",
+     "handle": "1E97",
      "xy": [
       12360798.5,
       0.0
@@ -2746,9 +2746,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 900 mm (A-GRND / A-CUT) [PKS2-A-401] likely_intentional",
-     "evidence": "handles 1E55, 1E31; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1EE2, 1EBE; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1E55",
+     "handle": "1EE2",
      "xy": [
       12480000.0,
       0.0
@@ -2767,9 +2767,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 840 mm (A-CUT / A-VIS) [PKS2-A-401] likely_intentional",
-     "evidence": "handles 1E31, 1E32; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1EBE, 1EBF; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1E31",
+     "handle": "1EBE",
      "xy": [
       12480030.0,
       0.0
@@ -2788,9 +2788,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 6 mm (A-CUT / A-VIS) [PKS2-A-401] likely_intentional",
-     "evidence": "handles 1E99, 1E9B; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1F26, 1F28; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1E99",
+     "handle": "1F26",
      "xy": [
       12600034.0,
       0.0
@@ -2809,9 +2809,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-GRND / A-CUT) [PKS2-A-501] likely_intentional",
-     "evidence": "handles 1F44, 1F43; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1FD1, 1FD0; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1F44",
+     "handle": "1FD1",
      "xy": [
       13002250.0,
       0.0
@@ -2830,9 +2830,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-CUT) [PKS2-A-502] probable_defect",
-     "evidence": "handles 21BC, 21BE; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2249, 224B; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "21BC",
+     "handle": "2249",
      "xy": [
       14240050.0,
       0.0
@@ -2851,9 +2851,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 6 mm (A-CUT / A-VIS) [PKS2-A-503] likely_intentional",
-     "evidence": "handles 2270, 2272; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 22FD, 22FF; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2270",
+     "handle": "22FD",
      "xy": [
       15120034.0,
       0.0
@@ -2872,9 +2872,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 15 mm (A-VIS / A-CUT) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 2490, 2492; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 251D, 251F; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2490",
+     "handle": "251D",
      "xy": [
       16359705.0,
       0.0
@@ -2893,9 +2893,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 15 mm (A-CUT / A-VIS) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 2492, 2491; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 251F, 251E; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2492",
+     "handle": "251F",
      "xy": [
       16360300.0,
       0.0
@@ -2914,9 +2914,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1175 mm (A-GRID / A-VIS) [PKS2-S-102] likely_intentional",
-     "evidence": "handles 27E7, 283F; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 2879, 28D1; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "27E7",
+     "handle": "2879",
      "xy": [
       19005850.0,
       0.0
@@ -2935,9 +2935,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 17200 mm (A-GRID / S-REBAR) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2929, 29A1; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 29BB, 2A33; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2929",
+     "handle": "29BB",
      "xy": [
       20000000.0,
       0.0
@@ -2956,9 +2956,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 20 mm (A-TEXT / A-GRND) [PKS2-S-502] likely_intentional",
-     "evidence": "handles 2DFE, 2DA8; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2E90, 2E3A; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2DFE",
+     "handle": "2E90",
      "xy": [
       22119000.0,
       0.0
@@ -2977,9 +2977,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 725 mm (A-GRND / A-CUT) [PKS2-S-502] likely_intentional",
-     "evidence": "handles 2DA8, 2DB2; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 2E3A, 2E44; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2DA8",
+     "handle": "2E3A",
      "xy": [
       22119825.0,
       0.0
@@ -2998,9 +2998,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-CUT / A-CUT) [PKS2-S-502] probable_defect",
-     "evidence": "handles 2E19, 2E1D; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2EAB, 2EAF; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2E19",
+     "handle": "2EAB",
      "xy": [
       22242075.0,
       0.0
@@ -3019,9 +3019,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT) [PKS2-S-502] likely_intentional",
-     "evidence": "handles 2E1E, 2E1B; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 2EB0, 2EAD; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2E1E",
+     "handle": "2EB0",
      "xy": [
       22242075.0,
       0.0
@@ -3040,9 +3040,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-CUT) [PKS2-S-503] probable_defect",
-     "evidence": "handles 2F82, 2F7E; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 3014, 3010; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2F82",
+     "handle": "3014",
      "xy": [
       23120075.0,
       0.0
@@ -3061,9 +3061,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 400 mm (A-CUT / A-CUT) [PKS2-S-504] probable_defect",
-     "evidence": "handles 362E, 3065; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 36C0, 30F7; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "362E",
+     "handle": "36C0",
      "xy": [
       23999850.0,
       0.0
@@ -3082,9 +3082,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (A-CUT / S-STEEL) [PKS2-ME-501] likely_intentional",
-     "evidence": "handles 352B, 352E; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 35BD, 35C0; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "352B",
+     "handle": "35BD",
      "xy": [
       27999425.0,
       0.0
@@ -3103,9 +3103,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) [PKS2-A-103] likely_intentional",
-     "evidence": "handles 11A6, 11FA; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 11A9, 11FD; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "11A6",
+     "handle": "11A9",
      "xy": [
       3000000.0,
       5000.0
@@ -3124,9 +3124,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) [PKS2-A-103] likely_intentional",
-     "evidence": "handles 11FA, 11A7; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 11FD, 11AA; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "11FA",
+     "handle": "11FD",
      "xy": [
       3010100.0,
       5000.0
@@ -3145,9 +3145,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 17200 mm (A-GRID / S-REBAR) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 292C, 29A3; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 29BE, 2A35; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "292C",
+     "handle": "29BE",
      "xy": [
       20000000.0,
       5000.0
@@ -3166,9 +3166,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 250 mm (A-GRID / M-HVAC) [PKS2-ME-101] likely_intentional",
-     "evidence": "handles 331F, 33E4; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 33B1, 3476; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "331F",
+     "handle": "33B1",
      "xy": [
       26016825.0,
       5000.0
@@ -3187,9 +3187,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) [PKS2-A-103] likely_intentional",
-     "evidence": "handles 11BA, 11FC; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 11BD, 11FF; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "11BA",
+     "handle": "11BD",
      "xy": [
       3000000.0,
       10000.0
@@ -3208,9 +3208,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) [PKS2-A-103] likely_intentional",
-     "evidence": "handles 11FC, 11BB; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 11FF, 11BE; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "11FC",
+     "handle": "11FF",
      "xy": [
       3010100.0,
       10000.0
@@ -3229,9 +3229,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 17200 mm (A-GRID / S-REBAR) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 292F, 29A5; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 29C1, 2A37; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "292F",
+     "handle": "29C1",
      "xy": [
       20000000.0,
       10000.0
@@ -3250,9 +3250,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 250 mm (A-GRID / M-HVAC) [PKS2-ME-101] likely_intentional",
-     "evidence": "handles 3322, 33E7; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 33B4, 3479; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "3322",
+     "handle": "33B4",
      "xy": [
       26016825.0,
       10000.0
@@ -3271,9 +3271,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 9900 mm (A-VIS-FINE / S-BEAM-HID) [PKS2-A-103] likely_intentional",
-     "evidence": "handles 11CE, 11FE; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 11D1, 1201; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "11CE",
+     "handle": "11D1",
      "xy": [
       3000000.0,
       15000.0
@@ -3292,9 +3292,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 7100 mm (S-BEAM-HID / A-VIS-FINE) [PKS2-A-103] likely_intentional",
-     "evidence": "handles 11FE, 11CF; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 1201, 11D2; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "11FE",
+     "handle": "1201",
      "xy": [
       3010100.0,
       15000.0
@@ -3313,9 +3313,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 17200 mm (A-GRID / S-REBAR) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2932, 29A7; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 29C4, 2A39; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2932",
+     "handle": "29C4",
      "xy": [
       20000000.0,
       15000.0
@@ -3334,9 +3334,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 17325 mm (A-VIS / A-VIS) [PKS2-A-201] probable_defect",
-     "evidence": "handles 15E2, 15A7; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 15E5, 15AA; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "15E2",
+     "handle": "15E5",
      "xy": [
       5982625.0,
       4150.0
@@ -3355,9 +3355,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 4625 mm (A-VIS / A-VIS) [PKS2-A-202] probable_defect",
-     "evidence": "handles 16EC, 16ED; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1706, 1707; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "16EC",
+     "handle": "1706",
      "xy": [
       7004675.0,
       4150.0
@@ -3376,9 +3376,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS) [PKS2-A-202] probable_defect",
-     "evidence": "handles 16F1, 16F5; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 170B, 170F; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "16F1",
+     "handle": "170B",
      "xy": [
       7010200.0,
       4150.0
@@ -3397,9 +3397,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 404 mm (A-VIS-FINE / A-VIS) [PKS2-A-203] likely_intentional",
-     "evidence": "handles 1826, 1825; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 1857, 1856; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1826",
+     "handle": "1857",
      "xy": [
       8015175.0,
       4150.0
@@ -3418,9 +3418,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 15021 mm (A-VIS / A-VIS) [PKS2-A-203] probable_defect",
-     "evidence": "handles 1825, 1828; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 1856, 1859; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1825",
+     "handle": "1856",
      "xy": [
       8000154.0,
       4150.0
@@ -3439,9 +3439,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 15350 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect",
-     "evidence": "handles 194F, 194C; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1997, 1994; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "194F",
+     "handle": "1997",
      "xy": [
       8984825.0,
       4150.0
@@ -3460,9 +3460,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect",
-     "evidence": "handles 194C, 194D; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 1994, 1995; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "194C",
+     "handle": "1994",
      "xy": [
       9000000.0,
       4150.0
@@ -3481,9 +3481,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 225 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1AC8, 1A6D; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 1B27, 1ACC; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1AC8",
+     "handle": "1B27",
      "xy": [
       10017375.0,
       4150.0
@@ -3502,9 +3502,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A6D, 1A70; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1ACC, 1ACF; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A6D",
+     "handle": "1ACC",
      "xy": [
       10000050.0,
       4150.0
@@ -3523,9 +3523,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 21 mm (A-CUT / A-CUT) [PKS2-A-302] probable_defect",
-     "evidence": "handles 1C3A, 1C2A; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 1CB0, 1CA0; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C3A",
+     "handle": "1CB0",
      "xy": [
       10984825.0,
       4150.0
@@ -3544,9 +3544,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 4000 mm (A-CUT / A-VIS-FINE) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C2A, 1C5F; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1CA0, 1CD5; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C2A",
+     "handle": "1CA0",
      "xy": [
       11003771.0,
       4150.0
@@ -3565,9 +3565,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS-FINE / A-CUT) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C5F, 1C42; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 1CD5, 1CB8; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C5F",
+     "handle": "1CD5",
      "xy": [
       11003846.0,
       4150.0
@@ -3586,9 +3586,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (A-CUT / A-CUT) [PKS2-A-502] probable_defect",
-     "evidence": "handles 20D4, 20DA; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 2161, 2167; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "20D4",
+     "handle": "2161",
      "xy": [
       14000050.0,
       4150.0
@@ -3607,9 +3607,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-CUT / A-CUT) [PKS2-A-502] probable_defect",
-     "evidence": "handles 20DA, 20D6; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 2167, 2163; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "20DA",
+     "handle": "2167",
      "xy": [
       14002300.0,
       4150.0
@@ -3628,9 +3628,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 2100 mm (A-CUT / A-VIS) [PKS2-A-502] likely_intentional",
-     "evidence": "handles 20D6, 20D7; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 2163, 2164; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "20D6",
+     "handle": "2163",
      "xy": [
       14000200.0,
       4150.0
@@ -3649,9 +3649,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (X-BASE / A-WALL-CUT) [PKS2-A-102] likely_intentional",
-     "evidence": "handles EAB, EAC; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles EAE, EAF; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "EAB",
+     "handle": "EAE",
      "xy": [
       2018410.2,
       13729.0
@@ -3670,9 +3670,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-GRID / A-WALL-CUT) [PKS2-A-102] likely_intentional",
-     "evidence": "handles 10CD, E6C; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 10D0, E6F; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "10CD",
+     "handle": "10D0",
      "xy": [
       2000000.1,
       15183.3
@@ -3691,9 +3691,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 15600 mm (A-CUT / A-ROOF) [PKS2-A-103] likely_intentional",
-     "evidence": "handles 118B, 118A; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 118E, 118D; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "118B",
+     "handle": "118E",
      "xy": [
       3010000.0,
       15600.0
@@ -3712,9 +3712,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-ROOF / E-CABLE) [PKS2-A-103] likely_intentional",
-     "evidence": "handles 118A, 11F6; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 118D, 11F9; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "118A",
+     "handle": "118D",
      "xy": [
       3010000.0,
       15300.0
@@ -3733,9 +3733,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A4F, 1A51; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1AAE, 1AB0; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A4F",
+     "handle": "1AAE",
      "xy": [
       9999500.0,
       -1500.0
@@ -3754,9 +3754,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A55, 1A57; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1AB4, 1AB6; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A55",
+     "handle": "1AB4",
      "xy": [
       10005300.0,
       -1500.0
@@ -3775,9 +3775,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A5B, 1A5D; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1ABA, 1ABC; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A5B",
+     "handle": "1ABA",
      "xy": [
       10011000.0,
       -1500.0
@@ -3796,9 +3796,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A61, 1A63; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1AC0, 1AC2; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A61",
+     "handle": "1AC0",
      "xy": [
       10016700.0,
       -1500.0
@@ -3817,9 +3817,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-CUT / A-CUT) [PKS2-A-502] probable_defect",
-     "evidence": "handles 20CC, 20CE; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2159, 215B; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "20CC",
+     "handle": "2159",
      "xy": [
       13999500.0,
       -1500.0
@@ -3838,9 +3838,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-CUT / A-CUT) [PKS2-S-502] probable_defect",
-     "evidence": "handles 2DAA, 2DAC; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2E3C, 2E3E; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2DAA",
+     "handle": "2E3C",
      "xy": [
       22119500.0,
       -1500.0
@@ -3859,9 +3859,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS-FINE / A-VIS-FINE) [PKS2-A-202] probable_defect",
-     "evidence": "handles 16F3, 16F7; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 170D, 1711; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "16F3",
+     "handle": "170D",
      "xy": [
       7007250.0,
       8000.0
@@ -3880,9 +3880,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (S-REBAR / A-CUT) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 29AB, 2998; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 2A3D, 2A2A; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "29AB",
+     "handle": "2A3D",
      "xy": [
       20007250.0,
       -3846.0
@@ -3901,9 +3901,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2998, 2947; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2A2A, 29D9; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2998",
+     "handle": "2A2A",
      "xy": [
       20007325.0,
       -3846.0
@@ -3922,9 +3922,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2947, 299E; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 29D9, 2A30; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2947",
+     "handle": "29D9",
      "xy": [
       20010050.0,
       -3846.0
@@ -3943,9 +3943,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT) [PKS2-S-504] probable_defect",
-     "evidence": "handles 30B7, 30B8; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 3149, 314A; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "30B7",
+     "handle": "3149",
      "xy": [
       24360330.0,
       175.0
@@ -3964,9 +3964,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT) [PKS2-S-504] probable_defect",
-     "evidence": "handles 30B9, 30BA; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 314B, 314C; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "30B9",
+     "handle": "314B",
      "xy": [
       24360630.0,
       350.0
@@ -3985,9 +3985,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT) [PKS2-S-504] probable_defect",
-     "evidence": "handles 30BB, 30BC; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 314D, 314E; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "30BB",
+     "handle": "314D",
      "xy": [
       24360930.0,
       525.0
@@ -4006,9 +4006,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS-FINE) [PKS2-S-505] likely_intentional",
-     "evidence": "handles 322F, 3232; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 32C1, 32C4; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "322F",
+     "handle": "32C1",
      "xy": [
       25360000.0,
       1050.0
@@ -4027,9 +4027,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS-FINE / A-VIS) [PKS2-S-505] likely_intentional",
-     "evidence": "handles 3232, 3230; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 32C4, 32C2; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "3232",
+     "handle": "32C4",
      "xy": [
       25365975.0,
       1050.0
@@ -4048,9 +4048,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS-FINE / A-VIS-FINE) [PKS2-A-202] probable_defect",
-     "evidence": "handles 16F4, 16F8; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 170E, 1712; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "16F4",
+     "handle": "170E",
      "xy": [
       7007250.0,
       4200.0
@@ -4069,9 +4069,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1554 mm (A-VIS-FINE / A-VIS) [PKS2-A-203] likely_intentional",
-     "evidence": "handles 182A, 1864; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 185B, 1895; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "182A",
+     "handle": "185B",
      "xy": [
       8015283.0,
       4200.0
@@ -4090,9 +4090,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1020 mm (A-VIS / A-VIS) [PKS2-A-203] probable_defect",
-     "evidence": "handles 1864, 1837; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1895, 1868; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1864",
+     "handle": "1895",
      "xy": [
       8013980.0,
       4200.0
@@ -4111,9 +4111,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 5329 mm (A-VIS-FINE / A-VIS) [PKS2-A-204] likely_intentional",
-     "evidence": "handles 1951, 1995; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1999, 19DD; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1951",
+     "handle": "1999",
      "xy": [
       8984721.0,
       4200.0
@@ -4132,9 +4132,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1020 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect",
-     "evidence": "handles 1995, 195E; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 19DD, 19A6; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1995",
+     "handle": "19DD",
      "xy": [
       8989550.0,
       4200.0
@@ -4153,9 +4153,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 25 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1ACA, 1AC8; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 1B29, 1B27; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1ACA",
+     "handle": "1B29",
      "xy": [
       10000050.0,
       4200.0
@@ -4174,9 +4174,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 14850 mm (A-VIS-FINE / A-VIS) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C4D, 1C38; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1CC3, 1CAE; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C4D",
+     "handle": "1CC3",
      "xy": [
       11003846.0,
       4200.0
@@ -4195,9 +4195,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1020 mm (A-VIS / A-VIS) [PKS2-A-302] probable_defect",
-     "evidence": "handles 1C38, 1C5A; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1CAE, 1CD0; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C38",
+     "handle": "1CAE",
      "xy": [
       10986020.0,
       4200.0
@@ -4216,9 +4216,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1100 mm (A-VIS / A-ANNO) [PKS2-A-502] likely_intentional",
-     "evidence": "handles 20D7, 2174; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2164, 2201; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "20D7",
+     "handle": "2164",
      "xy": [
       14001200.0,
       4200.0
@@ -4237,9 +4237,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-ANNO / A-TEXT) [PKS2-A-502] likely_intentional",
-     "evidence": "handles 2176, 20F2; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2203, 217F; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2176",
+     "handle": "2203",
      "xy": [
       14002550.0,
       4200.0
@@ -4258,9 +4258,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS) [PKS2-A-201] probable_defect",
-     "evidence": "handles 15F5, 15F1; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 15F8, 15F4; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "15F5",
+     "handle": "15F8",
      "xy": [
       5983400.0,
       5100.0
@@ -4279,9 +4279,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS) [PKS2-A-201] probable_defect",
-     "evidence": "handles 15EF, 15EB; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 15F2, 15EE; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "15EF",
+     "handle": "15F2",
      "xy": [
       5991700.0,
       5100.0
@@ -4300,9 +4300,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS) [PKS2-A-201] probable_defect",
-     "evidence": "handles 15E9, 15E5; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 15EC, 15E8; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "15E9",
+     "handle": "15EC",
      "xy": [
       5997400.0,
       5100.0
@@ -4321,9 +4321,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS) [PKS2-A-203] probable_defect",
-     "evidence": "handles 182F, 182B; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1860, 185C; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "182F",
+     "handle": "1860",
      "xy": [
       8000450.0,
       5100.0
@@ -4342,9 +4342,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS) [PKS2-A-203] probable_defect",
-     "evidence": "handles 1835, 1831; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1866, 1862; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1835",
+     "handle": "1866",
      "xy": [
       8003000.0,
       5100.0
@@ -4363,9 +4363,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect",
-     "evidence": "handles 1967, 1963; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 19AF, 19AB; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1967",
+     "handle": "19AF",
      "xy": [
       8985600.0,
       5100.0
@@ -4384,9 +4384,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect",
-     "evidence": "handles 195C, 1958; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 19A4, 19A0; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "195C",
+     "handle": "19A4",
      "xy": [
       8995600.0,
       5100.0
@@ -4405,9 +4405,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect",
-     "evidence": "handles 1956, 1952; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 199E, 199A; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1956",
+     "handle": "199E",
      "xy": [
       9000600.0,
       5100.0
@@ -4426,9 +4426,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A7E, 1A7A; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1ADD, 1AD9; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A7E",
+     "handle": "1ADD",
      "xy": [
       10002600.0,
       5100.0
@@ -4447,9 +4447,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A84, 1A80; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1AE3, 1ADF; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A84",
+     "handle": "1AE3",
      "xy": [
       10008300.0,
       5100.0
@@ -4468,9 +4468,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A8A, 1A86; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1AE9, 1AE5; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A8A",
+     "handle": "1AE9",
      "xy": [
       10016600.0,
       5100.0
@@ -4489,9 +4489,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS) [PKS2-A-302] probable_defect",
-     "evidence": "handles 1C58, 1C54; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1CCE, 1CCA; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C58",
+     "handle": "1CCE",
      "xy": [
       10997000.0,
       5100.0
@@ -4510,9 +4510,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 600 mm (A-VIS / A-VIS) [PKS2-A-302] probable_defect",
-     "evidence": "handles 1C52, 1C4E; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1CC8, 1CC4; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C52",
+     "handle": "1CC8",
      "xy": [
       10999550.0,
       5100.0
@@ -4531,9 +4531,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS) [PKS2-A-202] probable_defect",
-     "evidence": "handles 35B7, 35BB; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 3649, 364D; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "35B7",
+     "handle": "3649",
      "xy": [
       7010200.0,
       8200.0
@@ -4552,9 +4552,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT) [PKS2-A-301] likely_intentional",
-     "evidence": "handles 1A9C, 35C3; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1AFB, 3655; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A9C",
+     "handle": "1AFB",
      "xy": [
       10000200.0,
       8200.0
@@ -4573,9 +4573,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 700 mm (A-HID / A-TEXT) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C62, 1C87; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 1CD8, 1CFD; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C62",
+     "handle": "1CD8",
      "xy": [
       11005300.0,
       8200.0
@@ -4594,9 +4594,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-VIS) [PKS2-A-502] likely_intentional",
-     "evidence": "handles 35F7, 20E8; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 3689, 2175; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "35F7",
+     "handle": "3689",
      "xy": [
       14000050.0,
       8200.0
@@ -4615,9 +4615,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-503] likely_intentional",
-     "evidence": "handles 2F05, 2ED9; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2F97, 2F6B; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2F05",
+     "handle": "2F97",
      "xy": [
       23000000.0,
       8200.0
@@ -4636,9 +4636,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT) [PKS2-S-503] likely_intentional",
-     "evidence": "handles 2ED9, 2F08; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2F6B, 2F9A; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2ED9",
+     "handle": "2F6B",
      "xy": [
       23017275.0,
       8200.0
@@ -4656,10 +4656,52 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 175 mm (A-VIS / A-VIS-FINE) [PKS2-A-203] likely_intentional",
-     "evidence": "handles 1850, 1853; signatures differ; contained; tol 1.0 mm",
+     "message": "collinear overlap 100 mm (A-HID / A-TEXT) [PKS2-A-202] likely_intentional",
+     "evidence": "handles 1763, 1774; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1850",
+     "handle": "1763",
+     "xy": [
+      7019900.0,
+      -4820.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": "",
+     "layer": "A-HID / A-TEXT",
+     "tolerance": 1.0,
+     "confidence": "medium",
+     "classification": "likely_intentional"
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 400 mm (A-HID / A-TEXT) [PKS2-A-203] likely_intentional",
+     "evidence": "handles 18A6, 18B7; signatures differ; partial; tol 1.0 mm",
+     "layout": "Model",
+     "handle": "18A6",
+     "xy": [
+      8016800.0,
+      -4820.0
+     ],
+     "space": "model",
+     "bbox": null,
+     "category": "drafting",
+     "method": "deterministic",
+     "fix": "",
+     "layer": "A-HID / A-TEXT",
+     "tolerance": 1.0,
+     "confidence": "medium",
+     "classification": "likely_intentional"
+    },
+    {
+     "rule": "GEO-002",
+     "severity": "LOW",
+     "message": "collinear overlap 175 mm (A-VIS / A-VIS-FINE) [PKS2-A-203] likely_intentional",
+     "evidence": "handles 1881, 1884; signatures differ; contained; tol 1.0 mm",
+     "layout": "Model",
+     "handle": "1881",
      "xy": [
       8006129.0,
       0.0
@@ -4678,9 +4720,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS) [PKS2-A-203] probable_defect",
-     "evidence": "handles 1851, 1850; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1882, 1881; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1851",
+     "handle": "1882",
      "xy": [
       8009429.0,
       1925.0
@@ -4699,9 +4741,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS) [PKS2-A-203] probable_defect",
-     "evidence": "handles 1850, 1860; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1881, 1891; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1850",
+     "handle": "1881",
      "xy": [
       8009429.0,
       2100.0
@@ -4720,9 +4762,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS-FINE) [PKS2-A-203] likely_intentional",
-     "evidence": "handles 1858, 185B; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1889, 188C; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1858",
+     "handle": "1889",
      "xy": [
       8010429.0,
       2100.0
@@ -4741,9 +4783,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS) [PKS2-A-203] probable_defect",
-     "evidence": "handles 1859, 1858; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 188A, 1889; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1859",
+     "handle": "188A",
      "xy": [
       8013729.0,
       4025.0
@@ -4762,9 +4804,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS) [PKS2-A-203] probable_defect",
-     "evidence": "handles 1858, 1864; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1889, 1895; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1858",
+     "handle": "1889",
      "xy": [
       8013729.0,
       4200.0
@@ -4783,9 +4825,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS-FINE) [PKS2-A-204] likely_intentional",
-     "evidence": "handles 1981, 1984; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 19C9, 19CC; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1981",
+     "handle": "19C9",
      "xy": [
       8997650.0,
       0.0
@@ -4804,9 +4846,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1000 mm (A-VIS / A-VIS-FINE) [PKS2-A-204] likely_intentional",
-     "evidence": "handles 1949, 1987; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1991, 19CF; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1949",
+     "handle": "1991",
      "xy": [
       8995175.0,
       1575.0
@@ -4825,9 +4867,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect",
-     "evidence": "handles 1982, 1981; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 19CA, 19C9; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1982",
+     "handle": "19CA",
      "xy": [
       8994350.0,
       1925.0
@@ -4846,9 +4888,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect",
-     "evidence": "handles 1981, 1991; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 19C9, 19D9; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1981",
+     "handle": "19C9",
      "xy": [
       8994350.0,
       2100.0
@@ -4867,9 +4909,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS-FINE) [PKS2-A-204] likely_intentional",
-     "evidence": "handles 1989, 198C; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 19D1, 19D4; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1989",
+     "handle": "19D1",
      "xy": [
       8993350.0,
       2100.0
@@ -4888,9 +4930,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect",
-     "evidence": "handles 198A, 1989; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 19D2, 19D1; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "198A",
+     "handle": "19D2",
      "xy": [
       8990050.0,
       4025.0
@@ -4909,9 +4951,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect",
-     "evidence": "handles 1989, 1995; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 19D1, 19DD; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1989",
+     "handle": "19D1",
      "xy": [
       8990050.0,
       4200.0
@@ -4930,9 +4972,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS) [PKS2-A-201] probable_defect",
-     "evidence": "handles 15A6, 15A7; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 15A9, 15AA; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "15A6",
+     "handle": "15A9",
      "xy": [
       6000175.0,
       3700.0
@@ -4951,9 +4993,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS) [PKS2-A-201] probable_defect",
-     "evidence": "handles 15A7, 15A5; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 15AA, 15A8; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "15A7",
+     "handle": "15AA",
      "xy": [
       5988325.0,
       3700.0
@@ -4972,9 +5014,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS) [PKS2-A-202] probable_defect",
-     "evidence": "handles 16E8, 16EC; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1702, 1706; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "16E8",
+     "handle": "1702",
      "xy": [
       6999825.0,
       3700.0
@@ -4993,9 +5035,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 4625 mm (A-VIS / A-VIS) [PKS2-A-202] probable_defect",
-     "evidence": "handles 16EC, 16ED; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1706, 1707; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "16EC",
+     "handle": "1706",
      "xy": [
       7000050.0,
       3700.0
@@ -5014,9 +5056,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 125 mm (A-VIS / A-VIS) [PKS2-A-202] probable_defect",
-     "evidence": "handles 16E9, 16F1; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 1703, 170B; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "16E9",
+     "handle": "1703",
      "xy": [
       7005850.0,
       3700.0
@@ -5035,9 +5077,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS) [PKS2-A-202] probable_defect",
-     "evidence": "handles 16F1, 16F5; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 170B, 170F; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "16F1",
+     "handle": "170B",
      "xy": [
       7007250.0,
       3700.0
@@ -5056,9 +5098,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS) [PKS2-A-203] probable_defect",
-     "evidence": "handles 1821, 1825; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1852, 1856; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1821",
+     "handle": "1852",
      "xy": [
       7999825.0,
       3700.0
@@ -5077,9 +5119,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS) [PKS2-A-203] probable_defect",
-     "evidence": "handles 1825, 1822; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1856, 1853; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1825",
+     "handle": "1856",
      "xy": [
       8005175.0,
       3700.0
@@ -5098,9 +5140,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect",
-     "evidence": "handles 194B, 194C; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1993, 1994; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "194B",
+     "handle": "1993",
      "xy": [
       9000175.0,
       3700.0
@@ -5119,9 +5161,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect",
-     "evidence": "handles 194C, 194A; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1994, 1992; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "194C",
+     "handle": "1994",
      "xy": [
       8989825.0,
       3700.0
@@ -5140,9 +5182,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS) [PKS2-A-204] probable_defect",
-     "evidence": "handles 1948, 194D; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 1990, 1995; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1948",
+     "handle": "1990",
      "xy": [
       9002846.0,
       3700.0
@@ -5161,9 +5203,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A53, 1A6D; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1AB2, 1ACC; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A53",
+     "handle": "1AB2",
      "xy": [
       9999825.0,
       3700.0
@@ -5182,9 +5224,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A6D, 1A59; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1ACC, 1AB8; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A6D",
+     "handle": "1ACC",
      "xy": [
       10005975.0,
       3700.0
@@ -5203,9 +5245,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-VIS / A-CUT) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C20, 1C34; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1C96, 1CAA; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C20",
+     "handle": "1C96",
      "xy": [
       10985100.0,
       3700.0
@@ -5224,9 +5266,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-VIS / A-CUT) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C1D, 1C32; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1C93, 1CA8; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C1D",
+     "handle": "1C93",
      "xy": [
       10990100.0,
       3700.0
@@ -5245,9 +5287,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-VIS / A-CUT) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C1A, 1C30; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1C90, 1CA6; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C1A",
+     "handle": "1C90",
      "xy": [
       10995100.0,
       3700.0
@@ -5266,9 +5308,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-VIS / A-CUT) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C17, 1C2E; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1C8D, 1CA4; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C17",
+     "handle": "1C8D",
      "xy": [
       11000100.0,
       3700.0
@@ -5287,9 +5329,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-CUT / A-VIS) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C2E, 1C37; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 1CA4, 1CAD; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C2E",
+     "handle": "1CA4",
      "xy": [
       11003846.0,
       3700.0
@@ -5308,9 +5350,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-VIS / A-CUT) [PKS2-A-502] likely_intentional",
-     "evidence": "handles 20D1, 20D4; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 215E, 2161; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "20D1",
+     "handle": "215E",
      "xy": [
       13999900.0,
       3700.0
@@ -5329,9 +5371,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS-FINE / A-CUT) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C66, 35D3; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1CDC, 3665; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C66",
+     "handle": "1CDC",
      "xy": [
       10984696.0,
       10517.8
@@ -5350,9 +5392,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 40 mm (A-CUT / A-CUT) [PKS2-A-302] probable_defect",
-     "evidence": "handles 35DF, 1C7F; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 3671, 1CF5; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "35DF",
+     "handle": "3671",
      "xy": [
       11003886.0,
       10517.8
@@ -5371,9 +5413,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 25 mm (A-VIS-FINE / A-VIS) [PKS2-A-401] likely_intentional",
-     "evidence": "handles 1E98, 1E91; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1F25, 1F1E; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1E98",
+     "handle": "1F25",
      "xy": [
       12600000.0,
       -120.0
@@ -5392,9 +5434,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 38 mm (A-CUT / A-VIS-FINE) [PKS2-A-401] likely_intentional",
-     "evidence": "handles 1E90, 1E98; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 1F1D, 1F25; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1E90",
+     "handle": "1F1D",
      "xy": [
       12600087.0,
       -120.0
@@ -5413,9 +5455,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 25 mm (A-VIS-FINE / A-VIS) [PKS2-A-401] likely_intentional",
-     "evidence": "handles 1E98, 1E92; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1F25, 1F1F; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1E98",
+     "handle": "1F25",
      "xy": [
       12600125.0,
       -120.0
@@ -5434,9 +5476,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-CUT / A-CUT) [PKS2-A-502] probable_defect",
-     "evidence": "handles 21BA, 21BC; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2247, 2249; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "21BA",
+     "handle": "2247",
      "xy": [
       14239900.0,
       -120.0
@@ -5455,9 +5497,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS-FINE) [PKS2-A-501] likely_intentional",
-     "evidence": "handles 1F28, 1F2B; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1FB5, 1FB8; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1F28",
+     "handle": "1FB5",
      "xy": [
       13002350.0,
       0.0
@@ -5476,9 +5518,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS) [PKS2-A-501] probable_defect",
-     "evidence": "handles 1F29, 1F28; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1FB6, 1FB5; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1F29",
+     "handle": "1FB6",
      "xy": [
       13005650.0,
       1925.0
@@ -5497,9 +5539,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS) [PKS2-A-501] probable_defect",
-     "evidence": "handles 1F28, 1F38; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1FB5, 1FC5; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1F28",
+     "handle": "1FB5",
      "xy": [
       13005650.0,
       2100.0
@@ -5518,9 +5560,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS-FINE) [PKS2-A-501] likely_intentional",
-     "evidence": "handles 1F30, 1F33; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1FBD, 1FC0; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1F30",
+     "handle": "1FBD",
      "xy": [
       13006650.0,
       2100.0
@@ -5539,9 +5581,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 175 mm (A-VIS / A-VIS) [PKS2-A-501] probable_defect",
-     "evidence": "handles 1F31, 1F30; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1FBE, 1FBD; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1F31",
+     "handle": "1FBE",
      "xy": [
       13009950.0,
       4025.0
@@ -5560,9 +5602,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS) [PKS2-A-501] probable_defect",
-     "evidence": "handles 1F30, 1F3C; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1FBD, 1FC9; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1F30",
+     "handle": "1FBD",
      "xy": [
       13009950.0,
       4200.0
@@ -5581,9 +5623,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-CUT / A-VIS) [PKS2-A-501] likely_intentional",
-     "evidence": "handles 1F6A, 1F3C; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 1FF7, 1FC9; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1F6A",
+     "handle": "1FF7",
      "xy": [
       13015279.0,
       4050.0
@@ -5602,9 +5644,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-VIS-FINE / A-CUT) [PKS2-A-502] likely_intentional",
-     "evidence": "handles 20D8, 20D6; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 2165, 2163; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "20D8",
+     "handle": "2165",
      "xy": [
       14002300.0,
       4030.0
@@ -5623,9 +5665,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS-FINE / A-CUT) [PKS2-A-301] likely_intentional",
-     "evidence": "handles 1A4D, 1A69; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1AAC, 1AC8; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A4D",
+     "handle": "1AAC",
      "xy": [
       10000075.0,
       -200.0
@@ -5644,9 +5686,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A69, 1A67; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1AC8, 1AC6; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A69",
+     "handle": "1AC8",
      "xy": [
       10017275.0,
       -200.0
@@ -5665,9 +5707,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A67, 1A6B; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1AC6, 1ACA; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A67",
+     "handle": "1AC6",
      "xy": [
       10017275.0,
       -200.0
@@ -5686,9 +5728,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-HID / A-VIS-FINE) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C1F, 1C14; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1C95, 1C8A; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C1F",
+     "handle": "1C95",
      "xy": [
       11000175.0,
       -200.0
@@ -5707,9 +5749,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS-FINE / A-CUT) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C14, 1C24; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1C8A, 1C9A; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C14",
+     "handle": "1C8A",
      "xy": [
       10984925.0,
       -200.0
@@ -5728,9 +5770,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-HID / A-CUT) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C1C, 1C28; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1C92, 1C9E; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C1C",
+     "handle": "1C92",
      "xy": [
       10989925.0,
       -200.0
@@ -5749,9 +5791,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-HID / A-CUT) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C19, 1C26; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1C8F, 1C9C; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C19",
+     "handle": "1C8F",
      "xy": [
       10994925.0,
       -200.0
@@ -5770,9 +5812,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-HID / A-CUT) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C16, 1C22; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1C8C, 1C98; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C16",
+     "handle": "1C8C",
      "xy": [
       10999925.0,
       -200.0
@@ -5791,9 +5833,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 25 mm (A-VIS-FINE / A-VIS) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 2428, 2425; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 24B5, 24B2; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2428",
+     "handle": "24B5",
      "xy": [
       16120000.0,
       -200.0
@@ -5812,9 +5854,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 38 mm (A-CUT / A-VIS-FINE) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 2424, 2428; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 24B1, 24B5; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2424",
+     "handle": "24B1",
      "xy": [
       16120087.0,
       -200.0
@@ -5833,9 +5875,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 25 mm (A-VIS-FINE / A-VIS) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 2428, 2426; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 24B5, 24B3; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2428",
+     "handle": "24B5",
      "xy": [
       16120125.0,
       -200.0
@@ -5854,9 +5896,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 25 mm (A-VIS-FINE / A-VIS) [PKS2-A-503] likely_intentional",
-     "evidence": "handles 2228, 2226; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 22B5, 22B3; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2228",
+     "handle": "22B5",
      "xy": [
       15000025.0,
       300.0
@@ -5875,9 +5917,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 38 mm (A-CUT / A-VIS-FINE) [PKS2-A-503] likely_intentional",
-     "evidence": "handles 3603, 2228; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 3695, 22B5; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "3603",
+     "handle": "3695",
      "xy": [
       15000087.0,
       300.0
@@ -5896,9 +5938,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 25 mm (A-VIS-FINE / A-VIS) [PKS2-A-503] likely_intentional",
-     "evidence": "handles 2228, 2227; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 22B5, 22B4; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2228",
+     "handle": "22B5",
      "xy": [
       15000150.0,
       300.0
@@ -5917,9 +5959,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 197 mm (A-VIS-FINE / A-CUT) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 23DA, 23DC; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 2467, 2469; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "23DA",
+     "handle": "2467",
      "xy": [
       16000153.0,
       -10.0
@@ -5938,9 +5980,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 344 mm (A-CUT / A-VIS-FINE) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 245A, 2457; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 24E7, 24E4; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "245A",
+     "handle": "24E7",
      "xy": [
       16239997.0,
       -10.0
@@ -5959,9 +6001,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 344 mm (A-VIS-FINE / A-CUT) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 2458, 245B; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 24E5, 24E8; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2458",
+     "handle": "24E5",
      "xy": [
       16240006.0,
       -10.0
@@ -5980,9 +6022,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-VIS / A-VIS) [PKS2-S-504] probable_defect",
-     "evidence": "handles 3081, 3083; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 3113, 3115; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "3081",
+     "handle": "3113",
      "xy": [
       24120900.0,
       75.0
@@ -6001,9 +6043,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-CUT) [PKS2-A-502] probable_defect",
-     "evidence": "handles 21A3, 35FB; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2230, 368D; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "21A3",
+     "handle": "2230",
      "xy": [
       14120150.0,
       200.0
@@ -6022,9 +6064,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (S-REBAR / A-VIS) [PKS2-A-503] likely_intentional",
-     "evidence": "handles 233A, 2331; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 23C7, 23BE; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "233A",
+     "handle": "23C7",
      "xy": [
       15360000.0,
       400.0
@@ -6043,9 +6085,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 25 mm (A-VIS-FINE / A-VIS) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 23E5, 23DF; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 2472, 246C; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "23E5",
+     "handle": "2472",
      "xy": [
       16000025.0,
       400.0
@@ -6064,9 +6106,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 38 mm (A-CUT / A-VIS-FINE) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 23DE, 23E5; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 246B, 2472; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "23DE",
+     "handle": "246B",
      "xy": [
       16000087.0,
       400.0
@@ -6085,9 +6127,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 25 mm (A-VIS-FINE / A-VIS) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 23E5, 23E0; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 2472, 246D; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "23E5",
+     "handle": "2472",
      "xy": [
       16000150.0,
       400.0
@@ -6106,9 +6148,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (S-REBAR / A-VIS) [PKS2-A-503] likely_intentional",
-     "evidence": "handles 233D, 2336; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 23CA, 23C3; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "233D",
+     "handle": "23CA",
      "xy": [
       15360000.0,
       800.0
@@ -6127,9 +6169,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1242 mm (A-WALL-CUT / A-WALL-CUT) [PKS2-A-102] probable_defect",
-     "evidence": "handles 3636, E9F; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 36C8, EA2; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "3636",
+     "handle": "36C8",
      "xy": [
       2004625.1,
       278.3
@@ -6148,9 +6190,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1218 mm (A-WALL-CUT / A-WALL-CUT) [PKS2-A-102] probable_defect",
-     "evidence": "handles E9F, EA1; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles EA2, EA4; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "E9F",
+     "handle": "EA2",
      "xy": [
       2003917.6,
       278.3
@@ -6169,9 +6211,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1242 mm (A-WALL-CUT / A-WALL-CUT) [PKS2-A-102] probable_defect",
-     "evidence": "handles 363A, ECC; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 36CC, ECF; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "363A",
+     "handle": "36CC",
      "xy": [
       2010050.1,
       278.3
@@ -6190,9 +6232,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 310 mm (A-VIS / A-VIS) [PKS2-S-504] probable_defect",
-     "evidence": "handles 3082, 3081; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 3114, 3113; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "3082",
+     "handle": "3114",
      "xy": [
       24120190.0,
       -75.0
@@ -6211,9 +6253,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 6 mm (A-CUT / A-VIS-FINE) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 23E2, 23E3; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 246F, 2470; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "23E2",
+     "handle": "246F",
      "xy": [
       16000144.0,
       100.0
@@ -6232,9 +6274,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1250 mm (A-HID / A-VIS) [PKS2-A-103] likely_intentional",
-     "evidence": "handles 1204, 11D5; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1207, 11D8; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1204",
+     "handle": "1207",
      "xy": [
       3005975.0,
       -2846.0
@@ -6253,9 +6295,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2968, 293D; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 29FA, 29CF; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2968",
+     "handle": "29FA",
      "xy": [
       20000125.0,
       -2846.0
@@ -6274,9 +6316,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 293D, 2994; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 29CF, 2A26; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "293D",
+     "handle": "29CF",
      "xy": [
       20004550.0,
       -2846.0
@@ -6295,9 +6337,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2996, 2943; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2A28, 29D5; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2996",
+     "handle": "2A28",
      "xy": [
       20005925.0,
       -2846.0
@@ -6316,9 +6358,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1250 mm (S-BEAM-HID / A-VIS) [PKS2-S-102] likely_intentional",
-     "evidence": "handles 281C, 2842; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 28AE, 28D4; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "281C",
+     "handle": "28AE",
      "xy": [
       19006000.0,
       -2696.0
@@ -6337,9 +6379,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2968, 293E; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 29FA, 29D0; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2968",
+     "handle": "29FA",
      "xy": [
       20000125.0,
       -2696.0
@@ -6358,9 +6400,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 293E, 2994; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 29D0, 2A26; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "293E",
+     "handle": "29D0",
      "xy": [
       20004700.0,
       -2696.0
@@ -6379,9 +6421,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2996, 2944; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2A28, 29D6; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2996",
+     "handle": "2A28",
      "xy": [
       20005925.0,
       -2696.0
@@ -6400,9 +6442,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2998, 2948; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2A2A, 29DA; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2998",
+     "handle": "2A2A",
      "xy": [
       20007325.0,
       -3696.0
@@ -6421,9 +6463,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2948, 299E; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 29DA, 2A30; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2948",
+     "handle": "29DA",
      "xy": [
       20010200.0,
       -3696.0
@@ -6442,9 +6484,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2968, 2935; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 29FA, 29C7; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2968",
+     "handle": "29FA",
      "xy": [
       20000050.0,
       -2771.0
@@ -6462,31 +6504,10 @@
     {
      "rule": "GEO-002",
      "severity": "LOW",
-     "message": "collinear overlap 150 mm (A-VIS / A-CUT) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2935, 296A; signatures differ; contained; tol 1.0 mm",
-     "layout": "Model",
-     "handle": "2935",
-     "xy": [
-      20000050.0,
-      -525.0
-     ],
-     "space": "model",
-     "bbox": null,
-     "category": "drafting",
-     "method": "deterministic",
-     "fix": "",
-     "layer": "A-VIS / A-CUT",
-     "tolerance": 1.0,
-     "confidence": "medium",
-     "classification": "likely_intentional"
-    },
-    {
-     "rule": "GEO-002",
-     "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2968, 2936; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 29FA, 29C8; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2968",
+     "handle": "29FA",
      "xy": [
       20000200.0,
       -2771.0
@@ -6505,9 +6526,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2937, 2978; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 29C9, 2A0A; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2937",
+     "handle": "29C9",
      "xy": [
       20017250.0,
       525.0
@@ -6526,9 +6547,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-CUT) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2938, 2978; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 29CA, 2A0A; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2938",
+     "handle": "29CA",
      "xy": [
       20017400.0,
       375.0
@@ -6547,9 +6568,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2996, 2941; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2A28, 29D3; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2996",
+     "handle": "2A28",
      "xy": [
       20005850.0,
       -2771.0
@@ -6568,9 +6589,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2996, 2942; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2A28, 29D4; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2996",
+     "handle": "2A28",
      "xy": [
       20006000.0,
       -2771.0
@@ -6589,9 +6610,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2998, 2945; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2A2A, 29D7; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2998",
+     "handle": "2A2A",
      "xy": [
       20007250.0,
       -3771.0
@@ -6610,9 +6631,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 2998, 2946; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2A2A, 29D8; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2998",
+     "handle": "2A2A",
      "xy": [
       20007400.0,
       -3771.0
@@ -6631,9 +6652,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 299E, 2949; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2A30, 29DB; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "299E",
+     "handle": "2A30",
      "xy": [
       20010050.0,
       -3771.0
@@ -6652,9 +6673,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-CUT / A-VIS) [PKS2-S-103] likely_intentional",
-     "evidence": "handles 299E, 294A; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2A30, 29DC; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "299E",
+     "handle": "2A30",
      "xy": [
       20010200.0,
       -3771.0
@@ -6673,9 +6694,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 450 mm (A-VIS / A-CUT) [PKS2-S-501] likely_intentional",
-     "evidence": "handles 2CBD, 2CBE; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 2D4F, 2D50; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2CBD",
+     "handle": "2D4F",
      "xy": [
       22325625.0,
       0.0
@@ -6694,9 +6715,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-CUT / A-CUT) [PKS2-A-502] probable_defect",
-     "evidence": "handles 21BA, 35FD; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2247, 368F; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "21BA",
+     "handle": "2247",
      "xy": [
       14239900.0,
       -450.0
@@ -6715,9 +6736,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 10 mm (A-CUT / A-VIS) [PKS2-A-503] likely_intentional",
-     "evidence": "handles 222D, 222E; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 22BA, 22BB; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "222D",
+     "handle": "22BA",
      "xy": [
       15000070.0,
       -95.0
@@ -6736,9 +6757,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 400 mm (A-ANNO / A-VIS) [PKS2-S-503] likely_intentional",
-     "evidence": "handles 2F72, 2EDC; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 3004, 2F6E; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2F72",
+     "handle": "3004",
      "xy": [
       23004285.7,
       8400.0
@@ -6757,9 +6778,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 190 mm (A-ANNO / S-REBAR) [PKS2-S-505] likely_intentional",
-     "evidence": "handles 32B6, 323F; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 3348, 32D1; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "32B6",
+     "handle": "3348",
      "xy": [
       25360975.0,
       35.0
@@ -6778,9 +6799,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (S-REBAR / A-ANNO) [PKS2-S-505] likely_intentional",
-     "evidence": "handles 3235, 32BA; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 32C7, 334C; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "3235",
+     "handle": "32C7",
      "xy": [
       25359880.0,
       255.0
@@ -6799,9 +6820,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 5 mm (S-STEEL / S-STEEL) [PKS2-ME-501] probable_defect",
-     "evidence": "handles 352E, 352F; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 35C0, 35C1; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "352E",
+     "handle": "35C0",
      "xy": [
       27999375.0,
       -5.0
@@ -6820,9 +6841,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 5 mm (S-STEEL / S-STEEL) [PKS2-ME-501] probable_defect",
-     "evidence": "handles 3530, 3531; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles 35C2, 35C3; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "3530",
+     "handle": "35C2",
      "xy": [
       28000575.0,
       -5.0
@@ -6841,9 +6862,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE) [PKS2-A-202] likely_intentional",
-     "evidence": "handles 171D, 171B; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1737, 1735; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "171D",
+     "handle": "1737",
      "xy": [
       7000050.0,
       1950.0
@@ -6862,9 +6883,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 20 mm (A-VIS / A-VIS) [PKS2-A-202] probable_defect",
-     "evidence": "handles 35BE, 16FE; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 3650, 1718; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "35BE",
+     "handle": "3650",
      "xy": [
       7017400.0,
       8180.3
@@ -6883,9 +6904,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3800 mm (A-CUT / A-VIS) [PKS2-A-301] likely_intentional",
-     "evidence": "handles 1A70, 1A77; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1ACF, 1AD6; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A70",
+     "handle": "1ACF",
      "xy": [
       10000200.0,
       8000.0
@@ -6904,9 +6925,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1AC8, 1A70; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1B27, 1ACF; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1AC8",
+     "handle": "1B27",
      "xy": [
       10000050.0,
       8000.0
@@ -6925,9 +6946,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3800 mm (A-CUT / A-VIS) [PKS2-A-301] likely_intentional",
-     "evidence": "handles 1A74, 1A77; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1AD3, 1AD6; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A74",
+     "handle": "1AD3",
      "xy": [
       10017250.0,
       4200.0
@@ -6946,9 +6967,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3800 mm (A-CUT / A-VIS) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C3A, 1C4B; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1CB0, 1CC1; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C3A",
+     "handle": "1CB0",
      "xy": [
       10984846.0,
       4200.0
@@ -6967,9 +6988,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 180 mm (A-HID / A-CUT) [PKS2-A-302] likely_intentional",
-     "evidence": "handles 1C62, 1C36; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1CD8, 1CAC; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C62",
+     "handle": "1CD8",
      "xy": [
       11003846.0,
       4030.0
@@ -6988,9 +7009,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (A-VIS / A-CUT) [PKS2-A-502] likely_intentional",
-     "evidence": "handles 20D7, 20DA; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 2164, 2167; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "20D7",
+     "handle": "2164",
      "xy": [
       14000200.0,
       4150.0
@@ -7009,9 +7030,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT) [PKS2-A-502] probable_defect",
-     "evidence": "handles 35FE, 21BC; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 3690, 2249; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "35FE",
+     "handle": "3690",
      "xy": [
       14240300.0,
       -120.0
@@ -7030,9 +7051,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 330 mm (A-CUT / A-CUT) [PKS2-A-502] probable_defect",
-     "evidence": "handles 21BA, 3600; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2247, 3692; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "21BA",
+     "handle": "2247",
      "xy": [
       14239900.0,
       0.0
@@ -7051,9 +7072,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-VIS) [PKS2-A-503] likely_intentional",
-     "evidence": "handles 221E, 2227; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 22AB, 22B4; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "221E",
+     "handle": "22AB",
      "xy": [
       15000125.0,
       300.0
@@ -7072,9 +7093,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-VIS) [PKS2-A-503] likely_intentional",
-     "evidence": "handles 221E, 2226; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 22AB, 22B3; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "221E",
+     "handle": "22AB",
      "xy": [
       15000025.0,
       10.0
@@ -7093,9 +7114,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 24 mm (A-VIS-FINE / A-VIS) [PKS2-A-503] likely_intentional",
-     "evidence": "handles 3605, 2226; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 3697, 22B3; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "3605",
+     "handle": "3697",
      "xy": [
       15000000.0,
       10.0
@@ -7114,9 +7135,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 420 mm (A-VIS-FINE / A-CUT) [PKS2-A-503] likely_intentional",
-     "evidence": "handles 2339, 360E; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 23C6, 36A0; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2339",
+     "handle": "23C6",
      "xy": [
       15361200.0,
       0.0
@@ -7135,9 +7156,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 6 mm (A-VIS / A-VIS-FINE) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 3611, 23E3; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 36A3, 2470; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "3611",
+     "handle": "36A3",
      "xy": [
       16000150.0,
       106.0
@@ -7156,9 +7177,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-CUT / A-VIS-FINE) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 23DE, 23E1; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 246B, 246E; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "23DE",
+     "handle": "246B",
      "xy": [
       16000125.0,
       100.0
@@ -7177,9 +7198,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 67 mm (A-VIS-FINE / A-CUT) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 245F, 3616; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 24EC, 36A8; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "245F",
+     "handle": "24EC",
      "xy": [
       16240350.0,
       -160.0
@@ -7198,9 +7219,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1242 mm (A-WALL-CUT / A-WALL-CUT) [PKS2-A-102] probable_defect",
-     "evidence": "handles 3634, E9F; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 36C6, EA2; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "3634",
+     "handle": "36C6",
      "xy": [
       2000250.1,
       228.3
@@ -7219,9 +7240,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 67 mm (A-WALL-CUT / A-WALL-CUT) [PKS2-A-102] probable_defect",
-     "evidence": "handles E6D, E6C; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles E70, E6F; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "E6D",
+     "handle": "E70",
      "xy": [
       1999049.9,
       15279.3
@@ -7240,9 +7261,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 56 mm (A-WALL-CUT / A-WALL-CUT) [PKS2-A-102] probable_defect",
-     "evidence": "handles E90, E8F; signatures equal; partial; tol 1.0 mm",
+     "evidence": "handles E93, E92; signatures equal; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "E90",
+     "handle": "E93",
      "xy": [
       2018399.9,
       15183.3
@@ -7261,9 +7282,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1218 mm (A-WALL-CUT / A-WALL-CUT) [PKS2-A-102] probable_defect",
-     "evidence": "handles EA2, EA3; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles EA5, EA6; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "EA2",
+     "handle": "EA5",
      "xy": [
       2004625.1,
       -929.2
@@ -7282,9 +7303,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 1218 mm (A-WALL-CUT / A-WALL-CUT) [PKS2-A-102] probable_defect",
-     "evidence": "handles EA2, EA3; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles EA5, EA6; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "EA2",
+     "handle": "EA5",
      "xy": [
       2004675.1,
       -2146.7
@@ -7303,9 +7324,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 100 mm (A-VIS / A-VIS) [PKS2-A-201] probable_defect",
-     "evidence": "handles 15DF, 15DC; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 15E2, 15DF; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "15DF",
+     "handle": "15E2",
      "xy": [
       5982590.0,
       4050.0
@@ -7324,9 +7345,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE) [PKS2-A-201] likely_intentional",
-     "evidence": "handles 15C2, 15C0; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 15C5, 15C3; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "15C2",
+     "handle": "15C5",
      "xy": [
       5999950.0,
       1950.0
@@ -7345,9 +7366,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE) [PKS2-A-201] likely_intentional",
-     "evidence": "handles 15DF, 15DD; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 15E2, 15E0; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "15DF",
+     "handle": "15E2",
      "xy": [
       5981590.0,
       1950.0
@@ -7366,9 +7387,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 20 mm (A-VIS / A-VIS) [PKS2-A-201] probable_defect",
-     "evidence": "handles 15E2, 15F7; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 15E5, 15FA; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "15E2",
+     "handle": "15E5",
      "xy": [
       5982600.0,
       8180.3
@@ -7387,9 +7408,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE) [PKS2-A-202] likely_intentional",
-     "evidence": "handles 173A, 1738; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1754, 1752; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "173A",
+     "handle": "1754",
      "xy": [
       7018410.0,
       1950.0
@@ -7408,9 +7429,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-VIS-FINE) [PKS2-A-301] likely_intentional",
-     "evidence": "handles 1A65, 1A4D; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1AC4, 1AAC; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A65",
+     "handle": "1AC4",
      "xy": [
       10017375.0,
       -200.0
@@ -7429,9 +7450,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-CUT / A-VIS-FINE) [PKS2-A-301] likely_intentional",
-     "evidence": "handles 1A53, 1A4D; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 1AB2, 1AAC; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A53",
+     "handle": "1AB2",
      "xy": [
       9999825.0,
       -50.0
@@ -7450,9 +7471,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 350 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A51, 1A53; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1AB0, 1AB2; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A51",
+     "handle": "1AB0",
      "xy": [
       9999825.0,
       -1300.0
@@ -7471,9 +7492,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A6B, 1A67; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1ACA, 1AC6; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A6B",
+     "handle": "1ACA",
      "xy": [
       10017275.0,
       -400.0
@@ -7492,9 +7513,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-CUT / A-CUT) [PKS2-A-301] probable_defect",
-     "evidence": "handles 1A69, 1A67; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1AC8, 1AC6; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1A69",
+     "handle": "1AC8",
      "xy": [
       9999925.0,
       -200.0
@@ -7513,9 +7534,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 200 mm (A-CUT / A-CUT) [PKS2-A-302] probable_defect",
-     "evidence": "handles 1C2A, 1C34; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1CA0, 1CAA; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1C2A",
+     "handle": "1CA0",
      "xy": [
       10984900.0,
       4030.0
@@ -7534,9 +7555,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 70 mm (A-CUT / A-CUT) [PKS2-A-401] probable_defect",
-     "evidence": "handles 1E99, 1E9D; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 1F26, 1F2A; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "1E99",
+     "handle": "1F26",
      "xy": [
       12600040.0,
       44.5
@@ -7555,9 +7576,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 150 mm (A-VIS / A-VIS-FINE) [PKS2-A-502] likely_intentional",
-     "evidence": "handles 20D1, 20C8; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 215E, 2155; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "20D1",
+     "handle": "215E",
      "xy": [
       14000175.0,
       -50.0
@@ -7576,9 +7597,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT) [PKS2-A-502] probable_defect",
-     "evidence": "handles 20D4, 20D6; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2161, 2163; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "20D4",
+     "handle": "2161",
      "xy": [
       14000100.0,
       4150.0
@@ -7597,9 +7618,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 207 mm (A-CUT / A-VIS) [PKS2-A-502] likely_intentional",
-     "evidence": "handles 20ED, 20E7; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 217A, 2174; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "20ED",
+     "handle": "217A",
      "xy": [
       13999400.0,
       8039.2
@@ -7618,9 +7639,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (A-VIS / A-CUT) [PKS2-A-502] likely_intentional",
-     "evidence": "handles 21BF, 21BE; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 224C, 224B; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "21BF",
+     "handle": "224C",
      "xy": [
       14240200.0,
       0.0
@@ -7639,9 +7660,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 70 mm (A-CUT / A-CUT) [PKS2-A-503] probable_defect",
-     "evidence": "handles 222B, 222D; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 22B8, 22BA; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "222B",
+     "handle": "22B8",
      "xy": [
       15000110.0,
       -44.5
@@ -7660,9 +7681,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 63 mm (A-VIS-FINE / A-CUT) [PKS2-A-503] likely_intentional",
-     "evidence": "handles 22E8, 22DF; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2375, 236C; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "22E8",
+     "handle": "2375",
      "xy": [
       15239850.0,
       150.0
@@ -7681,9 +7702,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 70 mm (A-CUT / A-CUT) [PKS2-A-503] probable_defect",
-     "evidence": "handles 22E9, 22EB; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2376, 2378; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "22E9",
+     "handle": "2376",
      "xy": [
       15240054.5,
       110.0
@@ -7702,9 +7723,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 67 mm (A-VIS-FINE / A-CUT) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 23D9, 23D8; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 2466, 2465; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "23D9",
+     "handle": "2466",
      "xy": [
       16000350.0,
       -160.0
@@ -7723,9 +7744,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 98 mm (A-VIS-FINE / A-CUT) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 23E1, 23E2; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 246E, 246F; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "23E1",
+     "handle": "246E",
      "xy": [
       16000140.0,
       100.0
@@ -7744,9 +7765,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 52 mm (A-VIS / A-CUT) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 2426, 2429; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 24B3, 24B6; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2426",
+     "handle": "24B3",
      "xy": [
       16120150.0,
       40.0
@@ -7765,9 +7786,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 5 mm (A-VIS-FINE / A-CUT) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 242B, 242A; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 24B8, 24B7; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "242B",
+     "handle": "24B8",
      "xy": [
       16120450.0,
       0.0
@@ -7786,9 +7807,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 40 mm (A-VIS / A-CUT) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 242C, 242E; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 24B9, 24BB; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "242C",
+     "handle": "24B9",
      "xy": [
       16120300.0,
       52.0
@@ -7807,9 +7828,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 20 mm (A-CUT / A-VIS-FINE) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 242E, 2430; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 24BB, 24BD; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "242E",
+     "handle": "24BB",
      "xy": [
       16120310.0,
       92.0
@@ -7828,9 +7849,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 67 mm (A-VIS-FINE / A-CUT) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 245E, 2452; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 24EB, 24DF; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "245E",
+     "handle": "24EB",
      "xy": [
       16239650.0,
       -40.0
@@ -7849,9 +7870,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 12 mm (A-VIS-FINE / A-CUT) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 2498, 248A; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 2525, 2517; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2498",
+     "handle": "2525",
      "xy": [
       16359450.0,
       12.0
@@ -7870,9 +7891,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 12 mm (A-VIS-FINE / A-CUT) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 2499, 248C; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 2526, 2519; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2499",
+     "handle": "2526",
      "xy": [
       16360550.0,
       0.0
@@ -7891,9 +7912,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 18 mm (A-VIS / A-CUT) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 2490, 248E; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 251D, 251B; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2490",
+     "handle": "251D",
      "xy": [
       16359700.0,
       12.0
@@ -7912,9 +7933,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 18 mm (A-VIS / A-CUT) [PKS2-A-504] likely_intentional",
-     "evidence": "handles 2491, 248F; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 251E, 251C; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2491",
+     "handle": "251E",
      "xy": [
       16360300.0,
       52.0
@@ -7933,9 +7954,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 115 mm (A-VIS / A-VIS) [PKS2-A-601] probable_defect",
-     "evidence": "handles 2545, 2508; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 25D2, 2595; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2545",
+     "handle": "25D2",
      "xy": [
       16989143.1,
       2873.3
@@ -7954,9 +7975,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 378 mm (A-VIS / A-VIS) [PKS2-A-601] probable_defect",
-     "evidence": "handles 2579, 263C; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2606, 26C9; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2579",
+     "handle": "2606",
      "xy": [
       16985044.7,
       448.3
@@ -7975,9 +7996,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 378 mm (A-VIS / A-VIS) [PKS2-A-601] probable_defect",
-     "evidence": "handles 25FE, 264D; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 268B, 26DA; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "25FE",
+     "handle": "268B",
      "xy": [
       16981014.2,
       2151.6
@@ -7996,9 +8017,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 450 mm (A-VIS / A-CUT) [PKS2-S-501] likely_intentional",
-     "evidence": "handles 2CBC, 2CBE; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 2D4E, 2D50; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2CBC",
+     "handle": "2D4E",
      "xy": [
       22320175.0,
       450.0
@@ -8017,9 +8038,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 400 mm (A-CUT / A-CUT) [PKS2-S-502] probable_defect",
-     "evidence": "handles 2DAE, 2DB0; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2E40, 2E42; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2DAE",
+     "handle": "2E40",
      "xy": [
       22120175.0,
       -200.0
@@ -8038,9 +8059,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (A-CUT / A-CUT) [PKS2-S-502] probable_defect",
-     "evidence": "handles 2DAE, 2DB2; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2E40, 2E44; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2DAE",
+     "handle": "2E40",
      "xy": [
       22119825.0,
       -50.0
@@ -8059,9 +8080,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT) [PKS2-S-502] probable_defect",
-     "evidence": "handles 2E19, 2E1D; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2EAB, 2EAF; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2E19",
+     "handle": "2EAB",
      "xy": [
       22239900.0,
       0.0
@@ -8080,9 +8101,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT) [PKS2-S-502] probable_defect",
-     "evidence": "handles 2E1B, 2E1D; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 2EAD, 2EAF; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "2E1B",
+     "handle": "2EAD",
      "xy": [
       22242075.0,
       -120.0
@@ -8101,9 +8122,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 50 mm (S-STEEL / A-CUT) [PKS2-S-503] likely_intentional",
-     "evidence": "handles 3000, 2FFF; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 3092, 3091; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "3000",
+     "handle": "3092",
      "xy": [
       23359960.0,
       280.0
@@ -8122,9 +8143,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT) [PKS2-S-504] probable_defect",
-     "evidence": "handles 307E, 3080; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 3110, 3112; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "307E",
+     "handle": "3110",
      "xy": [
       24120175.0,
       150.0
@@ -8143,9 +8164,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 75 mm (A-VIS / A-CUT) [PKS2-S-504] likely_intentional",
-     "evidence": "handles 3082, 3080; signatures differ; partial; tol 1.0 mm",
+     "evidence": "handles 3114, 3112; signatures differ; partial; tol 1.0 mm",
      "layout": "Model",
-     "handle": "3082",
+     "handle": "3114",
      "xy": [
       24120190.0,
       -150.0
@@ -8164,9 +8185,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT) [PKS2-S-504] probable_defect",
-     "evidence": "handles 309A, 309C; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 312C, 312E; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "309A",
+     "handle": "312C",
      "xy": [
       24240200.0,
       0.0
@@ -8185,9 +8206,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT) [PKS2-S-504] probable_defect",
-     "evidence": "handles 309A, 309E; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 312C, 3130; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "309A",
+     "handle": "312C",
      "xy": [
       24240000.0,
       -300.0
@@ -8206,9 +8227,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 10 mm (A-CUT / S-STEEL) [PKS2-S-504] likely_intentional",
-     "evidence": "handles 309E, 309F; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 3130, 3131; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "309E",
+     "handle": "3130",
      "xy": [
       24239990.0,
       -110.0
@@ -8227,9 +8248,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3 mm (A-CUT / A-CUT) [PKS2-S-504] probable_defect",
-     "evidence": "handles 30B7, 30B8; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 3149, 314A; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "30B7",
+     "handle": "3149",
      "xy": [
       24360000.0,
       175.0
@@ -8248,9 +8269,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3 mm (A-CUT / A-CUT) [PKS2-S-504] probable_defect",
-     "evidence": "handles 30B9, 30BA; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 314B, 314C; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "30B9",
+     "handle": "314B",
      "xy": [
       24360300.0,
       350.0
@@ -8269,9 +8290,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 3 mm (A-CUT / A-CUT) [PKS2-S-504] probable_defect",
-     "evidence": "handles 30BB, 30BC; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 314D, 314E; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "30BB",
+     "handle": "314D",
      "xy": [
       24360600.0,
       525.0
@@ -8290,9 +8311,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 300 mm (A-CUT / A-CUT) [PKS2-S-504] probable_defect",
-     "evidence": "handles 30FC, 30FE; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 318E, 3190; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "30FC",
+     "handle": "318E",
      "xy": [
       24480000.0,
       0.0
@@ -8311,9 +8332,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT) [PKS2-S-504] probable_defect",
-     "evidence": "handles 30FE, 3100; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 3190, 3192; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "30FE",
+     "handle": "3190",
      "xy": [
       24480150.0,
       0.0
@@ -8332,9 +8353,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 450 mm (A-VIS / A-CUT) [PKS2-S-505] likely_intentional",
-     "evidence": "handles 322F, 3231; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 32C1, 32C3; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "322F",
+     "handle": "32C1",
      "xy": [
       25360175.0,
       450.0
@@ -8353,9 +8374,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 450 mm (A-VIS / A-CUT) [PKS2-S-505] likely_intentional",
-     "evidence": "handles 3230, 3231; signatures differ; contained; tol 1.0 mm",
+     "evidence": "handles 32C2, 32C3; signatures differ; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "3230",
+     "handle": "32C2",
      "xy": [
       25365625.0,
       0.0
@@ -8374,9 +8395,9 @@
      "rule": "GEO-002",
      "severity": "LOW",
      "message": "collinear overlap 120 mm (A-CUT / A-CUT) [PKS2-ME-501] probable_defect",
-     "evidence": "handles 352D, 352B; signatures equal; contained; tol 1.0 mm",
+     "evidence": "handles 35BF, 35BD; signatures equal; contained; tol 1.0 mm",
      "layout": "Model",
-     "handle": "352D",
+     "handle": "35BF",
      "xy": [
       27999100.0,
       120.0
@@ -8417,7 +8438,7 @@
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
    "status": "PASS",
-   "note": "221 dims, 0 with override text",
+   "note": "227 dims, 0 with override text",
    "findings": []
   },
   {
@@ -8426,7 +8447,7 @@
    "module": "CAD_GEOMETRY_QA",
    "method": "deterministic",
    "status": "FAIL",
-   "note": "221 linear dims; endpoint must lie within 5.0 mm of a vertex or segment",
+   "note": "227 linear dims; endpoint must lie within 5.0 mm of a vertex or segment",
    "findings": [
     {
      "rule": "DIM-002",
@@ -8497,7 +8518,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-102] needs_review",
      "evidence": "defpoint2=(2000050,229); nearest geometry 50.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "E70",
+     "handle": "E73",
      "xy": [
       2000050.1,
       229.3
@@ -8518,7 +8539,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-102] needs_review",
      "evidence": "defpoint2=(2019533,15229); defpoint3=(2019503,10229); nearest geometry 1002.8 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "E9A",
+     "handle": "E9D",
      "xy": [
       2019533.4,
       15229.3
@@ -8539,7 +8560,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-102] needs_review",
      "evidence": "defpoint2=(2019503,10225); defpoint3=(2019481,5225); nearest geometry 1002.8 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "E9B",
+     "handle": "E9E",
      "xy": [
       2019502.8,
       10225.4
@@ -8560,7 +8581,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-102] needs_review",
      "evidence": "defpoint2=(2019481,5225); defpoint3=(2019450,226); nearest geometry 1313.4 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "E9C",
+     "handle": "E9F",
      "xy": [
       2019480.6,
       5225.5
@@ -8581,7 +8602,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-102] snap_error",
      "evidence": "defpoint2=(2018510,13730); defpoint3=(2018510,10430); nearest geometry 10.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "EC4",
+     "handle": "EC7",
      "xy": [
       2018510.2,
       13730.0
@@ -8602,7 +8623,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-102] snap_error",
      "evidence": "defpoint2=(2018510,9430); defpoint3=(2018510,6130); nearest geometry 9.9 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "EC5",
+     "handle": "EC8",
      "xy": [
       2018510.2,
       9430.0
@@ -8623,7 +8644,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-102] snap_error",
      "evidence": "defpoint2=(2018510,10430); defpoint3=(2018510,9430); nearest geometry 10.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "EC6",
+     "handle": "EC9",
      "xy": [
       2018510.0,
       10430.0
@@ -8644,7 +8665,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-104] needs_review",
      "evidence": "defpoint2=(4017400,0); defpoint3=(4017400,5000); nearest geometry 182.5 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "138C",
+     "handle": "138F",
      "xy": [
       4017400.0,
       0.0
@@ -8665,7 +8686,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-104] needs_review",
      "evidence": "defpoint2=(4017400,5000); defpoint3=(4017400,10000); nearest geometry 178.1 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "139B",
+     "handle": "139E",
      "xy": [
       4017400.0,
       5000.0
@@ -8686,7 +8707,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-104] needs_review",
      "evidence": "defpoint2=(4017400,10000); defpoint3=(4017400,15000); nearest geometry 178.1 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "13AA",
+     "handle": "13AD",
      "xy": [
       4017400.0,
       10000.0
@@ -8707,7 +8728,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-104] needs_review",
      "evidence": "defpoint2=(4017400,0); defpoint3=(4017400,15000); nearest geometry 186.2 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "13B9",
+     "handle": "13BC",
      "xy": [
       4017400.0,
       0.0
@@ -8728,7 +8749,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-105] needs_review",
      "evidence": "defpoint2=(5017400,0); defpoint3=(5017400,5000); nearest geometry 182.5 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "14DF",
+     "handle": "14E2",
      "xy": [
       5017400.0,
       0.0
@@ -8749,7 +8770,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-105] needs_review",
      "evidence": "defpoint2=(5017400,5000); defpoint3=(5017400,10000); nearest geometry 178.1 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "14EE",
+     "handle": "14F1",
      "xy": [
       5017400.0,
       5000.0
@@ -8770,7 +8791,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-105] needs_review",
      "evidence": "defpoint2=(5017400,10000); defpoint3=(5017400,15000); nearest geometry 178.1 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "14FD",
+     "handle": "1500",
      "xy": [
       5017400.0,
       10000.0
@@ -8791,7 +8812,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-105] needs_review",
      "evidence": "defpoint2=(5017400,0); defpoint3=(5017400,15000); nearest geometry 186.2 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "150C",
+     "handle": "150F",
      "xy": [
       5017400.0,
       0.0
@@ -8812,7 +8833,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-301] needs_review",
      "evidence": "defpoint3=(10019700,3700); nearest geometry 472.3 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1AFF",
+     "handle": "1B71",
      "xy": [
       10019700.0,
       3700.0
@@ -8833,7 +8854,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-301] needs_review",
      "evidence": "defpoint2=(10019700,3700); defpoint3=(10019700,4150); nearest geometry 472.3 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1B0E",
+     "handle": "1B80",
      "xy": [
       10019700.0,
       3700.0
@@ -8854,7 +8875,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-301] needs_review",
      "evidence": "defpoint2=(10019700,4150); defpoint3=(10019700,8000); nearest geometry 480.8 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1B1D",
+     "handle": "1B8F",
      "xy": [
       10019700.0,
       4150.0
@@ -8875,7 +8896,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-301] needs_review",
      "evidence": "defpoint2=(10019700,8000); defpoint3=(10019700,8200); nearest geometry 472.3 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1B2C",
+     "handle": "1B9E",
      "xy": [
       10019700.0,
       8000.0
@@ -8896,7 +8917,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-301] needs_review",
      "evidence": "defpoint2=(10019700,8200); defpoint3=(10019700,11137); nearest geometry 472.3 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1B3B",
+     "handle": "1BAD",
      "xy": [
       10019700.0,
       8200.0
@@ -8917,7 +8938,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-302] needs_review",
      "evidence": "defpoint3=(10983400,3700); nearest geometry 1371.9 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1C9B",
+     "handle": "1D24",
      "xy": [
       10983400.0,
       3700.0
@@ -8938,7 +8959,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-302] needs_review",
      "evidence": "defpoint2=(10983400,3700); defpoint3=(10983400,4150); nearest geometry 1296.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1CAA",
+     "handle": "1D33",
      "xy": [
       10983400.0,
       3700.0
@@ -8959,7 +8980,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-302] needs_review",
      "evidence": "defpoint2=(10983400,4150); defpoint3=(10983400,8000); nearest geometry 1296.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1CB9",
+     "handle": "1D42",
      "xy": [
       10983400.0,
       4150.0
@@ -8980,7 +9001,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-302] needs_review",
      "evidence": "defpoint2=(10983400,8000); defpoint3=(10983400,8200); nearest geometry 1296.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1CC8",
+     "handle": "1D51",
      "xy": [
       10983400.0,
       8000.0
@@ -9001,7 +9022,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-302] needs_review",
      "evidence": "defpoint2=(10983400,8200); defpoint3=(10983400,10775); nearest geometry 1000.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1CD7",
+     "handle": "1D60",
      "xy": [
       10983400.0,
       8200.0
@@ -9022,7 +9043,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-302] needs_review",
      "evidence": "defpoint2=(11000000,-1550); defpoint3=(10995000,-1550); nearest geometry 50.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1CE6",
+     "handle": "1D6F",
      "xy": [
       11000000.0,
       -1550.0
@@ -9043,7 +9064,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-302] needs_review",
      "evidence": "defpoint2=(10995000,-1550); defpoint3=(10990000,-1550); nearest geometry 50.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1CF5",
+     "handle": "1D7E",
      "xy": [
       10995000.0,
       -1550.0
@@ -9064,7 +9085,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-302] needs_review",
      "evidence": "defpoint2=(10990000,-1550); defpoint3=(10985000,-1550); nearest geometry 50.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1D04",
+     "handle": "1D8D",
      "xy": [
       10990000.0,
       -1550.0
@@ -9085,7 +9106,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-302] needs_review",
      "evidence": "defpoint2=(11000000,-1550); defpoint3=(10985000,-1550); nearest geometry 50.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1D13",
+     "handle": "1D9C",
      "xy": [
       11000000.0,
       -1550.0
@@ -9106,7 +9127,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-302] needs_review",
      "evidence": "defpoint3=(11000000,650); nearest geometry 175.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1D22",
+     "handle": "1DAB",
      "xy": [
       11000000.0,
       650.0
@@ -9127,7 +9148,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-401] needs_review",
      "evidence": "defpoint2=(12119850,0); defpoint3=(12119850,900); nearest geometry 50.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1DD1",
+     "handle": "1E5E",
      "xy": [
       12119850.0,
       0.0
@@ -9148,7 +9169,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-401] needs_review",
      "evidence": "defpoint2=(12599965,-120); nearest geometry 25.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1EA5",
+     "handle": "1F32",
      "xy": [
       12599965.0,
       -120.0
@@ -9169,7 +9190,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-501] needs_review",
      "evidence": "defpoint3=(13001650,2100); nearest geometry 1303.8 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1FB8",
+     "handle": "2045",
      "xy": [
       13001650.0,
       2100.0
@@ -9190,7 +9211,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-501] needs_review",
      "evidence": "defpoint2=(13001650,2100); defpoint3=(13001650,4200); nearest geometry 1303.8 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1FC7",
+     "handle": "2054",
      "xy": [
       13001650.0,
       2100.0
@@ -9211,7 +9232,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-502] needs_review",
      "evidence": "defpoint3=(13998600,4200); nearest geometry 1301.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "20FA",
+     "handle": "2187",
      "xy": [
       13998600.0,
       4200.0
@@ -9232,7 +9253,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-502] needs_review",
      "evidence": "defpoint2=(13998600,4200); defpoint3=(13998600,5100); nearest geometry 1301.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2109",
+     "handle": "2196",
      "xy": [
       13998600.0,
       4200.0
@@ -9253,7 +9274,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-502] needs_review",
      "evidence": "defpoint2=(13998600,5100); defpoint3=(13998600,6600); nearest geometry 1450.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2118",
+     "handle": "21A5",
      "xy": [
       13998600.0,
       5100.0
@@ -9274,7 +9295,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-502] needs_review",
      "evidence": "defpoint2=(13998600,6600); defpoint3=(13998600,8200); nearest geometry 775.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2127",
+     "handle": "21B4",
      "xy": [
       13998600.0,
       6600.0
@@ -9295,7 +9316,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-502] needs_review",
      "evidence": "defpoint3=(13998600,8200); nearest geometry 775.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2136",
+     "handle": "21C3",
      "xy": [
       13998600.0,
       8200.0
@@ -9316,7 +9337,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-502] needs_review",
      "evidence": "defpoint2=(13999400,8646); defpoint3=(14000000,8646); nearest geometry 182.8 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2145",
+     "handle": "21D2",
      "xy": [
       13999400.0,
       8646.3
@@ -9337,7 +9358,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-503] needs_review",
      "evidence": "defpoint2=(15119965,-300); nearest geometry 25.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "227D",
+     "handle": "230A",
      "xy": [
       15119965.0,
       -300.0
@@ -9358,7 +9379,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-503] snap_error",
      "evidence": "defpoint2=(15240010,0); defpoint3=(15240054,0); nearest geometry 10.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2302",
+     "handle": "238F",
      "xy": [
       15240010.0,
       0.0
@@ -9379,7 +9400,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-503] needs_review",
      "evidence": "defpoint2=(15361300,0); defpoint3=(15361300,400); nearest geometry 62.6 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2340",
+     "handle": "23CD",
      "xy": [
       15361300.0,
       0.0
@@ -9400,7 +9421,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-503] needs_review",
      "evidence": "defpoint2=(15361300,400); defpoint3=(15361300,800); nearest geometry 62.6 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "234F",
+     "handle": "23DC",
      "xy": [
       15361300.0,
       400.0
@@ -9421,7 +9442,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-504] snap_error",
      "evidence": "defpoint2=(16000400,0); defpoint3=(16000400,100); nearest geometry 9.1 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "23E6",
+     "handle": "2473",
      "xy": [
       16000400.0,
       0.0
@@ -9442,7 +9463,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-504] needs_review",
      "evidence": "defpoint3=(16000400,0); nearest geometry 42.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "23F5",
+     "handle": "2482",
      "xy": [
       16000400.0,
       0.0
@@ -9463,7 +9484,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-504] needs_review",
      "evidence": "defpoint2=(16359700,-60); nearest geometry 60.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "249A",
+     "handle": "2527",
      "xy": [
       16359700.0,
       -60.0
@@ -9484,7 +9505,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-101] needs_review",
      "evidence": "defpoint2=(18017400,0); defpoint3=(18017400,5000); nearest geometry 25.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2754",
+     "handle": "27E1",
      "xy": [
       18017400.0,
       0.0
@@ -9505,7 +9526,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-101] needs_review",
      "evidence": "defpoint2=(18017400,5000); defpoint3=(18017400,10000); nearest geometry 25.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2763",
+     "handle": "27F0",
      "xy": [
       18017400.0,
       5000.0
@@ -9526,7 +9547,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-101] needs_review",
      "evidence": "defpoint2=(18017400,10000); defpoint3=(18017400,15000); nearest geometry 25.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2772",
+     "handle": "27FF",
      "xy": [
       18017400.0,
       10000.0
@@ -9547,7 +9568,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-101] needs_review",
      "evidence": "defpoint2=(18017400,0); defpoint3=(18017400,15000); nearest geometry 25.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2781",
+     "handle": "280E",
      "xy": [
       18017400.0,
       0.0
@@ -9568,7 +9589,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-102] needs_review",
      "evidence": "defpoint2=(19017400,0); defpoint3=(19017400,5000); nearest geometry 25.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2896",
+     "handle": "2928",
      "xy": [
       19017400.0,
       0.0
@@ -9589,7 +9610,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-102] needs_review",
      "evidence": "defpoint2=(19017400,5000); defpoint3=(19017400,10000); nearest geometry 25.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "28A5",
+     "handle": "2937",
      "xy": [
       19017400.0,
       5000.0
@@ -9610,7 +9631,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-102] needs_review",
      "evidence": "defpoint2=(19017400,10000); defpoint3=(19017400,15000); nearest geometry 25.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "28B4",
+     "handle": "2946",
      "xy": [
       19017400.0,
       10000.0
@@ -9631,7 +9652,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-102] needs_review",
      "evidence": "defpoint2=(19017400,0); defpoint3=(19017400,15000); nearest geometry 25.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "28C3",
+     "handle": "2955",
      "xy": [
       19017400.0,
       0.0
@@ -9652,7 +9673,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-S-103] needs_review",
      "evidence": "defpoint2=(20017400,0); nearest geometry 171.3 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "29EB",
+     "handle": "2A7D",
      "xy": [
       20017400.0,
       0.0
@@ -9673,7 +9694,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-S-103] needs_review",
      "evidence": "defpoint2=(20017400,0); nearest geometry 171.3 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2A18",
+     "handle": "2AAA",
      "xy": [
       20017400.0,
       0.0
@@ -9694,7 +9715,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-S-501] needs_review",
      "evidence": "defpoint2=(22320000,0); nearest geometry 175.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2CEB",
+     "handle": "2D7D",
      "xy": [
       22320000.0,
       0.0
@@ -9715,7 +9736,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-S-501] needs_review",
      "evidence": "defpoint3=(22325800,0); nearest geometry 175.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2D09",
+     "handle": "2D9B",
      "xy": [
       22325800.0,
       0.0
@@ -9736,7 +9757,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-S-502] needs_review",
      "evidence": "defpoint3=(22242075,-450); nearest geometry 200.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2E41",
+     "handle": "2ED3",
      "xy": [
       22242075.0,
       -450.0
@@ -9757,7 +9778,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-S-503] needs_review",
      "evidence": "defpoint2=(22999400,7600); nearest geometry 439.2 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2F0A",
+     "handle": "2F9C",
      "xy": [
       22999400.0,
       7600.0
@@ -9778,7 +9799,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-S-503] needs_review",
      "evidence": "defpoint3=(23010000,7600); nearest geometry 600.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2F19",
+     "handle": "2FAB",
      "xy": [
       23010000.0,
       7600.0
@@ -9799,7 +9820,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-S-503] needs_review",
      "evidence": "defpoint2=(23010000,7600); nearest geometry 600.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2F28",
+     "handle": "2FBA",
      "xy": [
       23010000.0,
       7600.0
@@ -9820,7 +9841,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-S-503] needs_review",
      "evidence": "defpoint3=(23017800,7600); nearest geometry 434.7 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2F37",
+     "handle": "2FC9",
      "xy": [
       23017800.0,
       7600.0
@@ -9841,7 +9862,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-503] needs_review",
      "evidence": "defpoint2=(22999400,7600); defpoint3=(23017800,7600); nearest geometry 434.7 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2F46",
+     "handle": "2FD8",
      "xy": [
       22999400.0,
       7600.0
@@ -9862,7 +9883,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-503] needs_review",
      "evidence": "defpoint2=(23018100,8200); defpoint3=(23018100,11087); nearest geometry 300.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2F55",
+     "handle": "2FE7",
      "xy": [
       23018100.0,
       8200.0
@@ -9883,7 +9904,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-S-504] snap_error",
      "evidence": "defpoint3=(24360300,0); nearest geometry 13.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "30C3",
+     "handle": "3155",
      "xy": [
       24360300.0,
       0.0
@@ -9904,7 +9925,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-504] needs_review",
      "evidence": "defpoint2=(24361000,350); defpoint3=(24361000,525); nearest geometry 70.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "30D2",
+     "handle": "3164",
      "xy": [
       24361000.0,
       350.0
@@ -9925,7 +9946,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-504] needs_review",
      "evidence": "defpoint2=(24361100,700); defpoint3=(24361100,1700); nearest geometry 219.3 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "30E1",
+     "handle": "3173",
      "xy": [
       24361100.0,
       700.0
@@ -9946,7 +9967,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-505] needs_review",
      "evidence": "defpoint2=(25120000,-40); defpoint3=(25120208,-40); nearest geometry 40.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "31CF",
+     "handle": "3261",
      "xy": [
       25120000.0,
       -40.0
@@ -9967,7 +9988,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-505] needs_review",
      "evidence": "defpoint2=(25360000,-400); defpoint3=(25361450,-400); nearest geometry 150.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "3260",
+     "handle": "32F2",
      "xy": [
       25360000.0,
       -400.0
@@ -9988,7 +10009,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-505] needs_review",
      "evidence": "defpoint2=(25361450,-400); defpoint3=(25364350,-400); nearest geometry 150.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "326F",
+     "handle": "3301",
      "xy": [
       25361450.0,
       -400.0
@@ -10009,7 +10030,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-505] needs_review",
      "evidence": "defpoint2=(25364350,-400); defpoint3=(25365800,-400); nearest geometry 150.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "327E",
+     "handle": "3310",
      "xy": [
       25364350.0,
       -400.0
@@ -10030,7 +10051,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-505] needs_review",
      "evidence": "defpoint2=(25360000,-400); defpoint3=(25365800,-400); nearest geometry 172.6 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "328D",
+     "handle": "331F",
      "xy": [
       25360000.0,
       -400.0
@@ -10093,7 +10114,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-102] needs_review",
      "evidence": "defpoint2=(2004625,304); nearest geometry 26.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "E71",
+     "handle": "E74",
      "xy": [
       2004625.1,
       304.3
@@ -10114,7 +10135,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-102] needs_review",
      "evidence": "defpoint3=(2000125,15949); nearest geometry 125.1 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "E93",
+     "handle": "E96",
      "xy": [
       2000125.1,
       15948.5
@@ -10135,7 +10156,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-102] needs_review",
      "evidence": "defpoint2=(2020428,15220); defpoint3=(2020344,221); nearest geometry 1927.7 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "E98",
+     "handle": "E9B",
      "xy": [
       2020427.6,
       15220.4
@@ -10156,7 +10177,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-A-102] needs_review",
      "evidence": "defpoint2=(1997966,15230); defpoint3=(1998067,2350); nearest geometry 230.3 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "EA7",
+     "handle": "EAA",
      "xy": [
       1997966.3,
       15230.3
@@ -10177,7 +10198,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-301] needs_review",
      "evidence": "defpoint2=(10019700,-1300); nearest geometry 420.3 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1AF0",
+     "handle": "1B62",
      "xy": [
       10019700.0,
       -1300.0
@@ -10198,7 +10219,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-A-302] needs_review",
      "evidence": "defpoint2=(10983400,-600); nearest geometry 600.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "1C8C",
+     "handle": "1D15",
      "xy": [
       10983400.0,
       -600.0
@@ -10219,7 +10240,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-502] snap_error",
      "evidence": "defpoint2=(22120600,-1500); defpoint3=(22120600,-1300); nearest geometry 8.6 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2DDF",
+     "handle": "2E71",
      "xy": [
       22120600.0,
       -1500.0
@@ -10240,7 +10261,7 @@
      "message": "dimension endpoint(s) not on any vertex (1/2) [PKS2-S-502] needs_review",
      "evidence": "defpoint2=(22120600,-1300); nearest geometry 100.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "2DEE",
+     "handle": "2E80",
      "xy": [
       22120600.0,
       -1300.0
@@ -10261,7 +10282,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-505] needs_review",
      "evidence": "defpoint2=(25240000,-400); defpoint3=(25241000,-400); nearest geometry 300.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "3202",
+     "handle": "3294",
      "xy": [
       25240000.0,
       -400.0
@@ -10282,7 +10303,7 @@
      "message": "dimension endpoint(s) not on any vertex (2/2) [PKS2-S-505] needs_review",
      "evidence": "defpoint2=(25243000,-400); defpoint3=(25244000,-400); nearest geometry 300.0 mm; tol 5.0 mm",
      "layout": "Model",
-     "handle": "3211",
+     "handle": "32A3",
      "xy": [
       25243000.0,
       -400.0
@@ -10563,5 +10584,5 @@
  ],
  "previews": 29,
  "crops": 0,
- "finished_utc": "2026-12-06T02:07:48+00:00"
+ "finished_utc": "2026-12-07T02:27:40+00:00"
 }

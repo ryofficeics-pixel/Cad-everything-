@@ -100,25 +100,59 @@ def north_arrow(s: Sheet, x, y, angle_deg):
     s.text("U", tx, ty, h=350)
 
 
-def fix_owner_dims(s: Sheet, idx: int, ents):
-    """Owner dimensions that collide with the new stairs (our copy only; the owner DWG is not touched)."""
-    from ezdxf.math import Vec3
-    from pkscad import model as M
-    x0n, x1n = M.STAIRS["N"]["x"]
-    ox = s.p(0, 0)[0]
-    for e in ents:
-        if e.dxftype() != "DIMENSION" or abs(e.dxf.get("angle", 0) % 180 - 90) > 1:
+def stale_owner(e, bb, bx, by):
+    """True for owner entities that rev 8 replaces (our copy only; the owner DWG is never modified):
+    both old stairs (S and N), all window symbols and the N emergency door.  bb = bbox in sheet coords."""
+    t = e.dxftype()
+    if t == "DIMENSION":
+        return False
+    if t == "INSERT":
+        n = e.dxf.name
+        if "JENDELA" in n:
+            return True
+        if "PINTU" in n and abs(e.dxf.insert.x - bx - 17250) < 100:
+            return True
+    x0, x1, y0, y1 = bb.extmin.x - bx, bb.extmax.x - bx, bb.extmin.y - by, bb.extmax.y - by
+    if x0 >= 17405 and y0 >= 6000 and y1 <= 15300:                 # tangga Utara (di luar dinding)
+        return True
+    if -1100 <= x0 <= 0 and x1 <= 60 and y0 >= 2300 and y1 <= 15300:   # tangga Selatan lama
+        return True
+    return False
+
+
+def drop_stale(ents, container, bx, by):
+    keep = []
+    for e in list(ents):
+        try:
+            bb = bbox.extents([e])
+        except Exception:
+            keep.append(e)
             continue
-        lx = e.dxf.defpoint.x - ox                       # dimension line x in plan coordinates
-        if idx == 0 and lx > x0n - 200:                  # Lt1: east chain runs over stair N -> same x as Lt2
+        if bb.has_data and stale_owner(e, bb, bx, by):
+            container.delete_entity(e)
+        else:
+            keep.append(e)
+    return keep
+
+
+def fix_owner_dims(s: Sheet, idx: int, ents):
+    """Owner dimensions of the removed stairs are deleted; Lt2 chain east of the building returns to the Lt1 x."""
+    from ezdxf.math import Vec3
+    ox = s.p(0, 0)[0]
+    gone = []
+    for e in ents:
+        if e.dxftype() != "DIMENSION":
+            continue
+        m = round(e.get_measurement())
+        xs = [e.dxf.defpoint2.x - ox, e.dxf.defpoint3.x - ox]
+        if idx == 1 and ((min(xs) < -900 and max(xs) <= 100) or (min(xs) >= 17390 and m in (1000, 1500, 3300))):
+            gone.append(e)
+        elif idx == 1 and e.dxf.defpoint.x - ox >= 19000:
             d = e.dxf.defpoint
-            e.dxf.defpoint = Vec3(d.x + 2209, d.y, d.z)
+            e.dxf.defpoint = Vec3(d.x - 2209, d.y, d.z)
             rerender_dim(e, 1)
-        elif idx == 1 and abs(e.get_measurement() - 1000) < 2 and x1n < lx < x1n + 1500:
-            ov = e.override()                            # landing "1000": text left of its dimension line, between
-            p = e.dxf.defpoint3                          # the ticks (below would sit on the collinear 3300 dim)
-            ov.set_location((e.dxf.defpoint.x - 230, (e.dxf.defpoint2.y + p.y) / 2), leader=False)
-            ov.render()
+    for e in gone:
+        s.model.delete_entity(e)
 
 
 def owner_plan(spec: dict, root: Path, idx: int, extra=None):
@@ -140,11 +174,14 @@ def owner_plan(spec: dict, root: Path, idx: int, extra=None):
         new = [e for e in msp if e.dxf.handle not in before]
         for e in new:
             e.transform(m)
+        new = drop_stale(new, msp, bx, by)
+        for e in new:
             if e.dxftype() == "DIMENSION":
                 e.dxf.dimstyle = "ICS"
                 e.discard_xdata("ACAD")
                 rerender_dim(e, 1)
         fix_owner_dims(s, idx, new)
+        new = [e for e in new if e.is_alive]
         b = bbox.extents(new)
         s.cur.grow(b.extmin.x, b.extmin.y)
         s.cur.grow(b.extmax.x, b.extmax.y)
@@ -203,20 +240,40 @@ def callouts(s: Sheet):
                 (x + d[0] * r + d[1] * 300, y + d[1] * r - d[0] * 300)], "A-SYMB", closed=True)
 
 
-def lt1_extra(s: Sheet):
+def stair_plan(s: Sheet, floor: int):
+    """Tangga darurat Selatan (rev 8, satu-satunya): 2 flight x 14 tanjakan 175, antrede 270, bordes tengah 1000,
+    bordes Lt2 di depan pintu D01. Lt1: flight 1 solid, sisanya di atas (garis putus); Lt2: seluruhnya solid."""
     from pkscad import model as M
+    from pkscad.views import View
+    st = M.STAIRS["S"]
+    x0, x1 = st["x"]
+    up = "A-STAIR" if floor == 2 else "A-ROOF"
+    f1, f2, land, bor = st["f1"], st["f2"], st["land"], st["bordes"]
+    s.rect(x0, f1[0], x1, f1[1], "A-STAIR")
+    for i in range(1, M.N_RISER - 1):
+        s.line((x0, f1[0] + i * M.TREAD), (x1, f1[0] + i * M.TREAD), "A-STAIR")
+    s.rect(x0, land[0], x1, land[1], up)
+    s.rect(x0, f2[0], x1, f2[1], up)
+    for i in range(1, M.N_RISER - 1):
+        s.line((x0, f2[0] + i * M.TREAD), (x1, f2[0] + i * M.TREAD), up)
+    s.rect(x0, bor[0], x1, bor[1], up)
+    s.line((st["rail_x"], f1[0]), (st["rail_x"], bor[1]), "A-STAIR")
+    xc = (x0 + x1) / 2
+    s.arrow((xc, f1[0] + 150), (xc, f1[1] - 150), "A-STAIR", size=250)
+    if floor == 2:
+        s.arrow((xc, f2[0] + 150), (xc, f2[1] - 150), "A-STAIR", size=250)
+    s.text("NAIK" if floor == 1 else "TURUN", xc, f1[0] - 300, h=200)
+    s.text("TANGGA DARURAT", st["rail_x"] - 2400, (f1[0] + bor[1]) / 2, h=200, rot=90)
+    v = View(s, 0, 0)
+    ys = [f1[0], f1[1], land[1], f2[1], bor[1]]
+    for a, b in zip(ys, ys[1:]):
+        v.dim((x0, a), (x0, b), -1500, vertical=True)
+    v.dim((x0, bor[1]), (x1, bor[1]), 500)
+
+
+def lt1_extra(s: Sheet):
     callouts(s)
-    for st in M.STAIRS.values():
-        x0, x1 = st["x"]
-        for i in range(M.N_RISER + 1):
-            y = st["f1"][0] + i * M.TREAD
-            s.line((x0, y), (x1, y), "A-STAIR")
-        y0, y1 = st["f1"]
-        s.rect(x0, y0, x1, y1, "A-STAIR")
-        s.rect(x0, st["land"][0], x1, st["land"][1], "A-ROOF")      # bordes di atas (garis putus)
-        xc = (x0 + x1) / 2
-        s.arrow((xc, y0 + 150), (xc, y1 - 150), "A-STAIR", size=250)
-        s.text("NAIK", xc, y0 - 300, h=200)
+    stair_plan(s, 1)
     s.text("AREA LUAR - RUANG LAIN", 2900, -3300, h=250)
     s.text("(BUKAN LINGKUP)", 2900, -3800, h=250)
 
@@ -224,22 +281,25 @@ def lt1_extra(s: Sheet):
 def lt2_extra(s: Sheet):
     from pkscad import model as M
     callouts(s)
+    stair_plan(s, 2)
     for wall, a, c, kind in M.OPENINGS:
         m = (a + c) / 2
-        pos = {"S": (900, m), "N": (16200, m), "W": (m, 14100), "R1N": (4000, m),
-               "R1": (m, -350), "R2": (m, -350)}[wall]
-        if kind.startswith("W"):
-            s.rect(pos[0] - 420, pos[1] - 180, pos[0] + 420, pos[1] + 180, "A-SYMB")
-        else:
-            s.circle(pos[0], pos[1], 330, "A-SYMB")
+        if kind.startswith("W"):                     # W01: kusen di atas dinding, tag di luar (U) / dalam (S, B)
+            if wall == "N":
+                s.rect(17250, a, 17400, c, "A-WIND")
+                s.line((17325, a), (17325, c), "A-WIND")
+                s.text(kind, 17690, m, h=180, layer="A-SYMB")
+            elif wall == "S":
+                s.rect(50, a, 200, c, "A-WIND")
+                s.line((125, a), (125, c), "A-WIND")
+                s.text(kind, 480, m, h=180, layer="A-SYMB")
+            else:
+                s.rect(a, 15154, c, 15304, "A-WIND")
+                s.line((a, 15229), (c, 15229), "A-WIND")
+                s.text(kind, m, 14850, h=180, layer="A-SYMB")
+            continue
+        pos = {"S": (900, m), "R1": (m, -350), "R2": (m, -350)}[wall]
+        s.circle(pos[0], pos[1], 330, "A-SYMB")
         s.text(kind, pos[0], pos[1], h=180, layer="A-SYMB")
-    for wall, a, c in M.NEW_OPENINGS:          # usulan tambahan: kusen digambar di atas dinding
-        if wall == "W":
-            s.rect(a, 15154, c, 15304, "A-WIND")
-            s.line((a, 15229), (c, 15229), "A-WIND")
-        else:
-            s.rect(17250, a, 17400, c, "A-WIND")
-            s.line((17325, a), (17325, c), "A-WIND")
     s.text("VOID", 5262, -1000, h=200, rot=90)
     s.text("(atap transparan)", 5562, -1400, h=180, rot=90)
-

@@ -168,14 +168,14 @@ def stair_annex_details(s: Sheet):
         bolt(v, 250, w, 10)
     keynotes(s, v, [((183, 100), (450, 400), "Angkur kimia M12 L=150, 4 bh"),
                     ((700, -75), (700, -400), "Bracket CNP150 + pengaku t=8"),
-                    ((1200, 225), (1300, 450), "Rangka bordes +2.10 CNP150"),
+                    ((1200, 225), (1300, 450), "Rangka bordes tengah CNP150"),
                     ((0, -400), (-400, -500), "Kolom K1 35x35")], 12600, 17700)
-    view_title(s, 16300, 18800, "2. BRACKET BORDES +2.10 KE K1", "1:25", w=7000)
+    view_title(s, 16300, 18800, "2. BRACKET BORDES TENGAH +2.45 KE K1", "1:25", w=7000)
 
     # 3 top to Lt2 edge beam (1:20)
     v = View(s, 26800, 23470, 5)
-    concrete(v, 0, -450, 200, 0)
-    concrete(v, 200, -120, 500, 0)
+    concrete(v, 0, -500, 250, 0)
+    concrete(v, 250, -135, 500, 0)
     v.cut_rect(-10, -300, 0, 0, "SOLID")
     v.poly([(-10, -100), (-110, -100), (-110, -110), (-10, -110)], "S-STEEL", True)
     for w in (-60, -230):
@@ -184,24 +184,24 @@ def stair_annex_details(s: Sheet):
     v.rect(-500, 50, -110, 62, "V-SEEN")
     keynotes(s, v, [((-5, -230), (-250, -380), "Pelat 300x200x10 + angkur kimia M12"),
                     ((-60, -105), (-350, -200), "Siku 100x100x10 dudukan"),
-                    ((-300, 56), (-300, 260), "Rangka bordes +4.20 + plat 3 mm"),
-                    ((100, -300), (350, -380), "Balok tepi B1 20x45")], 23100, 17700)
+                    ((-300, 56), (-300, 260), "Rangka bordes Lt2 + plat 3 mm"),
+                    ((100, -300), (350, -380), "Balok tepi B1 25x50")], 23100, 17700)
     view_title(s, 26500, 18800, "3. TUMPUAN ATAS (BALOK TEPI LT.2)", "1:20", w=7000)
 
     # 4 anak tangga & railing (1:25)
     v = View(s, 14000, 8700, 4)
     for i in range(3):
-        u, w = i * 300, i * 175
-        v.poly([(u, w), (u, w + 175), (u + 300, w + 175)], "V-CUT")
-        v.rect(u, w + 172, u + 330, w + 175, "V-CUT")
-    v.line((0, -40), (900, 525 - 40), "V-SEEN")
-    v.line((0, -190), (900, 525 - 190), "V-SEEN")
+        u, w = i * 270, i * 175
+        v.poly([(u, w), (u, w + 175), (u + 270, w + 175)], "V-CUT")
+        v.rect(u, w + 172, u + 300, w + 175, "V-CUT")
+    v.line((0, -40), (810, 525 - 40), "V-SEEN")
+    v.line((0, -190), (810, 525 - 190), "V-SEEN")
     for u in (150, 750):
-        w = u * 175 / 300 + 175
+        w = u * 175 / 270 + 175
         v.line((u, w), (u, w + 1000), "V-SEEN")
-    v.line((0, 1175 - 90), (900, 1700 - 90), "V-SEEN")
-    v.line((0, 175 + 500), (900, 700 + 500), "V-THIN")
-    v.dim((0, 0), (300, 0), -300)
+    v.line((0, 1175 - 90), (810, 1650 - 90), "V-SEEN")
+    v.line((0, 175 + 500), (810, 650 + 500), "V-THIN")
+    v.dim((0, 0), (270, 0), -300)
     v.dim((1000, 350), (1000, 525), 120, vertical=True)
     v.dim((1100, 700), (1100, 1700), 120, vertical=True)
     keynotes(s, v, [((450, 1350), (300, 1650), "Pipa GIP Ø1.5\" top rail, rail tengah Ø1\""),
@@ -219,7 +219,7 @@ def stair_annex_details(s: Sheet):
     keynotes(s, v, [((-200, 100), (-250, 380), "Struktur bangunan lama (eksisting)"),
                     ((-150, -70), (-250, -500), "Angkur kimia D13 L=250 epoxy, @300"),
                     ((75, -250), (300, -500), "Balok tepi B4 15x30 (ASUMSI)"),
-                    ((400, -60), (400, 250), "Plat annex t=12 cm")], 23100, 5500)
+                    ((400, -60), (400, 250), "Dak annex t=13,5 cm")], 23100, 5500)
     view_title(s, 26200, 6600, "5. SAMBUNGAN ANNEX KE BANGUNAN LAMA", "1:20", w=7500)
     note_block(s, 2600, 13000, ["CATATAN:",
                                 "Tangga baja tanpa tiang & pondasi.",

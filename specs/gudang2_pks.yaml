@@ -1,5 +1,5 @@
 # Gudang 2 PKS — denah dari DWG owner (23-11-2026), elevasi mengikuti kesepakatan chat:
-# Lt1 ±0.00, Lt2 +4.20, plafon +8.00, ring balok +8.20.
+# Denah: Lt1 ±0.00, Lt2 +4.90 (ASUMSI), plafon +7.90, ring balok bawah +8.10. Tampak/potongan: jalan = 0.00.
 # Frame gambar = orientasi owner: kanan = Utara, atas = Barat. (0,0) = as 1/D (sudut Selatan-Timur).
 source: "source/DENAH PKS GUDANG 2.dwg"
 output: denah_gudang2
@@ -7,8 +7,8 @@ north_angle: -90
 project:
   name: "GUDANG 2 PKS - PERLUASAN (ADD 1)"
   owner: "PT Perintis Karya Sentosa (KIC)"
-  ref: "DWG owner 23-11-2026 + RAB Q-STK-020X26 rev 6"
-  date: "05-12-2026"
+  ref: "DWG owner 23-11-2026 + RAB Q-STK-020X26 rev 8"
+  date: "07-12-2026"
   status: "IFA"
   rev: "00"
   code: "PKS2"
@@ -27,12 +27,14 @@ grid:
 notes:
   - "1. Geometri sesuai DWG owner;"
   - "   satuan mm, ukuran as ke as."
-  - "2. Elevasi: Lt1 ±0.00, Lt2 +4.20,"
-  - "   plafon +8.00, ring balok +8.20"
-  - "   (DWG owner: FFL +4.00 -> diubah)."
-  - "3. Tangga: 2 x 12 tanjakan 175 mm,"
-  - "   antrede 300 mm, bordes 1000."
-  - "4. Kolom Lt1 sesuai RAB E.15 (beton"
+  - "2. Elevasi denah: Lt1 ±0.00, Lt2 +4.90"
+  - "   (ASUMSI), plafon +7.90 (FFL+3.00),"
+  - "   ring balok bawah +8.10 (FFL+3.20)."
+  - "3. Tangga darurat 1 unit (Selatan):"
+  - "   2 x 14 tanjakan 175, antrede 270"
+  - "   (ASUMSI), bordes 1000; DWG owner"
+  - "   (2 tangga) tidak dipakai."
+  - "4. Kolom Lt1 sesuai RAB E.16 (beton"
   - "   35x35); DWG owner simbol baja WF"
   - "   -> perlu konfirmasi."
   - "5. Atap pelana, bubungan pada as"
@@ -45,7 +47,7 @@ sheets:
     frame: [-7900, -8300]
     north_at: [23700, 17000]
     labels:
-      - {at: [8650, 8300], h: 250, lines: ["PARKIRAN GEDUNG 2", "±0.00", "258 m²  -  12 SRP"]}
+      - {at: [8650, 8300], h: 250, lines: ["PARKIRAN GEDUNG 2", "±0.00", "290 m² (incl. annex)  -  12 SRP"]}
     notes:
       - "6. Area luar sisi Timur (5000 x 5800"
       - "   + 2000 x 3125) sesuai DWG owner;"
@@ -57,9 +59,9 @@ sheets:
     frame: [-7900, -8300]
     north_at: [23700, 17000]
     labels:
-      - {at: [8600, 8300], h: 350, lines: ["HALL", "+4.20", "258 m²", "plafon FFL+3.80"]}
-      - {at: [2250, -1000], h: 200, lines: ["RUANG 1", "+4.20", "13,5 m²"]}
-      - {at: [8600, -1500], h: 200, lines: ["RUANG 2", "+4.20", "11,2 m²"]}
+      - {at: [8600, 8300], h: 350, lines: ["HALL", "+4.90", "290 m² (incl. annex)", "plafon FFL+3.00"]}
+      - {at: [2250, -1000], h: 200, lines: ["RUANG 1", "+4.90", "13,5 m²"]}
+      - {at: [8600, -1500], h: 200, lines: ["RUANG 2", "+4.90", "11,2 m²"]}
     notes:
       - "6. Lt2 tanpa kolom tengah (kolom"
       - "   hanya di keliling, sesuai DWG)."

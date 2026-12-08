@@ -39,15 +39,15 @@ def sheet_list(spec=None, root=None):
         ("A-102", "DENAH LANTAI 2", PLAN_FRAME, RW.owner_plan(spec, root, 1, RW.lt2_extra),
          ["7. Lt2 tanpa kolom tengah; kolom", "   hanya keliling (kuda-kuda 17.2 m).",
           "8. Bukaan 1300 = void, atap", "   transparan di atasnya.",
-          "9. W01 9 bh (RAB E.30): 6 posisi DWG", "   owner + 3 usulan (W & U)."]),
+          "9. W01 9 bh (RAB E.30): 5 Utara,", "   2 Selatan, 2 Barat; posisi = ASUMSI.", "10. Jendela DWG owner & tangga Utara", "   tidak dipakai (rev 8)."]),
         ("A-103", "DENAH RENCANA ATAP", PLAN_FRAME, SA.roof_plan,
-         ["7. Kemiringan Selatan 15°, Utara 20°", "   (DWG owner). Nok ±+11.14.",
+         ["7. Kemiringan Selatan 15°, Utara 20°", "   (DWG owner). Nok ±+11.19.",
           "8. Talang galvalum, RWP PVC 3\"."]),
         ("A-104", "RENCANA LANTAI LT.2", PLAN_FRAME, SM.floor_plan, ["7. Keramik 60x60 ex Platinum (E.38).",
                                                                      "8. Stop kontak lantai: lihat ME-101.",
-                                                                     "9. Plint keramik h=10 cm (ASUMSI)."]),
+                                                                     "9. Plint keramik h=8 cm (E.39)."]),
         ("A-105", "RENCANA PLAFON LT.2", PLAN_FRAME, SM.ceiling_plan,
-         ["7. Plafon akustik 60x120 (E.37):", "   hall FFL+3.80, ruang 1&2 FFL+3.20.",
+         ["7. Plafon akustik 60x120 (E.37):", "   semua ruang FFL+3.00.",
           "8. Manhole 60x60 (ASUMSI) = kotak", "   bersilang (2 bh)."]),
         ("A-201", "TAMPAK BARAT", (0, 0), lambda s: SA.elev_west(s, 9000), ROAD_NOTE_VIEW),
         ("A-202", "TAMPAK TIMUR", (0, 0), lambda s: SA.elev_east(s, 9000), ROAD_NOTE_VIEW),
@@ -62,7 +62,7 @@ def sheet_list(spec=None, root=None):
         ("A-504", "DETAIL PLINT, LANTAI & PLAFON", (0, 0), SD2.finish_details, []),
         ("A-601", "AKSONOMETRI", (0, 0), AX.axonometric, []),
         ("S-101", "DENAH PONDASI & SLOOF", PLAN_FRAME, SS.foundation_plan,
-         ["7. Jalan aspal eksisting -4.82 (4,82 m", "   di bawah Lt1 ±0.00). Urugan/galian/", "   dinding penahan antara Lt1 dan jalan:",
+         ["7. Denah: Lt1 = ±0.00; jalan aspal", "   eksisting 4,82 m di bawah Lt1. Urugan/galian/", "   dinding penahan antara Lt1 dan jalan:",
           "   belum ada data, tidak digambar;", "   WAJIB verifikasi ahli struktur."]),
         ("S-102", "DENAH BALOK & PLAT LT.2", PLAN_FRAME, SS.beam_plan, []),
         ("S-103", "DENAH RING & KUDA-KUDA", PLAN_FRAME, SS.ring_truss_plan, []),
@@ -79,15 +79,15 @@ def sheet_list(spec=None, root=None):
     ]
 
 
-ROAD_NOTE = ["8. Jalan aspal eksisting -4.82 (4,82 m", "   di bawah Lt1 ±0.00). Akses/lereng ke", "   jalan: belum ada data."]
-ROAD_NOTE_VIEW = ["7. Jalan aspal eksisting -4.82 = datum", "   (4,82 m di bawah Lt1 ±0.00); lereng/", "   dinding penahan belum ada data,", "   tidak digambar."]
+ROAD_NOTE = ["8. Denah: Lt1 = ±0.00; jalan aspal", "   eksisting 4,82 m di bawah Lt1.", "   Akses/lereng ke jalan: belum ada data."]
+ROAD_NOTE_VIEW = ["7. Elevasi tampak/potongan: jalan aspal", "   eksisting = ±0.00, Lt1 = +4.82.", "   Lereng/dinding penahan: belum ada", "   data, tidak digambar."]
 
 NOTES_BASE = [
     "1. Satuan mm; elevasi dalam m.",
-    "2. Lt1 ±0.00, FFL Lt2 +4.20, ring +8.20.",
-    "   Plafon relatif FFL Lt2.",
+    "2. Denah: Lt1 ±0.00, FFL Lt2 +4.90.",
+    "   Tampak/potongan: jalan = ±0.00.",
     "3. Spesifikasi dari RAB Q-STK-020X26",
-    "   rev 6 (kode E.xx).",
+    "   rev 8 (kode E.xx).",
     "4. ASUMSI = usulan, perlu konfirmasi.",
     "5. Struktur wajib dihitung/diverifikasi",
     "   ahli struktur sebelum pelaksanaan.",

@@ -31,6 +31,9 @@ def make_base_blocks(doc, spec, root):
         m = Matrix44.translate(-sh["origin"][0], -sh["origin"][1], 0)
         for e in blk:
             e.transform(m)
+        from pkscad.rework import drop_stale
+        drop_stale(list(blk), blk, 0, 0)                  # rev 8: tangga lama & jendela owner tidak dipakai
+        for e in blk:
             e.dxf.color = 8
             if e.dxftype() == "INSERT":
                 e.dxf.layer = "BASE"
@@ -46,7 +49,7 @@ def grid_dims(v: View):
     v.dim_chain([(17400, y) for y in M.GY], 2600, vertical=True)
 
 
-def room_labels(v: View, z="+4.20", zr=None):
+def room_labels(v: View, z=f"{M.FFL2 / 1000:+.2f}", zr=None):
     v.text("HALL", 6900, 8600, h=350)          # off the x=8600 tray line
     v.text(z, 6900, 8000, h=250)
     v.text("RUANG 1", 2400, -900, h=250)
@@ -70,29 +73,43 @@ def pattern(v: View, box, dx, dy, layer="V-THIN"):
 
 
 # --------------------------------------------------------------- ME positions (ASUMSI, jumlah sesuai RAB)
-LAMPS = ([(x, y) for x in (1433, 4300, 7167, 10033, 12900, 15767)
-          for y in (1071, 3214, 5357, 7500, 9643, 11786, 13929)]
-         + [(1400, -1400), (3400, -1400), (8700, -2500), (8700, -1000), (-500, 12600)])        # 47 (E.50)
-SWITCHES = [(450, 11900), (450, 12150), (450, 12400), (16950, 13700), (16950, 13450),
-            (1300, 0), (9800, 0)]                                                              # 7 (E.49)
+_LX = [round(200 + 17050 / 18 * (2 * i + 1)) for i in range(9)]        # 9 kolom hall (S -> N)
+_LY = [round(304 + 14850 / 10 * (2 * j + 1)) for j in range(5)]         # 5 baris hall (E -> W)
+LAMPS = [(x, y) for x in _LX for y in _LY]                                 # 45 (E.51), ASUMSI tata letak
+# grup zigzag: urutan ular per kolom, 12 grup (9 x 4 + 3 x 3 = 45), E.50 / foto grouping
+_SNAKE = [(x, y) for i, x in enumerate(_LX) for y in (_LY if i % 2 == 0 else _LY[::-1])]
+_SIZES = [4] * 9 + [3] * 3
+HALL_GROUPS, _k = [], 0
+for _n in _SIZES:
+    HALL_GROUPS.append(_SNAKE[_k:_k + _n])
+    _k += _n
+STAIR_LAMPS = [(-450, 4200), (-450, 6360), (-450, 8600), (-450, 11200)]       # 4 (E.56), bulb E27
+SWITCHES = ([(450, y) for y in (11900, 12150, 12400, 12650)] +
+            [(16950, y) for y in (14300, 14050, 13800, 13550, 13300)] +
+            [(1500, 14850), (1750, 14850), (2000, 14850)] +                   # 12 grup hall
+            [(1300, 0), (9800, 0)] +                                          # grup R1 / R2
+            [(450, 11700)])                                                   # 1 grup tangga darurat; 15 (E.50)
 OUTLETS = [(450, 2200), (450, 7200), (450, 13000), (450, -1800), (16950, 2800), (16950, 7500),
            (16950, 11500), (3700, 14850), (9300, 14850), (13600, 14850), (16200, 14850),
-           (12500, 650), (15500, 650), (9500, -3400)]   # AC sockets beside units, not on them (icsqa GEO-005)                                         # 14 (E.47)
-FLOOR_OUTLETS = [(x, y) for x in (2867, 5733, 8600, 11467, 14333) for y in (3750, 7500, 11250)]   # 15 (E.48)
+           (12500, 650), (15500, 650), (9500, -3400),
+           (450, 4700), (450, 9900), (16950, 3800), (16950, 10300)]    # 18 (E.48); AC sockets beside units (icsqa GEO-005)
+FLOOR_OUTLETS = [(x, y) for x in (2867, 5733, 8600, 11467, 14333) for y in (3750, 7500, 11250)]   # 15 (E.49)
 AC_2PK = [(2900, 14950, 0), (8600, 14950, 0), (14300, 14950, 0), (400, 3000, 90), (400, 8000, 90),
-          (16950, 5500, 270), (16950, 10500, 270)]                                            # 7 (E.53)
-AC_1PK = [(2300, -2550, 180), (8700, -3550, 180)]                                              # 2 (E.52)
-SMOKE = [(x, y) for x in (2867, 8600, 14333) for y in (2500, 7500, 12500)]                     # 9 (E.58)
+          (16950, 5500, 270), (16950, 9000, 270)]                                            # 7 (E.54)
+AC_1PK = [(2300, -2550, 180), (8700, -3550, 180)]                                              # 2 (E.53)
+SMOKE = [(x, y) for x in (2867, 8600, 14333) for y in (3274, 9214, 12184)]                     # 9 (E.60)
 MCP = [(450, 9600), (16950, 13000)]             # clear of grid B
 SDP = (6650, 500)
 FACP = (10700, 500)
-PARK_LAMPS = [(x, y) for x in (2900, 8650, 14350) for y in (2500, 7500, 12500)]                # 9 (E.55)
-PARK_SW = [(250, 5000), (16950, 5000)]                                                          # 2 (E.54)
+PARK_LAMPS = [(x, y) for x in (2900, 8650, 14350) for y in (2500, 7500, 12500)]                # 9 (E.57)
+PARK_GROUPS = [[(2900, 2500), (2900, 7500), (8650, 7500), (14350, 7500), (14350, 12500)],        # grup P1 (diagonal, foto)
+               [(8650, 2500), (14350, 2500), (2900, 12500), (8650, 12500)]]                    # grup P2
+PARK_SW = [(250, 5000), (16950, 5000)]                                                          # 2 (E.55)
 ODU = [(1200 + 2300 * i, 14650) for i in range(7)] + [(16850, 3000), (16850, 8500)]          # 9
 
 
 def sym_lamp(v, x, y):
-    v.rect(x - 600, y - 75, x + 600, y + 75, "M-ELEC")
+    v.rect(x - 600, y - 150, x + 600, y + 150, "M-ELEC")
     v.line((x - 600, y), (x + 600, y), "M-ELEC")
 
 
@@ -155,16 +172,16 @@ def ceiling_plan(s: Sheet):
     v = View(s, 0, 0)
     for box in (HALL, R1_IN, R2_IN):
         pattern(v, box, 1200, 600)
-    for x, y in LAMPS[:-1]:
-        v.rect(x - 600, y - 75, x + 600, y + 75, "V-THIN")
+    for x, y in LAMPS:
+        v.rect(x - 600, y - 150, x + 600, y + 150, "V-THIN")
     for x, y in SMOKE:
         v.circle(x, y, 180, "V-THIN")
-    for x, y in ((5733, 12857), (11467, 2143)):           # between lamp rows, clear of smoke detectors
+    for x, y in ((5882, 12857), (11564, 2143)):           # between lamp rows, clear of smoke detectors
         v.rect(x - 300, y - 300, x + 300, y + 300, "V-SEEN")
         v.line((x - 300, y - 300), (x + 300, y + 300), "V-SEEN")
-    room_labels(v, "plafon FFL+3.80 (+8.00)", "FFL+3.20 (+7.40)")
+    room_labels(v, "plafon FFL+3.00 (+7.90)")
     grid_dims(v)
-    lx, ly = max(LAMPS[:-1], key=lambda p: (round(p[0], -2), -abs(p[1] - 9000)))
+    lx, ly = max(LAMPS, key=lambda p: (round(p[0], -2), -abs(p[1] - 9000)))
     v.label("Lampu & smoke det.: ME-101", (lx + 600, ly), (20000, 9000), h=170)
 
 
@@ -173,6 +190,12 @@ def me_lt2(s: Sheet):
     v = View(s, 0, 0)
     for p in LAMPS:
         sym_lamp(v, *p)
+    for g in HALL_GROUPS:                                   # garis grup zigzag (E.50)
+        v.poly(g, "M-GRP", closed=False)
+    for x, y in STAIR_LAMPS:
+        v.circle(x, y, 200, "M-ELEC")
+        v.line((x - 140, y - 140), (x + 140, y + 140), "M-ELEC")
+        v.line((x - 140, y + 140), (x + 140, y - 140), "M-ELEC")
     for p in SWITCHES:
         sym_switch(v, *p)
     for p in OUTLETS:
@@ -196,21 +219,26 @@ def me_lt2(s: Sheet):
     v.line((6650, 600), (6650, 1300), "M-TRAY")
     room_labels(v)
     rows = [
-        (lambda v, x, y: sym_lamp(v, x, y), "Lampu T8 36W ex Inlite - 47 titik (E.50)"),
-        (lambda v, x, y: sym_switch(v, x, y), "Saklar ex Schneider - 7 titik (E.49)"),
-        (lambda v, x, y: sym_outlet(v, x, y), "Stop kontak dinding h+0.30 - 14 (E.47)"),
-        (lambda v, x, y: sym_outlet(v, x, y, True), "Stop kontak lantai isi 2 - 15 (E.48)"),
-        (lambda v, x, y: sym_ac(v, x, y, 0, ""), "AC 2PK 7 unit / 1PK 2 unit Gree (E.52/53)"),
-        (lambda v, x, y: sym_smoke(v, x, y), "Smoke detector - 9 unit (E.58)"),
+        (lambda v, x, y: sym_lamp(v, x, y), "Lampu LED panel 48W 30x120 - 45 titik (E.51)"),
+        (lambda v, x, y: sym_switch(v, x, y), "Saklar ex Schneider - 15 titik (E.50)"),
+        (lambda v, x, y: sym_outlet(v, x, y), "Stop kontak dinding h+0.30 - 18 (E.48)"),
+        (lambda v, x, y: sym_outlet(v, x, y, True), "Stop kontak lantai 3 modul - 15 (E.49)"),
+        (lambda v, x, y: sym_ac(v, x, y, 0, ""), "AC 2PK 7 unit / 1PK 2 unit Gree (E.53/54)"),
+        (lambda v, x, y: sym_smoke(v, x, y), "Smoke detector - 9 unit (E.60)"),
+        (lambda v, x, y: (v.circle(x, y, 200, "M-ELEC"), v.line((x - 140, y - 140), (x + 140, y + 140), "M-ELEC"),
+                          v.line((x - 140, y + 140), (x + 140, y - 140), "M-ELEC")),
+         "Lampu tangga LED bulb 12W - 4 unit (E.56)"),
         (lambda v, x, y: v.rect(x - 120, y - 120, x + 120, y + 120, "M-FIRE"), "Manual call point + panel FACP"),
-        (lambda v, x, y: v.line((x - 400, y), (x + 400, y), "M-TRAY"), "Cable tray atas plafon (E.45) rute usulan"),
+        (lambda v, x, y: v.line((x - 400, y), (x + 400, y), "M-TRAY"), "Cable tray atas plafon (E.46) rute usulan"),
         (lambda v, x, y: v.cut_rect(x - 300, y - 100, x + 300, y + 100, "SOLID", outline="M-ELEC"),
-         "SDP (E.43); feeder NYY dari MDP by owner"),
+         "SDP (E.44); feeder NYY dari MDP by owner"),
     ]
     legend(v, 10900, -1000, rows, "LEGENDA ME LT.2")
-    v.text("Stop kontak AC 9 titik (E.51) di dekat tiap unit AC.", 10900, -5000, h=150, align=TA.MIDDLE_LEFT)
-    v.text("Kabel NYM 3x2.5 / 3x4 dlm conduit (E.44).", 10900, -5400, h=150, align=TA.MIDDLE_LEFT)
-    v.text("Posisi titik = ASUMSI; jumlah sesuai RAB.", 10900, -5800, h=150, align=TA.MIDDLE_LEFT)
+    v.text("Stop kontak AC 9 titik (E.52) di dekat tiap unit AC.", 10900, -5000, h=150, align=TA.MIDDLE_LEFT)
+    v.text("Kabel NYM 3x2.5 / 3x4 dlm conduit (E.45).", 10900, -5400, h=150, align=TA.MIDDLE_LEFT)
+    v.text("Posisi titik & grup zigzag = ASUMSI; jumlah sesuai RAB rev 8.", 10900, -5800, h=150, align=TA.MIDDLE_LEFT)
+    v.text("Lampu R1/R2: tidak ada di RAB (E.51 = hall) - belum digambar.", 10900, -6600, h=150, align=TA.MIDDLE_LEFT)
+    v.text("Lampu tangga: 1 grup saklar (E.50).", 10900, -7000, h=150, align=TA.MIDDLE_LEFT)
     v.text("Pipa AC ke ODU di bawah dak Lt1 (ME-102).", 10900, -6200, h=150, align=TA.MIDDLE_LEFT)
 
 
@@ -221,6 +249,8 @@ def me_lt1(s: Sheet):
         v.circle(x, y, 200, "M-ELEC")
         v.line((x - 140, y - 140), (x + 140, y + 140), "M-ELEC")
         v.line((x - 140, y + 140), (x + 140, y - 140), "M-ELEC")
+    for g in PARK_GROUPS:                                     # 2 grup saklar (foto grouping)
+        v.poly(g, "M-GRP", closed=False)
     for p in PARK_SW:
         sym_switch(v, *p)
     for x, y in ODU:
@@ -234,15 +264,15 @@ def me_lt1(s: Sheet):
     rows = [
         (lambda v, x, y: (v.circle(x, y, 200, "M-ELEC"), v.line((x - 140, y - 140), (x + 140, y + 140), "M-ELEC"),
                           v.line((x - 140, y + 140), (x + 140, y - 140), "M-ELEC")),
-         "Lampu parkir LED 50W E27 - 9 unit (E.55)"),
-        (lambda v, x, y: sym_switch(v, x, y), "Saklar lampu parkir - 2 titik (E.54)"),
+         "Lampu parkir LED 50W E27 - 9 unit (E.57)"),
+        (lambda v, x, y: sym_switch(v, x, y), "Saklar lampu parkir - 2 grup (E.55)"),
         (lambda v, x, y: (v.rect(x - 450, y - 175, x + 450, y + 175, "M-HVAC"), v.circle(x, y, 120, "M-HVAC")),
-         "ODU AC 9 unit digantung bawah dak (E.52/53)"),
+         "ODU AC 9 unit digantung bawah dak (E.53/54)"),
         (lambda v, x, y: v.cut_rect(x - 200, y - 200, x + 200, y + 200, "SOLID", outline="M-ELEC"),
-         "Bak kontrol grounding + uji megger (E.56)"),
-        (lambda v, x, y: v.line((x - 400, y), (x + 400, y), "M-TRAY"), "Kabel turun penangkal petir (E.57)"),
+         "Bak kontrol grounding + uji megger (E.58)"),
+        (lambda v, x, y: v.line((x - 400, y), (x + 400, y), "M-TRAY"), "Kabel turun penangkal petir (E.59)"),
     ]
     legend(v, 10900, -2600, rows, "LEGENDA ME LT.1", per_col=3)
     v.text("Bawah ODU min. +2.40 dari lantai (ASUMSI).", 10900, -5600, h=150, align=TA.MIDDLE_LEFT)
-    v.text("Garis parkir cat minyak (E.61).", 10900, -6000, h=150, align=TA.MIDDLE_LEFT)
+    v.text("Garis parkir cat minyak (E.63).", 10900, -6000, h=150, align=TA.MIDDLE_LEFT)
     v.text("Posisi titik = ASUMSI; jumlah sesuai RAB.", 10900, -6400, h=150, align=TA.MIDDLE_LEFT)

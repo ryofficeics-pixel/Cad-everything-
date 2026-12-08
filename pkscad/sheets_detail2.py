@@ -157,7 +157,7 @@ def window_jamb(v: View):
         sealant(v, 5, w - 5, r=4)
     v.dim((-150, 0), (0, 0), -60)
     v.dim((10, 0), (10 + FR_D, 0), -60)
-    v.label("Kolom praktis KP 15x15, 4D10 (E.23)", (-75, 75), (-75, 250), h=H)
+    v.label("Kolom praktis KP 15x15, 4D10 (E.24)", (-75, 75), (-75, 250), h=H)
     for at, w, t in (((5, 140), 190, "Sealant + backer rod keliling"),
                      ((30, 100), 130, "Kusen alum. 4\", sekrup + fisher @400"),
                      ((80, 60), 60, "Engsel friction stay, handle + kunci"),
@@ -210,35 +210,35 @@ def window_details(s: Sheet):
 
 # ===================================================================== A-504
 def plint(v: View):
-    v.cut_rect(0, -160, 350, -40, "AR-CONC")                          # plat t=12
-    brk_v(v, 350, -160, 0)
+    v.cut_rect(0, -175, 350, -40, "AR-CONC")                          # dak t=13,5 (+ spesi)
+    brk_v(v, 350, -175, 0)
     v.rect(150, -40, 350, -10, "V-THIN")                              # spesi 30
     v.hatch([(150, -40), (350, -40), (350, -10), (150, -10)], "AR-SAND")
     v.rect(153, -10, 350, 0, "V-CUT")                                 # keramik 10 mm, nat 3 mm
     v.cut_rect(25, -40, 125, 400, "ANSI37")
     v.rect(0, -40, 25, 400, "V-SEEN")
-    v.rect(125, 112, 150, 400, "V-SEEN")                              # plester di atas plint
-    v.rect(125, 0, 140, 100, "V-THIN")                                # perekat plint
-    v.rect(140, 2, 150, 100, "V-CUT")                                 # plint keramik 10 mm, rata dinding
-    v.rect(144, 100, 150, 106, "V-THIN")                              # alur / tali air 6x6
-    v.rect(125, 106, 150, 112, "V-SEEN")                              # plaster stop
+    v.rect(125, 92, 150, 400, "V-SEEN")                              # plester di atas plint
+    v.rect(125, 0, 140, 80, "V-THIN")                                # perekat plint
+    v.rect(140, 2, 150, 80, "V-CUT")                                 # plint keramik 10 mm, rata dinding
+    v.rect(144, 80, 150, 86, "V-THIN")                              # alur / tali air 6x6
+    v.rect(125, 86, 150, 92, "V-SEEN")                              # plaster stop
     brk_h(v, 0, 150, 400)
-    v.dim((400, 0), (400, 100), 40, vertical=True)
+    v.dim((400, 0), (400, 80), 40, vertical=True)
     v.dim((400, -40), (400, 0), 40, vertical=True)
     for at, z, t in (((75, 250), 380, "Hebel 10 cm"),
                      ((140, 300), 320, "Plester + aci 25 mm, cat (E.27-E.29)"),
-                     ((147, 106), 230, "Tali air (alur) 6x6 mm + plaster stop"),
-                     ((145, 60), 140, "Plint keramik h=100, rata dinding"),
+                     ((147, 86), 230, "Tali air (alur) 6x6 mm + plaster stop"),
+                     ((145, 50), 140, "Plint keramik h=80 (E.39), rata dinding"),
                      ((300, -5), 50, "Keramik 60x60 (E.38), nat 3 mm"),
                      ((300, -25), -50, "Spesi 1:4 tebal 30 mm - ASUMSI"),
-                     ((300, -100), -150, "Plat t=12 cm (S-502)")):
+                     ((300, -100), -150, "Dak t=13,5 cm (S-502)")):
         v.label(t, at, (480, z), h=H)
 
 
 def floor_junction(v: View):
     """Keramik baru Lt2 bertemu lantai bangunan lama: steel inlay sebagai garis pemisah."""
-    v.cut_rect(-350, -160, 0, -40, "ANSI31")                          # plat lama
-    v.cut_rect(0, -160, 350, -40, "AR-CONC")                          # plat baru
+    v.cut_rect(-350, -175, 0, -40, "ANSI31")                          # plat lama
+    v.cut_rect(0, -175, 350, -40, "AR-CONC")                          # plat baru
     for z in (-120, -70):
         v.line((-150, z), (150, z), "S-REBAR")
     v.rect(-350, -40, -3, -10, "V-THIN")
@@ -247,14 +247,14 @@ def floor_junction(v: View):
     v.rect(-350, -10, -6, 0, "V-CUT")
     v.rect(6, -10, 350, 0, "V-CUT")
     v.cut_rect(-2.5, -50, 2.5, 0, "SOLID")                            # steel inlay 5/50
-    brk_v(v, -350, -160, 0)
-    brk_v(v, 350, -160, 0)
-    v.dim((300, -160), (300, -40), 30, vertical=True)
+    brk_v(v, -350, -175, 0)
+    brk_v(v, 350, -175, 0)
+    v.dim((300, -175), (300, -40), 30, vertical=True)
     for at, z, t in (((0, -25), 160, "Steel inlay (stainless) 5x50 - ASUMSI"),
                      ((250, -5), 90, "Keramik baru 60x60 (E.38)"),
                      ((-250, -5), 20, "Finishing lantai lama (cek elevasi)"),
                      ((100, -120), -220, "Angkur kimia D10 @300 (S-504) - ASUMSI"),
-                     ((250, -100), -290, "Plat baru t=12 cm"),
+                     ((250, -100), -290, "Dak baru t=13,5 cm"),
                      ((-250, -100), -360, "Plat bangunan lama (eksisting)")):
         v.label(t, at, (400, z), h=H)
 
@@ -337,8 +337,8 @@ def column_hooks(v: View):
     v.dim((b, 0), (b, b), 60, vertical=True)
     v.dim((0, b - c), (0, b), -60, vertical=True)
     v.label("Kait 135°, panjang 6d ≥ 75 mm", (c + 40, b - c - 40), (-60, b + 120), h=H)
-    v.label("Sengkang Ø8-150, kait selang-seling", (b - c, b / 2), (b + 120, b + 40), h=H)
-    v.label("Tulangan utama 12D13", (b - cs, cs), (b + 120, 60), h=H)
+    v.label("Sengkang Ø10-100 / Ø10-150 (E.16), kait selang-seling", (b - c, b / 2), (b + 120, b + 40), h=H)
+    v.label("Tulangan utama 12D13 (E.16)", (b - cs, cs), (b + 120, 60), h=H)
     v.label("Selimut 30 mm", (b - 15, b / 3), (b + 120, -60), h=H)
 
 
@@ -366,16 +366,18 @@ def beam_long(v: View):
     Lb = 5800
     for x in (0, Lb):
         v.rect(x - 175, -600, x + 175, 1050, "V-SEEN")
-    v.rect(175, 0, Lb - 175, 450, "V-CUT")
+    v.rect(175, 0, Lb - 175, 500, "V-CUT")
     v.line((0, 1050), (Lb, 1050), "V-THIN")
     brk_h(v, -175, 175, -600)
     brk_h(v, Lb - 175, Lb + 175, -600)
-    top, bot = 450 - 45, 45
-    v.poly([(-120, top - 200), (-120, top), (Lb + 120, top), (Lb + 120, top - 200)], "S-REBAR")   # 3D16 menerus
-    v.poly([(-100, bot + 200), (-100, bot), (Lb + 100, bot), (Lb + 100, bot + 200)], "S-REBAR")   # 3D16 menerus
+    top, bot = 500 - 45, 45
+    v.poly([(-120, top - 200), (-120, top), (Lb + 120, top), (Lb + 120, top - 200)], "S-REBAR")   # 2D16 menerus
+    v.poly([(-100, bot + 200), (-100, bot), (Lb + 100, bot), (Lb + 100, bot + 200)], "S-REBAR")   # 2D16 menerus
     for x0, x1 in ((-90, Lb / 4), (3 * Lb / 4, Lb + 90)):
-        v.line((x0, top - 25), (x1, top - 25), "S-REBAR")             # +1D16 atas tumpuan
-    v.line((Lb / 4 - 300, bot + 25), (3 * Lb / 4 + 300, bot + 25), "S-REBAR")   # +1D16 bawah lapangan
+        for dz in (25, 70):
+            v.line((x0, top - dz), (x1, top - dz), "S-REBAR")         # +2D16 atas tumpuan
+    for dz in (25, 70):
+        v.line((Lb / 4 - 300, bot + dz), (3 * Lb / 4 + 300, bot + dz), "S-REBAR")   # +2D16 bawah lapangan
     for x in [225] + list(range(375, Lb - 175, 150)):
         v.line((x, bot - 10), (x, top + 10), "S-REBAR")
     for x in (Lb / 4, 3 * Lb / 4):
@@ -384,9 +386,9 @@ def beam_long(v: View):
     v.dim((175, 0), (225, 0), -120)
     for x, t in ((Lb / 8, "TUMPUAN L/4"), (Lb / 2, "LAPANGAN L/2"), (7 * Lb / 8, "TUMPUAN L/4")):
         v.text(t, x, 750, h=200)
-    for at, to, t in (((1200, top - 25), (1200, 1640), "B: tulangan atas 3D16 menerus + 1D16 tumpuan s/d L/4 (= 4D16, E.18)"),
-                      ((2550, bot + 25), (2550, 1420), "C: tulangan bawah 3D16 menerus + 1D16 lapangan (= 4D16, E.18)"),
-                      ((975, 225), (975, -250), "A: sengkang Ø10-150 (RAB); sengkang pertama 50 mm dari muka kolom"),
+    for at, to, t in (((1200, top - 25), (1200, 1640), "B: atas 2D16 menerus + 2D16 tambahan tumpuan s/d L/4 (= 4D16, E.19)"),
+                      ((2550, bot + 25), (2550, 1420), "C: bawah 2D16 menerus + 2D16 tambahan lapangan (= 4D16, E.19)"),
+                      ((975, 225), (975, -250), "A: sengkang Ø10-100 tumpuan, Ø10-150 lapangan (E.19); pertama 50 mm dari kolom"),
                       ((-120, top - 150), (600, 1860), "Kait 90° 12d ke dalam kolom tepi"),
                       ((3450, top), (3450, 1200), "Sambungan lewatan 40d: atas di lapangan, bawah di tumpuan")):
         v.label(t, at, to, h=H)
@@ -417,8 +419,8 @@ def slab_two_way(v: View):
     v.text("Lx/4", Lx - q / 2, -900, h=H)
     v.text("Lx pendek, Ly panjang (panel: S-102)", Lx / 2, -1300, h=H)
     v.text("Arah Lx di lapis terluar", Lx / 2, -1700, h=H)
-    v.label("Bawah D10-250 dua arah", (2250, Ly - 150), (2250, Ly + 500), h=H)
-    v.label("Atas tumpuan Ø8-250, Lx/4", (900, Ly - 200), (900, Ly + 900), h=H)
+    v.label("Bawah D10-200 dua arah (E.21)", (2250, Ly - 150), (2250, Ly + 500), h=H)
+    v.label("Atas D10-200 dua arah (E.21)", (900, Ly - 200), (900, Ly + 900), h=H)
 
 
 def rebar_principles(s: Sheet):
@@ -429,7 +431,7 @@ def rebar_principles(s: Sheet):
     slab_two_way(View(s, 22500, 22300, 0.8))
     view_title(s, 25000, 19700, "PLAT 2 ARAH (DENAH)", "1:125", w=5500)
     beam_long(View(s, 2300, 8000, 4))
-    view_title(s, 14000, 4500, "B1 MEMANJANG - PRINSIP TULANGAN (BENTANG 5800)", "1:25", w=9000)
+    view_title(s, 14000, 4500, "BALOK INDUK 25x50 MEMANJANG - PRINSIP TULANGAN (BENTANG 5800)", "1:25", w=9000)
     notes(s, 1800, 3300, [
         "CATATAN: jumlah & diameter tulangan sesuai RAB (S-501). Kerapatan sengkang tumpuan, panjang penyaluran",
         "dan lewatan WAJIB diverifikasi ahli struktur (SNI 2847/1726) sebelum pelaksanaan. Gambar ini prinsip, bukan hitungan.",

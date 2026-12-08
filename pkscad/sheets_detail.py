@@ -43,24 +43,24 @@ def cover(s: Sheet):
     rows = [(no, t, "A3") for no, t in s.sheet_rows]
     table(s, 2600, 23400, [("NO. GAMBAR", 2900), ("JUDUL", 6700), ("KERTAS", 1600)], rows, rh=440, h=200)
     x2 = 15200
-    s.text("SPESIFIKASI UMUM (RAB Q-STK-020X26 rev 6)", x2, 23900, h=350, align=L)
+    s.text("SPESIFIKASI UMUM (RAB Q-STK-020X26 rev 8)", x2, 23900, h=350, align=L)
     spec = [
         "STRUKTUR",
         "- Beton K300 (fc' 25 MPa): kolom, balok, plat, sloof,",
         "  footplat; kolom praktis K250",
         f"- Besi {M.SPEC['besi']}",
         "- K1 35x35 (12D13), K2 15x20 (6D13), KP 15x15 (4D10)",
-        "- B1 20x45, B2 15x25, plat t=12 cm, RB 15x20",
-        "- Footplat 100x100x20 D13-150, galian -1.50",
+        "- Balok induk 25x50, anak 20x30, dak t=13,5 cm, RB 15x20",
+        "- Footplat 150x150x40 D16-150, galian -1.50",
         "- Kuda-kuda baja ringan CNP200 bentang 17.2 m (RAB)",
         "ARSITEKTUR",
         "- Dinding hebel 10 cm, plester + aci, cat (E.27-E.29)",
         "- Jendela aluminium W01 60x150, 9 bh (E.30)",
-        "- Pintu tinggi 2300; lantai Lt2 keramik 60x60 (E.38)",
-        "- Plafon akustik 60x120 (E.37): hall FFL+3.80,",
-        "  ruang 1 & 2 FFL+3.20 (relatif FFL Lt2 +4.20)",
+        "- Pintu tinggi 2300; lantai Lt2 keramik 60x60 (E.38); plint 8 cm",
+        "- Plafon akustik 60x120 (E.37): semua ruang",
+        "  FFL+3.00; ring balok sisi bawah FFL+3.20",
         "- Atap uPVC 2 lapis; void 1300 atap transparan",
-        "- Tangga baja lebar 1000, 2 unit, tanpa tiang",
+        "- Tangga baja lebar 1000, 1 unit (Selatan), tanpa tiang",
         "MEKANIKAL / ELEKTRIKAL",
         "- Lampu LED panel, saklar, stop kontak (E.4x)",
         "- AC split dibagi rata; ODU di parkiran Lt1 (bracket)",
@@ -100,20 +100,20 @@ def stair_detail(s: Sheet):
     v.dim_chain([(st["f1"][0], 0), (st["f1"][1], 0), (st["land"][1], 0), (st["f2"][1], 0), (y1, 0)], -900)
     v.dim((y0 - 700, 0), (y0 - 700, M.LANDING_Z), -400, vertical=True)
     v.dim((y0 - 700, M.LANDING_Z), (y0 - 700, M.FFL2), -400, vertical=True)
-    for z, lab in ((0, "±0.00 LT.1"), (M.LANDING_Z, "+2.10 BORDES"), (M.FFL2, "+4.20 LT.2")):
-        v.level(y1 + 1100, z, lab)
+    for z, lab in ((0, "LT.1"), (M.LANDING_Z, "BORDES"), (M.FFL2, "LT.2")):
+        v.level(y1 + 1100, z, f"{SA.fmt_lv(z)} {lab}")
     v.label("Base plate + angkur ke lantai Lt1 - detail 1/S-504", (y0 + 50, 10), (y0 + 1800, -2700))
-    v.label("Bordes +2.10: bracket ke K1 - detail 2/S-504", (st["land"][0] + 500, M.LANDING_Z - 150),
+    v.label("Bordes tengah: bracket ke K1 - detail 2/S-504", (st["land"][0] + 500, M.LANDING_Z - 150),
             (st["land"][0] + 2800, 1000))
     v.label("Tumpuan atas - detail 3/S-504", (y1 - 50, M.FFL2 - 100), (y1 - 2500, 2600))
     v.label("Ibu tangga CNP150 x2 (ASUMSI)", (4300, 1300), (6800, -1500))
     f1, f2 = st["f1"], st["f2"]
     ya = f1[0] + 9 * M.TREAD + 150                                   # 10th tread, on its walking surface
-    v.label("Anak tangga plat 3 mm + siku 40x40", (ya, 10 * M.RISER), (ya - 1500, 4600))
+    v.label("Anak tangga 3 mm", (ya, 10 * M.RISER), (ya - 1200, 4600))
     yr = 8000                                                         # handrail of flight 2 at y=8000
     zr = M.LANDING_Z + (yr - f2[0]) / (f2[1] - f2[0]) * M.N_RISER * M.RISER + M.RAIL_H
     v.label("Railing Ø1.5\" h=1000 - detail 4/S-504", (yr, zr), (9500, 6300))
-    view_title(s, cx, 9800, "POTONGAN MEMANJANG TANGGA BAJA (TIPIKAL 2 UNIT)", "1:75", w=14000)
+    view_title(s, cx, 9800, "POTONGAN MEMANJANG TANGGA BAJA (1 UNIT, SELATAN)", "1:75", w=14000)
 
     # ---- plan 1:75 (stair runs left->right on sheet)
     v = View(s, cx - k * (y0 + y1) / 2, 6000, k)
@@ -136,23 +136,25 @@ def stair_detail(s: Sheet):
     v.poly([P(st["f2"][1] - 400, xc - 150), P(st["f2"][1] - 150, xc), P(st["f2"][1] - 400, xc + 150)], "V-SYMB")
     v.text("NAIK", st["f1"][0] + 900, 200, h=180)
     v.text("BORDES", sum(st["land"]) / 2, 150, h=150)
-    v.text("+2.10", sum(st["land"]) / 2, -150, h=150)
-    v.text("BORDES +4.20", sum(st["bordes"]) / 2, 0, h=200)
+    v.text(f"{M.LANDING_Z / 1000:+.2f}", sum(st["land"]) / 2, -150, h=150)
+    v.text(f"BORDES {M.FFL2 / 1000:+.2f}", sum(st["bordes"]) / 2, 0, h=200)
     v.dim(P(y0, x0), P(y0, x1), -500, vertical=True)
     v.dim_chain([P(st["f1"][0], x0), P(st["f1"][1], x0), P(st["land"][1], x0), P(st["f2"][1], x0), P(y1, x0)],
                 -900)
     view_title(s, cx, 2600, "DENAH TANGGA BAJA", "1:75", w=8000)
     lines(s, 2600, 9000, ["Lebar tangga 1000. Tanpa tiang & pondasi:",
                           "base plate Lt1, bracket K1, balok tepi Lt2.",
-                          "12 + 12 tanjakan 175 / antrede 300.",
+                          "14 + 14 tanjakan 175 / antrede 270 (ASUMSI).",
+                          "Potongan: elevasi dari jalan eksisting;",
+                          "denah: Lt1 = ±0.00.",
                           "Las penuh, cat zinc chromate + 2x cat akhir."], h=200, gap=340)
 
 
 # ===================================================================== A-502
 TYPES = [
     # code, w, h, desc, material, qty, location
-    ("W01", 600, 1500, "Jendela casement 1 daun", "Kusen aluminium 4\", kaca 5 mm", 9, "Hall & Ruang 1 (E.30)"),
-    ("D01", 1000, 2300, "Pintu darurat 1 daun", "Pintu besi, panic bar - ASUMSI", 2, "Akses tangga baja"),
+    ("W01", 600, 1500, "Jendela casement 1 daun", "Kusen aluminium 4\", kaca 5 mm", 9, "Dinding U 5, S 2, B 2 (E.30)"),
+    ("D01", 1000, 2300, "Pintu darurat 1 daun", "Pintu besi, panic bar - ASUMSI", 1, "Akses tangga baja (Selatan)"),
     ("D02", 1207, 2300, "Pintu 1.5 daun", "Kusen alum., panel/kaca - ASUMSI", 1, "Ruang 1"),
     ("D03", 900, 2300, "Pintu 1 daun", "Kusen alum., panel/kaca - ASUMSI", 1, "Ruang 2"),
 ]
@@ -212,10 +214,10 @@ def door_window_schedule(s: Sheet):
     lines(s, 2500, 8900, [
         "CATATAN:",
         "1. Ukuran = lubang kusen (DWG owner); cek ulang di lapangan sebelum fabrikasi.",
-        "2. Jendela W01 9 bh sesuai RAB E.30 (posisi lihat A-102).",
-        "3. Ambang jendela +0.90 dari FFL Lt2 (+5.10); tinggi pintu 2300.",
+        "2. Jendela W01 9 bh (RAB E.30): 5 Utara, 2 Selatan, 2 Barat (posisi lihat A-102).",
+        f"3. Ambang jendela +0.90 dari FFL Lt2 ({M.SILL / 1000:+.2f} dari Lt1); tinggi pintu 2300.",
         "4. Aksesoris: engsel, handle, kunci, grendel, sealant sekeliling kusen.",
-        "5. Pintu darurat D01 membuka ke arah luar (tangga), dilengkapi door closer.",
+        "5. Pintu darurat D01 (1 bh, tangga Selatan) membuka ke luar, door closer.",
     ], h=180, gap=430)
     from pkscad.sheets_detail2 import sill_compact
     sill_compact(View(s, 22000, 6000, 20))
@@ -231,16 +233,16 @@ def wall_detail(s: Sheet):
     # earth & footing
     SA.pavement(v, 175, u1)
     v.line((u0, 0), (-175, 0), "V-GROUND")
-    v.hatch([(u0, -1700), (u1, -1700), (u1, -200), (175, -200), (175, M.FP_TOP), (500, M.FP_TOP),
-             (500, M.FP_BOT), (550, M.LK_BOT), (-550, M.LK_BOT), (-500, M.FP_BOT), (-500, M.FP_TOP),
+    v.hatch([(u0, -1700), (u1, -1700), (u1, -200), (175, -200), (175, M.FP_TOP), (750, M.FP_TOP),
+             (750, M.FP_BOT), (850, M.LK_BOT), (-850, M.LK_BOT), (-750, M.FP_BOT), (-750, M.FP_TOP),
              (-175, M.FP_TOP), (-175, 0), (u0, 0)], "EARTH", scale=20)
-    v.cut_rect(-550, M.LK_BOT, 550, M.FP_BOT, "SOLID")
-    v.cut_rect(-500, M.FP_BOT, 500, M.FP_TOP, "AR-CONC")
+    v.cut_rect(-850, M.LK_BOT, 850, M.FP_BOT, "SOLID")
+    v.cut_rect(-750, M.FP_BOT, 750, M.FP_TOP, "AR-CONC")
     v.cut_rect(-75, M.S1_BOT, 75, M.S1_TOP, "AR-CONC")
     v.rect(-175, M.FP_TOP, 175, M.B1_BOT, "V-SEEN")
     v.text("KOLOM K1 (di belakang)", 0, 1800, h=150, rot=90)
     # beam, slab, floor
-    v.cut_rect(-100, M.B1_BOT, 100, M.SLAB_TOP, "AR-CONC")
+    v.cut_rect(-125, M.B1_BOT, 125, M.SLAB_TOP, "AR-CONC")
     v.cut_rect(100, M.SLAB_BOT, u1, M.SLAB_TOP, "AR-CONC")
     v.rect(200, M.SLAB_TOP, u1, M.FFL2, "V-SEEN")
     v.line((u1, M.B1_BOT - 200), (u1, M.FFL2 + 200), "V-THIN")
@@ -268,8 +270,8 @@ def wall_detail(s: Sheet):
     xe = M.ROOF_X0
     v.rect(xe - 25, M.rafter_bot(xe) - 50, xe, M.roof_top(xe) + 100, "V-CUT")
     # levels & dims
-    for z, lab in ((0, "±0.00"), (M.FFL2, "+4.20 LT.2"), (M.RING_TOP, "+8.20 RING"), (M.FP_BOT, "-1.50")):
-        v.level(u1 + 300, z, lab)
+    for z, lab in ((0, "LT.1"), (M.FFL2, "LT.2"), (M.RING_BOT, "BAWAH RING"), (M.RING_TOP, "RING"), (M.LK_BOT, "DASAR GALIAN")):
+        v.level(u1 + 300, z, f"{SA.fmt_lv(z)} {lab}")
     v.dim_chain([(u0 + 200, 0), (u0 + 200, M.FFL2), (u0 + 200, M.SILL), (u0 + 200, M.SILL + M.WIN_H),
                  (u0 + 200, M.RING_TOP)], -200, vertical=True)
     v.dim((M.ROOF_X0, M.EAVE + 400), (0, M.EAVE + 400), 200)
@@ -279,23 +281,23 @@ def wall_detail(s: Sheet):
         ((-200, M.roof_top(-200) + M.ROOFING), M.EAVE + 700, "Atap uPVC 2 lapis, gording C75 @1000 (E.35)"),
         ((xe, M.EAVE), M.EAVE + 200, "Listplank GRC 20 cm + talang - ASUMSI"),
         ((1200, M.RING_TOP + 100), M.RING_TOP - 100, "Kuda-kuda CNP200 (E.34), angkur ke RB"),
-        (((wa + wb) / 2, M.RING_TOP - 100), M.RING_TOP - 500, "Ring balok 15x20, 4D10 Ø8-200"),
-        ((1200, M.PLAFON), M.PLAFON - 900, "Plafon akustik 60x120, FFL+3.80, shadowline (A-504)"),
+        (((wa + wb) / 2, M.RING_TOP - 100), M.RING_TOP - 500, "Ring balok 15x20, 4D10 Ø8-200 (E.25)"),
+        ((1200, M.PLAFON), M.PLAFON - 900, "Plafon akustik 60x120, FFL+3.00, shadowline (A-504)"),
         ((wa, M.SILL + M.WIN_H + 75), M.SILL + M.WIN_H + 200, "Balok latei 10x15, 2D10"),
         (((wa + wb) / 2, M.SILL + 700), M.SILL + 700, "Jendela W01 kusen alum. 4\", kaca 5 mm (A-503)"),
         ((wa, M.SILL - 400), M.SILL - 500, "Hebel 10 cm, plester+aci, cat (E.27-E.29)"),
         ((1200, M.FFL2), M.FFL2 + 260, "Keramik 60x60 + spesi (E.38)"),
-        ((1200, M.SLAB_TOP - 60), M.SLAB_TOP - 400, "Plat t=12 cm, D10-250 / Ø8-250"),
-        ((0, M.B1_BOT + 200), M.B1_BOT - 500, "Balok B1 20x45"),
-        ((1200, -25), 520, "Aspal hotmix 5 cm (E.60)"),
+        ((1200, M.SLAB_TOP - 60), M.SLAB_TOP - 400, "Dak t=13,5 cm, D10-200 2 lapis (E.21)"),
+        ((0, M.B1_BOT + 200), M.B1_BOT - 500, "Balok induk 25x50 (E.19)"),
+        ((1200, -25), 520, "Aspal hotmix 5 cm (E.62)"),
         ((1200, -120), -400, "Base sirtu/agregat 15 cm, dipadatkan"),
         ((0, M.S1_TOP - 200), -1000, "Sloof S1 15x40"),
-        ((300, M.FP_TOP - 100), M.FP_TOP - 300, "Footplat FP1 100x100x20"),
+        ((300, M.FP_TOP - 100), M.FP_TOP - 300, "Footplat FP1 150x150x40 (E.13)"),
         ((300, M.LK_BOT + 25), M.LK_BOT - 300, "Lantai kerja 5 cm"),
     ]
     for at, zt, txt in notes:
         v.label(txt, at, (tx, zt), h=170)
-    view_title(s, 8000, 1700, "POTONGAN DINDING SELATAN", "1:50", w=8000)
+    view_title(s, 8000, 1700, "POTONGAN DINDING LT.2 (TIPIKAL, W01)", "1:50", w=8000)
 
     # ---- detail A: tumpuan kuda-kuda di ring balok 1:10 (k=10)
     v = View(s, 23300, 18500, 10)
@@ -316,15 +318,15 @@ def wall_detail(s: Sheet):
 
     # ---- detail B: hubungan plat - dinding Lt2 1:10
     v = View(s, 23300, 6500, 10)
-    v.cut_rect(-100, -450, 100, -120, "AR-CONC")
-    v.cut_rect(-100, -120, 300, 0, "AR-CONC")
+    v.cut_rect(-125, -500, 125, -135, "AR-CONC")
+    v.cut_rect(-125, -135, 300, 0, "AR-CONC")
     v.cut_rect(50, 0, 200, 450, "ANSI37")
     v.rect(200, 0, 300, 50, "V-SEEN")
-    v.rect(-100, -450, 300, 0, "V-CUT")
+    v.rect(-125, -500, 300, 0, "V-CUT")
     v.line((125, -100), (125, 120), "S-REBAR")
     v.label("Stek Ø8 tiap 600 ke dinding/KP", (125, 80), (380, 360), h=170)
-    v.label("Keramik + spesi, plint 10 cm (A-504)", (250, 40), (380, 120), h=170)
-    v.label("Plat t=12 cm", (250, -60), (380, -150), h=170)
-    v.label("Balok B1 20x45 (tepi)", (0, -300), (380, -380), h=170)
+    v.label("Keramik + spesi, plint 8 cm (A-504)", (250, 40), (380, 120), h=170)
+    v.label("Dak t=13,5 cm", (250, -60), (380, -150), h=170)
+    v.label("Balok induk 25x50 (tepi)", (0, -350), (380, -400), h=170)
     v.label("Waterproofing coating tepi plat 30 cm - ASUMSI", (-100, -20), (-150, 300), h=170)
     s.text("DETAIL B - TEPI PLAT & DINDING LT.2 1:10", 25800, 1700, h=230)

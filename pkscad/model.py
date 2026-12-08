@@ -1,8 +1,8 @@
 """Building model of Gudang 2 PKS (Add 1): one source of geometry for every view.
 
 Frame = owner's plan frame: x = South -> North, y = East -> West, z = up. (0,0) = grid 1/D.
-Geometry from owner DWG (23-11-2026); sizes/specs from RAB Q-STK-020X26 rev 6 (item E.xx);
-levels as agreed in chat. Values marked ASUMSI are proposals awaiting confirmation.
+Geometry from owner DWG (23-11-2026); sizes/specs from RAB Q-STK-020X26 rev 8 (item E.xx);
+levels as agreed in chat (plans: Lt1 = ±0.00; sections/tampak: jalan eksisting = 0.00, Lt1 = +4.82). Values marked ASUMSI are proposals awaiting confirmation.
 All units mm.
 """
 from __future__ import annotations
@@ -16,23 +16,26 @@ GX_LAB = ["1", "2", "3", "4"]
 GY_LAB = ["D", "C", "B", "A"]
 
 # ------------------------------------------------------------------ levels (z)
-LK_BOT = -1550          # lantai kerja 5 cm (E.10)
-FP_BOT = -1500          # dasar footplat, galian 1.5 m (E.08)
-FP_TOP = -1300          # footplat t=20 cm (E.12)
-S1_TOP, S1_BOT = -200, -600     # sloof 15x40 (E.13); atas sloof = bawah lapis aspal+sirtu  ASUMSI
-S2_TOP, S2_BOT = -200, -400     # sloof tarik 15x20 (E.14)   ASUMSI elevasi
-L1 = 0                  # ±0.00 aspal parkir (E.60)
+LK_BOT = -1500          # dasar lantai kerja 5 cm (E.11); galian -1.50 (E.09)
+FP_BOT = -1450          # dasar footplat 150x150x40 (E.13)
+FP_TOP = -1050          # atas footplat = bawah kolom K1 (RAB: tinggi K1 5,90 m s/d top dak +4.85)
+S1_TOP, S1_BOT = -200, -600     # sloof 15x40 (E.14); atas sloof = bawah lapis aspal+sirtu  ASUMSI
+S2_TOP, S2_BOT = -200, -400     # sloof tarik 15x20 (E.15)   ASUMSI elevasi
+L1 = 0                  # ±0.00 aspal parkir (E.62)
 ROAD = -4820           # jalan aspal eksisting: 4,82 m di bawah ±0.00 (konfirmasi user 2026-12-07)
-B1_BOT = 3700           # balok 20x45: 4150-450
-B2_BOT = 3900           # anak balok 15x25
-SLAB_BOT, SLAB_TOP = 4030, 4150   # plat 12 cm (E.20)
-FFL2 = 4200             # lantai 2 (keramik 60x60, E.38)
+SLAB_T = 135            # dak t=13,5 cm (E.21, RAB rev 8)
+SLAB_TOP = 4850         # top dak +4.85 (RAB rev 8, E.16)
+SLAB_BOT = SLAB_TOP - SLAB_T
+B1_BOT = SLAB_TOP - 500  # balok induk 25x50 (E.19), atas rata dak
+B2_BOT = SLAB_TOP - 300  # balok anak 20x30 (E.20)
+FFL2 = 4900             # lantai 2: top dak + keramik/spesi 5 cm   ASUMSI
 SILL = FFL2 + 900       # ambang jendela                     ASUMSI
 WIN_H = 1500            # jendela 60x150 (E.30)
 DOOR_H = 2300           # tinggi pintu (konfirmasi owner)
-PLAFON = FFL2 + 3800    # plafon akustik hall FFL+3.80 (E.37)
-PLAFON_R = FFL2 + 3200  # plafon ruang 1 & 2 FFL+3.20
-RING_BOT, RING_TOP = 8000, 8200   # ring balok 15x20 (E.24)   ASUMSI ukuran 15x20
+PLAFON = FFL2 + 3000    # plafon akustik FFL+3.00 semua ruang (E.37, rev 8)
+PLAFON_R = PLAFON
+RING_BOT = FFL2 + 3200  # ring balok: sisi bawah FFL+3.20 (konfirmasi user)
+RING_TOP = RING_BOT + 200   # ring balok 15x20 (E.25)   ASUMSI tinggi 20
 
 # ------------------------------------------------------------------ roof (owner roof plan + E.34/E.35)
 RIDGE_X = 10000
@@ -81,23 +84,30 @@ NOTCH = (4675, 5850)      # bukaan 1300 sisi Timur (fungsi TBD)
 
 # openings: (wall, start, end, kind)  W01 jendela 60x150 x 9 (RAB E.30), D01 pintu darurat,
 # D02 / D03 pintu ruang 1 / ruang 2; tinggi pintu 2300. Usulan tambahan (tidak ada di DWG owner):
-NEW_OPENINGS = [("W", 2600, 3200), ("W", 8300, 8900), ("N", 3000, 3600)]
-OPENINGS = [
-    ("S", -600, 0, "W01"), ("S", 4400, 5000, "W01"), ("S", 10450, 11470, "D01"), ("S", 14400, 15000, "W01"),
-    ("W", 2600, 3200, "W01"), ("W", 8300, 8900, "W01"), ("W", 16600, 17200, "W01"),
-    ("N", 450, 1050, "W01"), ("N", 3000, 3600, "W01"), ("N", 13980, 15000, "D01"),
-    ("R1", 1493, 2700, "D02"), ("R1N", -1838, -1238, "W01"), ("R2", 8643, 9543, "D03"),
-]
+NEW_OPENINGS = []                 # rev 8: jendela digambar dari OPENINGS (symbol jendela DWG owner dibuang)
+# 9 W01 (E.30): 5 Utara, 2 Selatan, 2 Barat (user 2026-12-08; RAB E.30 menyebut "9 di sisi utara": user menang)
+# posisi = ASUMSI, di tengah bentang antar kolom
+N_WIN_C = [1700, 3300, 6250, 8750, 12500]
+S_WIN_C = [2500, 7500]
+W_WIN_C = [2900, 8650]
+OPENINGS = ([("S", 10450, 11470, "D01")] +
+            [("N", c - 300, c + 300, "W01") for c in N_WIN_C] +
+            [("S", c - 300, c + 300, "W01") for c in S_WIN_C] +
+            [("W", c - 300, c + 300, "W01") for c in W_WIN_C] +
+            [("R1", 1493, 2700, "D02"), ("R2", 8643, 9543, "D03")])
 
 # ------------------------------------------------------------------ stairs (owner DWG): x range, flights along y
+# rev 8: satu tangga darurat baja, sisi Selatan, tanpa selasar tambahan. Geometri ASUMSI (DWG owner diganti):
+# 2 flight x 14 tanjakan 175 (naik FFL2 4900 = bordes +2.45 di tengah), antrede 270, bordes tengah 1000.
+RISER, TREAD, N_RISER = 175, 270, 14
+LANDING_Z = N_RISER * RISER           # 2450
+_F1 = 2350
+_F1E = _F1 + (N_RISER - 1) * TREAD    # 5860
 STAIRS = {
-    "S": dict(x=(-950, 50), rail_x=-1000, f1=(2350, 5650), land=(5650, 6650), f2=(6650, 9950),
-              bordes=(9950, 15279)),
-    "N": dict(x=(17410, 18410), rail_x=18460, f1=(6129, 9429), land=(9429, 10429), f2=(10429, 13729),
-              bordes=(13729, 15283)),
+    "S": dict(x=(-950, 50), rail_x=-1000, f1=(_F1, _F1E), land=(_F1E, _F1E + 1000),
+              f2=(_F1E + 1000, _F1E + 1000 + (N_RISER - 1) * TREAD),
+              bordes=(_F1E + 1000 + (N_RISER - 1) * TREAD, 11970)),
 }
-RISER, TREAD, N_RISER = 175, 300, 12     # per flight: 12 x 175 = 2100
-LANDING_Z = 2100
 RAIL_H = 1000
 
 # ------------------------------------------------------------------ Lt1

@@ -29,7 +29,7 @@ SLAB_BOT = SLAB_TOP - SLAB_T
 B1_BOT = SLAB_TOP - 500  # balok induk 25x50 (E.19), atas rata dak
 B2_BOT = SLAB_TOP - 300  # balok anak 20x30 (E.20)
 FFL2 = 4900             # lantai 2: top dak + keramik/spesi 5 cm   ASUMSI
-SILL = FFL2 + 900       # ambang jendela                     ASUMSI
+SILL = FFL2 + 800       # ambang bawah jendela 800 dari lantai (user 2026-12-09): atas jendela 800+1500 = 2300 = atas pintu
 WIN_H = 1500            # jendela 60x150 (E.30)
 DOOR_H = 2300           # tinggi pintu (konfirmasi owner)
 PLAFON = FFL2 + 3000    # plafon akustik FFL+3.00 semua ruang (E.37, rev 8)

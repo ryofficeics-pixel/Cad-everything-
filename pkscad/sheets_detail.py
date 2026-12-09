@@ -206,7 +206,7 @@ def door_window_schedule(s: Sheet):
         s.circle(x + k * w / 2, base - 900, 620, "A-SYMB")
         x += k * w + 2000
     view_title(s, 15000, 28000, "TAMPAK KUSEN (DILIHAT DARI DALAM)", "1:20", w=9000)
-    rows = [(c, f"{w} x {h}", d, m, q, loc, "+0.90" if c[0] == "W" else "±0.00")
+    rows = [(c, f"{w} x {h}", d, m, q, loc, "+0.80" if c[0] == "W" else "±0.00")
             for c, w, h, d, m, q, loc in TYPES]
     table(s, 2500, 12200, [("KODE", 1300), ("UKURAN (mm)", 2400), ("TIPE", 3700), ("BAHAN", 6400),
                            ("JML", 1000), ("LOKASI", 3600), ("AMBANG", 1500)], rows, rh=560)
@@ -214,7 +214,7 @@ def door_window_schedule(s: Sheet):
         "CATATAN:",
         "1. Ukuran = lubang kusen (DWG owner); cek ulang di lapangan sebelum fabrikasi.",
         "2. Jendela W01 9 bh (RAB E.30): 5 Utara, 2 Selatan, 2 Barat (posisi lihat A-102).",
-        f"3. Ambang jendela +0.90 dari FFL Lt2 ({M.SILL / 1000:+.2f} dari Lt1); tinggi pintu 2300.",
+        f"3. Ambang bawah W01 +0.80 dari FFL Lt2 ({M.SILL / 1000:+.2f}); atas W01 +2.30 = atas pintu (2300).",
         "4. Aksesoris: engsel, handle, kunci, grendel, sealant sekeliling kusen.",
         "5. Pintu darurat D01 (1 bh, tangga Selatan) membuka ke luar, door closer.",
     ], h=180, gap=430)
@@ -316,7 +316,7 @@ def wall_detail(s: Sheet):
     s.text("DETAIL A - TUMPUAN KUDA-KUDA 1:10", 25800, 13200, h=230)
 
     # ---- detail B: hubungan plat - dinding Lt2 1:10
-    v = View(s, 23300, 6500, 10)
+    v = View(s, 23300, 7500, 10)
     v.cut_rect(-125, -500, 125, -135, "AR-CONC")
     v.cut_rect(-125, -135, 300, 0, "AR-CONC")
     v.cut_rect(50, 0, 200, 450, "ANSI37")

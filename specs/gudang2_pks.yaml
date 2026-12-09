@@ -1,5 +1,5 @@
 # Gudang 2 PKS — denah dari DWG owner (23-11-2026), elevasi mengikuti kesepakatan chat:
-# Denah: Lt1 ±0.00, Lt2 +4.90 (ASUMSI), plafon +7.90, ring balok bawah +8.10. Tampak/potongan: jalan = 0.00.
+# Semua gambar: Lt1 (FFL parkir) ±0.00, Lt2 +4.90 (ASUMSI), plafon +7.90, ring balok bawah +8.10, jalan -4.82.
 # Frame gambar = orientasi owner: kanan = Utara, atas = Barat. (0,0) = as 1/D (sudut Selatan-Timur).
 source: "source/DENAH PKS GUDANG 2.dwg"
 output: denah_gudang2
@@ -27,7 +27,7 @@ grid:
 notes:
   - "1. Geometri sesuai DWG owner;"
   - "   satuan mm, ukuran as ke as."
-  - "2. Elevasi denah: Lt1 ±0.00, Lt2 +4.90"
+  - "2. Elevasi: Lt1 ±0.00, Lt2 +4.90"
   - "   (ASUMSI), plafon +7.90 (FFL+3.00),"
   - "   ring balok bawah +8.10 (FFL+3.20)."
   - "3. Tangga darurat 1 unit (Selatan):"

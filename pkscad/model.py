@@ -2,7 +2,7 @@
 
 Frame = owner's plan frame: x = South -> North, y = East -> West, z = up. (0,0) = grid 1/D.
 Geometry from owner DWG (23-11-2026); sizes/specs from RAB Q-STK-020X26 rev 8 (item E.xx);
-levels as agreed in chat (plans: Lt1 = ±0.00; sections/tampak: jalan eksisting = 0.00, Lt1 = +4.82). Values marked ASUMSI are proposals awaiting confirmation.
+levels as agreed in chat (FFL parkir Lt1 = ±0.00 in ALL views, user 2026-12-09; jalan eksisting = -4.82). Values marked ASUMSI are proposals awaiting confirmation.
 All units mm.
 """
 from __future__ import annotations

@@ -17,9 +17,8 @@ def place(s: Sheet, umin, umax, gy, mx=1, k=1.0, cx=CX) -> View:
 
 
 def fmt_lv(z):
-    """Level label in sections / tampak: jalan aspal eksisting = ±0.00 (user 2026-12-07), Lt1 = +4.82."""
-    d = z - M.ROAD
-    return "±0.00" if abs(d) < 1 else f"{d / 1000:+.2f}"
+    """Level label, all views: FFL parkir Lt1 = ±0.00 (user 2026-12-09); jalan aspal eksisting = -4.82."""
+    return "±0.00" if abs(z) < 1 else f"{z / 1000:+.2f}"
 
 
 # ===================================================================== shared pieces

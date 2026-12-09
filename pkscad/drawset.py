@@ -62,7 +62,7 @@ def sheet_list(spec=None, root=None):
         ("A-504", "DETAIL PLINT, LANTAI & PLAFON", (0, 0), SD2.finish_details, []),
         ("A-601", "AKSONOMETRI", (0, 0), AX.axonometric, []),
         ("S-101", "DENAH PONDASI & SLOOF", PLAN_FRAME, SS.foundation_plan,
-         ["7. Denah: Lt1 = ±0.00; jalan aspal", "   eksisting 4,82 m di bawah Lt1. Urugan/galian/", "   dinding penahan antara Lt1 dan jalan:",
+         ["7. FFL parkir Lt1 = ±0.00; jalan aspal", "   eksisting 4,82 m di bawah Lt1. Urugan/galian/", "   dinding penahan antara Lt1 dan jalan:",
           "   belum ada data, tidak digambar;", "   WAJIB verifikasi ahli struktur."]),
         ("S-102", "DENAH BALOK & PLAT LT.2", PLAN_FRAME, SS.beam_plan, []),
         ("S-103", "DENAH RING & KUDA-KUDA", PLAN_FRAME, SS.ring_truss_plan, []),
@@ -79,13 +79,13 @@ def sheet_list(spec=None, root=None):
     ]
 
 
-ROAD_NOTE = ["8. Denah: Lt1 = ±0.00; jalan aspal", "   eksisting 4,82 m di bawah Lt1.", "   Akses/lereng ke jalan: belum ada data."]
-ROAD_NOTE_VIEW = ["7. Elevasi tampak/potongan: jalan aspal", "   eksisting = ±0.00, Lt1 = +4.82.", "   Lereng/dinding penahan: belum ada", "   data, tidak digambar."]
+ROAD_NOTE = ["8. FFL parkir Lt1 = ±0.00; jalan aspal", "   eksisting 4,82 m di bawah Lt1.", "   Akses/lereng ke jalan: belum ada data."]
+ROAD_NOTE_VIEW = ["7. FFL parkir Lt1 = ±0.00 (semua gambar);", "   jalan aspal eksisting -4.82.", "   Lereng/dinding penahan: belum ada", "   data, tidak digambar."]
 
 NOTES_BASE = [
     "1. Satuan mm; elevasi dalam m.",
-    "2. Denah: Lt1 ±0.00, FFL Lt2 +4.90.",
-    "   Tampak/potongan: jalan = ±0.00.",
+    "2. Lt1 ±0.00, FFL Lt2 +4.90.",
+    "   Jalan aspal eksisting -4.82.",
     "3. Spesifikasi dari RAB Q-STK-020X26",
     "   rev 8 (kode E.xx).",
     "4. ASUMSI = usulan, perlu konfirmasi.",

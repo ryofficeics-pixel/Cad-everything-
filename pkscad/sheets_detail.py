@@ -145,8 +145,7 @@ def stair_detail(s: Sheet):
     lines(s, 2600, 9000, ["Lebar tangga 1000. Tanpa tiang & pondasi:",
                           "base plate Lt1, bracket K1, balok tepi Lt2.",
                           "14 + 14 tanjakan 175 / antrede 270 (ASUMSI).",
-                          "Potongan: elevasi dari jalan eksisting;",
-                          "denah: Lt1 = ±0.00.",
+                          "Elevasi: FFL parkir Lt1 = ±0.00.",
                           "Las penuh, cat zinc chromate + 2x cat akhir."], h=200, gap=340)
 
 

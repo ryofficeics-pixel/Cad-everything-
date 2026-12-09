@@ -314,7 +314,7 @@ def footing_slab_details(s: Sheet):
     v.dim((-750, M.FP_BOT), (750, M.FP_BOT), -200)
     v.dim((900, M.FP_BOT), (900, M.FP_TOP), 150, vertical=True)
     v.dim((900, M.FP_TOP), (900, 0), 150, vertical=True)
-    v.level(-1300, 0, "±0.00 LT.1 (denah)", side=-1)
+    v.level(-1300, 0, "±0.00 LT.1", side=-1)
     v.level(-1300, M.FP_BOT, f"{M.FP_BOT / 1000:+.2f} DASAR FOOTPLAT", side=-1)
     v.label("Kolom K1 35x35, 12D13 stek ke footplat (kait 30 cm)", (0, -600), (1800, -300))
     v.label("Sloof S1 15x40", (500, -400), (1800, 100))

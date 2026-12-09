@@ -1,8 +1,8 @@
 {
- "build_id": "B-20261209T030114Z-ef444b",
- "created_utc": "2026-12-09T03:01:14+00:00",
+ "build_id": "B-20261209T032501Z-61e4dd",
+ "created_utc": "2026-12-09T03:25:01+00:00",
  "git": {
-  "commit": "9fdeb79c907dbdb07e49d6f722ed0055d3cb5352",
+  "commit": "4442edb224d25c02da7ab25dab8650a9da25f277",
   "branch": "ccr-4e6ea193-bsn1p4",
   "source_dirty": false,
   "dirty_files": []
@@ -29,7 +29,7 @@
   "pkscad/drawset.py": "9018021fcf716c1669583dacbf1e2f9ba27f391b4f377091b363af2c31129cc6",
   "pkscad/logo_vector.py": "ef074a7f854b08dfa75ee091cd1ebd8646323f8c7468bf72600099c156faedf2",
   "pkscad/manifest.py": "de62176f25c06a0cd48231ee593bfa1fba0a83b94500a59dc2b5aaa9410c7edf",
-  "pkscad/model.py": "0f9d7228f7ac9293294e5717a5632659ae9f63858b67c8cd9fc84ddcd17a9ba7",
+  "pkscad/model.py": "8c1af73342b4b70e43acc15d31aa7c8421931ae777e05e9472dda7bf3d4ae266",
   "pkscad/model3d.py": "0daf1a77c1c280c22dd11bff484acd44f691131a945bcc1c43e2ac123eb125d3",
   "pkscad/paper.py": "84ceaa8cec772b2c307414a2d238000dfe12790f97787ea7f6ac6a51c4522e76",
   "pkscad/people.py": "88a1bd59ee08b2802874f8bfba05042b7d43c16103d700a4d17d98444e731d6c",
@@ -40,7 +40,7 @@
   "pkscad/rework.py": "36fd4a39d5c120536ebcb29efe230be9203351b8e67157028021454bb3cc8b64",
   "pkscad/sheets_arch.py": "8d28a2d4f06fc4498b236594b63a54caea43fbc4f474b16a1bf589be528b1898",
   "pkscad/sheets_axo.py": "45dd8a8a28225a6ee410488e6c8b6989d4e278f9324bbadf20bb1689939284d9",
-  "pkscad/sheets_detail.py": "618867b59dfdb2024e86f3dcc856a3d1792fdea8ca2f5201e79617ea7b1274b1",
+  "pkscad/sheets_detail.py": "4a049b27073ba53f0e88d3c5eb5de2f97c2795297cafa1660b552129a227a2b6",
   "pkscad/sheets_detail2.py": "14a82ecd31a6a3f4c64a1eb663542c721cbe0bf35628d19595c7f342c451b893",
   "pkscad/sheets_me.py": "8632cec695b9c3b09bb248706505b1d405a35658d33606e58c89c1f7c7bba2f8",
   "pkscad/sheets_steel.py": "fa32339e74a2fb58c7c9ea29571503c3948974e2d861cea47180bd840f94a927",
@@ -48,12 +48,12 @@
   "pkscad/views.py": "dbeabd0b5955b01bb82220384e01f0fed0510215235898c106310ee10fd8abc4"
  },
  "outputs_sha256": {
-  "output/PKS2-SET-REV00.dxf": "5a03993eed9ba627a88dc4984ab5508c37ecaa99a3a889c50407feb78f1c7bc0",
-  "output/PKS2-SET-REV00.pdf": "94fafc65ee9e0a32d8a22ffb2af0a6620de0d1eac1cd3c6ffab2bc5c3639300c",
-  "output/PKS2-SET-REV00.dwg": "b036c42e257ec2bd5ad2c9d6cf3207e20f5a4d184f877f08d860e0246bb16195",
-  "output/PKS2-3D-REV00.obj": "30c8c1400eb23bca4b92b3bf5e019847b91557289c1cd8017ca90b2c775b6cfb",
-  "output/PKS2-3D-REV00.dae": "007bd5456e4368f4730289652745472ccf1d262b400ca40ba4d7115c71533686",
-  "output/PKS2-3D-REV00.dxf": "7fc1dda08605419a07328d7cf598431b77577b4559c678663e93e8220d6f5e3e"
+  "output/PKS2-SET-REV00.dxf": "b38500eb2cdca4587c64a81322b9166f6e5cbe07e6988d60139fe4a4682d5c1b",
+  "output/PKS2-SET-REV00.pdf": "f1f6f2a6803bdd8234c52f877b4cbd1105622012b304f4545007cd2c8e700f9f",
+  "output/PKS2-SET-REV00.dwg": "7a0090ad73ddf50a7d4d8d693698d88cb6fa6c1210479d9cc097528d4e0b2586",
+  "output/PKS2-3D-REV00.obj": "2cfc91ad079d2b9313b44f21bf14945a8036c6210fffd3b2d007845c2fc80bdf",
+  "output/PKS2-3D-REV00.dae": "f47ad33a41feb81a2a7a77beb1b854bbbf00f9912a7caeaadafa73083fe2383a",
+  "output/PKS2-3D-REV00.dxf": "8dffc54d819195003de8fc1058f5093b092367bd25cb476a0aa5a18c7a917002"
  },
  "sheets": [
   "PKS2-G-001",
@@ -133,10 +133,10 @@
     "before_sha256": "e1410927c1d7c9cdc5bf9e2231bd5c449cec16bdafa935ae08582d9e2c910b22",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3755",
-     "3756",
-     "3757",
-     "3758"
+     "3751",
+     "3752",
+     "3753",
+     "3754"
     ],
     "segments": 4,
     "after_sha256": "67688543413bfb83a865753431109f950423cd30d6a1c37e122c180c92f238df",
@@ -184,10 +184,10 @@
     "before_sha256": "2141b9e41ac4e217dfab092d22261bfcf64f2d7b61624f03fb9a1bbb76ad57bd",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3759",
-     "375A",
-     "375B",
-     "375C"
+     "3755",
+     "3756",
+     "3757",
+     "3758"
     ],
     "segments": 4,
     "after_sha256": "9c4feefa866a930f1dd9693e004855360d12180b54b27ec6d590652273d6f4ac",
@@ -235,10 +235,10 @@
     "before_sha256": "905acb630a4060fd3d6e1f8b3df19088227ff52f6a4113bff1d2e3f6ab252283",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "375D",
-     "375E",
-     "375F",
-     "3760"
+     "3759",
+     "375A",
+     "375B",
+     "375C"
     ],
     "segments": 4,
     "after_sha256": "f58ee434350d4601569fc4b4ad4b7f25efd27c109ab9599ac616598eca728b05",
@@ -286,10 +286,10 @@
     "before_sha256": "1a11ec2429b6814ea0e623756a0884532abcd8c2c3d909c1bf86f3b492592c7e",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3761",
-     "3762",
-     "3763",
-     "3764"
+     "375D",
+     "375E",
+     "375F",
+     "3760"
     ],
     "segments": 4,
     "after_sha256": "3de75bc0d3bf84513142b328a6d19257d14ed1594f2bfea39289611849d83948",
@@ -337,10 +337,10 @@
     "before_sha256": "c40b828ebd60ff9d1d80e0de9587869931ea2c3bcc05c25ff1ea0f0303026154",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3765",
-     "3766",
-     "3767",
-     "3768"
+     "3761",
+     "3762",
+     "3763",
+     "3764"
     ],
     "segments": 4,
     "after_sha256": "b188e676536c135bdd01b90699dd4f3c3276cbfae65fca5c70b34f7af924fbee",
@@ -388,10 +388,10 @@
     "before_sha256": "9347a082bef5e4a4b8206456853fd02db3d8c478eeb810a5ce3d13fd9beef3ef",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3769",
-     "376A",
-     "376B",
-     "376C"
+     "3765",
+     "3766",
+     "3767",
+     "3768"
     ],
     "segments": 4,
     "after_sha256": "356ab40f8f7254edda93fae71079cc0edcd172399a540b4337756f845d996780",
@@ -439,10 +439,10 @@
     "before_sha256": "83029d22c72f709fb77f015291bd7be08f812a60354b5edbacb4c66e98fe3dff",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "376D",
-     "376E",
-     "376F",
-     "3770"
+     "3769",
+     "376A",
+     "376B",
+     "376C"
     ],
     "segments": 4,
     "after_sha256": "93dd9b31084823a98acc3c660d0e19276df4da696d8c7d9f73fd7d7f754bf54d",
@@ -490,10 +490,10 @@
     "before_sha256": "cdb45eb6aeeb74eeed261a86241da41f02cac68a1ac0c4d7fd5a34db2beecaa7",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3771",
-     "3772",
-     "3773",
-     "3774"
+     "376D",
+     "376E",
+     "376F",
+     "3770"
     ],
     "segments": 4,
     "after_sha256": "3b1dd99a90e8c7a9ab2a2b0d6d516377b84bd18c826414f290933b8ed9b2752d",
@@ -541,10 +541,10 @@
     "before_sha256": "7c7ae3ba7b8795345801d3cd1d5eb72a6a7463211b7fa3b45767d3ec0ca826d3",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3775",
-     "3776",
-     "3777",
-     "3778"
+     "3771",
+     "3772",
+     "3773",
+     "3774"
     ],
     "segments": 4,
     "after_sha256": "4568d369a9093a36a92e2ad0e85af530f9cb829e0764582dcd5330a2f3d6cc34",
@@ -592,10 +592,10 @@
     "before_sha256": "a7eb81a4f138854ff2e82bc369966a5e0385f2566605a7d7cb6c9641d601fde7",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3779",
-     "377A",
-     "377B",
-     "377C"
+     "3775",
+     "3776",
+     "3777",
+     "3778"
     ],
     "segments": 4,
     "after_sha256": "ef1d4554722d7cdc5708b0afc911198e12b0cd7bdb6dbfbd12d014afb988c5b1",
@@ -643,10 +643,10 @@
     "before_sha256": "978267a2a4e6cb966c69e7b103e2204225baec7a65c408a975f205d4132740b3",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "377D",
-     "377E",
-     "377F",
-     "3780"
+     "3779",
+     "377A",
+     "377B",
+     "377C"
     ],
     "segments": 4,
     "after_sha256": "f51d9394ff8c8bd6546f13182b59248e70252b3323b7fcff961995dfcfebe881",
@@ -694,10 +694,10 @@
     "before_sha256": "7ea158db811ac25ead764ffb0cb1151ddda764f5658d6757e785dc9007eca297",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3781",
-     "3782",
-     "3783",
-     "3784"
+     "377D",
+     "377E",
+     "377F",
+     "3780"
     ],
     "segments": 4,
     "after_sha256": "63142a4fea952c83ea84cbec015ce6e89c2e113a001af4e98310771d02fb15d5",
@@ -745,10 +745,10 @@
     "before_sha256": "01f99c73ab9ba50f8ace137c7b6cabce6cf7c164eef5ad44d92cca7c5d8fab20",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3785",
-     "3786",
-     "3787",
-     "3788"
+     "3781",
+     "3782",
+     "3783",
+     "3784"
     ],
     "segments": 4,
     "after_sha256": "73156c1f4bed61be794d3597d806286041d6fc5be62bbfa17b98fbb1384c835d",
@@ -796,10 +796,10 @@
     "before_sha256": "3944f8ac1f46e279899b431c196f1ab458ea17aac9189b9c98e20858a490ec47",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3789",
-     "378A",
-     "378B",
-     "378C"
+     "3785",
+     "3786",
+     "3787",
+     "3788"
     ],
     "segments": 4,
     "after_sha256": "788ad0d31670b28bd6362c6204467dc8d08d7a72cc26121b9301523dd21f0598",
@@ -847,10 +847,10 @@
     "before_sha256": "25efac9491e423e132af6ea2d116f3df23bf51b21060ed07a0a3e62b0357ed8c",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "378D",
-     "378E",
-     "378F",
-     "3790"
+     "3789",
+     "378A",
+     "378B",
+     "378C"
     ],
     "segments": 4,
     "after_sha256": "9e830f0ab9002317dc965be2c0988f027a4e9e8883ac312a99926f1f8e70fd19",
@@ -898,10 +898,10 @@
     "before_sha256": "c674dd81e35fd9d160da1d6bf065dfcf701d486df02acadaa759ea99f64c4143",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3791",
-     "3792",
-     "3793",
-     "3794"
+     "378D",
+     "378E",
+     "378F",
+     "3790"
     ],
     "segments": 4,
     "after_sha256": "c476089f40b92f33741b75684eebca89c113ae367336066fb422be899b0b65ff",
@@ -949,10 +949,10 @@
     "before_sha256": "a6df3f1e85ee7e13c8f1713c9cdaf906b6f544dc512782584d9f46ab3a0d9f2e",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3795",
-     "3796",
-     "3797",
-     "3798"
+     "3791",
+     "3792",
+     "3793",
+     "3794"
     ],
     "segments": 4,
     "after_sha256": "0b0288aa9dcab521bb42f370a6c0591c74aceb6e78ccd13008fba6e6c65d29dc",
@@ -969,44 +969,44 @@
     "points": [
      [
       14000050.0,
-      5800.0,
+      5700.0,
       0.0,
       0.0,
       0.0
      ],
      [
       14000200.0,
-      5800.0,
+      5700.0,
       0.0,
       0.0,
       0.0
      ],
      [
       14000200.0,
-      7300.0,
+      7200.0,
       0.0,
       0.0,
       0.0
      ],
      [
       14000050.0,
-      7300.0,
+      7200.0,
       0.0,
       0.0,
       0.0
      ]
     ],
     "closed": true,
-    "before_sha256": "9d5d404ec94b4d9be5d0a58a904a6c65636523093cae42fc128be57b277c6be9",
+    "before_sha256": "5950ab7dcdfdc2466bee81ddad487e5b0cabc1c4c0bdd21eb1a5a73c2ddf502f",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "3799",
-     "379A",
-     "379B",
-     "379C"
+     "3795",
+     "3796",
+     "3797",
+     "3798"
     ],
     "segments": 4,
-    "after_sha256": "27fe5ed53fa0539cdf96be1b6b25e18a67de8cbf5b616863f9a6b056e54e3668",
+    "after_sha256": "3aac36c720309049071354a20331e15540a71edb9f7f6ad49db5f40cfec9ca59",
     "id": "C0018"
    },
    {
@@ -1020,14 +1020,14 @@
     "points": [
      [
       14000050.0,
-      7300.0,
+      7200.0,
       0.0,
       0.0,
       0.0
      ],
      [
       14000200.0,
-      7300.0,
+      7200.0,
       0.0,
       0.0,
       0.0
@@ -1048,16 +1048,16 @@
      ]
     ],
     "closed": true,
-    "before_sha256": "27843292c759927c318d6771c60068e5185c641cb19a3a2cf6366edae6427aea",
+    "before_sha256": "3cfa4748d6599e1cb389714d823e83c228c55bd513857a32c454185a768cf701",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "379D",
-     "379E",
-     "379F",
-     "37A0"
+     "3799",
+     "379A",
+     "379B",
+     "379C"
     ],
     "segments": 4,
-    "after_sha256": "343669c747ccf05ddd0c67d448aa610823297c75a658d3e3b1c351edc17450d7",
+    "after_sha256": "393f257145b41660f25f8959167ab43e0d5871c6c810e50addda06ec5e73f9c7",
     "id": "C0019"
    },
    {
@@ -1071,44 +1071,44 @@
     "points": [
      [
       14000050.0,
-      7300.0,
+      7200.0,
       0.0,
       0.0,
       0.0
      ],
      [
       14000200.0,
-      7300.0,
+      7200.0,
       0.0,
       0.0,
       0.0
      ],
      [
       14000200.0,
-      7450.0,
+      7350.0,
       0.0,
       0.0,
       0.0
      ],
      [
       14000050.0,
-      7450.0,
+      7350.0,
       0.0,
       0.0,
       0.0
      ]
     ],
     "closed": true,
-    "before_sha256": "7f46cf53cea520c81e771512ec88d6549ba19b5834ba5aee418b735d1c370e6f",
+    "before_sha256": "c75d8f3e1009818c4d17505887e2546cb6fe0eff3951732df59b17c681702851",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37A1",
-     "37A2",
-     "37A3",
-     "37A4"
+     "379D",
+     "379E",
+     "379F",
+     "37A0"
     ],
     "segments": 4,
-    "after_sha256": "d6d53a0d8d9c1037473ad3c650bfa1b116e3e6e98da968fb4e14bb1aac9e1821",
+    "after_sha256": "88704df8be871da5063387097d16b4bf18d90c089dc5291d71bcf4ee77a136e2",
     "id": "C0020"
    },
    {
@@ -1153,10 +1153,10 @@
     "before_sha256": "7a018e0f78ff14c83751ae798d704410459e802ecd1db941e9babc64fbfb5c3f",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37A5",
-     "37A6",
-     "37A7",
-     "37A8"
+     "37A1",
+     "37A2",
+     "37A3",
+     "37A4"
     ],
     "segments": 4,
     "after_sha256": "680071b2045ca6ecc90dda3d995c7fa4b1f7181165491e84ad4477cee45b947d",
@@ -1204,10 +1204,10 @@
     "before_sha256": "6c75e6caad4539f26a6226158d31ba0d11dce9c26fa3dfeff693745614875abd",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37A9",
-     "37AA",
-     "37AB",
-     "37AC"
+     "37A5",
+     "37A6",
+     "37A7",
+     "37A8"
     ],
     "segments": 4,
     "after_sha256": "fd76659158acc0e533202f335e3241dcb6f0ad502eabbc02d351736d665ccd24",
@@ -1255,10 +1255,10 @@
     "before_sha256": "4efd76c1237ebadea60032269b3cc31a0d0fa4060546e94f85921d091e9d20a8",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37AD",
-     "37AE",
-     "37AF",
-     "37B0"
+     "37A9",
+     "37AA",
+     "37AB",
+     "37AC"
     ],
     "segments": 4,
     "after_sha256": "cc4a437ddd663ef5b8a47615097ea020af7944fc1f1d74e840d9f691e5a96041",
@@ -1306,10 +1306,10 @@
     "before_sha256": "e4987c488f505140f9a2648e4cf7ae6aca68ee3d7ddd65f1a0dc1e97ac535e4a",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37B1",
-     "37B2",
-     "37B3",
-     "37B4"
+     "37AD",
+     "37AE",
+     "37AF",
+     "37B0"
     ],
     "segments": 4,
     "after_sha256": "fe8b668f77989673e99710d5f0b26c5ba193f44ddcdd01cf1d15d3861176f3a3",
@@ -1357,10 +1357,10 @@
     "before_sha256": "68190913b4f02b01f52bd8e7d0a15816333b52e5f5efd7d3fe7ab6a988ad27ae",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37B5",
-     "37B6",
-     "37B7",
-     "37B8"
+     "37B1",
+     "37B2",
+     "37B3",
+     "37B4"
     ],
     "segments": 4,
     "after_sha256": "2bdabe726c0e1c4a3e9e36679adc31ede80583a6d156687393c372f2500346b1",
@@ -1408,10 +1408,10 @@
     "before_sha256": "f2c6562fe7a1a03becbbb1b029bc8659f2253ca34b7dda102235b5f33357a791",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37B9",
-     "37BA",
-     "37BB",
-     "37BC"
+     "37B5",
+     "37B6",
+     "37B7",
+     "37B8"
     ],
     "segments": 4,
     "after_sha256": "f3b40dca1d64a8429a9225955e5b2463ef36848197f442caa694c626b625a809",
@@ -1459,10 +1459,10 @@
     "before_sha256": "8b0c75df7a63530cfdf2536f6ef664fffe203ee2d9e018647ba4dd8a05298116",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37BD",
-     "37BE",
-     "37BF",
-     "37C0"
+     "37B9",
+     "37BA",
+     "37BB",
+     "37BC"
     ],
     "segments": 4,
     "after_sha256": "ace06cfe9964d8c84b20a31ca30c3f0960bde86d3ba2acffe4241f241852fe85",
@@ -1510,10 +1510,10 @@
     "before_sha256": "9385d1ca8edaeb00f80f74a44adeceec219b1fcd18fc01e9e865400c89268134",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37C1",
-     "37C2",
-     "37C3",
-     "37C4"
+     "37BD",
+     "37BE",
+     "37BF",
+     "37C0"
     ],
     "segments": 4,
     "after_sha256": "317dc9d017f04125c9840d0cb4386430c734b942822a441df8621e10033fd3ff",
@@ -1561,10 +1561,10 @@
     "before_sha256": "763154354047529b24d27400b397a13fa04103bd9903184284edbd282ce365da",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37C5",
-     "37C6",
-     "37C7",
-     "37C8"
+     "37C1",
+     "37C2",
+     "37C3",
+     "37C4"
     ],
     "segments": 4,
     "after_sha256": "2b9d425de9324890cd208000f4afa490db8879e3510a06f44d5ba2a3ac4dac75",
@@ -1598,7 +1598,7 @@
     "before_sha256": "804197463f70821e65384dd0244972a3ddcb15e9c5480d8fd10584bc1e676531",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37C9"
+     "37C5"
     ],
     "segments": 1,
     "after_sha256": "f54ed63b126b2d878e6d9f7441f0b39bd131912a7dc0a690ed11d14b0e8199b1",
@@ -1632,7 +1632,7 @@
     "before_sha256": "4fe0ca832fffe85f65eb1309ca608dc7361ff702da65a562633f1ccb26735ee5",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37CA"
+     "37C6"
     ],
     "segments": 1,
     "after_sha256": "c0fe2f340707deb5f835114af9cd541511519b23202dbef94ab862f376d21e3a",
@@ -1666,7 +1666,7 @@
     "before_sha256": "58dfe6cacf776308ca813b2179e192253f55c695eb7962cac419e109945ba874",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37CB"
+     "37C7"
     ],
     "segments": 1,
     "after_sha256": "985bc7708afb8b9a56b2800c77d722d4e77258553a1e1e79cc1737a62a1053f4",
@@ -1700,7 +1700,7 @@
     "before_sha256": "129977894ff77b945a498aec1a8b92a716c119f725695e844c1f53953f6967db",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37CC"
+     "37C8"
     ],
     "segments": 1,
     "after_sha256": "48cfbadcafebb81e507e7d8f0ae874a5da6aebb3d2c8e117a2caa2dab22aaac3",
@@ -1708,7 +1708,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "2684",
+    "handle": "2680",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -1734,7 +1734,7 @@
     "before_sha256": "cbd6a98b8a608d6c01c8f477c7ca2fd802b253e3f7ebc9a798df260db819ffe6",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37CD"
+     "37C9"
     ],
     "segments": 1,
     "after_sha256": "6421e504ef1dcda03eb8eb18af8cef09259a3ac2754310cf52c16279a64e9e62",
@@ -1742,7 +1742,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "2690",
+    "handle": "268C",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -1768,7 +1768,7 @@
     "before_sha256": "d28c18dfd4e0c2140a951b7f48dffc0c421d92ab302aeddd50695ae7d7b8e709",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37CE"
+     "37CA"
     ],
     "segments": 1,
     "after_sha256": "bd45c0be3e956903050ef3b3520b367e2f7a1248cbabff515c8eb77975b5f101",
@@ -1776,7 +1776,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "26A5",
+    "handle": "26A1",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -1802,7 +1802,7 @@
     "before_sha256": "a657996ede9eac7e02027837d1015fc7d2ca226b7c9405a772ad97020b8a4a2b",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37CF"
+     "37CB"
     ],
     "segments": 1,
     "after_sha256": "19d2ac8cd4e607b909e700f5e0917aa02c4488cf7600a87c6368bc119d4ed8fd",
@@ -1810,7 +1810,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "26C1",
+    "handle": "26BD",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -1836,7 +1836,7 @@
     "before_sha256": "db22b46c8f341856a8c16a1985cdbb34245bafe4e0740f8363264d9709ca4dc4",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37D0"
+     "37CC"
     ],
     "segments": 1,
     "after_sha256": "ec1e4e58bfc68c7b20b266be44742aed71d431576dc5da76495b05b7a74833f6",
@@ -1844,7 +1844,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "26D6",
+    "handle": "26D2",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -1870,7 +1870,7 @@
     "before_sha256": "2adbf643ba5ddf6d2e92e3544a3e24ee9c17bfa874d4deb37b55f8c16fe50ca7",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37D1"
+     "37CD"
     ],
     "segments": 1,
     "after_sha256": "b45bc6776f546a36877e61adf1d0a9422d78167178eab02aa8255558e0e17a64",
@@ -1878,7 +1878,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "26ED",
+    "handle": "26E9",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -1904,7 +1904,7 @@
     "before_sha256": "d459861fe6cc0b22ef14ad991bd9fb021cc17cd410588de766549449ef24c8a3",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37D2"
+     "37CE"
     ],
     "segments": 1,
     "after_sha256": "fd8a19f7bed976f97760c293840168b8f9e99fe0d3a96b185acf140bdb472297",
@@ -1912,7 +1912,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "2AAC",
+    "handle": "2AA8",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -1952,10 +1952,10 @@
     "before_sha256": "1182ee003127eedba5f0037034eb34c47bd1c16c06bfe76862ea5a5958e66ae8",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37D3",
-     "37D4",
-     "37D5",
-     "37D6"
+     "37CF",
+     "37D0",
+     "37D1",
+     "37D2"
     ],
     "segments": 4,
     "after_sha256": "15b84014514c213a72b42c4685d07ab9308387cd29e6a33d643617ef15743c4d",
@@ -1963,7 +1963,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "2ABA",
+    "handle": "2AB6",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2003,10 +2003,10 @@
     "before_sha256": "a234de23c93e599c1c4313800283962d777ee64851a1a0568be118ebadba2172",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37D7",
-     "37D8",
-     "37D9",
-     "37DA"
+     "37D3",
+     "37D4",
+     "37D5",
+     "37D6"
     ],
     "segments": 4,
     "after_sha256": "5ef3030b038a8f3f9af3cb12b9fa0e83b38d0abac7d7cb1c55fec509f285a6c0",
@@ -2014,7 +2014,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "2FDE",
+    "handle": "2FDA",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2054,10 +2054,10 @@
     "before_sha256": "fcaee9da4bfff5eabb3826ee19da0de689f5fbdf7f9c400eba33408295a42bac",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37DB",
-     "37DC",
-     "37DD",
-     "37DE"
+     "37D7",
+     "37D8",
+     "37D9",
+     "37DA"
     ],
     "segments": 4,
     "after_sha256": "1286bdb7d9ae2a5ec9b6cf00c8f942481ef79ea3c4f49e3fc990020a869ad839",
@@ -2065,7 +2065,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "30E5",
+    "handle": "30E1",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2105,10 +2105,10 @@
     "before_sha256": "0372200b0751fe9cf09280ab67143762d069264f118f147d214481bda17f7c90",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37DF",
-     "37E0",
-     "37E1",
-     "37E2"
+     "37DB",
+     "37DC",
+     "37DD",
+     "37DE"
     ],
     "segments": 4,
     "after_sha256": "3737dfabf1de64d868cd0e7eb636811807819192569491abb2fcea03dcccfb23",
@@ -2116,7 +2116,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "31C8",
+    "handle": "31C4",
     "type": "LWPOLYLINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2156,10 +2156,10 @@
     "before_sha256": "50d3aa1ce1be0ef855d55ed3e9bf22ba02c5897a220a9071683f7ae1668d00af",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37E3",
-     "37E4",
-     "37E5",
-     "37E6"
+     "37DF",
+     "37E0",
+     "37E1",
+     "37E2"
     ],
     "segments": 4,
     "after_sha256": "7d81ddcf2773ced073dbaee322060d79be96196289f0a8594b81a4b8518b7e58",
@@ -2167,7 +2167,7 @@
    },
    {
     "action": "explode_polyline",
-    "handle": "3208",
+    "handle": "3204",
     "type": "LWPOLYLINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2207,10 +2207,10 @@
     "before_sha256": "effe62827a7c0841a8b380611172b0536ede3ce235ab8dcbbf6c353d21c225e7",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37E7",
-     "37E8",
-     "37E9",
-     "37EA"
+     "37E3",
+     "37E4",
+     "37E5",
+     "37E6"
     ],
     "segments": 4,
     "after_sha256": "d995d8a1ea566daf98f0e8fec67beb23336f7e88f590362379b32963a0e29792",
@@ -2258,10 +2258,10 @@
     "before_sha256": "2dc6fc32830bd82a7daaed6c3292d073505886917b97676642a7e28d1959b680",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37EB",
-     "37EC",
-     "37ED",
-     "37EE"
+     "37E7",
+     "37E8",
+     "37E9",
+     "37EA"
     ],
     "segments": 4,
     "after_sha256": "2fb2e23467104ef8862083c15beb1a565d1468c01f4ae87fec6e382b4757f7d7",
@@ -2309,10 +2309,10 @@
     "before_sha256": "17e15d50a8f9ce76d0e32dc0e449c3da076b486114af19858255e138f5cc9326",
     "reason": "segment duplicated by a same-layer/linetype/colour/lineweight polyline",
     "new_handles": [
-     "37EF",
-     "37F0",
-     "37F1",
-     "37F2"
+     "37EB",
+     "37EC",
+     "37ED",
+     "37EE"
     ],
     "segments": 4,
     "after_sha256": "d97cb981839bec7f659749617ca97e8d3b2dfcd2fd56ee505499dd4dc8a717cf",
@@ -2593,7 +2593,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3755",
+    "handle": "3751",
     "type": "LINE",
     "layer": "A-STAIR",
     "linetype": "BYLAYER",
@@ -2614,7 +2614,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3759",
+    "handle": "3755",
     "type": "LINE",
     "layer": "A-STAIR",
     "linetype": "BYLAYER",
@@ -2635,7 +2635,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "375D",
+    "handle": "3759",
     "type": "LINE",
     "layer": "A-STAIR",
     "linetype": "BYLAYER",
@@ -2656,7 +2656,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3761",
+    "handle": "375D",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2677,7 +2677,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3765",
+    "handle": "3761",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2698,7 +2698,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3769",
+    "handle": "3765",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2719,7 +2719,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3770",
+    "handle": "376C",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -2740,7 +2740,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3771",
+    "handle": "376D",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2761,7 +2761,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3775",
+    "handle": "3771",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2782,7 +2782,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3779",
+    "handle": "3775",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2803,7 +2803,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "377D",
+    "handle": "3779",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2824,7 +2824,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3781",
+    "handle": "377D",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2845,7 +2845,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3785",
+    "handle": "3781",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2866,7 +2866,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3789",
+    "handle": "3785",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2887,7 +2887,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "378D",
+    "handle": "3789",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2908,7 +2908,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3794",
+    "handle": "3790",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -2929,7 +2929,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "3795",
+    "handle": "3791",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -2950,6 +2950,27 @@
    },
    {
     "action": "delete_line",
+    "handle": "3795",
+    "type": "LINE",
+    "layer": "A-CUT",
+    "linetype": "BYLAYER",
+    "color": 256,
+    "lineweight": -1,
+    "start": [
+     14000050.0,
+     5700.0
+    ],
+    "end": [
+     14000200.0,
+     5700.0
+    ],
+    "before_sha256": "99fd4b4d413dec9af1b1bb924cefc87342f9da32f7917eb24f61000ea7dc645e",
+    "after_sha256": null,
+    "reason": "same-signature duplicate",
+    "id": "C0078"
+   },
+   {
+    "action": "delete_line",
     "handle": "3799",
     "type": "LINE",
     "layer": "A-CUT",
@@ -2958,16 +2979,16 @@
     "lineweight": -1,
     "start": [
      14000050.0,
-     5800.0
+     7200.0
     ],
     "end": [
      14000200.0,
-     5800.0
+     7200.0
     ],
-    "before_sha256": "adce6ffc3bef546d532fd5f5f3858eb50e3b1db0ed87adade4f7eb6376b1b572",
+    "before_sha256": "42500a1d4778d6120bab727ca79a9f50651b11e6280c2d383dc564a941a38209",
     "after_sha256": null,
     "reason": "same-signature duplicate",
-    "id": "C0078"
+    "id": "C0079"
    },
    {
     "action": "delete_line",
@@ -2979,41 +3000,20 @@
     "lineweight": -1,
     "start": [
      14000050.0,
-     7300.0
+     7200.0
     ],
     "end": [
      14000200.0,
-     7300.0
+     7200.0
     ],
-    "before_sha256": "9dc1bb296d36d88c4caf583695b1681c43667697232e863197be43a77d8db8ba",
-    "after_sha256": null,
-    "reason": "same-signature duplicate",
-    "id": "C0079"
-   },
-   {
-    "action": "delete_line",
-    "handle": "37A1",
-    "type": "LINE",
-    "layer": "A-CUT",
-    "linetype": "BYLAYER",
-    "color": 256,
-    "lineweight": -1,
-    "start": [
-     14000050.0,
-     7300.0
-    ],
-    "end": [
-     14000200.0,
-     7300.0
-    ],
-    "before_sha256": "9dc1bb296d36d88c4caf583695b1681c43667697232e863197be43a77d8db8ba",
+    "before_sha256": "42500a1d4778d6120bab727ca79a9f50651b11e6280c2d383dc564a941a38209",
     "after_sha256": null,
     "reason": "same-signature duplicate",
     "id": "C0080"
    },
    {
     "action": "delete_line",
-    "handle": "37A5",
+    "handle": "37A1",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3034,7 +3034,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37A9",
+    "handle": "37A5",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3055,7 +3055,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37AF",
+    "handle": "37AB",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3076,7 +3076,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37B1",
+    "handle": "37AD",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3097,7 +3097,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37B7",
+    "handle": "37B3",
     "type": "LINE",
     "layer": "A-VIS-FINE",
     "linetype": "BYLAYER",
@@ -3118,7 +3118,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37B9",
+    "handle": "37B5",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3139,7 +3139,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37C0",
+    "handle": "37BC",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3160,7 +3160,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37C3",
+    "handle": "37BF",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -3181,7 +3181,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37C8",
+    "handle": "37C4",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3202,7 +3202,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37C9",
+    "handle": "37C5",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -3223,7 +3223,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37CA",
+    "handle": "37C6",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -3244,7 +3244,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37CB",
+    "handle": "37C7",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -3265,7 +3265,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37CC",
+    "handle": "37C8",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -3286,7 +3286,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37CD",
+    "handle": "37C9",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -3307,7 +3307,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37CE",
+    "handle": "37CA",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -3328,7 +3328,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37CF",
+    "handle": "37CB",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -3349,7 +3349,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37D0",
+    "handle": "37CC",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -3370,7 +3370,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37D1",
+    "handle": "37CD",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -3391,7 +3391,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37D2",
+    "handle": "37CE",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -3412,7 +3412,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37D3",
+    "handle": "37CF",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3433,7 +3433,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37D4",
+    "handle": "37D0",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3454,7 +3454,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37D5",
+    "handle": "37D1",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3475,7 +3475,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37D6",
+    "handle": "37D2",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3496,7 +3496,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37D7",
+    "handle": "37D3",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3517,7 +3517,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37D8",
+    "handle": "37D4",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3538,7 +3538,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37D9",
+    "handle": "37D5",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3559,7 +3559,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37DA",
+    "handle": "37D6",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3580,7 +3580,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37DC",
+    "handle": "37D8",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3601,7 +3601,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37DE",
+    "handle": "37DA",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3622,7 +3622,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37E1",
+    "handle": "37DD",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3643,7 +3643,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37E3",
+    "handle": "37DF",
     "type": "LINE",
     "layer": "A-CUT",
     "linetype": "BYLAYER",
@@ -3664,7 +3664,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37E7",
+    "handle": "37E3",
     "type": "LINE",
     "layer": "A-VIS",
     "linetype": "BYLAYER",
@@ -3685,7 +3685,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37EE",
+    "handle": "37EA",
     "type": "LINE",
     "layer": "A-WALL-CUT",
     "linetype": "BYLAYER",
@@ -3706,7 +3706,7 @@
    },
    {
     "action": "delete_line",
-    "handle": "37F2",
+    "handle": "37EE",
     "type": "LINE",
     "layer": "A-WALL-CUT",
     "linetype": "BYLAYER",
@@ -3773,5 +3773,5 @@
  "cleanup": true,
  "only": null,
  "dwg": "produced by cadcraft-cli 0.21.0 (dev) (DXF->DWG; not verified in a native CAD application)",
- "seconds": 143.6
+ "seconds": 147.8
 }

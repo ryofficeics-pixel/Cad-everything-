@@ -1,4 +1,4 @@
-"""Helper gambar A3 (mm). Plan digambar 1:125 -> 8 mm per meter, utara di atas."""
+"""Helper gambar A3 (mm). Plan digambar 1:100 -> 10 mm per meter, utara di atas."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -7,10 +7,10 @@ from matplotlib import font_manager
 
 plt.rcParams["font.family"] = ["Liberation Sans", "DejaVu Sans"]  # alias Arial
 
-PW, PH = 420.0, 297.0
+PW, PH = 297.0, 420.0
 MIN_FONT_PT = 1.8 * 72 / 25.4
-K = 8.0            # mm per m (1:125)
-OX, TOP = 40.0, 268.0
+K = 10.0           # mm per m (1:100)
+OX, TOP = 30.0, 395.0
 FS = 6.5           # pt, >= MIN
 
 
@@ -27,22 +27,21 @@ def new_page(title, no, scale, notes=()):
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, PW); ax.set_ylim(0, PH); ax.axis("off")
     ax.add_patch(Rectangle((10, 10), PW - 20, PH - 20, fill=False, lw=1.2))
-    tx = 335
-    ax.add_patch(Rectangle((tx, 10), PW - 10 - tx, PH - 20, fill=False, lw=0.8))
-    rows = [("PROYEK", "KOS 3 LANTAI — SEMARANG"), ("LAHAN", "13,2 x 30,0 m, hadap Utara"),
-            ("JUDUL", title), ("NO. GAMBAR", no), ("SKALA", scale), ("TANGGAL", "12-12-2026"),
-            ("STATUS", "KONSEP — bukan gambar kerja"), ("DIGAMBAR", "Claude (AI)"),
-            ("DIPERIKSA", "— (belum ada)"), ("DISETUJUI", "— (belum ada)")]
-    y = PH - 14
-    for k, v in rows:
-        ax.text(tx + 2, y, k, fontsize=FS, color="#555", va="top")
-        ax.text(tx + 2, y - 4, v, fontsize=FS + 1, weight="bold", va="top", wrap=True)
-        y -= 14
-        ax.plot([tx, PW - 10], [y + 3, y + 3], lw=0.4, color="k")
-    ny = y - 2
+    ax.add_patch(Rectangle((10, 10), PW - 20, 44, fill=False, lw=0.8))
+    cells = [("PROYEK", "KOS 3 LANTAI — SEMARANG"), ("LAHAN", "13,2 x 30,0 m, hadap Utara"),
+             ("JUDUL", title), ("NO. GAMBAR", no), ("SKALA", scale),
+             ("TANGGAL", "12-12-2026"), ("STATUS", "KONSEP — bukan gambar kerja"), ("DIGAMBAR", "Claude (AI)"),
+             ("DIPERIKSA", "— (belum ada)"), ("DISETUJUI", "— (belum ada)")]
+    cw = (PW - 20) / 5
+    for i, (k, v) in enumerate(cells):
+        cx, cy = 10 + (i % 5) * cw, 32 if i < 5 else 10
+        ax.add_patch(Rectangle((cx, cy), cw, 22, fill=False, lw=0.4))
+        ax.text(cx + 2, cy + 20, k, fontsize=FS, color="#555", va="top")
+        ax.text(cx + 2, cy + 15, v, fontsize=FS + 0.5, weight="bold", va="top", wrap=True)
+    ny = 325
     for n in notes:
-        ax.text(tx + 2, ny, n, fontsize=FS, va="top"); ny -= 4.2
-    ax.text(tx + 2, 14, "Bukan persetujuan struktur/hukum.", fontsize=FS, va="bottom")
+        ax.text(175, ny, n, fontsize=FS, va="top"); ny -= 4.5
+    ax.text(14, 57, "Gambar konsep. Bukan persetujuan struktur/hukum.", fontsize=FS, va="bottom")
     return fig, ax
 
 

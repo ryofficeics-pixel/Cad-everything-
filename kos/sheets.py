@@ -9,8 +9,8 @@ FILL = {"kamar": "#fff7e6", "koridor": "#eeeeee", "tangga": "#d9e6f2", "dapur": 
 
 
 def north_arrow(ax):
-    ax.annotate("", xy=(152, 274), xytext=(152, 262), arrowprops=dict(arrowstyle="-|>", lw=1.0))
-    ax.text(152, 276, "U", fontsize=FS + 1.5, weight="bold", ha="center")
+    ax.annotate("", xy=(282, 402), xytext=(282, 390), arrowprops=dict(arrowstyle="-|>", lw=1.0))
+    ax.text(282, 404, "U", fontsize=FS + 1.5, weight="bold", ha="center")
 
 
 def lot(ax, floor=2):
@@ -53,7 +53,7 @@ def floor_plan(L, floor):
     title = {1: "DENAH LANTAI 1 (PARKIR, LOBBY, KAMAR JAGA)", 2: "DENAH LANTAI 2", 3: "DENAH LANTAI 3"}[floor]
     notes = ["Konsep awal, satuan meter.", "Modul kamar 3,0 x 5,2 m seragam.",
              "Dimensi struktur: ASUMSI,", "tidak dihitung.", "Cantilever L2 depan 0,5 m", "dari GSB (mundur 4 m)."]
-    fig, ax = new_page(title.split(" (")[0], f"KOS-A-10{floor}", "1:125", notes)
+    fig, ax = new_page(title.split(" (")[0], f"KOS-A-10{floor}", "1:100", notes)
     lot(ax, floor)
     env = L.envelope(floor)
     for s in L.on(floor):
@@ -100,14 +100,14 @@ def floor_plan(L, floor):
                 "Celah samping 0,6 m: ventilasi saja", "Koridor 1,2 m bersih", "Tinggi lantai 3,6 m"]
         if floor == 2: leg += ["Dapur bersama 1 modul"]
     for i, t in enumerate(leg):
-        ax.text(160, 270 - i * 5, t, fontsize=FS + (1 if i == 0 else 0), weight="bold" if i == 0 else None)
+        ax.text(175, 385 - i * 5, t, fontsize=FS + (1 if i == 0 else 0), weight="bold" if i == 0 else None)
     north_arrow(ax)
-    view_title(ax, 40, 14, f"{title}   1:125")
+    view_title(ax, 30, 78, f"{title}   1:100")
     return fig
 
 
 def rooftop_plan(L):
-    fig, ax = new_page("DENAH ROOFTOP", "KOS-A-104", "1:125",
+    fig, ax = new_page("DENAH ROOFTOP", "KOS-A-104", "1:100",
                        ["Rooftop = 35% luas lantai 3.", "Tower air: ASUMSI, struktur", "penumpu diperbesar."])
     lot(ax)
     env = L.envelope(3)
@@ -128,7 +128,7 @@ def rooftop_plan(L):
     leg = ["LEGENDA / DATA", f"Luas rooftop: {fmt(ar)} m² ({fmt(ar / env.area * 100)}% lantai 3)",
            "Nongkrong, jemuran, laundry", "Tower air di selatan (ASUMSI)", "Pagar pengaman tinggi 1,1 m"]
     for i, t in enumerate(leg):
-        ax.text(160, 270 - i * 5, t, fontsize=FS + (1 if i == 0 else 0), weight="bold" if i == 0 else None)
+        ax.text(175, 385 - i * 5, t, fontsize=FS + (1 if i == 0 else 0), weight="bold" if i == 0 else None)
     north_arrow(ax)
-    view_title(ax, 40, 14, "DENAH ROOFTOP   1:125")
+    view_title(ax, 30, 78, "DENAH ROOFTOP   1:100")
     return fig

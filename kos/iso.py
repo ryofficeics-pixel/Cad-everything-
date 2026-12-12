@@ -4,10 +4,10 @@ from matplotlib.patches import Polygon
 from .geometry import *
 from .draw import new_page, FS, fmt
 
-SC = 7.0                      # mm per m
+SC = 9.0                      # mm per m
 A = math.radians(22)
 CA, SA = math.cos(A), math.sin(A)
-CX, CY = 175.0, 32.0          # titik layar untuk (0,0,0)
+CX, CY = 148.0, 85.0          # titik layar untuk (0,0,0)
 
 
 def P(x, y, z):

@@ -10,7 +10,7 @@ FIGS = figures(L)
 
 def test_page_size():
     for f in FIGS:
-        assert tuple(round(v * 25.4) for v in f.get_size_inches()) == (420, 297)
+        assert tuple(round(v * 25.4) for v in f.get_size_inches()) == (297, 420)
 
 
 def test_fonts_min_size():

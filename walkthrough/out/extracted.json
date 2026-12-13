@@ -1,0 +1,142 @@
+[
+ {
+  "page": 1,
+  "size_pt": [
+   595.0,
+   842.0
+  ],
+  "numbers": [
+   258,
+   2000,
+   2026,
+   3125,
+   5000,
+   5700,
+   5800,
+   15000,
+   17200
+  ],
+  "labels": [
+   "GUDANG",
+   "PKS",
+   "PROJECT",
+   "KODE",
+   "GAMBAR",
+   "REV",
+   "DIPERIKSA",
+   "BAGIAN",
+   "DENAH",
+   "DENAH",
+   "LANTAI",
+   "TANGGAL",
+   "DRAWING",
+   "SKALA",
+   "HALAMAN",
+   "PARKIRAN",
+   "GEDUNG",
+   "FFL",
+   "DENAH",
+   "LANTAI"
+  ],
+  "n_vector_paths": 9818
+ },
+ {
+  "page": 2,
+  "size_pt": [
+   595.0,
+   842.0
+  ],
+  "numbers": [
+   258,
+   1000,
+   1300,
+   1400,
+   1500,
+   2026,
+   2800,
+   3000,
+   3300,
+   4000,
+   4500,
+   5000,
+   5280,
+   5700,
+   5800,
+   12880,
+   15000,
+   17200
+  ],
+  "labels": [
+   "GUDANG",
+   "PKS",
+   "PROJECT",
+   "KODE",
+   "GAMBAR",
+   "REV",
+   "DIPERIKSA",
+   "BAGIAN",
+   "DENAH",
+   "LANTAI",
+   "TANGGAL",
+   "DRAWING",
+   "SKALA",
+   "HALAMAN",
+   "HALL",
+   "FFL",
+   "RUANG",
+   "FFL",
+   "RUANG",
+   "FFL",
+   "DENAH",
+   "LANTAI"
+  ],
+  "n_vector_paths": 1614
+ },
+ {
+  "page": 3,
+  "size_pt": [
+   595.0,
+   842.0
+  ],
+  "numbers": [
+   600,
+   1250,
+   2026,
+   2850,
+   7800,
+   8295,
+   10600,
+   10970,
+   15600,
+   18400,
+   19600
+  ],
+  "labels": [
+   "UPVC",
+   "LAYER",
+   "UPVC",
+   "TRANSLUCENT",
+   "UPVC",
+   "LAYER",
+   "DENAH",
+   "RENCANA",
+   "ATAP",
+   "GUDANG",
+   "PKS",
+   "PROJECT",
+   "KODE",
+   "GAMBAR",
+   "REV",
+   "DIPERIKSA",
+   "BAGIAN",
+   "DENAH",
+   "RENCANA",
+   "ATAP",
+   "TANGGAL",
+   "DRAWING",
+   "SKALA",
+   "HALAMAN"
+  ],
+  "n_vector_paths": 1959
+ }
+]

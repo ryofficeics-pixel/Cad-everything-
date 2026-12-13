@@ -1,0 +1,4 @@
+out/frames/
+out/*.blend1
+out/*.log
+out/render.done

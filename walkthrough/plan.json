@@ -1,0 +1,228 @@
+{
+ "project": "GUDANG 2 PKS",
+ "units": "m",
+ "grid_x": [
+  0,
+  5.8,
+  11.5,
+  17.2
+ ],
+ "grid_y": [
+  0,
+  -5,
+  -10,
+  -15
+ ],
+ "hall": {
+  "w": 17.2,
+  "d": 15.0,
+  "ffl": 4.0
+ },
+ "ruang1": {
+  "x0": 0,
+  "x1": 4.5,
+  "d": 3.0
+ },
+ "void": {
+  "x0": 5.8,
+  "x1": 7.2,
+  "d": 3.0
+ },
+ "ruang2": {
+  "x0": 7.2,
+  "x1": 10.0,
+  "d": 4.0
+ },
+ "ground_ext": [
+  [
+   0,
+   -15
+  ],
+  [
+   0,
+   -20
+  ],
+  [
+   5.8,
+   -20
+  ],
+  [
+   5.8,
+   -17
+  ],
+  [
+   8.925,
+   -17
+  ],
+  [
+   8.925,
+   -15
+  ]
+ ],
+ "roof": {
+  "x_left": -0.6,
+  "x_ridge": 10.0,
+  "x_right": 17.8,
+  "y_n": 0.6,
+  "y_s": -19.6,
+  "slope_l_deg": 15,
+  "slope_r_deg": 20
+ },
+ "stairs": {
+  "west": {
+   "x": -1.0,
+   "walk": 5.28,
+   "flights": [
+    3.3,
+    3.3
+   ],
+   "landing": 1.0
+  },
+  "east": {
+   "x": 17.2,
+   "walk": 1.5,
+   "flights": [
+    3.3,
+    3.3
+   ],
+   "landing": 1.0
+  }
+ },
+ "cars_xy": [
+  [
+   1.38,
+   -2.85
+  ],
+  [
+   4.09,
+   -2.85
+  ],
+  [
+   7.17,
+   -2.85
+  ],
+  [
+   9.93,
+   -2.85
+  ],
+  [
+   12.87,
+   -2.85
+  ],
+  [
+   15.63,
+   -2.85
+  ],
+  [
+   1.38,
+   -7.84
+  ],
+  [
+   1.38,
+   -12.59
+  ],
+  [
+   7.17,
+   -12.35
+  ],
+  [
+   9.93,
+   -12.35
+  ],
+  [
+   12.87,
+   -12.35
+  ],
+  [
+   15.63,
+   -12.35
+  ]
+ ],
+ "assumptions": {
+  "eave_z": "+9.00 m (no section/elevation in PDF)",
+  "column": "0.30 x 0.30 m at all 16 grid points, ground to eave",
+  "wall": "0.15 m cladding around hall, centred on grid; no windows (none drawn)",
+  "slab": "0.20 m at +4.00",
+  "room_height": "2.8 m clear",
+  "doors": "0.9 x 2.1 m: hall<->stair walkways (positions approx.), hall->Ruang1/Ruang2 (not drawn in PDF)",
+  "stairs": "2 flights x 3.3 m run, 1.0 m landing, 2.0 m rise per flight; walkway at +4.00 on 1.0 m strip",
+  "void_box": "hatched box 1400 wide, depth assumed 3000, modelled as open floor void",
+  "cars": "positions read off plan symbols, approximate; simple blocks",
+  "materials": "generic colours, no real material schedule",
+  "ground_ext": "function not stated; modelled as slab-on-grade"
+ },
+ "checks": [
+  {
+   "name": "Hall width (L1)",
+   "parts": [
+    5800,
+    5700,
+    5700
+   ],
+   "total": 17200
+  },
+  {
+   "name": "Hall depth (L1)",
+   "parts": [
+    5000,
+    5000,
+    5000
+   ],
+   "total": 15000
+  },
+  {
+   "name": "Roof width",
+   "parts": [
+    10600,
+    7800
+   ],
+   "total": 18400
+  },
+  {
+   "name": "West stair strip",
+   "parts": [
+    5280,
+    3300,
+    1000,
+    3300
+   ],
+   "total": 12880
+  },
+  {
+   "name": "Ruang row (L2), total derived",
+   "parts": [
+    4500,
+    1300,
+    1400
+   ],
+   "total": 7200,
+   "derived_total": true
+  }
+ ],
+ "open_items": [
+  "No sections/elevations: eave height, hall clear height, roof ridge height unknown (+9.00 assumed; ridge follows from 15/20 deg).",
+  "L1 outline (ext. to x=8.925) does not align with L2 Ruang 2 (x 7.2..10.0): confirm.",
+  "Doors to Ruang 1/2 and stair doors not dimensioned.",
+  "Column/wall/slab sizes absent.",
+  "Hatched void box (1400) function/depth unknown.",
+  "Right stair dims 1500/3300/1000/3300 read from sheet 2; confirm landing direction.",
+  "PDF is a warehouse: no kitchen/bedroom/bath; walkthrough shots mapped to existing spaces."
+ ],
+ "derived": [
+  {
+   "name": "Roof L slope length 10600/cos15\u00b0",
+   "calc": "10600/cos(15)",
+   "stated": 10970
+  },
+  {
+   "name": "Roof R slope length 7800/cos20\u00b0",
+   "calc": "7800/cos(20)",
+   "stated": 8295
+  },
+  {
+   "name": "Ridge height L = R (15\u00b0/20\u00b0)",
+   "calc": "10600*tan(15)",
+   "stated": "7800*tan(20)"
+  }
+ ]
+}

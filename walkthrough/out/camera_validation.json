@@ -1,0 +1,15 @@
+{
+ "violations": [],
+ "shots": [
+  "01_front_exterior",
+  "02_approach_west_stair",
+  "03_stair_climb",
+  "04_hall_wide",
+  "05_hall_to_rooms",
+  "06_ruang1_interior",
+  "07_ruang2_interior",
+  "08_parking_ground",
+  "09_rear_east_garden",
+  "10_final_exterior"
+ ]
+}
